@@ -25,12 +25,7 @@ module Logs.PreferredContent (
         prop_standardGroups_parse,
 ) where
 
-import Data.Either (Either(Left, Right), either)
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False), not)
-import Data.Function (const, id, ($), (.))
-import Data.Bounded (Bounded(maxBound, minBound))
-import Data.String (String)
+import Prelude
 
 import Annex.Common
 import Logs.PreferredContent.Raw

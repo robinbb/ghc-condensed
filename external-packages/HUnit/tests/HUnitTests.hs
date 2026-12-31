@@ -4,12 +4,7 @@
 
 module Main (main) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Eq (Eq((==)))
-import System.IO (IO)
-import Prelude (Num((+)))
+import Prelude
 
 import System.Exit
 

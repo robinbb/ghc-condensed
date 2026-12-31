@@ -44,14 +44,7 @@ module Logs.Migrate (
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool, not, otherwise)
-import Data.Function (flip, ($), (.))
-import Data.Ord (Ord((>)))
-import Data.Enum (Enum(succ))
-import Text.Show (Show(show))
-import Prelude (Integer, error)
+import Prelude
 
 import Annex.Common
 import qualified Git

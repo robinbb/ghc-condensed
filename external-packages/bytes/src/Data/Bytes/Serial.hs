@@ -43,21 +43,7 @@ module Data.Bytes.Serial
   , GSerial1(..)
   ) where
 
-import Data.Eq ((==))
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (uncurry)
-import Data.Bool (Bool, otherwise)
-import Data.Char (Char)
-import Data.Function (flip, ($), (.))
-import Data.Eq (Eq)
-import Data.Ord (Ord((<), (>=)), Ordering)
-import Data.Enum (Enum(fromEnum, toEnum))
-import Prelude (Double, Float, Fractional(fromRational, (/)), Integer,
-                Integral(toInteger), Num(fromInteger, (*)),
-                Real(toRational), RealFrac(truncate), error, fromIntegral,
-                undefined)
+import Prelude
 
 import Control.Applicative
 import Control.Monad

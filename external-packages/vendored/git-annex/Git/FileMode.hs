@@ -9,9 +9,7 @@
 
 module Git.FileMode where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool)
+import Prelude
 
 import Utility.FileMode
 

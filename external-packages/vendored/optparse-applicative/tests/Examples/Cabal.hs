@@ -1,21 +1,10 @@
 {-# LANGUAGE CPP #-}
 module Examples.Cabal where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Tuple (uncurry)
-import Data.Bool (Bool)
-import Data.Function (($), (.))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show)
-import System.IO (FilePath, IO, print)
+import Prelude
 
 import Options.Applicative
 import Options.Applicative.Arrows
-
-import Data.Monoid
 
 
 data Args = Args CommonOpts Command

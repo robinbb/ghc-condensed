@@ -7,9 +7,7 @@
 
 module Logs.PreferredContent.Raw where
 
-import Data.Function (($), (.))
-import Data.String (String)
-import Prelude (error)
+import Prelude
 
 import Annex.Common
 import qualified Annex.Branch

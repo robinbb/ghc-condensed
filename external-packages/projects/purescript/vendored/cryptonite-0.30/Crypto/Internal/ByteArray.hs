@@ -16,16 +16,7 @@ module Crypto.Internal.ByteArray
     , constAllZero
     ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Bool (Bool, otherwise)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (Num((+)), ($!))
+import Prelude
 
 import Data.ByteArray
 import Data.ByteArray.Mapping

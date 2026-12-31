@@ -30,18 +30,7 @@ module Language.Javascript.Chart
   )
 where
 
-import Prelude (fromInteger)
-
-import Data.List (take)
-import Data.Function (($), (.))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Bounded (Bounded)
-import Data.Enum (Enum)
-import Data.String (String)
-import Text.Read (Read)
-import Text.Show (Show)
-import System.IO (FilePath, IO)
+import Prelude
 
 import Data.Data
 import Data.Version

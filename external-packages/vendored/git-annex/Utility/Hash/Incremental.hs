@@ -7,16 +7,7 @@
 
 module Utility.Hash.Incremental where
 
-import Control.Monad ((>>=))
-
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Bool (Bool)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import Data.String (String)
-import System.IO (IO)
-import Prelude (Integer)
+import Prelude
 
 import Utility.Hash.Types
 

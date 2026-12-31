@@ -68,15 +68,7 @@ module Text.TypeScript
 #endif
     ) where
 
-import Prelude (error)
-import Control.Monad ((>>=))
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False))
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return))
-import System.IO (FilePath)
+import Prelude
 
 import Language.Haskell.TH.Quote (QuasiQuoter (..))
 import Language.Haskell.TH.Syntax

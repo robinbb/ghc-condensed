@@ -1,6 +1,6 @@
 module Spec.NumInstance.NumInstance where
 
-import Prelude (Num((+), (*), (-), abs, signum, fromInteger), error)
+import Prelude
 
 data Modulo2 = Zero | One
 

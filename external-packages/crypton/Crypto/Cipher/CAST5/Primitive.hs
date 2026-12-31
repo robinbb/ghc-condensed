@@ -16,15 +16,7 @@ module Crypto.Cipher.CAST5.Primitive (
     buildKey,
 ) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.Bool (Bool, otherwise)
-import Data.Function (($), (.))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (Num((+), (-)), fromIntegral)
+import Prelude
 
 import Control.Monad (void, (>=>))
 

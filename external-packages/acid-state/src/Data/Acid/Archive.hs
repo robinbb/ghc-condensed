@@ -17,26 +17,13 @@ module Data.Acid.Archive
     ) where
 
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.List (map, reverse)
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
-import Control.Monad (Monad(return), MonadFail(fail))
-import Data.Eq (Eq((/=)))
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show)
-import Prelude (Num((+), (-)), error, fromIntegral, seq)
+import Prelude hiding (rem)
 
 import           Data.Acid.CRC
 
 import qualified Data.ByteString        as Strict
 import qualified Data.ByteString.Lazy   as Lazy
 import           Data.ByteString.Builder
-import           Data.Monoid
 import           Data.Serialize.Get     hiding (Result (..))
 import qualified Data.Serialize.Get     as Serialize
 

@@ -13,19 +13,8 @@ module Database.Persist.TH.CommentSpec
     , spec
     ) where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.List (map)
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool(True))
-import Data.Function (($))
-import Data.Eq (Eq)
-import Data.String (String)
-import Data.Monoid (Monoid(mconcat))
-import Text.Show (Show)
 
 import TemplateTestImports
 

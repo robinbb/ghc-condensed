@@ -1,9 +1,7 @@
 -- Flexible instances is necessary on GHC 8.4 and earlier
 module Servant.API.Status where
 
-import Data.Function ((.))
-import Data.Enum (Enum(toEnum))
-import Prelude (Num(fromInteger))
+import Prelude
 
 import GHC.TypeLits (KnownNat, natVal)
 import Network.HTTP.Types.Status

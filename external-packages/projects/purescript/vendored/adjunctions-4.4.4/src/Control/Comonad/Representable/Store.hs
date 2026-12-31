@@ -26,11 +26,7 @@ module Control.Comonad.Representable.Store
    , ComonadStore(..)
    ) where
 
-import Data.Function ((.))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mappend, mempty))
-import Prelude (type (~))
+import Prelude
 
 import Control.Comonad
 import Control.Comonad.Cofree.Class

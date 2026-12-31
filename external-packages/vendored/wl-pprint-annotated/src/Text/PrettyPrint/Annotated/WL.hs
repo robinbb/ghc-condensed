@@ -127,24 +127,7 @@ module Text.PrettyPrint.Annotated.WL (
   , mempty, (<>)
   ) where
 
-import Prelude (fromInteger, fromRational)
-
-import Data.List (map, repeat, replicate, span, zipWith, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Tuple (snd)
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Char (Char)
-import Data.Function (const, flip, id, ($), (.))
-import Data.Functor (Functor)
-import Data.Eq (Eq((/=)))
-import Data.Ord (Ord(max, min, (<), (<=), (>), (>=)))
-import Data.String (String)
-import Data.Ratio (Rational)
-import Data.Monoid (Monoid(mappend, mconcat, mempty))
-import Text.Show (Show(show, showsPrec), ShowS)
-import System.IO (IO)
-import Prelude (Double, Float, Fractional((/)), Integer, Num((*), (+), (-)),
-                RealFrac(round), error, fromIntegral, seq)
+import Prelude
 
 import Data.Foldable hiding (fold)
 import Data.Traversable
@@ -157,9 +140,7 @@ import qualified Data.Text.Lazy as TL
 import qualified Data.Text.Lazy.Builder as TL
 import Data.List.NonEmpty (NonEmpty)
 import Numeric.Natural (Natural)
-import Control.Applicative
 import Data.Sequence (Seq)
-import Data.Semigroup
 import System.IO (Handle,hPutStr,stdout)
 import Control.DeepSeq (NFData)
 import GHC.Generics (Generic)

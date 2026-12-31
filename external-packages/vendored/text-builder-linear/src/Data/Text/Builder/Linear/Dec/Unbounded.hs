@@ -10,19 +10,7 @@ module Data.Text.Builder.Linear.Dec.Unbounded (
 )
 where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True), otherwise, (&&))
-import Data.Function (($))
-import Control.Monad (Monad((>>=)))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (>=)))
-import Data.Int (Int)
-import Data.Word (Word)
-import Prelude (Integer, Integral(rem, toInteger), Num((*), (+), (-)),
-                fromIntegral)
+import Prelude
 
 import Data.Bits (Bits (..), FiniteBits (..))
 import Data.Text.Array qualified as A

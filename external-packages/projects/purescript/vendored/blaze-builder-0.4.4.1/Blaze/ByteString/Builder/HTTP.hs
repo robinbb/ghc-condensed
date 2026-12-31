@@ -18,9 +18,7 @@ module Blaze.ByteString.Builder.HTTP (
   ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger, negate)
-
-import Prelude (Integral, Num((+), (-)), fromIntegral)
+import Prelude
 
 #if !defined(__HADDOCK__)
 #include "MachDeps.h"

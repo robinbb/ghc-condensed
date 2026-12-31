@@ -7,12 +7,7 @@
 
 module Messages.Internal where
 
-import Data.Either (Either(Right))
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (id, ($), (.))
-import Data.Eq (Eq((==)))
-import Text.Show (Show(show))
+import Prelude
 
 import Common
 import Annex

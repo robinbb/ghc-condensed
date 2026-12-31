@@ -14,7 +14,7 @@ module Data.Primitive.MachDeps where
 
 #include "MachDeps.h"
 
-import Prelude (fromInteger)
+import Prelude
 
 import GHC.Exts
 

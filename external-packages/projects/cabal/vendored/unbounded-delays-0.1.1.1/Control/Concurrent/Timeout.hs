@@ -11,25 +11,14 @@ module Control.Concurrent.Timeout ( timeout, Timeout, timeoutWithPred ) where
 -------------------------------------------------------------------------------
 
 -- from base:
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
+import Prelude
 
 import Control.Concurrent       ( forkIOWithUnmask, myThreadId, throwTo, killThread )
 import Control.Exception        ( Exception, bracket, handleJust )
-import Control.Monad            ( return, (>>), fmap )
-import Data.Bool                ( Bool(False), otherwise )
-import Data.Eq                  ( Eq, (==) )
-import Data.Function            ( (.), const)
-import Data.Maybe               ( Maybe(Nothing, Just) )
-import Data.Ord                 ( (<) )
 import Data.Unique              ( Unique, newUnique )
-import Prelude                  ( Integer )
-import System.IO                ( IO )
-import Text.Show                ( Show, show )
 
 
 #ifdef __HADDOCK_VERSION__
-import Data.Int                 ( Int )
 import System.IO                ( hGetBuf, hPutBuf, hWaitForInput )
 import qualified System.Timeout ( timeout )
 #endif

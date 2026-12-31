@@ -6,11 +6,7 @@ module Aws.Iam.Commands.PutUserPolicy
 
 import Data.String (fromString)
 
-import Data.Function (const, ($))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Text.Show (Show)
+import Prelude
 
 import           Aws.Core
 import           Aws.Iam.Core

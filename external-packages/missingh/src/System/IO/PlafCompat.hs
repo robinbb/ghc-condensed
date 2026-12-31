@@ -34,7 +34,7 @@ module System.IO.PlafCompat
      module System.Posix.Types)
 where
 
-import Data.String (String)
+import Prelude
 
 import           System.Posix.Types
 #if (defined(mingw32_HOST_OS) || defined(mingw32_TARGET_OS) || defined(__MINGW32__))

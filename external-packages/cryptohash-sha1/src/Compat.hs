@@ -11,7 +11,7 @@
 --
 module Compat (constructBS) where
 
-import Data.Int (Int)
+import Prelude
 
 import Foreign.ForeignPtr (ForeignPtr)
 import Data.Word (Word8)

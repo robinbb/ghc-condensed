@@ -1,19 +1,7 @@
 
 module Network.WaiSpec (spec) where
 
-import Control.Monad ((>>=), (>>))
-
-import Data.List (filter, map, null)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (not)
-import Data.Function (flip, ($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative(pure))
-import Data.Monoid (Monoid(mappend, mconcat, mempty))
-import System.IO (IO)
-import Prelude (Integral(mod), Num(abs, (-)), error, fromIntegral,
-                undefined)
+import Prelude
 
 import Control.Monad (forM_)
 import qualified Data.ByteString as S

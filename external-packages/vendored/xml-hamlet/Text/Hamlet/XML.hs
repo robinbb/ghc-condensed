@@ -6,20 +6,7 @@ module Text.Hamlet.XML
     , ToAttributes (..)
     ) where
 
-import Control.Monad (fail, (>>=))
-
-import Data.List (all, concat, filter, map, notElem, unzip, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Tuple (fst)
-import Data.Bool (otherwise)
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return), mapM)
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Read (read)
-import System.IO (FilePath)
-import Prelude (error)
+import Prelude
 
 import Language.Haskell.TH.Syntax hiding (Module)
 import Language.Haskell.TH.Quote

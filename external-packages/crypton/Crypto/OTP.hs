@@ -41,23 +41,7 @@ module Crypto.OTP (
 )
 where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (iterate, length, map, zip, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left))
-import Data.Bool (Bool, otherwise)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<), (<=), (>), (>=)))
-import Data.Enum (Enum(fromEnum))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Integral(div, mod), Num(negate, (+), (-)), error,
-                fromIntegral)
+import Prelude
 
 import Control.Monad (unless)
 import Crypto.Hash (HashAlgorithm, SHA1 (..), hashDigestSize)

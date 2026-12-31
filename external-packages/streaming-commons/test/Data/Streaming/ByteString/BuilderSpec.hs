@@ -4,18 +4,8 @@ module Data.Streaming.ByteString.BuilderSpec
     ( spec
     ) where
 
-import Control.Monad ((>>), (>>=))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (concat, concatMap, filter, map, null, replicate, reverse)
-import Data.Bool (not)
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return), mapM_)
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (seq)
 
 import qualified Data.ByteString as S
 import Data.ByteString.Char8 ()

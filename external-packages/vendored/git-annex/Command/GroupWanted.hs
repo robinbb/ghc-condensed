@@ -7,8 +7,7 @@
 
 module Command.GroupWanted where
 
-import Data.Function (($), (.))
-import Data.String (String)
+import Prelude
 
 import Command
 import Logs.PreferredContent

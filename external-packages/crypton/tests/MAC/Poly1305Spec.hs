@@ -3,16 +3,7 @@
 module MAC.Poly1305Spec (spec) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (concat, foldl, replicate, take, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<)))
-import Data.Int (Int)
-import Text.Show (Show(show))
+import Prelude
 
 import qualified Data.ByteString as B
 import qualified Data.ByteString.Char8 as B ()

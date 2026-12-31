@@ -24,16 +24,7 @@ module Text.Jira.Printer
 
 import Data.String (fromString)
 
-import Data.List (all, elem, map, notElem)
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool(False, True), not, (&&), (||))
-import Data.Char (Char)
-import Data.Function (flip, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>=)), mapM)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show(show))
+import Prelude
 
 import Data.Char (isAlphaNum)
 import Control.Monad ((<=<))

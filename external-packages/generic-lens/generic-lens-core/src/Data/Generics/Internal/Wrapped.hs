@@ -10,8 +10,7 @@ module Data.Generics.Internal.Wrapped
   , derived
   ) where
 
-import Data.Function ((.))
-import Prelude (type (~))
+import Prelude
 
 import Data.Generics.Internal.Profunctor.Iso
 

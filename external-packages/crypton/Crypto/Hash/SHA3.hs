@@ -16,10 +16,7 @@ module Crypto.Hash.SHA3 (
     SHA3_512 (..),
 ) where
 
-import Prelude (fromInteger)
-
-import Text.Show (Show)
-import System.IO (IO)
+import Prelude
 
 import Crypto.Hash.Types
 import Data.Data

@@ -168,9 +168,14 @@ module Data.Vector.Strict (
   freeze, thaw, copy, unsafeFreeze, unsafeThaw, unsafeCopy
 ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-import Control.Monad (fail)
+import Prelude hiding (all, and, any, break, concat, concatMap, drop,
+                       dropWhile, elem, enumFromThenTo, enumFromTo, filter,
+                       foldMap, foldl, foldl', foldl1, foldr, foldr1,
+                       length, map, mapM, mapM_, maximum, minimum, notElem,
+                       null, or, product, replicate, reverse, scanl, scanl1,
+                       scanr, scanr1, sequence, sequence_, span, splitAt,
+                       sum, take, takeWhile, unzip, unzip3, zip, zip3,
+                       zipWith, zipWith3, (++))
 
 import Data.Coerce
 import Data.Vector.Strict.Mutable  ( MVector(..) )
@@ -191,14 +196,9 @@ import Control.Monad.Fix ( MonadFix (mfix) )
 import Control.Monad.Zip
 import Data.Function ( fix )
 
-import Prelude
-  ( Eq(..), Ord(..), Num, Enum, Monoid, Functor, Monad, Show, Bool, Ordering(..), Int, Maybe, Either
-  , return, showsPrec, fmap, otherwise, id, flip, const, (+), (-), (.), ($), seq)
-
 import Data.Functor.Classes (Eq1 (..), Ord1 (..), Read1 (..), Show1 (..))
 import Data.Data      ( Data(..) )
 import Text.Read      ( Read(..), readListPrecDefault )
-import Data.Semigroup ( Semigroup(..) )
 
 import qualified Control.Applicative as Applicative
 import qualified Data.Foldable as Foldable

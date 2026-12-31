@@ -19,9 +19,7 @@ module Data.Conduit.Internal.Fusion
     , unstream
     ) where
 
-import Data.Function (const, flip, ($), (.))
-import Data.Functor (Functor, (<$>))
-import Control.Monad (Monad(return, (>>=)))
+import Prelude
 
 import Data.Conduit.Internal.Conduit
 import Data.Conduit.Internal.Pipe (Pipe (..))

@@ -1,10 +1,6 @@
 module Main (main) where
 
-import Control.Monad ((>>=), (>>))
-
-import Data.Either (Either(Left, Right))
-import Data.Function (($), (.))
-import System.IO (FilePath, IO)
+import Prelude
 
 import System.Environment (getArgs, getExecutablePath)
 import qualified Control.Exception as E

@@ -9,11 +9,7 @@ module SDL.Raw.Error (
   setError
 ) where
 
-import Data.Function (($), (.))
-import Control.Monad (Monad((>>=)))
-import Data.Eq (Eq)
-import Text.Show (Show)
-import System.IO (IO)
+import Prelude
 
 import Control.Exception
 import Control.Monad.Catch

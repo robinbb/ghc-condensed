@@ -9,16 +9,8 @@
 
 module Database.Persist.TH.ImplicitIdColSpec where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.Maybe (Maybe(Nothing))
-import Data.Function (id, ($))
-import Control.Applicative (Applicative(pure))
-import Data.String (String)
-import System.IO (IO)
 
 import TemplateTestImports
 

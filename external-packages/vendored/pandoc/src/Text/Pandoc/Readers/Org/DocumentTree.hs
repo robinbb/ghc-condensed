@@ -14,26 +14,8 @@ module Text.Pandoc.Readers.Org.DocumentTree
   , unprunedHeadlineToBlocks
   ) where
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (any, drop, filter, foldr, lookup, map, notElem, null,
-                  (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), not, otherwise, (||))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap, (<$)), (<$>))
-import Control.Monad (Monad(return), mapM, sequence)
-import Control.Applicative (Applicative((*>), (<*), (<*>)))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<=)))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mconcat, mempty))
-import Text.Show (Show(show))
-import Prelude (Num((+)))
 
 import Control.Arrow ((***), first)
 import Control.Monad (void, guard, mplus)

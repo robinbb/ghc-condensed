@@ -18,13 +18,7 @@ module Utility.Aeson (
         textKey,
 ) where
 
-import Data.List (map)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool)
-import Data.Function (($), (.))
-import Data.String (String)
-import Prelude (Integer)
+import Prelude
 
 import Data.Aeson as X (decode, eitherDecode, parseJSON, FromJSON, Object, object, Value(..), (.=), (.:), (.:?))
 import Data.Aeson hiding (encode)

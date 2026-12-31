@@ -270,11 +270,7 @@ module Lua
   , data LUA_COPYRIGHT
   ) where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger, negate)
-
-import Control.Monad (Monad(return))
-import System.IO (IO)
+import Prelude
 
 import Foreign.C (CInt)
 import Lua.Auxiliary

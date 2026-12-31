@@ -14,19 +14,7 @@ module Hakyll.Commands
     ) where
 
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Tuple (fst)
-import Data.Bool (Bool(True))
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>)), mapM_)
-import Control.Applicative (Applicative((*>)))
-import Data.Int (Int)
-import Data.String (String)
-import System.IO (IO, putStrLn)
+import Prelude
 
 --------------------------------------------------------------------------------
 import           Control.Concurrent

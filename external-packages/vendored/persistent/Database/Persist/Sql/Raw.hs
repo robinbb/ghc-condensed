@@ -1,19 +1,7 @@
 module Database.Persist.Sql.Raw where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-
-import Data.List (concat, length, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (const, id, ($), (.))
-import Control.Monad (Monad(return, (>>=)), MonadFail(fail))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (error)
 
 import Control.Exception (throwIO)
 import Control.Monad (liftM, when)

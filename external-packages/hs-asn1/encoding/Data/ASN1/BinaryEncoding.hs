@@ -13,20 +13,7 @@ module Data.ASN1.BinaryEncoding
     , DER(..)
     ) where
 
-import Prelude (fromInteger)
-
-import Data.List (concatMap, map)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), otherwise, (&&))
-import Data.Function (const, ($), (.))
-import Data.Functor (Functor(fmap))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (>=)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import Prelude (Num((*), (+), (-)), (^))
+import Prelude
 
 import Data.ASN1.Stream
 import Data.ASN1.Types

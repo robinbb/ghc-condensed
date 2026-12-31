@@ -17,11 +17,7 @@ module Text.Pandoc.Writers.Markdown.Types (
   MD,
   evalMD
   ) where
-import Prelude (fromInteger)
-import Data.Bool (Bool(False, True))
-import Data.Eq (Eq)
-import Data.Int (Int)
-import Text.Show (Show)
+import Prelude
 import Control.Monad.Reader
 import Control.Monad.State.Strict
 import Data.Default

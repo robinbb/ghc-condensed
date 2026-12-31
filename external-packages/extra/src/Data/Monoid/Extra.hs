@@ -6,7 +6,7 @@ module Data.Monoid.Extra(
     mwhen
     ) where
 
-import Data.Bool (Bool)
+import Prelude
 
 import Data.Monoid
 

@@ -7,14 +7,7 @@
 
 module Command.VPop where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True))
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Num((-)))
+import Prelude
 
 import Command
 import qualified Git

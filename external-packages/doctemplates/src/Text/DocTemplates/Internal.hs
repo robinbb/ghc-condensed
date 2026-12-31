@@ -31,30 +31,8 @@ module Text.DocTemplates.Internal
       , Border(..)
       ) where
 
-import Control.Monad ((>>))
+import Prelude
 import qualified Data.List.NonEmpty as NE
-import Prelude (fromInteger, error)
-
-import Data.List (filter, foldr, length, map, null, reverse,
-                  take, zip)
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True), not, otherwise, (||))
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor, (<$>))
-import Control.Monad (Monad(return, (>>=)), MonadFail(fail), mapM, sequence)
-import Control.Applicative (Applicative((<*>)))
-import Data.Foldable (Foldable)
-import Data.Traversable (Traversable(traverse))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>), (>=)))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mappend, mconcat, mempty))
-import Text.Read (Read)
-import Text.Show (Show(show))
-import System.IO (FilePath, IO)
-import Prelude (Double, Integer, Integral(mod), Num((+), (-)))
 
 import Data.Text.Conversions (FromText(..), ToText(..))
 import Data.Aeson (Value(..), ToJSON(..), FromJSON(..), Result(..), fromJSON)

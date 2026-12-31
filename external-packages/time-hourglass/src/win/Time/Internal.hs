@@ -19,19 +19,7 @@ module Time.Internal
   , systemGetElapsedP
   ) where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.Tuple (uncurry)
-import Data.Function (flip, ($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (mapM_)
-import Control.Applicative (Applicative((<*>)))
-import Data.Eq (Eq((==)))
-import Data.Enum (Enum(toEnum))
-import Text.Show (Show)
-import System.IO (IO)
-import Prelude (Integral(div), Num((+)), error, fromIntegral)
+import Prelude
 
 import           Data.Int ( Int64 )
 import           System.IO.Unsafe ( unsafePerformIO )

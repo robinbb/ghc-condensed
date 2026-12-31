@@ -30,19 +30,7 @@ module Data.Attoparsec.Text.FastSet
     , charClass
     ) where
 
-import Prelude (fromInteger)
-
-import Data.List (concatMap, length, map, replicate, zipWith, (++))
-import Data.Bool (Bool, otherwise, (&&), (||))
-import Data.Char (Char)
-import Data.Function (const, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare, max, (<), (<=)))
-import Data.Bounded (Bounded(maxBound))
-import Data.Enum (Enum(fromEnum, toEnum))
-import Data.Int (Int)
-import Data.String (String)
-import Prelude (Integral(div), Num((*), (+), (-)))
+import Prelude
 
 import Data.Bits ((.|.), (.&.), shiftR)
 import Data.Function (on)

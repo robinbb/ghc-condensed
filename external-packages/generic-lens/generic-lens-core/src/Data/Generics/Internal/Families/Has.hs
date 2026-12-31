@@ -21,8 +21,7 @@ module Data.Generics.Internal.Families.Has
   , GTypes
   ) where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True))
+import Prelude
 
 import Data.Type.Bool     (type (||))
 import Data.Type.Equality (type (==))

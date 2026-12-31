@@ -4,16 +4,8 @@ module DBus.Introspection.Parse
     ( parseXML
     ) where
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-
-import Data.List (foldr, (++))
-import Data.Bool (Bool(False, True))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Prelude (userError)
 
 import Conduit
 import Data.Maybe

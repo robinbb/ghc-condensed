@@ -25,12 +25,7 @@ The original file can be downloaded from <http://www.w3.org/TR/xml-entity-names/
 module Text.TeXMath.Readers.MathML.MMLDict (getMathMLOperator, operators) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (map)
-import Data.Maybe (Maybe)
-import Data.Function (($))
-import Data.Monoid (Monoid(mconcat))
+import Prelude
 
 import Text.TeXMath.Types
 import qualified Data.Map as M

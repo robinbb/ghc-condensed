@@ -2,7 +2,7 @@
 
 module DBusTests.TH where
 
-import Control.Monad ((>>=))
+import Prelude
 
 import DBus.Generation
 import DBusTests.Generation

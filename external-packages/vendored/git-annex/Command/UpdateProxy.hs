@@ -7,10 +7,7 @@
 
 module Command.UpdateProxy where
 
-import Data.Bool (Bool(False, True), not, otherwise, (||))
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.String (String)
+import Prelude
 
 import Command
 import qualified Annex

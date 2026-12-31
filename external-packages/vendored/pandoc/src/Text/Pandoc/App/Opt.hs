@@ -28,27 +28,8 @@ module Text.Pandoc.App.Opt (
           , toOptDescr
           , option
           ) where
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-import Data.List (any, break, concatMap, drop, length, map, null, takeWhile,
-                  (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (Bool(False, True))
-import Data.Char (Char)
-import Data.Function (flip, id, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>=)), MonadFail(fail), mapM)
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show(show))
-import System.IO (FilePath, IO)
 import System.Console.GetOpt (OptDescr (..), ArgDescr (..))
 import Control.Monad.Except (ExceptT, throwError)
 import Control.Monad.Trans (MonadIO, liftIO, lift)

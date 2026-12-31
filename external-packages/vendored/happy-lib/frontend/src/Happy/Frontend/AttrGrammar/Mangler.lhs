@@ -8,19 +8,7 @@ manipulation and let binding goop
 
 > module Happy.Frontend.AttrGrammar.Mangler (rewriteAttributeGrammar) where
 
-> import Prelude (fromInteger, maybe)
-> import Data.List (concat, elem, foldr, length, lookup, map, 
->                   (++))
-> import Data.Either (Either(Left, Right))
-> import Data.Tuple (fst, snd)
-> import Data.Bool (otherwise)
-> import Data.Function (($), (.))
-> import Data.Eq (Eq((==)))
-> import Data.Ord (Ord(compare, (>)))
-> import Data.Int (Int)
-> import Data.String (String)
-> import Text.Show (Show(show))
-> import Prelude (Num((+)), error)
+> import Prelude
 > import Happy.Grammar
 > import Happy.Frontend.ParseMonad.Class
 > import Happy.Frontend.AttrGrammar

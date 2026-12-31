@@ -9,15 +9,7 @@
 
 module Types.FileMatcher where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.String (String)
-import Data.Semigroup (Semigroup)
-import Data.Monoid (Monoid)
-import System.IO (IO)
+import Prelude
 
 import Types.UUID (UUID)
 import Types.Key (Key)

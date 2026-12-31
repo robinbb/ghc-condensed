@@ -6,17 +6,7 @@ module Text.Pandoc.Readers.LaTeX.Citation
 where
 
 import Data.String (fromString)
-import Prelude (fromInteger, maybe, error)
-
-import Data.List (break, concat, map, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True))
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Data.Functor (Functor((<$)), (<$>))
-import Control.Monad (Monad(return, (>>), (>>=)))
-import Control.Applicative (Applicative((*>), (<*)))
-import Data.Monoid (Monoid(mconcat, mempty))
+import Prelude
 
 import Text.Pandoc.Class
 import Text.Pandoc.Readers.LaTeX.Parsing

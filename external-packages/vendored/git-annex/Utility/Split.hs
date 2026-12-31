@@ -13,10 +13,7 @@ module Utility.Split (
         dropFromEnd,
 ) where
 
-import Data.List (break, drop, zipWith)
-import Data.Function (const, (.))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
+import Prelude
 
 import Data.List (intercalate)
 import Data.List.Split (splitOn)

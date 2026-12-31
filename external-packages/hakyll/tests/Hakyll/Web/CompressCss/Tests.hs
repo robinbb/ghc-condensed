@@ -4,8 +4,7 @@ module Hakyll.Web.CompressCss.Tests
     ) where
 
 
-import Data.List (concat)
-import Data.Function (($))
+import Prelude
 
 --------------------------------------------------------------------------------
 import           Test.Tasty             (TestTree, testGroup)

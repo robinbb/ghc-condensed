@@ -17,11 +17,7 @@ module Crypto.PubKey.ECC.DH (
     tryGetShared,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (not, otherwise)
-import Data.Function (($))
-import Prelude (Integral(div), Num((+)))
+import Prelude
 
 import Crypto.Error (
     CryptoError (..),

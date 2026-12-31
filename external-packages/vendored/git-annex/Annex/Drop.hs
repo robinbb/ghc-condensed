@@ -10,15 +10,7 @@
 module Annex.Drop where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Either (either)
-import Data.Bool (Bool(False, True), otherwise, (&&))
-import Data.Function (const, id, ($), (.))
-import Data.Ord (Ord((>), (>=)))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Num((-)))
+import Prelude
 
 import Annex.Common
 import Logs.Trust

@@ -16,9 +16,7 @@ module Web.Routes.Base
        , decodePathInfoParams
        ) where
 
-import Data.Maybe (Maybe)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
+import Prelude
 
 import Blaze.ByteString.Builder (Builder, toByteString)
 import Data.ByteString          (ByteString)

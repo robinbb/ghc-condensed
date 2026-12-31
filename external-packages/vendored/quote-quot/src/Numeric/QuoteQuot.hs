@@ -35,18 +35,7 @@ module Numeric.QuoteQuot
   , Unsigned
   ) where
 
-import Prelude (negate)
-
-import Data.Tuple (snd)
-import Data.Bool (Bool(False, True), not, otherwise)
-import Data.Function (id, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (<=), (>=)))
-import Data.Int (Int)
-import Data.Word (Word)
-import Text.Show (Show)
-import Prelude (Integral(quot, rem, toInteger),
-                Num(fromInteger, (*), (+), (-)), error, fromIntegral)
+import Prelude
 
 import Data.Bits (shiftL, shiftR, isSigned, FiniteBits, countTrailingZeros, finiteBitSize)
 import Data.Int (Int8, Int16, Int32, Int64)

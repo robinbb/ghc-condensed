@@ -3,11 +3,7 @@
 module HelloWorldNoTH (main) where
 
 
-import Data.List (null, unwords, (++))
-import Data.Function (($))
-import Data.String (String)
-import Text.Show (Show)
-import System.IO (IO, putStrLn)
+import Prelude
 
 import           Data.Acid
 import           Data.Acid.Advanced

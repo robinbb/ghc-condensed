@@ -60,23 +60,7 @@ module Test.QuickCheck.Modifiers
   )
  where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.List (drop, map, null, take, zip, (++))
-import Data.Bool (not)
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(max, (<), (<=), (>), (>=)))
-import Data.Bounded (Bounded)
-import Data.Enum (Enum)
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (Read)
-import Text.Show (Show(show, showsPrec))
-import Prelude (Integral, Num(abs, (-)), Real, (^))
+import Prelude
 
 --------------------------------------------------------------------------
 -- imports

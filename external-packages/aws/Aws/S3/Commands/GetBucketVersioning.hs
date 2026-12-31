@@ -4,14 +4,8 @@ module Aws.S3.Commands.GetBucketVersioning
 , VersioningState(..)
 ) where
 
-import Data.Eq ((==))
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Text.Show (Show)
 
 import           Aws.Core
 import           Aws.S3.Commands.PutBucketVersioning (VersioningState(..))

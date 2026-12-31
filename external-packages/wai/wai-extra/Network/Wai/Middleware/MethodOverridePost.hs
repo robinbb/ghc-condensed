@@ -11,16 +11,8 @@ module Network.Wai.Middleware.MethodOverridePost (
     methodOverridePost,
 ) where
 
-import Data.Eq ((==))
+import Prelude
 import Data.String (fromString)
-
-import Data.List (lookup)
-import Data.Maybe (Maybe(Just))
-import Data.Function (flip, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Monoid (Monoid(mconcat, mempty))
-import System.IO (IO)
 
 import Data.ByteString.Lazy (toChunks)
 import Data.IORef (atomicModifyIORef', newIORef)

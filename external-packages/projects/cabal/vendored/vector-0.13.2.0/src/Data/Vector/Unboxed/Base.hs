@@ -24,19 +24,7 @@ module Data.Vector.Unboxed.Base (
   DoNotUnboxLazy(..), DoNotUnboxNormalForm(..), DoNotUnboxStrict(..)
 ) where
 
-import Data.Eq ((==))
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.Tuple (uncurry)
-import Data.Bool (Bool(False, True), (||))
-import Data.Char (Char)
-import Data.Function (id, ($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import Data.Int (Int)
-import Data.Word (Word)
-import Prelude (Double, Float, Num((+)), seq, undefined)
+import Prelude
 
 import qualified Data.Vector.Generic         as G
 import qualified Data.Vector.Generic.Mutable as M

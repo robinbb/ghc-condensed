@@ -220,16 +220,8 @@ module Network.HTTP.Conduit
     , HCC.HttpExceptionContent (..)
     ) where
 
-import Control.Monad ((>>), (>>=))
+import Prelude
 import Data.String (fromString)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative(pure))
-import Data.String (String)
-import System.IO (IO)
 
 import qualified Data.ByteString              as S
 import qualified Data.ByteString.Lazy         as L

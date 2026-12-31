@@ -7,7 +7,7 @@
 
 module Command.Semitrust where
 
-import Data.Function (($))
+import Prelude
 
 import Command
 import Types.TrustLevel

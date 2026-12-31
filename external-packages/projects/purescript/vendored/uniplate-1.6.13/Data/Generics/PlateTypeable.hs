@@ -32,15 +32,7 @@ module Data.Generics.PlateTypeable
     plate, (|+), (|-)
     ) where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst)
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Function (($))
-import Data.Int (Int)
-import Prelude (Double, Float, Integer, asTypeOf)
-import Prelude (error)
+import Prelude
 
 import Data.Generics.Biplate
 import Data.Generics.Uniplate.Internal.Utils

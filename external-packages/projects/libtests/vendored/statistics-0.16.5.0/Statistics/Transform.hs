@@ -29,17 +29,7 @@ module Statistics.Transform
     , ifft
     ) where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger, fromRational)
-
-import Data.Bool (Bool, otherwise)
-import Data.Function (($), (.))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (<=), (>=)))
-import Data.Int (Int)
-import Prelude (Double, Floating(cos, exp, pi, sin), Fractional((/)),
-                Num((*), (+), (-)), error, even, fromIntegral)
+import Prelude
 
 import Control.Monad (when)
 import Control.Monad.ST (ST)

@@ -12,16 +12,7 @@ module Utility.HtmlDetect (
         htmlPrefixLength,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.List (all, map, take)
-import Data.Bool (Bool(False, True), otherwise, (||))
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Data.String (String)
-import Prelude (Num((*), (-)))
+import Prelude
 
 import Author
 import qualified Utility.FileIO as F

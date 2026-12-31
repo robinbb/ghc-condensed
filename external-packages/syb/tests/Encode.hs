@@ -6,18 +6,8 @@
 
 module Encode (Bit(..), data2bits, encodeCon, natToBin, initState, encodeCon', data2bits', show_bin, runEnc, emitCon, data2bits'', emit) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
+import Prelude hiding (max)
 
-import Data.List (concat, foldr, (++))
-import Data.Tuple (snd)
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>=)), sequence_)
-import Control.Applicative (Applicative)
-import Data.Int (Int)
-import Prelude (Num((-)), undefined)
-
-import Control.Applicative (Applicative(..))
 import Control.Monad (ap, liftM)
 import Data.Generics
 

@@ -9,10 +9,7 @@ module Data.Generics.Product.Internal.Param
   , derived
   ) where
 
-import Data.Bool (Bool(False, True))
-import Data.Function ((.))
-import Data.Functor ((<$>))
-import Prelude (type (~))
+import Prelude
 
 import Data.Generics.Product.Internal.Types
 import Data.Generics.Internal.VL.Traversal

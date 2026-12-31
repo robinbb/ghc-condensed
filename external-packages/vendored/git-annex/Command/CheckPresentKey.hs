@@ -7,13 +7,7 @@
 
 module Command.CheckPresentKey where
 
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right))
-import Data.Tuple (snd)
-import Data.Bool (Bool(False, True))
-import Data.Function (flip, ($), (.))
-import Data.String (String)
+import Prelude
 
 import Command
 import qualified Remote

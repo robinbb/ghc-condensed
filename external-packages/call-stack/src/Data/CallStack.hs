@@ -11,11 +11,7 @@ module Data.CallStack (
 , callSite
 ) where
 
-import Prelude (fromInteger)
-
-import Data.List (drop, reverse)
-import Data.Function (id, ($))
-import Data.String (String)
+import Prelude
 
 import Data.Maybe
 import Data.SrcLoc

@@ -7,8 +7,7 @@
 
 module Command.Restage where
 
-import Data.Bool (Bool(True))
-import Data.Function (($))
+import Prelude
 
 import Command
 import qualified Annex

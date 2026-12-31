@@ -1,16 +1,10 @@
 {-# LANGUAGE OverloadedStrings #-}
 module Tests.MediaBag (tests) where
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
 
-import Data.List (notElem)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (not, (&&))
-import Data.Function (($))
-import Data.Functor (void, (<$>))
-import Data.Eq (Eq((/=)))
-import Data.Monoid (Monoid(mempty))
+import Data.Functor (void)
 
 import Test.Tasty
 import Test.Tasty.HUnit

@@ -12,9 +12,7 @@ module Assistant where
 
 import Data.String (fromString)
 
-import Data.Bool (Bool(False, True), otherwise, (||))
-import Data.Function (flip, id, ($), (.))
-import Data.String (String)
+import Prelude
 
 import qualified Annex
 import Assistant.Common

@@ -13,10 +13,7 @@ module Crypto.Hash.SHA3
     (  SHA3_224 (..), SHA3_256 (..), SHA3_384 (..), SHA3_512 (..)
     ) where
 
-import Prelude (fromInteger)
-
-import Text.Show (Show)
-import System.IO (IO)
+import Prelude
 
 import           Crypto.Hash.Types
 import           Foreign.Ptr (Ptr)

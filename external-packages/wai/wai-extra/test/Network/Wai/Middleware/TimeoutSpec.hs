@@ -4,13 +4,8 @@ module Network.Wai.Middleware.TimeoutSpec (
     spec,
 ) where
 
-import Control.Monad ((>>), (>>=))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import System.IO (IO)
-import Prelude (Num((*)))
 
 import Control.Concurrent (threadDelay)
 import Network.HTTP.Types (status200, status503, status504)

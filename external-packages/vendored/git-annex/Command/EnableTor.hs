@@ -10,16 +10,7 @@
 module Command.EnableTor where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True))
-import Data.Function (const, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Num((-)))
+import Prelude
 
 import Command
 import qualified Annex

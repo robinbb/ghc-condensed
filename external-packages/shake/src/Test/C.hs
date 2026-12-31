@@ -1,12 +1,7 @@
 
 module Test.C(main) where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.List (drop, map, words)
-import Data.Function (($), (.))
-import Control.Applicative (Applicative(pure))
+import Prelude
 
 import Development.Shake
 import Development.Shake.FilePath

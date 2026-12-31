@@ -27,9 +27,7 @@ module Data.Semigroup.Generic
   , GSemigroup, GMonoid
   ) where
 
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Prelude (error, seq)
+import Prelude
 
 import GHC.Generics
 

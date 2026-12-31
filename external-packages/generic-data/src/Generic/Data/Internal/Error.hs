@@ -14,8 +14,7 @@
 
 module Generic.Data.Internal.Error where
 
-import Data.Bool (Bool(False, True))
-import Prelude (type (~))
+import Prelude
 
 import Data.Kind
 import Data.Type.Bool

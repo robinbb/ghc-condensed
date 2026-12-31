@@ -12,9 +12,7 @@ module Messages.Serialized (
         waitOutputSerializedResponse,
 ) where
 
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False))
-import Data.Function (const, id, ($))
+import Prelude
 
 import Common
 import Annex

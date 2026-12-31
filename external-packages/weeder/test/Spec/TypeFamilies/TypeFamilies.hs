@@ -1,8 +1,7 @@
 -- | NOTE: the .stdout file for this test is a placeholder
 module Spec.TypeFamilies.TypeFamilies where
 
-import Data.Bool (Bool)
-import Data.Int (Int)
+import Prelude
 
 type family Family a
 

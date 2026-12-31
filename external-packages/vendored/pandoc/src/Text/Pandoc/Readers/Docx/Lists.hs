@@ -17,17 +17,7 @@ module Text.Pandoc.Readers.Docx.Lists ( blocksToBullets
                                       , listParagraphStyles
                                       ) where
 
-import Prelude (fromInteger, error)
-
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), not, (&&), (||))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad((>>=)))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import Prelude (Integer)
+import Prelude
 
 import Data.List
 import Data.Char (isDigit)

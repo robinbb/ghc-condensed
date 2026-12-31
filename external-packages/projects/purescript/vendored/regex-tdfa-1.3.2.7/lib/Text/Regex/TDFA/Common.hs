@@ -6,23 +6,7 @@
 
 module Text.Regex.TDFA.Common where
 
-import Prelude (fromInteger, maybe)
-
-import Data.List (and, concat, concatMap, lines, map, null, replicate,
-                  unlines, zipWith, (++))
-import Data.Maybe (Maybe)
-import Data.Bool (Bool(False, True), otherwise, (&&))
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>=)), Ordering(EQ, GT, LT))
-import Data.Enum (Enum(fromEnum, toEnum))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (Read)
-import Text.Show (Show(show, showsPrec), showParen, showString)
-import Prelude (error)
+import Prelude
 
 import Text.Regex.Base(RegexOptions(..))
 

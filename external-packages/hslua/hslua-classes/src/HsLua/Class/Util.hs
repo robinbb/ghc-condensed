@@ -18,13 +18,7 @@ module HsLua.Class.Util
   , popValue
   ) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either)
-import Data.Function (($), (.))
-import Data.Functor (Functor((<$)), (<$>))
+import Prelude
 
 import Control.Applicative ((<|>))
 import HsLua.Core (LuaE, LuaError, NumResults, StackIndex, top)

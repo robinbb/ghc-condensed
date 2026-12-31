@@ -71,18 +71,7 @@ module Annex.Content (
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right), either)
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), not, otherwise, (&&))
-import Data.Function (const, flip, id, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (>), (>=)))
-import Data.Enum (Enum(succ))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Num((+), (-)), fromIntegral)
+import Prelude
 
 import System.IO.Unsafe (unsafeInterleaveIO)
 import qualified Data.Set as S

@@ -67,11 +67,7 @@ module Data.Acquire
     , ReleaseType (..)
     ) where
 
-import Control.Monad ((>>=))
-
-import Data.Function (($), (.))
-import Control.Monad (Monad(return))
-import System.IO (IO)
+import Prelude
 
 import Control.Monad.Trans.Resource.Internal
 import Data.Acquire.Internal

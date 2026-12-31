@@ -33,10 +33,7 @@ module UnliftIO.Concurrent
     mkWeakThreadId
   ) where
 
-import Data.Either (Either)
-import Data.Bool (Bool)
-import Data.Function (($), (.))
-import Data.Int (Int)
+import Prelude
 
 import System.Posix.Types (Fd)
 import System.Mem.Weak (Weak)

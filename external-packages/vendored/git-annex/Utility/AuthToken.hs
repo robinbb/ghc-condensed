@@ -19,18 +19,7 @@ module Utility.AuthToken (
         isAllowedAuthToken,
 ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.List (all, map, take, (++))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True), otherwise, (||))
-import Data.Function (($), (.))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (IO)
+import Prelude
 
 import qualified Utility.SimpleProtocol as Proto
 import Utility.Hash

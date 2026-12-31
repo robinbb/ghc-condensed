@@ -960,8 +960,7 @@ module SDL.Raw.Enum (
 
 #include "SDL.h"
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
+import Prelude
 
 import Data.Int
 import Data.Word

@@ -15,7 +15,7 @@ module Logs.EquivilantKeys (
         generateEquivilantKey,
 ) where
 
-import Data.Function (($), (.))
+import Prelude
 
 import Annex.Common
 import qualified Annex

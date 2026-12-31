@@ -13,10 +13,7 @@ module Data.Generics.PlateData
     module Data.Generics.Biplate
     ) where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($))
-import Prelude (undefined)
-import Prelude (error)
+import Prelude
 
 import Data.Generics.Biplate
 import Data.Generics.Uniplate.Internal.Utils

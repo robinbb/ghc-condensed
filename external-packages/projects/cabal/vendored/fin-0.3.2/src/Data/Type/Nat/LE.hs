@@ -41,12 +41,7 @@ module Data.Type.Nat.LE (
     proofZeroLEZero,
     ) where
 
-import Data.Bool (Bool(True))
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare), Ordering(EQ))
-import Text.Show (Show)
-import Prelude (type (~))
+import Prelude
 
 import Data.Boring   (Boring (..), Absurd (..))
 import Data.Type.Dec (Dec (..), Decidable (..), Neg)

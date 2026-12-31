@@ -30,14 +30,7 @@ module Crypto.Random
     , MonadPseudoRandom
     ) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Data.Eq (Eq((/=)))
-import Data.Int (Int)
-import Prelude (Integer, Integral(mod), Num((*)), (^))
+import Prelude
 
 import Crypto.Error
 import Crypto.Random.Types

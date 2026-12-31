@@ -289,7 +289,10 @@ by building the corpus once with `-ddump-minimal-imports`
 (`prelude-imports/README.md`; the build needs `--build-root`, and
 `--no-rewrite` skips the step). A module whose dump the build did not
 produce keeps a bare `import Prelude` with a marker comment. `--only ROOT`
-limits that build to a root that needs every fetched package. The result
+limits that build to a root that needs every fetched package. The step
+ends by turning the lists into `import Prelude` (`whole.rb convert`); a
+name of the module's own that then clashes is hidden by hand or with
+`whole.rb hide`, as "The whole Prelude" in that README says. The result
 is committed with `git add -A external-packages`.
 
 ## Adding or bumping a package

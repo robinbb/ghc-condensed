@@ -7,22 +7,7 @@ module Graphics.Vty.PictureToSpans
   )
 where
 
-import Prelude (fromInteger)
-
-import Data.List (replicate, (++))
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Char (Char)
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(min, (<), (<=), (>), (>=)))
-import Data.Enum (Enum(toEnum))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Monoid (Monoid(mappend))
-import Text.Show (Show(show))
-import Prelude (Integral(div, mod), Num((+), (-)), error, fromIntegral,
-                subtract)
+import Prelude
 
 import Graphics.Vty.Attributes (Attr, currentAttr)
 import Graphics.Vty.Image

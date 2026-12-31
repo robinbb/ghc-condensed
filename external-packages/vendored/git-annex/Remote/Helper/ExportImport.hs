@@ -11,11 +11,7 @@ module Remote.Helper.ExportImport where
 
 import Data.String (fromString)
 
-import Data.Either (Either(Left, Right), either)
-import Data.Tuple (snd)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Function (const, ($), (.))
-import Data.Eq (Eq((/=)))
+import Prelude
 
 import Annex.Common
 import qualified Annex

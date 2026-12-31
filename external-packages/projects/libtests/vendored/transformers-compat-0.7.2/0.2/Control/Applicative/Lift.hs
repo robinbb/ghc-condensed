@@ -36,10 +36,7 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Functor.Classes
 
 import Control.Applicative
-import Data.Foldable (Foldable(foldMap))
 import Data.Functor.Constant
-import Data.Monoid (Monoid(..))
-import Data.Traversable (Traversable(traverse))
 
 #ifndef HASKELL98
 import GHC.Generics

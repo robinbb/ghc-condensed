@@ -38,10 +38,7 @@ module Data.Hourglass.Time
     , dateAddPeriod
     ) where
 
-import Prelude (fromInteger)
-
-import Data.Function (const, flip, id, ($))
-import Prelude (Num((-)))
+import Prelude
 
 import Data.Data ()
 import Data.Hourglass.Types

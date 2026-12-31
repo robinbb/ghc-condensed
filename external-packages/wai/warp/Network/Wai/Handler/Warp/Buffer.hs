@@ -6,10 +6,7 @@ module Network.Wai.Handler.Warp.Buffer (
     bufferIO,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import System.IO (IO)
+import Prelude
 
 import Data.IORef (IORef, readIORef)
 import qualified Data.Streaming.ByteString.Builder.Buffer as B (Buffer (..))

@@ -29,22 +29,7 @@ module Numeric.Lens
   , data Integral
   ) where
 
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False), otherwise, (&&), (||))
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (>), (>=)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (ReadS)
-import Text.Show (Show(show), ShowS, showChar)
-import Prelude (Floating((**)), Fractional(recip, (/)), Integer,
-                Integral(toInteger),
-                Num(fromInteger, negate, (*), (+), (-)), Real, error,
-                fromIntegral, subtract)
+import Prelude
 
 import Control.Lens
 import Data.CallStack

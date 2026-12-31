@@ -17,10 +17,7 @@ module Yesod.EmbeddedStatic.Types(
 
 import Data.String (fromString)
 
-import Data.Maybe (Maybe(Nothing))
-import Control.Monad (Monad(return))
-import Data.String (String)
-import System.IO (IO)
+import Prelude
 
 import Data.Default
 import Language.Haskell.TH

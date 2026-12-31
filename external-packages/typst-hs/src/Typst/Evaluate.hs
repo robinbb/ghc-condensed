@@ -9,30 +9,9 @@ module Typst.Evaluate
   )
 where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
 import GHC.IsList (fromListN, toList)
-import Prelude (fromInteger)
-
-import Data.List (break, drop, filter, map, notElem, reverse, takeWhile,
-                  unlines, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), not, otherwise, (||))
-import Data.Function (const, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad((>>=)), MonadFail(fail), mapM, (=<<))
-import Control.Applicative (Applicative(pure, (*>), (<*)))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<)), Ordering(EQ, GT, LT))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mconcat, mempty))
-import Text.Show (Show(show))
-import System.IO (FilePath)
-import Prelude (Floating(pi), Fractional((/)), Num((*), (+)),
-                Real(toRational), fromIntegral)
 
 import Control.Monad (MonadPlus (mplus), foldM, foldM_, when)
 import Control.Monad.State (MonadTrans (lift))

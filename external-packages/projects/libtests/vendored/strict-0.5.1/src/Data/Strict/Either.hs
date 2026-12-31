@@ -23,15 +23,7 @@ module Data.Strict.Either (
 ) where
 
 -- import parts explicitly, helps with compatibility
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import           Prelude ( Functor (..), Eq (..), Ord (..), Show (..), Read (..), Bool (..), (.), ($)
-                         , error, Ordering (..), showParen, showString, lex, return, readParen)
-import           Control.Applicative (pure, (<$>))
-import           Data.Semigroup (Semigroup (..))
-import           Data.Foldable (Foldable (..))
-import           Data.Traversable (Traversable (..))
+import Prelude hiding (Either, Left, Right, either)
 
 -- Lazy variants
 import qualified Prelude             as L

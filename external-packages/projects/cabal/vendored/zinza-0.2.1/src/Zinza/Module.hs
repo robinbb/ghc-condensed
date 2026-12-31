@@ -5,23 +5,7 @@ module Zinza.Module (
     ModuleConfig (..),
     ) where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.List (map, replicate, unlines, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Function (flip, id, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative((*>)))
-import Data.Traversable (Traversable(traverse))
-import Data.Eq (Eq((==)))
-import Data.Enum (Enum(pred, succ))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Num((+)))
+import Prelude
 
 import Control.Monad.Trans.Class (lift)
 import Control.Monad.Trans.State (StateT (..), get, modify')

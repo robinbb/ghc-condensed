@@ -104,16 +104,7 @@ module System.Log.Handler.Log4jXML (
 
     ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.List (drop, length, take, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($), (.))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq)
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 import Control.Concurrent (myThreadId)  -- myThreadId is GHC only!
 import Data.List (isPrefixOf)

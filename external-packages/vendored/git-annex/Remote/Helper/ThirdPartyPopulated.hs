@@ -10,11 +10,7 @@
 module Remote.Helper.ThirdPartyPopulated where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise, (||))
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=), (==)))
+import Prelude
 
 import Annex.Common
 import Types.Remote

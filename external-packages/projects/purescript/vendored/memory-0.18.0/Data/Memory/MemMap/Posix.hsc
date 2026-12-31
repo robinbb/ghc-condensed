@@ -39,17 +39,7 @@ module Data.Memory.MemMap.Posix
     , sysconfPageSize
     ) where
 
-import Prelude (fromInteger)
-
-import Data.List (foldl, map)
-import Data.Maybe (Maybe, maybe)
-import Data.Function (const, id, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Text.Read (Read)
-import Text.Show (Show)
-import System.IO (IO)
-import Prelude (fromIntegral)
+import Prelude
 
 import System.Posix.Types
 import Foreign.Ptr

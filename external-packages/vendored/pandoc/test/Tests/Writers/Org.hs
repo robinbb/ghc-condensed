@@ -2,10 +2,7 @@
 module Tests.Writers.Org (tests) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Data.String (String)
+import Prelude
 
 import Data.Text as T
 import Test.Tasty

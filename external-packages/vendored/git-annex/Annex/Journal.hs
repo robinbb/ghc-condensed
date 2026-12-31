@@ -17,12 +17,7 @@
 module Annex.Journal where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True), not, otherwise, (&&))
-import Data.Function (const, flip, id, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Prelude (fromIntegral)
+import Prelude
 
 import Annex.Common
 import qualified Annex

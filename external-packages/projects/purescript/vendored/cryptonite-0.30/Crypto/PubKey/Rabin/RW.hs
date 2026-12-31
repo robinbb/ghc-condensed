@@ -20,20 +20,7 @@ module Crypto.PubKey.Rabin.RW
     , verify
     ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<)))
-import Data.Int (Int)
-import Text.Read (Read)
-import Text.Show (Show)
-import Prelude (Integer, Integral(div, mod), Num((*), (+), (-)))
+import Prelude
 
 import           Data.ByteString
 import           Data.Data

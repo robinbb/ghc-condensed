@@ -14,9 +14,7 @@ module Git.Merge (
         stageMerge,
 ) where
 
-import Data.Bool (Bool, otherwise)
-import Data.Function (($))
-import Data.Eq (Eq((==)))
+import Prelude
 
 import Common
 import Git

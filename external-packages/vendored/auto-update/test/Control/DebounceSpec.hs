@@ -1,19 +1,7 @@
 
 module Control.DebounceSpec (main, spec) where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger, fromRational)
-
-import Data.Maybe (Maybe(Nothing))
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative(pure))
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import Data.Monoid (Monoid(mappend))
-import System.IO (IO)
-import Prelude (Num((*), (+), (-)))
+import Prelude
 
 import Control.Concurrent (
     MVar,

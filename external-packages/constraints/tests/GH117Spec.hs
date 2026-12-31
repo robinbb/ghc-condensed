@@ -3,11 +3,7 @@
 
 module GH117Spec (main, spec) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import System.IO (IO)
+import Prelude
 
 import Test.Hspec
 

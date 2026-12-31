@@ -2,16 +2,7 @@
 -- testing.  This module may change without notice.
 module Network.TLS.SessionManager.Internal where
 
-import Prelude (fromInteger)
-
-import Data.Tuple (snd)
-import Data.Bool (Bool(False, True), not, otherwise, (&&))
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(min, (<=), (>)))
-import Text.Show (Show)
-import System.IO (IO)
-import Prelude (Num((*), (+)), fromIntegral)
+import Prelude
 
 import Control.Exception (assert)
 import Control.Reaper

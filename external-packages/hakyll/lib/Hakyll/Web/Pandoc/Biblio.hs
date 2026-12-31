@@ -28,22 +28,8 @@ module Hakyll.Web.Pandoc.Biblio
     ) where
 
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (foldr, map, zipWith, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst, uncurry)
-import Data.Function (const, flip, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>=)))
-import Control.Applicative (Applicative(pure))
-import Data.Enum (Enum(toEnum))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Integer)
 
 --------------------------------------------------------------------------------
 import           Control.Monad                 (liftM)

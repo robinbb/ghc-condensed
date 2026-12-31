@@ -5,8 +5,7 @@
 -- the core servant classes for each combinator).
 module Servant.Test.ComprehensiveAPI where
 
-import Data.Int (Int)
-import System.IO (IO)
+import Prelude
 
 import           Data.Proxy
                  (Proxy (..))

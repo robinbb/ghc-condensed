@@ -7,7 +7,7 @@ module Hakyll.Web.Pandoc.FileType.Tests
 
 import Data.String (fromString)
 
-import Data.Function (($))
+import Prelude
 
 --------------------------------------------------------------------------------
 import           Test.Tasty                 (TestTree, testGroup)

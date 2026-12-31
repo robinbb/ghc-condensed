@@ -31,8 +31,7 @@ module Data.Primitive.Ptr (
   , copyPtrToMutableByteArray
 ) where
 
-import Data.Function (($))
-import Prelude (Num((*)))
+import Prelude
 
 import Control.Monad.Primitive
 import Data.Primitive.Types

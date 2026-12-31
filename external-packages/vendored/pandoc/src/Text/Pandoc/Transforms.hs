@@ -18,18 +18,7 @@ module Text.Pandoc.Transforms
   ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (elem, filter, foldr, length, take)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (not, otherwise, (||))
-import Data.Function (id, ($), (.))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<), (>)))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Prelude (Num((+)))
+import Prelude
 
 import Data.List (sortOn)
 import Data.Text (Text)

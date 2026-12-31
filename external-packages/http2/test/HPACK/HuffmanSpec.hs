@@ -3,15 +3,8 @@
 
 module HPACK.HuffmanSpec where
 
-import Control.Monad ((>>), (>>=))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (mapM_)
-import Data.Eq (Eq((==)))
-import System.IO (IO)
 
 import Data.ByteString (ByteString)
 import qualified Data.ByteString.Base16 as B16

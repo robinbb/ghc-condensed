@@ -26,14 +26,7 @@ module Happstack.Server.Routing
     , guardRq
     ) where
 
-import Data.List (any, foldr, null)
-import Data.Maybe (Maybe(Just), maybe)
-import Data.Bool (Bool(True), not, (||))
-import Data.Function (($), (.))
-import Control.Monad (Monad((>>), (>>=)))
-import Data.Eq (Eq((/=), (==)))
-import Data.String (String)
-import System.IO (FilePath)
+import Prelude
 
 import           Control.Monad                    (MonadPlus(mzero), unless)
 import qualified Data.ByteString.Char8            as B
@@ -41,7 +34,6 @@ import           Happstack.Server.Monads          (ServerMonad(..))
 import           Happstack.Server.Types           (Request(..), Method(..), FromReqURI(..), getHeader, rqURL)
 import           System.FilePath                  (makeRelative, splitDirectories)
 import qualified Data.List.NonEmpty as NE
-import Prelude (error)
 
 -- | instances of this class provide a variety of ways to match on the 'Request' method.
 --

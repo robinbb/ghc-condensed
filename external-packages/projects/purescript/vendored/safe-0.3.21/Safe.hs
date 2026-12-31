@@ -62,20 +62,7 @@ module Safe(
     minimumDef, maximumDef, minimumByDef, maximumByDef
     ) where
 
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True), otherwise, (&&))
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (<=), (>=)), Ordering)
-import Data.Bounded (Bounded(maxBound, minBound))
-import Data.Enum (Enum(fromEnum, pred, succ, toEnum))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (Read, lex, reads)
-import Text.Show (Show(show))
-import Prelude (Num((-)), asTypeOf, error)
+import Prelude hiding (max, min)
 
 import Safe.Util
 import Data.Ix

@@ -7,7 +7,7 @@
 
 module Assistant.Commits where
 
-import Data.Function (flip, (.))
+import Prelude
 
 import Assistant.Common
 import Assistant.Types.Commits

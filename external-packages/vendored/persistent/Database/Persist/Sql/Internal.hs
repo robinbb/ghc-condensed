@@ -14,18 +14,10 @@ module Database.Persist.Sql.Internal
     , emptyBackendSpecificOverrides
     ) where
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
 
-import Data.List (map)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True), otherwise, (||))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
 import Data.Monoid (Monoid(mappend, mconcat))
-import Prelude (Integer, error)
 
 import Control.Applicative ((<|>))
 import Data.Text (Text)

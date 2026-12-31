@@ -20,10 +20,7 @@ module BlockCipher.AES.GCMLong (
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Prelude (Num((*), (+), (-)), fromIntegral)
+import Prelude
 
 import qualified Data.ByteString as B
 import Data.ByteString.Char8 ()

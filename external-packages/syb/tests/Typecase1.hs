@@ -1,14 +1,7 @@
 
 module Typecase1 (tests) where
 
-import Prelude (fromInteger, fromRational)
-
-import Data.List ((++))
-import Data.Bool (Bool(True))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Double, Num((*), (+)))
+import Prelude
 
 {-
 
@@ -21,7 +14,6 @@ Note: we only need Data.Typeable. Say: Dynamics are NOT involved.
 import Test.Tasty.HUnit
 
 import Data.Typeable
-import Data.Maybe
 
 -- Some datatype.
 data MyTypeable = MyCons String deriving (Show)

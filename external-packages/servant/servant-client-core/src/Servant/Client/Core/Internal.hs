@@ -1,6 +1,6 @@
 module Servant.Client.Core.Internal where
 
-import Prelude (seq)
+import Prelude
 
 import           Control.DeepSeq
                  (rnf)

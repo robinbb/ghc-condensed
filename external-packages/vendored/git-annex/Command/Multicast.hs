@@ -10,14 +10,7 @@
 module Command.Multicast where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True))
-import Data.Function (id, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (FilePath)
+import Prelude
 
 import Command
 import Logs.Multicast

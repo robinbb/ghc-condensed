@@ -39,14 +39,7 @@ module Happstack.Server.Monads
     , escapeHTTP
     ) where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($), (.))
-import Data.Functor (Functor)
-import Control.Monad (Monad(return, (>>=)))
-import Control.Applicative (Applicative)
-import Data.String (String)
-import Data.Monoid (Monoid)
-import System.IO (IO)
+import Prelude
 
 import Control.Applicative               (Alternative)
 import Control.Monad                     (MonadPlus(mzero))

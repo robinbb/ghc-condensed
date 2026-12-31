@@ -4,7 +4,7 @@ module Yesod.Form.I18n.Korean where
 
 import Data.String (fromString)
 
-import Data.Monoid (Monoid(mappend))
+import Prelude
 
 import Yesod.Form.Types (FormMessage (..))
 import Data.Text (Text)

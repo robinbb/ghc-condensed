@@ -86,14 +86,7 @@ module Codec.CBOR.Magic
   , copyByteArrayToByteString
   ) where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import System.IO (IO)
-import Prelude (Integer, Num((+), (-)), fromIntegral, ($!))
+import Prelude
 
 import           GHC.Exts
 import           GHC.ST (ST(ST))

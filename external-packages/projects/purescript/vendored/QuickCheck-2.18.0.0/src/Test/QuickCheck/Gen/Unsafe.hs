@@ -15,11 +15,10 @@
 -- see whether they are really equal or not.
 module Test.QuickCheck.Gen.Unsafe where
 
-import Data.Function (flip)
+import Prelude
 
 import Test.QuickCheck.Gen
 import Control.Monad
-import Control.Applicative
 
 -- | Promotes a monadic generator to a generator of monadic values.
 promote :: Monad m => m (Gen a) -> Gen (m a)

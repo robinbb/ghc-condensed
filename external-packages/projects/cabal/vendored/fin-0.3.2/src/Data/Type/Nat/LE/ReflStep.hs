@@ -29,12 +29,7 @@ module Data.Type.Nat.LE.ReflStep (
     proofZeroLEZero,
     ) where
 
-import Data.Bool (Bool(True))
-import Data.Function (flip, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare), Ordering(EQ))
-import Text.Show (Show)
-import Prelude (type (~))
+import Prelude
 
 import Data.Boring   (Absurd (..), Boring (..))
 import Data.Type.Dec (Dec (..), Decidable (..), Neg)

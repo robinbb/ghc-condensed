@@ -9,13 +9,7 @@ module Network.Wai.Handler.Warp.Header (
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.Semigroup (Semigroup((<>)))
+import Prelude
 
 import qualified Data.ByteString as BS
 import Data.CaseInsensitive (foldedCase)

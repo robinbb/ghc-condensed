@@ -20,11 +20,7 @@ module Types.Crypto (
         calcMac,
 ) where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.String (String)
-import Text.Show (Show)
+import Prelude
 
 import Utility.Hash.HMAC
 import Utility.Gpg (KeyIds(..))

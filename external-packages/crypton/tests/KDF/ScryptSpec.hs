@@ -2,17 +2,8 @@
 
 module KDF.ScryptSpec (spec) where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (zipWith)
-import Data.Function (($))
-import Control.Monad (sequence_)
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import Prelude ((^))
 
 import Data.ByteString (ByteString)
 import Data.ByteString.Char8 ()

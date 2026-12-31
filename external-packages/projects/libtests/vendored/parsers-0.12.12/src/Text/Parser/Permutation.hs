@@ -24,10 +24,7 @@ module Text.Parser.Permutation
     , (<|?>), (<$?>)
     ) where
 
-import Data.List (map, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Function (flip, id, ($), (.))
-import Data.Functor (Functor(fmap))
+import Prelude
 
 import Control.Applicative
 import qualified Data.Foldable as F (asum)

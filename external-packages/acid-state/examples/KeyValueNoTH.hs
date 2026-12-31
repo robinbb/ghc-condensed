@@ -3,21 +3,16 @@
 module KeyValueNoTH (main) where
 
 
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($))
-import Data.String (String)
+import Prelude
 
 import           Data.Acid
 import           Data.Acid.Advanced
 
-import           Control.Applicative
 import           Control.Monad
 import           Control.Monad.Reader (ask)
 import qualified Control.Monad.State  as State
 import           Data.SafeCopy
 import           System.Environment
-import           System.IO
 
 import qualified Data.Map             as Map
 

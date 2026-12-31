@@ -23,21 +23,8 @@ module Text.Pandoc.Lua.Marshal.Inline
   , walkInlinesStraight
   ) where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Nothing))
-import Data.Bool (Bool(False))
-import Data.Function (const, flip, id, ($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>=)), (=<<))
-import Control.Applicative (Applicative((<*>)))
-import Data.Eq (Eq((==)))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show(show))
-import Prelude (seq)
 
 import Control.Applicative ((<|>), optional)
 import Control.Monad.Catch (throwM)

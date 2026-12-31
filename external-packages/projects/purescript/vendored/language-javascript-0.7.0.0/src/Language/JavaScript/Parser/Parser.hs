@@ -14,15 +14,7 @@ module Language.JavaScript.Parser.Parser (
    , showStrippedMaybe
    ) where
 
-import Control.Monad ((>>=), (>>))
-
-import Data.List ((++))
-import Data.Either (Either(Left, Right))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (error)
+import Prelude
 
 import qualified Language.JavaScript.Parser.Grammar7 as P
 import Language.JavaScript.Parser.Lexer

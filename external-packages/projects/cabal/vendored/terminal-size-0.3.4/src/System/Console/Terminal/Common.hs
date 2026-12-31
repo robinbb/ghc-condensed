@@ -10,12 +10,7 @@ module System.Console.Terminal.Common
   ( Window(..)
   ) where
 
-import Data.Functor (Functor)
-import Data.Foldable (Foldable)
-import Data.Traversable (Traversable)
-import Data.Eq (Eq)
-import Text.Read (Read)
-import Text.Show (Show)
+import Prelude
 
 import Data.Data (Data)
 

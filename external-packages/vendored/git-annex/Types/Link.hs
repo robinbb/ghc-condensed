@@ -7,8 +7,7 @@
 
 module Types.Link where
 
-import Data.Eq (Eq)
-import Text.Show (Show)
+import Prelude
 
 -- A locked link is stored in git as a symlink, while an unlocked link is
 -- stored as a pointer file.

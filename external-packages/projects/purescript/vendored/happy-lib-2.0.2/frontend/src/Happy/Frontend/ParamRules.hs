@@ -1,19 +1,6 @@
 module Happy.Frontend.ParamRules(expand_rules, Prod1(..), Rule1(..)) where
 
-import Control.Monad ((>>=), (>>))
-
-import Data.List (concat, filter, length, lookup, null, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (not)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return), mapM)
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 import Happy.Frontend.AbsSyn
 import Control.Monad.Writer

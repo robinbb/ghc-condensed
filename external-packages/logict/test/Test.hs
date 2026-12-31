@@ -2,24 +2,7 @@
 
 module Main where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.List (all, concatMap, foldr, lines, map, null, take)
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst)
-import Data.Bool (Bool(True), (&&))
-import Data.Char (Char)
-import Data.Function (const, flip, ($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<=), (>)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Integer, Integral(mod), Num((+), (-)), even, odd)
+import Prelude
 
 import           Test.Tasty
 import           Test.Tasty.HUnit

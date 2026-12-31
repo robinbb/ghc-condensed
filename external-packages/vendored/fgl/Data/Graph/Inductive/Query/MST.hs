@@ -9,13 +9,7 @@ module Data.Graph.Inductive.Query.MST (
     LRTree
 ) where
 
-import Prelude (fromInteger, maybe, error)
-
-import Data.List (map, reverse, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool ((||))
-import Data.Eq (Eq((==)))
-import Prelude (Real)
+import Prelude
 
 import           Data.Graph.Inductive.Graph
 import qualified Data.Graph.Inductive.Internal.Heap     as H

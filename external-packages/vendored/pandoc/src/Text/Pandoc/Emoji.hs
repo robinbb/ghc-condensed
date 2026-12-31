@@ -12,9 +12,7 @@ Emoji symbol lookup from canonical string identifier.
 -}
 module Text.Pandoc.Emoji ( emojis, emojiToInline ) where
 import Data.String (fromString)
-import Data.Maybe (Maybe)
-import Data.Function ((.))
-import Data.Functor ((<$>))
+import Prelude
 import qualified Text.Emoji as E
 import Text.Pandoc.Definition (Inline (Span, Str))
 import Data.Text (Text)

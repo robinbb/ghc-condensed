@@ -33,16 +33,12 @@ module Data.Universe.Helpers (
   unfairChoices
   ) where
 
-import Data.Tuple (uncurry)
-import Data.Function (($), (.))
-import Data.Bounded (Bounded(maxBound, minBound))
-import Data.Enum (Enum)
+import Prelude
 
 import Data.List
 import Data.Tagged (Tagged (..), retag)
 import Numeric.Natural (Natural)
 import qualified Data.List.NonEmpty as NE
-import Prelude (maybe, error)
 
 -- | For many types, the 'universe' should be @[minBound .. maxBound]@;
 -- 'universeDef' makes it easy to make such types an instance of 'Universe' via

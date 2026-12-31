@@ -34,11 +34,7 @@ module Annex.Perms (
 
 import Data.String (fromString)
 
-import Data.Either (either)
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), otherwise, (||))
-import Data.Function (const, flip, ($), (.))
-import Data.Eq (Eq((==)))
+import Prelude
 
 import Annex.Common
 import Annex.Hook

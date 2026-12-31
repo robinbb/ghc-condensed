@@ -22,19 +22,7 @@ THE SOFTWARE.
 -}
 module Data.Colour.Internal where
 
-import Prelude (fromInteger)
-
-import Data.List (map, sum, unzip3)
-import Data.Tuple (fst)
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Data.Eq (Eq)
-import Data.Ord (Ord((<=)))
-import Data.Bounded (Bounded(maxBound, minBound))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mappend, mconcat, mempty))
-import Prelude (Fractional(recip), Integral, Num((-)), Real,
-                RealFrac(round), fromIntegral)
+import Prelude
 
 import Data.List (foldl1')
 import qualified Data.Colour.Chan as Chan

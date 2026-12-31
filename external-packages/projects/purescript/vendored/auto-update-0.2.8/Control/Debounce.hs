@@ -43,11 +43,7 @@ module Control.Debounce (
     DI.trailingDelayEdge,
 ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Control.Monad (Monad(return))
-import System.IO (IO)
+import Prelude
 
 import Control.Concurrent (newMVar, threadDelay)
 import qualified Control.Debounce.Internal as DI

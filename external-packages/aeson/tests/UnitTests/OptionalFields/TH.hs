@@ -5,9 +5,7 @@
 
 module UnitTests.OptionalFields.TH (omitTH) where
 
-import Prelude (fromInteger)
-
-import Data.Function (($))
+import Prelude
 
 import UnitTests.OptionalFields.Common
 

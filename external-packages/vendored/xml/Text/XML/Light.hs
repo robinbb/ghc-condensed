@@ -31,10 +31,7 @@ module Text.XML.Light (
 
   ) where
 
-import Data.List (map, (++))
-import Data.Char (Char)
-import Data.Function ((.))
-import Data.String (String)
+import Prelude
 
 import Text.XML.Light.Types
 import Text.XML.Light.Proc

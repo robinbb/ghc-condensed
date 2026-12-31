@@ -9,11 +9,7 @@ where
 
 import Data.String (fromString)
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(True), otherwise)
-import Data.Function (($), (.))
-import Control.Monad (mapM_)
-import Text.Show (Show(show))
+import Prelude
 
 import Data.List
 import Data.Text qualified as T

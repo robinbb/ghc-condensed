@@ -9,20 +9,8 @@
 
 module Command.FuzzTest where
 
-import Data.Eq ((==))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Either (either)
-import Data.Bool (Bool(False, True))
-import Data.Function (const, flip, ($), (.))
-import Data.Eq (Eq)
-import Data.Ord (Ord((<)))
-import Data.Int (Int)
-import Text.Read (Read)
-import Text.Show (Show(show))
-import System.IO (FilePath)
-import Prelude (Num((-)))
 
 import Command
 import qualified Annex

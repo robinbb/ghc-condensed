@@ -14,18 +14,7 @@ module Data.X509.PublicKey
     , pubkeyToAlg
     ) where
 
-import Prelude (fromInteger, maybe)
-
-import Data.List (foldl, map, reverse, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<), (<=)))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Integer, Num(abs, (+)), error, fromIntegral)
+import Prelude
 
 import Data.ASN1.Types
 import Data.ASN1.Encoding

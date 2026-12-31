@@ -14,13 +14,7 @@ Tests for the HTML reader.
 module Tests.Readers.HTML (tests) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (filter)
-import Data.Bool (Bool, not)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Monoid (Monoid(mempty))
+import Prelude
 
 import Data.Text (Text)
 import qualified Data.Text as T

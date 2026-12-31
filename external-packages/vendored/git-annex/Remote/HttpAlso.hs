@@ -8,14 +8,7 @@
 
 module Remote.HttpAlso (remote) where
 
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right), either)
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True))
-import Data.Function (const, ($), (.))
-import Data.String (String)
-import Prelude (error)
+import Prelude
 
 import Annex.Common
 import Types.Remote

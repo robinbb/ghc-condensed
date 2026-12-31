@@ -1,9 +1,6 @@
 module Bench.Vector.Algo.Tridiag ( tridiag ) where
 
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Prelude (Double, Fractional((/)), Num((*), (-)), seq)
+import Prelude hiding (id)
 
 import Data.Vector.Unboxed as V
 

@@ -7,8 +7,7 @@
 
 module Command.Adjust where
 
-import Data.Function (($), (.))
-import Prelude (error)
+import Prelude
 
 import Command
 import Annex.AdjustedBranch

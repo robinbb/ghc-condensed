@@ -11,9 +11,7 @@ module Upgrade.V5 where
 
 import Data.String (fromString)
 
-import Data.Bool (Bool(True))
-import Data.Function (flip, ($), (.))
-import Text.Show (Show(show))
+import Prelude
 
 import Annex.Common
 import Types.Upgrade

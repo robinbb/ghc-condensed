@@ -34,7 +34,7 @@ module Data.Primitive.Internal.Operations (
   , UnliftedType
 ) where
 
-import System.IO (IO)
+import Prelude
 
 import Data.Primitive.MachDeps (Word64_#, Int64_#)
 import Foreign.C.Types

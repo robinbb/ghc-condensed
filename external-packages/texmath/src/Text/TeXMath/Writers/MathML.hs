@@ -25,21 +25,7 @@ module Text.TeXMath.Writers.MathML (writeMathML)
 where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (elem, map, repeat, zipWith, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (either)
-import Data.Bool (Bool(False, True), not, otherwise, (&&))
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Ratio (Rational)
-import Data.Semigroup (Semigroup((<>)))
-import Prelude (Double, Fractional(fromRational, (/)), Num((*)),
-                RealFrac(round))
+import Prelude
 
 import Text.XML.Light
 import Text.TeXMath.Types

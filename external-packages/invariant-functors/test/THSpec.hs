@@ -8,16 +8,7 @@
 
 module THSpec (main, spec) where
 
-import Control.Monad ((>>))
-
-import Data.Maybe (Maybe)
-import Data.Either (Either)
-import Data.Bool (Bool(True))
-import Data.Function (id, ($))
-import Data.Eq (Eq)
-import Data.Int (Int)
-import Text.Show (Show)
-import System.IO (IO)
+import Prelude
 
 import Data.Functor.Invariant
 import Data.Functor.Invariant.TH

@@ -1,13 +1,7 @@
 
 module Test.FileLock(main) where
 
-import Prelude (fromInteger)
-
-import Data.List (filter, length, (++))
-import Data.Function (($))
-import Data.Eq (Eq((/=)))
-import Text.Show (Show(show))
-import System.IO (print)
+import Prelude
 
 import Development.Shake
 import Control.Concurrent.Extra

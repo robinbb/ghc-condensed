@@ -7,7 +7,7 @@
 
 module Upgrade.V4 where
 
-import Data.Bool (Bool)
+import Prelude
 
 import Annex.Common
 import Types.Upgrade

@@ -86,16 +86,7 @@ module Text.Blaze
     , contents
     ) where
 
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Function (id, (.))
-import Control.Monad (Monad(return))
-import Data.Int (Int)
-import Data.Word (Word)
-import Data.String (String)
-import Data.Monoid (Monoid(mconcat))
-import Text.Show (Show(show))
-import Prelude (Double, Float, Integer)
+import Prelude
 
 import           Data.Int               (Int32, Int64)
 import           Data.Word              (Word32, Word64)

@@ -25,11 +25,9 @@ module Data.These (
     , undistrPairThese
     ) where
 
-import Control.Monad (fail)
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
 
-import Control.Applicative  (Applicative (..), (<$>))
 import Control.DeepSeq      (NFData (..), NFData1 (..), NFData2 (..))
 import Data.Bifoldable      (Bifoldable (..))
 import Data.Bifoldable1     (Bifoldable1 (..))
@@ -40,21 +38,13 @@ import Data.Binary          (Binary (..))
 import Data.Bitraversable   (Bitraversable (..))
 import Data.Data            (Data)
 import Data.Either          (partitionEithers)
-import Data.Foldable        (Foldable (..))
 import Data.Functor.Classes
        (Eq1 (..), Eq2 (..), Ord1 (..), Ord2 (..), Read1 (..), Read2 (..),
        Show1 (..), Show2 (..))
 import Data.Hashable        (Hashable (..))
 import Data.Hashable.Lifted (Hashable1 (..), Hashable2 (..))
 import Data.List.NonEmpty   (NonEmpty (..))
-import Data.Monoid          (Monoid (..))
-import Data.Semigroup       (Semigroup (..))
-import Data.Traversable     (Traversable (..))
 import GHC.Generics         (Generic, Generic1)
-import Prelude
-       (Bool (..), Either (..), Eq (..), Functor (..), Int, Monad (..),
-       Ord (..), Ordering (..), Read (..), Show (..), id, lex, readParen,
-       seq, showParen, showString, ($), (&&), (.))
 
 -- $setup
 -- >>> import Control.Lens

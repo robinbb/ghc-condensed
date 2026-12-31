@@ -18,15 +18,7 @@ module Remote.GCrypt (
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Either (either)
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), not, otherwise, (||))
-import Data.Function (const, id, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 import qualified Data.Map as M
 import qualified Data.ByteString as S

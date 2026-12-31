@@ -12,11 +12,7 @@ where
 
 import Data.String (fromString)
 
-import Data.Bool (Bool)
-import Data.String (String)
-import Text.Read (Read)
-import Text.Show (Show)
-import Prelude (Integral)
+import Prelude
 
 import Data.Text (Text)
 import HsLua.Marshalling

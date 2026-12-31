@@ -15,10 +15,7 @@ module Tests.Readers.Pod (tests) where
 
 import Data.String (fromString)
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($))
-import Data.String (String)
-import Data.Monoid (Monoid(mempty))
+import Prelude
 
 import Data.Text (Text, pack)
 import Test.Tasty

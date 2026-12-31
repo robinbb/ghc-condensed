@@ -20,15 +20,7 @@ module Hakyll.Web.Html.RelativizeUrls
     ) where
 
 
-import Control.Monad ((>>=))
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (not, (&&))
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return))
-import Data.String (String)
+import Prelude
 
 --------------------------------------------------------------------------------
 import           Data.List            (isPrefixOf)

@@ -27,8 +27,7 @@ module Data.Csv.Parser.Megaparsec
   , decodeByNameWith)
 where
 
-import Data.Either (Either)
-import System.IO (FilePath)
+import Prelude
 
 import Data.Csv hiding
   ( decode

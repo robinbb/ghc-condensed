@@ -16,17 +16,7 @@ module Typst.Syntax
   )
 where
 
-import Data.Maybe (Maybe)
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Function ((.))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Data.Semigroup (Semigroup)
-import Data.Monoid (Monoid)
-import Text.Show (Show)
-import Prelude (Double, Integer)
+import Prelude
 
 import Data.Data (Data)
 import Data.String

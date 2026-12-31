@@ -18,9 +18,7 @@ module Text.Pandoc.Readers.ODT.Generic.Fallible
   , chooseMaxWith
   ) where
 
-import Data.Either (Either(Left, Right))
-import Data.Function (($))
-import Data.Monoid (Monoid(mappend))
+import Prelude
 
 -- | Default for now. Will probably become a class at some point.
 type Failure = ()

@@ -167,12 +167,7 @@ module Network.Wai.Handler.Warp (
     defaultPushPromise,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False), otherwise)
-import Data.Function ((.))
-import System.IO (FilePath, IO)
-import Prelude (Integer, error, userError)
+import Prelude
 
 import Data.Streaming.Network (HostPreference)
 import qualified Data.Vault.Lazy as Vault

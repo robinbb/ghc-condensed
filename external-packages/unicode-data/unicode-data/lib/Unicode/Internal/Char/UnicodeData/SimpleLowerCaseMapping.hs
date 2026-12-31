@@ -12,7 +12,7 @@ module Unicode.Internal.Char.UnicodeData.SimpleLowerCaseMapping
 (toSimpleLowerCase)
 where
 
-import Data.Char (Char)
+import Prelude
 
 {-# NOINLINE toSimpleLowerCase #-}
 toSimpleLowerCase :: Char -> Char

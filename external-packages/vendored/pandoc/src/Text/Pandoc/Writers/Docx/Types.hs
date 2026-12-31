@@ -24,25 +24,8 @@ module Text.Pandoc.Writers.Docx.Types
   , withParaPropM
   ) where
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True), (||))
-import Data.Function (($), (.))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mappend, mempty))
-import Text.Read (Read)
-import Text.Show (Show(show))
-import System.IO (FilePath)
-import Prelude (Integer)
 
 import Control.Applicative ((<|>))
 import Control.Monad.Reader

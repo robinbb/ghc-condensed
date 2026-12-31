@@ -17,11 +17,7 @@ module Data.Semigroup.Traversable.Class
   , Traversable1(..)
   ) where
 
-import Data.List (foldr)
-import Data.Either (Either(Left, Right))
-import Data.Function (id, (.))
-import Data.Traversable (Traversable)
-import Prelude (seq, undefined)
+import Prelude
 
 import Control.Applicative
 import Data.Bitraversable

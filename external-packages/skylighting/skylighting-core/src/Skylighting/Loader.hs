@@ -7,18 +7,7 @@ module Skylighting.Loader ( loadSyntaxFromFile
                           )
                           where
 
-import Data.List (filter)
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>=)), (=<<))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show(show))
-import System.IO (FilePath, IO)
+import Prelude
 
 import Control.Monad (filterM, foldM)
 import Control.Monad.Trans.Except (ExceptT(ExceptT), runExceptT)

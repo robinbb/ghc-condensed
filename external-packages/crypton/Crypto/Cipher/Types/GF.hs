@@ -11,13 +11,7 @@ module Crypto.Cipher.Types.GF (
     xtsGFMul,
 ) where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Prelude (Num(negate), error)
+import Prelude
 
 import Crypto.Internal.ByteArray (ByteArray, withByteArray)
 import qualified Crypto.Internal.ByteArray as B

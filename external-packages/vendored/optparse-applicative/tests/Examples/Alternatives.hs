@@ -1,8 +1,6 @@
 module Examples.Alternatives where
 
-import Data.Function (($))
-import Data.Eq (Eq)
-import Text.Show (Show)
+import Prelude
 
 import Options.Applicative
 

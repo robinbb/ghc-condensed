@@ -1,25 +1,8 @@
 {-# LANGUAGE OverloadedStrings #-}
 module Data.Conduit.TextSpec (spec) where
 
-import Control.Monad (fail, (>>=), (>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (cycle, map, (++))
-import Data.Maybe (Maybe(Just))
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (Bool(True))
-import Data.Function (const, ($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return), mapM_)
-import Control.Applicative (Applicative((<*>)))
-import Data.Eq (Eq((==)))
-import Data.Enum (Enum(toEnum))
-import Data.String (String)
-import Data.Monoid (Monoid(mconcat))
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (error, ($!))
 
 import Data.Conduit ((.|), runConduit, runConduitPure)
 import Control.Exception (SomeException)

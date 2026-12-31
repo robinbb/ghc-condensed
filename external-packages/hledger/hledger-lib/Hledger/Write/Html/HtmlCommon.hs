@@ -10,9 +10,7 @@ module Hledger.Write.Html.HtmlCommon (
 
 import Data.String (fromString)
 
-import Data.List (map, (++))
-import Data.Function (($))
-import Data.Semigroup (Semigroup((<>)))
+import Prelude
 
 import Data.Text (Text)
 

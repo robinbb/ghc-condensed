@@ -10,19 +10,7 @@ module Hakyll.Core.File
     ) where
 
 
-import Control.Monad ((>>=), (>>))
-
-import Data.List ((++))
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (FilePath)
-import Prelude (error)
+import Prelude
 
 --------------------------------------------------------------------------------
 import           Data.Binary                   (Binary (..))

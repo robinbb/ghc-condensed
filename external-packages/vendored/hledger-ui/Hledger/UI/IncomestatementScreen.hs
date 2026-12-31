@@ -8,7 +8,7 @@ module Hledger.UI.IncomestatementScreen
  )
 where
 
-import Data.Function (($), (.))
+import Prelude
 
 import Brick
 

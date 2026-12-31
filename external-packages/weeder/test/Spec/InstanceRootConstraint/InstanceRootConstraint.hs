@@ -1,7 +1,6 @@
 module Spec.InstanceRootConstraint.InstanceRootConstraint where
 
-import Data.Char (Char)
-import Data.Function (const, id)
+import Prelude
 
 class Foo a where
   foo :: a -> Char

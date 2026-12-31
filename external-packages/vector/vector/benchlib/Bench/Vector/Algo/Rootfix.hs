@@ -1,9 +1,6 @@
 module Bench.Vector.Algo.Rootfix where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Prelude (Num(negate, (*), (+)))
+import Prelude
 
 import Data.Vector.Unboxed as V
 

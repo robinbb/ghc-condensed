@@ -22,21 +22,8 @@ DokuWiki:  <https://www.dokuwiki.org/dokuwiki>
 -}
 
 module Text.Pandoc.Writers.DokuWiki ( writeDokuWiki ) where
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-import Data.List (all, map, maximum, null, zip, zipWith)
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Tuple (snd)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Function (flip, ($), (.))
-import Data.Functor (Functor(fmap, (<$)), (<$>))
-import Control.Monad (Monad(return), mapM)
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Prelude (Integral(div), Num((+), (-)))
 import Control.Monad (zipWithM)
 import Control.Monad.Reader (ReaderT, asks, local, runReaderT)
 import Control.Monad.State.Strict (StateT, evalStateT)

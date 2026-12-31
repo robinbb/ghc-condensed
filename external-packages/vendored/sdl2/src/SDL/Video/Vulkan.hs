@@ -12,17 +12,8 @@ module SDL.Video.Vulkan (
   vkGetDrawableSize
 ) where
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (not)
-import Data.Function (($), (.))
-import Data.Functor (Functor, (<$>))
-import Control.Monad (Monad((>>)))
-import Control.Applicative (Applicative((<*>)))
-import System.IO (FilePath)
-import Prelude (fromIntegral)
 
 import Control.Monad.IO.Class (MonadIO, liftIO)
 import Foreign hiding (throwIf_, throwIfNeg_)

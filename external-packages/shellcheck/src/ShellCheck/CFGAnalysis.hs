@@ -63,20 +63,7 @@ module ShellCheck.CFGAnalysis (
     ,ShellCheck.CFGAnalysis.runTests -- STRIP
     ) where
 
-import Prelude (fromInteger)
-
-import Data.List (
-                  map)
-import Data.Tuple (fst, snd, uncurry)
-import Data.Bool (Bool(False, True), not, (&&), (||))
-import Data.Function (const, flip, ($), (.))
-import Data.Functor ((<$>))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(compare, (>=)), Ordering(EQ, GT, LT))
-import Data.Enum (Enum(enumFromTo))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Integer, Num((+), (-)), error, undefined, ($!))
+import Prelude hiding (id)
 
 import Control.DeepSeq
 import Control.Monad
@@ -84,7 +71,6 @@ import Control.Monad.ST
 import Data.Array.Unboxed
 import Data.Char
 import Data.Graph.Inductive.Graph
-import Data.List hiding (map)
 import Data.Maybe
 import Data.STRef
 import GHC.Generics (Generic)

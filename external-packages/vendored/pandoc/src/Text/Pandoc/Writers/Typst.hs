@@ -15,27 +15,8 @@ Conversion of 'Pandoc' format into Typst markup
 module Text.Pandoc.Writers.Typst (
     writeTypst
   ) where
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-import Data.List (all, elem, filter, foldr, length, lookup, map, null,
-                  takeWhile, unzip, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Char (Char)
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap, (<$)), (<$>))
-import Control.Monad (Monad(return, (>>=)), mapM)
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(max))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mconcat, mempty))
-import Text.Show (Show(show))
-import Prelude (Num((*), (+)))
 import Text.Pandoc.Definition
 import Text.Pandoc.Class ( PandocMonad, report, runPure, fetchItem )
 import Text.Pandoc.ImageSize ( dimension, Dimension(Pixel), Direction(..),

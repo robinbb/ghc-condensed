@@ -8,12 +8,7 @@ module System.Logging.Facade.Sink (
 , withLogSink
 ) where
 
-import Data.Maybe (maybe)
-import Data.Function (const, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad((>>=)))
-import Text.Show (ShowS,
-                  showString, shows)
+import Prelude
 
 import           Control.Concurrent
 import           Data.IORef

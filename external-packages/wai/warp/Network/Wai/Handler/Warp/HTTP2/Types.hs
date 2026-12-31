@@ -4,12 +4,7 @@
 module Network.Wai.Handler.Warp.HTTP2.Types where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False))
-import Data.Eq (Eq)
-import Text.Show (Show)
-import System.IO (FilePath)
+import Prelude
 
 import qualified Data.ByteString as BS
 import qualified Network.HTTP.Types as H

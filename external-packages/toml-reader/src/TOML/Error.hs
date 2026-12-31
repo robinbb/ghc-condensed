@@ -12,12 +12,7 @@ module TOML.Error (
 
 import Data.String (fromString)
 
-import Data.List (map)
-import Data.Function ((.))
-import Data.Eq (Eq)
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show(show))
+import Prelude
 
 import Control.Exception (Exception (..))
 import Data.List.NonEmpty (NonEmpty)

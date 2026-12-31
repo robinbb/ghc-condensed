@@ -9,9 +9,7 @@
 
 module RemoteDaemon.Types where
 
-import Data.Bool (Bool(False, True))
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 import Common
 import qualified Annex

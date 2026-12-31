@@ -17,22 +17,8 @@ module Text.Pandoc.Readers.EPUB
   (readEPUB)
   where
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-
-import Data.List (elem, filter, foldr, lookup, map, null, or)
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right), either)
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), not, otherwise, (||))
-import Data.Function (flip, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return), mapM, mapM_, (=<<))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import System.IO (FilePath)
 
 import Codec.Archive.Zip (Archive (..), Entry(..), findEntryByPath, fromEntry,
                           toArchiveOrFail)

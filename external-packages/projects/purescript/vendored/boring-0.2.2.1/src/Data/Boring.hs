@@ -60,7 +60,7 @@ module Data.Boring (
     united,
 ) where
 
-import Prelude (Either (..), Functor (..), Maybe (..), const, (.))
+import Prelude
 
 import Control.Applicative   (Const (..))
 import Data.Functor.Compose  (Compose (..))

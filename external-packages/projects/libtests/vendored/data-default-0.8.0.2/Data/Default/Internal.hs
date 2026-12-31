@@ -44,13 +44,7 @@ Nothing to see here.
 -}
 module Data.Default.Internal (Default(..), GDefault(..)) where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Nothing))
-import Data.Bool (Bool(False))
-import Control.Applicative (Applicative(pure))
-import Data.Ord (Ordering)
-import Prelude (Double, Float, Integer, Integral, Num, RealFloat)
+import Prelude
 
 import Data.Int
 import Data.Word

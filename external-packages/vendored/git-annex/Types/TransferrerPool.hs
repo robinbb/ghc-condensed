@@ -7,11 +7,7 @@
 
 module Types.TransferrerPool where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool)
-import Data.Function (($))
-import Data.Int (Int)
+import Prelude
 
 import Common
 

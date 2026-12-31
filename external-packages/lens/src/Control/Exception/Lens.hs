@@ -153,11 +153,6 @@ import Control.Lens.Internal.Exception
 import Data.Monoid
 import GHC.Conc (ThreadId)
 import Prelude
-  ( const, either, flip, id
-  , (.)
-  , Maybe(..), Either(..), String
-  , Bool(..)
-  )
 
 {-
 $setup

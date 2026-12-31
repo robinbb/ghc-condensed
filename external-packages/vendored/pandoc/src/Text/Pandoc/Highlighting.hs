@@ -49,20 +49,8 @@ module Text.Pandoc.Highlighting ( highlightingStyles
                                 , fromListingsLanguage
                                 , toListingsLanguage
                                 ) where
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-import Data.List (any, elem, lookup, map, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (Bool(False), otherwise)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
 import Control.Monad ( msum )
 import qualified Data.Map as M
 import Data.Maybe (fromMaybe)

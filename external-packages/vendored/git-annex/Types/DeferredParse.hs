@@ -8,11 +8,7 @@
 
 module Types.DeferredParse where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (id, (.))
-import Control.Monad (Monad(return, (>>)), mapM)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
+import Prelude
 
 import Annex
 

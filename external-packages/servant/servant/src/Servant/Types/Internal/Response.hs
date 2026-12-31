@@ -5,11 +5,7 @@
 -- It is purely an internal API and SHOULD NOT be used by end-users of Servant.
 module Servant.Types.Internal.Response where
 
-import Data.Functor (Functor)
-import Data.Foldable (Foldable)
-import Data.Traversable (Traversable)
-import Data.Eq (Eq)
-import Text.Show (Show)
+import Prelude
 
 import Network.HTTP.Types (Status, Header)
 import Data.Sequence (Seq)

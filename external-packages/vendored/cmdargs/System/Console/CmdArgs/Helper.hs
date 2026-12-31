@@ -16,17 +16,7 @@ module System.Console.CmdArgs.Helper(
     -- * Called by the helper program
     Unknown, receive, reply, comment
     ) where
-import Prelude (fromInteger)
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), not, otherwise, (&&))
-import Data.Function (const, flip, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (Read(readsPrec), read)
-import Text.Show (Show(show, showsPrec))
-import Prelude (Num((+)), error)
+import Prelude
 -- Should really be under Explicit, but want to export it top-level as Helper
 
 import System.Console.CmdArgs.Explicit.Type

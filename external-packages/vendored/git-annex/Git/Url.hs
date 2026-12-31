@@ -14,14 +14,7 @@ module Git.Url (
         path,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import System.IO (FilePath)
-import Prelude (Integer, Num((-)))
+import Prelude
 
 import Network.URI hiding (scheme, authority, path)
 

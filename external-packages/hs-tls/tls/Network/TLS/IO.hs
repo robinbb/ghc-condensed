@@ -15,18 +15,7 @@ module Network.TLS.IO (
     loadPacket13,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right), either)
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), not, otherwise, (&&))
-import Data.Function (id, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Data.Monoid (Monoid(mconcat))
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Num((+)))
+import Prelude
 
 import qualified Control.Exception as E
 import Control.Monad.Reader

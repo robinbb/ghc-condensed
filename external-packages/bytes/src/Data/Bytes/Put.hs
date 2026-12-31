@@ -23,11 +23,7 @@ module Data.Bytes.Put
   , runPutS
   ) where
 
-import Data.Function ((.))
-import Control.Monad (Monad)
-import Control.Applicative (Applicative)
-import Data.Monoid (Monoid)
-import Prelude (type (~))
+import Prelude
 
 import Control.Monad.Trans.Class (MonadTrans(..))
 import Control.Monad.Trans.Except as Except

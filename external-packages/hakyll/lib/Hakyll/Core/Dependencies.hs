@@ -11,21 +11,7 @@ module Hakyll.Core.Dependencies
     ) where
 
 
-import Prelude (fromInteger)
-
-import Data.List (map, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True))
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>), (>>=)), MonadFail(fail))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Foldable (Foldable(foldMap))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show(show))
+import Prelude
 
 --------------------------------------------------------------------------------
 import           Control.Monad                  (foldM, forM_, unless, when)

@@ -11,15 +11,7 @@ ByteString variant of 'readProcessWithExitCode'.
 -}
 module Text.Pandoc.Process (pipeProcess)
 where
-import Control.Monad ((>>))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either, either)
-import Data.Function (($))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import System.IO (FilePath, IO)
-import Prelude (error)
+import Prelude
 import Control.Concurrent (MVar, forkIO, killThread, newEmptyMVar, putMVar,
                            takeMVar)
 import Control.Exception (SomeException (..))

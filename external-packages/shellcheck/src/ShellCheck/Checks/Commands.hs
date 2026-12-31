@@ -24,20 +24,7 @@
 -- This module contains checks that examine specific commands by name.
 module ShellCheck.Checks.Commands (checker, optionalChecks, ShellCheck.Checks.Commands.runTests) where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Function (const, ($), (.))
-import Data.Functor ((<$>))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<), (<=), (>), (>=)))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Read (read)
-import Text.Show (Show(show))
-import Prelude (Integer, Integral(mod), Num((-)))
+import Prelude hiding (id)
 
 import ShellCheck.AST
 import ShellCheck.ASTLib

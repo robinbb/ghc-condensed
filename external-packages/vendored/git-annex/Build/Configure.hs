@@ -4,16 +4,7 @@
 
 module Build.Configure where
 
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(True))
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Data.Ord (Ord((<)))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (error)
+import Prelude
 
 import Build.TestConfig
 import Build.Version

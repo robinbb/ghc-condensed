@@ -12,13 +12,7 @@
 
 module Generic.Data.Internal.Resolvers where
 
-import Data.Bool (Bool(True))
-import Data.Function ((.))
-import Data.Functor (Functor(fmap))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare), Ordering(EQ))
-import Text.Read (Read)
-import Text.Show (Show(showsPrec), showString)
+import Prelude
 
 import Data.Bifunctor (first)
 import Data.Functor.Classes

@@ -10,14 +10,7 @@
 module Assistant.WebApp.Page where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True))
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord)
-import Data.Bounded (Bounded(maxBound, minBound))
-import Data.Enum (Enum)
+import Prelude
 
 import Assistant.Common
 import Assistant.WebApp

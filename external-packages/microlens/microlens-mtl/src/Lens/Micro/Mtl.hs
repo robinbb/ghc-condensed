@@ -43,10 +43,7 @@ module Lens.Micro.Mtl
 where
 
 
-import Data.Maybe (Maybe(Just))
-import Data.Function (const, (.))
-import Control.Monad (Monad((>>=)))
-import Prelude (Fractional((/)), Num((*), (+)), subtract)
+import Prelude
 
 import Control.Applicative
 import Data.Monoid

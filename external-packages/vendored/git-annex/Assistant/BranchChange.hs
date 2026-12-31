@@ -7,7 +7,7 @@
 
 module Assistant.BranchChange where
 
-import Data.Function (flip, (.))
+import Prelude
 
 import Assistant.Common
 import Assistant.Types.BranchChange

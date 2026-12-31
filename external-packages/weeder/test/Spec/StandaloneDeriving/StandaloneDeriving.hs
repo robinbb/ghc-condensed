@@ -1,8 +1,7 @@
 {-# LANGUAGE StandaloneDeriving #-}
 module Spec.StandaloneDeriving.StandaloneDeriving where
 
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 data A = A
 

@@ -10,29 +10,8 @@ module Database.Persist.Sql.Class
     , unPrefix
     ) where
 
-import Data.Eq ((==))
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (all, length, splitAt, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Ord (Ord((<=)))
-import Data.String (String)
-import Data.Ratio (Rational)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show(show))
-import Prelude (Double, Floating(log), Fractional((/)), Num((+)),
-                RealFrac(round), asTypeOf, error, fromIntegral, seq,
-                type (~))
 
 import Data.Bits (bitSizeMaybe)
 import Data.ByteString (ByteString)

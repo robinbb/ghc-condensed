@@ -4,12 +4,7 @@ module Data.Yaml.Extended
     , toList
     ) where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True), otherwise)
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 import qualified Data.Text   as T
 import qualified Data.Vector as V

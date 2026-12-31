@@ -12,17 +12,8 @@ module Text.Pandoc.Lua.Module
   ( initModules
   ) where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (elem, map)
-import Data.Maybe (Maybe(Nothing), maybe)
-import Data.Tuple (snd)
-import Data.Function (const, ($), (.))
-import Control.Monad (Monad((>>=)), (=<<))
-import Data.Eq (Eq((==)))
-import Prelude (Num((+)), fromIntegral)
 
 import Control.Monad (void, forM_, when)
 import Data.Version (makeVersion)

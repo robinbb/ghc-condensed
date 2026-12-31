@@ -15,12 +15,7 @@ module Text.Pandoc.Lua.Marshal.LogMessage
 
 import Data.String (fromString)
 
-import Data.Bool (Bool(False))
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative((<*>)))
-import Data.Eq (Eq((==)))
-import Data.Monoid (Monoid(mempty))
+import Prelude
 
 import Control.Applicative (optional)
 import Data.Maybe (fromMaybe)

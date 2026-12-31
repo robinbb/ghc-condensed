@@ -1,7 +1,7 @@
 
 module Yesod.Core.Class.Dispatch.ToParentRoute where
 
-import Data.Function (id)
+import Prelude
 
 import Yesod.Routes.Class
 

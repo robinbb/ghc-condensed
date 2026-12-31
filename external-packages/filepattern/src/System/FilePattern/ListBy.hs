@@ -4,12 +4,8 @@ module System.FilePattern.ListBy(
     eqListBy, stripPrefixBy, stripSuffixBy, stripInfixBy
     ) where
 
-import Control.Monad ((>>=))
+import Prelude
 
-import Data.List (reverse)
-import Data.Maybe (Maybe(Just, Nothing))
-
-import Control.Applicative
 import Data.Tuple.Extra
 
 

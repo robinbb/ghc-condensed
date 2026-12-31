@@ -16,21 +16,7 @@ module GhcTags.ETag.Parser
 
 import Data.String (fromString)
 
-import Data.List (concat,
-                  map)
-import Data.Either (Either(Left, Right))
-import Data.Tuple (snd)
-import Data.Bool ((&&))
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Data.Functor (Functor((<$), fmap), (<$>))
-import Control.Monad (Monad((>>=)), MonadFail(fail))
-import Control.Applicative (Applicative((*>), (<*), (<*>), pure))
-import Data.Eq (Eq((/=), (==)))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Monoid (Monoid(mempty))
-import System.IO (IO)
+import Prelude
 
 import           Control.Applicative (many, (<|>))
 import           Data.ByteString (ByteString)

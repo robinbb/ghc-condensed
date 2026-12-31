@@ -11,8 +11,7 @@ module Command.InitCluster where
 
 import Data.String (fromString)
 
-import Data.Bool (Bool(True))
-import Data.Function (($))
+import Prelude
 
 import Command
 import qualified Annex

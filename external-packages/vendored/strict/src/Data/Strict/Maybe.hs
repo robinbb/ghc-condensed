@@ -33,16 +33,7 @@ module Data.Strict.Maybe (
 ) where
 
 -- import parts explicitly, helps with compatibility
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import           Prelude (Functor (..), Eq (..), Ord (..), Show (..), Read (..), Bool (..), (.)
-                         ,error, Ordering (..), ($), showString, showParen, return, lex, readParen)
-import           Control.Applicative (pure, (<$>))
-import           Data.Monoid (Monoid (..))
-import           Data.Semigroup (Semigroup (..))
-import           Data.Foldable (Foldable (..))
-import           Data.Traversable (Traversable (..))
+import Prelude hiding (Just, Maybe, Nothing, maybe)
 
 -- Lazy variants
 import qualified Prelude             as L

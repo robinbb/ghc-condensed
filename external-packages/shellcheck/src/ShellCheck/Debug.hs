@@ -76,16 +76,7 @@ Afterwards, you can run the ShellCheck tool, as if from the shell, with:
 
 module ShellCheck.Debug (shellcheckString, dummySystemInterface, cfgParams, exampleScript, parseScriptString, stringToAst, astToCfgResult, astToDfa, astToCfg, stringToCfg, stringToDfa, cfgToGraphViz, stringToCfgViz, stringToDfaViz, stringToDetailedCfgViz, dfaToGraphViz, cfgToGraphVizWith, quoteViz, escapeViz, astToGraphViz, tagVizEntries) where
 
-import Prelude (fromInteger)
-
-import Data.Tuple (snd)
-import Data.Bool (Bool(False))
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (error)
+import Prelude hiding (id)
 
 import ShellCheck.AST
 import ShellCheck.CFG
@@ -95,7 +86,6 @@ import ShellCheck.Interface
 import ShellCheck.Parser
 import ShellCheck.Prelude
 
-import Control.Monad
 import Control.Monad.Identity
 import Control.Monad.RWS
 import Control.Monad.Writer

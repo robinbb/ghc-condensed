@@ -2,7 +2,7 @@
 
 module TerminalTest (terminalTests) where
 
-import Data.String (String)
+import Prelude
 
 import Test.HUnit.Terminal
 import Test.HUnit

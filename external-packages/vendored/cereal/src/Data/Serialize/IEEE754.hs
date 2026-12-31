@@ -24,11 +24,7 @@ module Data.Serialize.IEEE754 (
 
 ) where
 
-import Control.Monad ((>>))
-
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Prelude (Double, Float)
+import Prelude
 
 import Data.Word ( Word32, Word64 )
 import Data.Serialize.Get

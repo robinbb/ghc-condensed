@@ -9,15 +9,7 @@ module OpenSSL.DER
     )
     where
 
-import Control.Monad ((>>=))
-
-import Data.Maybe (Maybe(Nothing))
-import Data.Function (flip, ($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>)))
-import Data.Eq (Eq((==)))
-import System.IO (IO)
-import Prelude (fromIntegral)
+import Prelude
 
 import           OpenSSL.RSA                (RSA, RSAKey, RSAKeyPair, RSAPubKey,
                                              absorbRSAPtr, withRSAPtr)

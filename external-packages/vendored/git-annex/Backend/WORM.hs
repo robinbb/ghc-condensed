@@ -7,9 +7,7 @@
 
 module Backend.WORM (backends) where
 
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (const, ($), (.))
-import Data.Eq (Eq((==)))
+import Prelude
 
 import Annex.Common
 import Types.Key

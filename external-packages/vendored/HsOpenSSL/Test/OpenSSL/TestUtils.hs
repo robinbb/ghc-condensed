@@ -1,14 +1,6 @@
 module TestUtils where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Bool (Bool)
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Show (Show(show, showsPrec))
-import System.IO (IO)
+import Prelude
 
 import qualified Control.Exception as E
 import Control.Monad

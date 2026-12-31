@@ -20,18 +20,8 @@ module Annex.YoutubeDl (
         YoutubePlaylistItem(..),
 ) where
 
-import Data.Eq ((==))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Tuple (snd)
-import Data.Bool (Bool(False, True), not, otherwise)
-import Data.Function (const, flip, id, ($), (.))
-import Data.Eq (Eq((/=)))
-import Data.Ord (Ord((>)))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Integer, Num(negate, (+), (-)), error)
 
 import Annex.Common
 import qualified Annex

@@ -67,14 +67,14 @@ module Data.Vector.Unboxed.Mutable (
   PrimMonad, PrimState, RealWorld
 ) where
 
-import Prelude (fromInteger)
+import Prelude hiding (drop, foldl, foldl', foldr, length, mapM_, null,
+                       read, replicate, splitAt, take, unzip, unzip3, zip,
+                       zip3)
 
 import Data.Vector.Unboxed.Base
 import qualified Data.Vector.Generic.Mutable as G
 import Data.Vector.Fusion.Util ( delayed_min )
 import Control.Monad.Primitive
-
-import Prelude ( Ord, Bool, Int, Maybe, Ordering(..) )
 
 -- don't import an unused Data.Vector.Internal.Check
 #define NOT_VECTOR_MODULE

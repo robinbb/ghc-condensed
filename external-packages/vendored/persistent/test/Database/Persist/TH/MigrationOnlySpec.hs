@@ -9,18 +9,8 @@
 
 module Database.Persist.TH.MigrationOnlySpec where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (length, map)
-import Data.Either (Either(Right))
-import Data.Function (id, ($))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq)
-import Data.String (String)
-import Text.Show (Show)
-import System.IO (IO)
 
 import TemplateTestImports
 

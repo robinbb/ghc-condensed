@@ -11,14 +11,8 @@
 
 module Assistant.Threads.WebApp where
 
-import Data.Eq ((==))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False), otherwise)
-import Data.Function (($), (.))
-import Data.String (String)
-import Text.Show (Show(show))
 
 import Assistant.Common
 import Assistant.WebApp

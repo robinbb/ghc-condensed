@@ -41,11 +41,7 @@ module Git (
 
 import Data.String (fromString)
 
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (id, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 import Network.URI (uriPath, uriScheme, uriQuery, uriFragment, uriToString, unEscapeString)
 #ifndef mingw32_HOST_OS

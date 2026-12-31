@@ -13,8 +13,7 @@ module Test.Hspec.QuickCheck (
 , fprop
 ) where
 
-import Data.Function ((.))
-import Data.String (String)
+import Prelude
 
 import           Test.Hspec
 import           Test.QuickCheck

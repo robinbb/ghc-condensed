@@ -29,13 +29,7 @@ module Git.Construct (
 
 import Data.String (fromString)
 
-import Data.Bool (Bool(False, True), not, otherwise, (&&))
-import Data.Function (const, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (FilePath)
-import Prelude (error)
+import Prelude
 
 #ifndef mingw32_HOST_OS
 import System.Posix.User

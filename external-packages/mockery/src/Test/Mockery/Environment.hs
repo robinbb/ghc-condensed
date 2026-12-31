@@ -3,10 +3,7 @@ module Test.Mockery.Environment (
 , withModifiedEnvironment
 ) where
 
-import Data.Tuple (fst, uncurry)
-import Data.Function (const, ($), (.))
-import Data.String (String)
-import System.IO (IO)
+import Prelude
 
 import           Control.Exception.Base
 import           Control.Monad

@@ -1,12 +1,7 @@
 
 module Test.OrderOnly(main) where
 
-import Control.Monad ((>>))
-
-import Data.Function (($))
-import Control.Monad ((=<<))
-import System.IO (IO, appendFile, readFile, writeFile)
-import Data.String (String)
+import Prelude
 
 import Development.Shake
 import Test.Type

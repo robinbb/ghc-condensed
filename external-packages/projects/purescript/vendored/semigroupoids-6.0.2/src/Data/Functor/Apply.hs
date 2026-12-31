@@ -30,7 +30,7 @@ module Data.Functor.Apply (
   , (<*.>)
   ) where
 
-import Data.Function (flip, id, ($))
+import Prelude
 
 import Data.Functor
 import Data.Functor.Bind.Class

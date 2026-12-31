@@ -11,10 +11,7 @@ module Command.PostReceive where
 
 import Data.String (fromString)
 
-import Data.Tuple (snd)
-import Data.Bool (Bool(False, True), otherwise, (&&))
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
+import Prelude
 
 import Common
 import Command

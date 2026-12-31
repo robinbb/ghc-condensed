@@ -14,11 +14,7 @@ module Remote.P2P (
 
 import Data.String (fromString)
 
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (const, ($))
-import Data.Eq (Eq((==)))
-import Text.Show (Show(show))
+import Prelude
 
 import Annex.Common
 import qualified Annex

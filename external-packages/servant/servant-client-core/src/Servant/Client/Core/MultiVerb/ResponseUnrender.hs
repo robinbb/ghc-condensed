@@ -2,11 +2,7 @@ module Servant.Client.Core.MultiVerb.ResponseUnrender where
 
 import Data.String (fromString)
 
-import Data.List (lookup)
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (either)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
+import Prelude
 
 import Control.Applicative
 import Control.Monad

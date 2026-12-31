@@ -9,12 +9,8 @@
 
 module Git.ConfigTypes where
 
-import Data.Eq ((==))
+import Prelude
 import Data.String (fromString)
-
-import Data.Tuple (fst)
-import Data.Function (($))
-import Data.Eq (Eq)
 
 import Data.Char
 import Numeric

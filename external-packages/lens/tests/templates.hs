@@ -19,18 +19,7 @@
 -----------------------------------------------------------------------------
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just))
-import Data.Function (id, (.))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq)
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show)
-import System.IO (IO, putStrLn)
-import Prelude (Double)
+import Prelude
 
 import Control.Lens
 -- import Test.QuickCheck (quickCheck)

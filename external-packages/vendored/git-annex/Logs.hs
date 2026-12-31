@@ -10,13 +10,7 @@
 module Logs where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool, otherwise, (||))
-import Data.Eq (Eq((/=), (==)))
-import Data.Int (Int)
-import Text.Show (Show)
-import Prelude (Num((+), (-)))
+import Prelude
 
 import Annex.Common
 import Annex.DirHashes

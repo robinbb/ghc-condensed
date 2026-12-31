@@ -7,11 +7,7 @@
 
 module Types.AdjustedBranch where
 
-import Data.Maybe (Maybe)
-import Data.Bool (Bool(False, True))
-import Data.Functor (Functor(fmap))
-import Data.Eq (Eq)
-import Text.Show (Show)
+import Prelude
 
 data Adjustment
         = LinkAdjustment LinkAdjustment

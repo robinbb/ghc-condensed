@@ -1,8 +1,7 @@
 
 module FreeNames (tests) where
 
-import Data.Function (const, ($), (.))
-import Data.String (String)
+import Prelude
 
 {-
 
@@ -26,7 +25,6 @@ import Test.Tasty.HUnit
 
 import Data.Generics
 import Data.List
-import Prelude (error)
 
 data System     = S [Function]                     deriving (Data)
 

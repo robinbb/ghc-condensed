@@ -13,11 +13,7 @@ module Logs.Activity (
         lastActivities,
 ) where
 
-import Data.Bool (Bool(True), otherwise)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Text.Read (Read)
-import Text.Show (Show(show))
+import Prelude
 
 import Annex.Common
 import qualified Annex.Branch

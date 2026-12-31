@@ -12,20 +12,7 @@ module General.EscCodes(
     escNormal
     ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Maybe (maybe)
-import Data.Bool (Bool(False, True), not, (&&))
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((/=)))
-import Data.Enum (Enum(fromEnum))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Num((+)))
+import Prelude
 
 import Data.Char
 import Data.List.Extra

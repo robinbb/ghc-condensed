@@ -11,11 +11,7 @@ module Data.Conduit.Network.UDP
     , SN.HostPreference
     ) where
 
-import Data.Maybe (maybe)
-import Data.Function (($))
-import Control.Monad (Monad(return, (>>), (>>=)))
-import Data.Int (Int)
-import System.IO (IO)
+import Prelude
 
 import Data.Conduit
 import Network.Socket (Socket)

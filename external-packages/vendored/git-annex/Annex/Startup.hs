@@ -9,10 +9,7 @@
 
 module Annex.Startup where
 
-import Data.Bool ((&&))
-import Data.Function (($))
-import Data.Eq (Eq((/=)))
-import Prelude (fromIntegral)
+import Prelude
 
 import Annex.Common
 import qualified Annex

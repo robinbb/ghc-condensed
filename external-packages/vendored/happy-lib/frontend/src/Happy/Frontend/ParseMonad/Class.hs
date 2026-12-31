@@ -1,9 +1,6 @@
 module Happy.Frontend.ParseMonad.Class where
 
-import Data.Either (Either)
-import Control.Monad (Monad)
-import Data.Int (Int)
-import Data.String (String)
+import Prelude
 
 type Pfunc a = String -> Int -> ParseResult a
 

@@ -10,25 +10,8 @@ module Text.Pandoc.Server
     , parseServerOptsFromArgs
     ) where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (any, concat, filter, map, null, unlines, unwords, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Function (const, flip, id, ($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>=)), mapM)
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show)
-import System.IO (FilePath, IO, putStrLn)
 
 import Data.Aeson
 import qualified Data.Aeson.KeyMap as KeyMap

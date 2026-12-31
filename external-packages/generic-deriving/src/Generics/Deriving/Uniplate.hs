@@ -44,16 +44,7 @@ module Generics.Deriving.Uniplate (
   ) where
 
 
-import Data.List (foldr, map, (++))
-import Data.Maybe (Maybe, maybe)
-import Data.Either (Either)
-import Data.Tuple (uncurry)
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Function (id, ($), (.))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Int (Int)
-import Prelude (Double, Float, error)
+import Prelude
 
 import Generics.Deriving.Base
 

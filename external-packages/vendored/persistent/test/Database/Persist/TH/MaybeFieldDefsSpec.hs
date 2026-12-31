@@ -9,12 +9,7 @@
 module Database.Persist.TH.MaybeFieldDefsSpec where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe)
-import Data.Bool (Bool(True))
-import Data.Function (($))
-import Data.String (String)
+import Prelude
 
 import TemplateTestImports
 

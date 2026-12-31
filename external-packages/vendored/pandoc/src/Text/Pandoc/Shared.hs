@@ -82,28 +82,7 @@ module Text.Pandoc.Shared (
                     ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger, error)
-
-import Data.List (all, any, break, concat, concatMap, cycle, drop,
-                  dropWhile, elem, filter, foldr, lookup, map,
-                  notElem, null, repeat, reverse, zipWith, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Char (Char)
-import Data.Function (const, id, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>), (>>=)))
-import Data.Foldable (Foldable)
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (<=), (>), (>=)))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mconcat, mempty))
-import Text.Read (Read, reads)
-import Text.Show (Show(show))
-import System.IO (FilePath, IO)
-import Prelude (Integral(mod), Num((+), (-)))
+import Prelude
 
 import Codec.Archive.Zip
 import qualified Control.Exception as E

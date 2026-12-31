@@ -11,17 +11,7 @@ module Language.Javascript.Flot(
     Flot(..), version, file
     ) where
 
-import Prelude (fromInteger)
-
-import Data.List (drop, map, take, (++))
-import Data.Function (($), (.))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Bounded (Bounded)
-import Data.Enum (Enum)
-import Text.Read (Read)
-import Text.Show (Show(show))
-import System.IO (FilePath, IO)
+import Prelude
 
 import qualified Paths_js_flot as Paths
 import Data.Version

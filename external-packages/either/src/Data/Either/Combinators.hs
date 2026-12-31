@@ -38,13 +38,7 @@ module Data.Either.Combinators
   , swapEither
   ) where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (Bool(False, True))
-import Data.Function (const, id)
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative(pure))
-import Prelude (error)
+import Prelude
 
 import Control.Monad.Error.Class ( MonadError(throwError) )
 

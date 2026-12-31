@@ -4,15 +4,7 @@
 {-# LANGUAGE UndecidableInstances  #-}
 module Servant.Server.Internal.Delayed where
 
-import Control.Monad ((>>))
-
-import Data.Either (Either(Left, Right))
-import Data.Function (const, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>=)))
-import Control.Applicative (Applicative((*>), (<*), (<*>)))
-import System.IO (IO)
-import Prelude (($!))
+import Prelude
 
 import           Control.Monad.IO.Class
                  (MonadIO (..))

@@ -10,15 +10,7 @@
 module Git.Config where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True), not, otherwise, (||))
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (FilePath)
-import Prelude (error, fromIntegral)
+import Prelude
 
 import qualified Data.Map as M
 import qualified Data.ByteString as S

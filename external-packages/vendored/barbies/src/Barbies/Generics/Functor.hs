@@ -4,9 +4,7 @@ module Barbies.Generics.Functor
 
 where
 
-import Data.Function (id, (.))
-import Data.Functor (Functor, (<$>))
-import Prelude (undefined)
+import Prelude
 
 import Data.Generics.GenericN
 import Data.Proxy (Proxy (..))

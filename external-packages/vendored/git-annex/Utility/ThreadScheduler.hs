@@ -17,16 +17,7 @@ module Utility.ThreadScheduler (
         unboundDelay,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Nothing))
-import Data.Function (($))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Text.Show (Show)
-import System.IO (IO)
-import Prelude (Integer, Num((*)), fromIntegral)
+import Prelude
 
 import Control.Monad
 import qualified Control.Concurrent.Thread.Delay as Unbounded

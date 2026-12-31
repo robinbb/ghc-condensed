@@ -12,15 +12,8 @@ Tests parsing of org directives (like @#+OPTIONS@).
 -}
 module Tests.Readers.Org.Directive (tests) where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (foldr)
-import Data.Function (flip, ($))
-import Data.String (String)
-import Data.Monoid (Monoid(mconcat, mempty))
-import System.IO (FilePath)
 
 import Data.Time (UTCTime (UTCTime), secondsToDiffTime)
 import Data.Time.Calendar (Day (ModifiedJulianDay))

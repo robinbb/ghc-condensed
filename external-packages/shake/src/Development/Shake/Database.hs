@@ -25,14 +25,7 @@ module Development.Shake.Database(
     shakeRunAfter
     ) where
 
-import Data.List (map, unzip, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True))
-import Data.Function (id, ($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure))
-import Data.String (String)
-import System.IO (FilePath, IO)
+import Prelude
 
 import Control.Concurrent.Extra
 import Control.Exception
@@ -46,7 +39,6 @@ import Development.Shake.Internal.Core.Rules
 import Development.Shake.Internal.Core.Run
 import Development.Shake.Internal.Core.Types
 import Development.Shake.Internal.Rules.Default
-import Prelude (error)
 
 
 data UseState

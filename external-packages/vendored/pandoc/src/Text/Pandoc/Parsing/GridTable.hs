@@ -27,24 +27,10 @@ module Text.Pandoc.Parsing.GridTable
   )
 where
 
-import Control.Monad ((>>), (>>=))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational)
 
-import Data.List (all, drop, length, map, null, repeat, replicate, reverse,
-                  splitAt, sum, zip, zip3, zipWith, zipWith3)
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), not, otherwise, (&&))
-import Data.Char (Char)
-import Data.Function (flip, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (void, Monad(return), mapM, sequence)
-import Control.Applicative (Applicative((<*), (<*>)))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(max, (<), (<=), (>)))
-import Data.Int (Int)
-import Prelude (Double, Fractional((/)), Num((+), (-)), fromIntegral)
+import Control.Monad (void)
 
 import Data.Array (elems)
 import Data.Text (Text)

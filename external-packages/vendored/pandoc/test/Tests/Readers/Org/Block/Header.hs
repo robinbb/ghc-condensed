@@ -13,10 +13,7 @@ Test parsing of org header blocks.
 module Tests.Readers.Org.Block.Header (tests) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Data.Monoid (Monoid(mconcat, mempty))
+import Prelude
 
 import Test.Tasty (TestTree, testGroup)
 import Tests.Helpers ((=?>))

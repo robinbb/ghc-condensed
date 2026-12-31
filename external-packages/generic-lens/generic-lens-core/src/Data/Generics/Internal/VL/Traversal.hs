@@ -20,9 +20,7 @@ module Data.Generics.Internal.VL.Traversal where
 
 -- | Type alias for traversal
 
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Applicative (Applicative(pure, (<*>)))
+import Prelude
 
 type Traversal' s a
   = forall f. Applicative f => (a -> f a) -> s -> f s

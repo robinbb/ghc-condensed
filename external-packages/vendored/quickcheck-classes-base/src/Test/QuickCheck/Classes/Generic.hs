@@ -13,16 +13,9 @@ module Test.QuickCheck.Classes.Generic
 #endif
   ) where
 
-import Data.List (map)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Data.Eq (Eq((==)))
-import Text.Show (Show(showsPrec))
-import Prelude (Integer)
+import Prelude
 
-import Control.Applicative
 import Data.Semigroup as SG
-import Data.Monoid as MD
 import GHC.Generics
 #if HAVE_UNARY_LAWS
 import Data.Functor.Classes

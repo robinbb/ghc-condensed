@@ -16,11 +16,7 @@ module Servant.API.Modifiers (
     unfoldRequestArgument,
     ) where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either, either)
-import Data.Bool (Bool(False, True))
-import Data.Function ((.))
-import Control.Monad (Monad(return))
+import Prelude
 
 import           Data.Kind
                  (Type)

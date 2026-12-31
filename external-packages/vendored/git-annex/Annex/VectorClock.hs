@@ -15,14 +15,7 @@ module Annex.VectorClock (
         module Types.VectorClock,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Data.Function (const, ($), (.))
-import Data.Ord (Ord((>=)))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Num((+)))
+import Prelude
 
 import Types.VectorClock
 import Annex.Common

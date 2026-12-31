@@ -11,12 +11,9 @@ module Text.Pandoc.Lua.Module.Scaffolding
   ( documentedModule
   ) where
 
-import Control.Monad (void, (>>))
+import Prelude
+import Control.Monad (void)
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Control.Applicative (Applicative((*>)))
-import Data.Semigroup (Semigroup((<>)))
 
 import HsLua
 import Text.Pandoc.Error (PandocError)

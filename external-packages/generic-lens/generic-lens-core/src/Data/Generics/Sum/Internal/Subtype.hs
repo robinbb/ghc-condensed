@@ -22,9 +22,7 @@ module Data.Generics.Sum.Internal.Subtype
   , derived
   ) where
 
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True))
-import Data.Function ((.))
+import Prelude
 
 import Data.Generics.Product.Internal.HList
 import Data.Generics.Sum.Internal.Typed (GAsType (..))

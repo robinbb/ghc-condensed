@@ -9,14 +9,8 @@
 
 module Command.Sim where
 
-import Data.Eq ((==))
+import Prelude
 import Data.String (fromString)
-
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst)
-import Data.Bool (not, (&&))
-import Data.Function (($), (.))
-import System.IO (FilePath)
 
 import Command
 import Annex.Sim

@@ -24,11 +24,8 @@ module Database.Persist.FieldDef
     , CascadeAction (..)
     ) where
 
-import Data.Eq ((==))
+import Prelude
 import Data.String (fromString)
-
-import Data.Bool (Bool(False, True))
-import Data.Function ((.))
 
 import Database.Persist.FieldDef.Internal
 

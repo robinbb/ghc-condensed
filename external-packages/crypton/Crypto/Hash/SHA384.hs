@@ -11,10 +11,7 @@
 -- SHA384 cryptographic hash.
 module Crypto.Hash.SHA384 (SHA384 (..)) where
 
-import Prelude (fromInteger)
-
-import Text.Show (Show)
-import System.IO (IO)
+import Prelude
 
 import Crypto.Hash.Types
 import Data.Data

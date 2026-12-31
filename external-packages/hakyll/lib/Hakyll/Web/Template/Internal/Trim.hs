@@ -5,10 +5,7 @@ module Hakyll.Web.Template.Internal.Trim
     ) where
 
 
-import Data.List (dropWhile, foldr, null)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Data.Eq (Eq((==)))
+import Prelude
 
 --------------------------------------------------------------------------------
 import           Data.Char                            (isSpace)

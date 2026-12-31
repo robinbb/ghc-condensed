@@ -11,12 +11,7 @@ module Annex.DisableRemote (disableRemote) where
 
 import Data.String (fromString)
 
-import Data.Tuple (snd)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.String (String)
-import Prelude (error)
+import Prelude
 
 import Git
 import Annex.Common

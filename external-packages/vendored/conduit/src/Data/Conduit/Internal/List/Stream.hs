@@ -3,20 +3,7 @@
 {-# LANGUAGE Trustworthy #-}
 module Data.Conduit.Internal.List.Stream where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool, otherwise)
-import Data.Function (id, ($), (.))
-import Control.Monad (Monad(return, (>>)))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<=)))
-import Data.Enum (Enum)
-import Data.Int (Int)
-import Prelude (Integral, Num((+), (-)), seq)
-import qualified Prelude (Enum(succ), Ord((>)), uncurry)
+import Prelude
 
 import           Control.Monad (liftM)
 import           Data.Conduit.Internal.Fusion

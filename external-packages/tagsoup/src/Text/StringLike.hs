@@ -6,13 +6,7 @@
 --   Data.Text and Data.Text.Lazy.
 module Text.StringLike (StringLike(..), fromString, castString) where
 
-import Data.List (concat, null, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Function (id, (.))
-import Data.Functor (Functor(fmap))
-import Data.Eq (Eq)
+import Prelude
 
 import Data.String
 import Data.Typeable

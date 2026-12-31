@@ -13,17 +13,8 @@ Entry point to the odt reader.
 
 module Text.Pandoc.Readers.ODT ( readODT, readFODT ) where
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (Bool, (&&), (||))
-import Data.Function (($), (.))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((/=), (==)))
-import Data.Semigroup (Semigroup((<>)))
 
 import Codec.Archive.Zip
 import Text.Pandoc.XML.Light

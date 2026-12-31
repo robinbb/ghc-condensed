@@ -10,13 +10,7 @@
 module Command.ExamineKey where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True))
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Prelude (fromIntegral)
+import Prelude
 
 import Command
 import qualified Utility.Format

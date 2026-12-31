@@ -17,12 +17,7 @@ module Config (
 
 import Data.String (fromString)
 
-import Data.Bool (Bool)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (fromIntegral)
+import Prelude
 
 import Annex.Common
 import qualified Git

@@ -36,7 +36,7 @@ module Data.Char8 (
     toTitle,
 ) where
 
-import Prelude (fromIntegral)
+import Prelude
 
 import GHC.Base
 

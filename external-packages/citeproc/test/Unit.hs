@@ -3,19 +3,8 @@
 -- CSL test suite (which only exercises the CslJson backend's HTML
 -- rendering).
 module Main (main) where
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Data.List (length, null, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
-import Control.Monad (mapM_)
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
-import Prelude (Num((+), (-)))
 import Citeproc.Types (CiteprocOutput(..))
 import Citeproc.CslJson (CslJson(..), cslJsonToJson, parseCslJson)
 import Citeproc.Pandoc ()

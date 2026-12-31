@@ -7,12 +7,7 @@
 
 module Command.DiffDriver where
 
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import System.IO (FilePath)
-import Prelude (error)
+import Prelude
 
 import Command
 import Annex.Content

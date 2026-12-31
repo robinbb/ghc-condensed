@@ -1,7 +1,6 @@
 module B (someFunc) where
 
-import System.IO (IO,
-                  putStrLn)
+import Prelude
 
 import MyLib ()
 

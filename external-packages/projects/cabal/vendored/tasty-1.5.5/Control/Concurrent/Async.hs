@@ -42,14 +42,7 @@ module Control.Concurrent.Async (
   async, withAsync, wait, asyncThreadId, cancel, concurrently
   ) where
 
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right), either)
-import Data.Function (($), (.))
-import Data.Eq (Eq)
-import Data.Ord (Ord((>)))
-import Text.Show (Show)
-import Prelude (subtract)
+import Prelude
 
 import Control.Concurrent.STM
 import Control.Exception

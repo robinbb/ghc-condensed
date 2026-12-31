@@ -7,14 +7,7 @@
 
 module Command.Expire where
 
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True))
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((>=)))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Num((-)))
+import Prelude
 
 import Command
 import Logs.Activity

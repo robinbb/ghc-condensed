@@ -14,9 +14,7 @@ module Annex.AdjustedBranch.Merge (
 
 import Data.String (fromString)
 
-import Data.Bool (Bool(False, True))
-import Data.Function (const, ($))
-import Data.Eq (Eq((/=)))
+import Prelude
 
 import Annex.Common
 import Annex.AdjustedBranch

@@ -8,13 +8,7 @@ module Network.TLS.Handshake.Client.TLS13 (
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True), not, (&&))
-import Data.Function (id, ($), (.))
-import Data.Eq (Eq((==)))
-import Text.Show (Show(show))
-import System.IO (IO)
+import Prelude
 
 import qualified Control.Exception as E
 import Control.Monad.State.Strict
@@ -44,7 +38,6 @@ import Network.TLS.Struct
 import Network.TLS.Struct13
 import Network.TLS.Types
 import Network.TLS.X509
-import Data.Monoid (Monoid)
 
 ----------------------------------------------------------------
 ----------------------------------------------------------------

@@ -25,11 +25,7 @@ module Text.TeXMath.Unicode.ToUnicode (fromUnicodeChar,
                                       toUnicode)
 where
 
-import Data.List (map)
-import Data.Maybe (Maybe(Just))
-import Data.Char (Char)
-import Data.Function (id, ($))
-import Data.Eq (Eq((==)))
+import Prelude
 
 import Text.TeXMath.Types
 import qualified Data.Map as M

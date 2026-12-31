@@ -1,10 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module Types where
 
-import Data.Either (Either)
-import Control.Monad (sequence)
-import Data.Int (Int)
-import Prelude (Integer)
+import Prelude
 
 import qualified Data.Kind as Kind
 import Language.Haskell.TH.Lib

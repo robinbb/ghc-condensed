@@ -11,8 +11,7 @@ module Database.Init where
 
 import Data.String (fromString)
 
-import Data.Bool (Bool(True))
-import Data.Function (const, ($))
+import Prelude
 
 import Annex.Common
 import Annex.Perms

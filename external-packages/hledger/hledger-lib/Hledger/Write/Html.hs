@@ -25,7 +25,7 @@ module Hledger.Write.Html (
 
 import Data.String (fromString)
 
-import Data.Function ((.))
+import Prelude
 
 import Data.Text qualified as T (Text)
 import Data.Text.Lazy qualified as TL (Text, toStrict)

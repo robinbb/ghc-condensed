@@ -1,13 +1,7 @@
 
 module Test.Journal(main) where
 
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Data.Int (Int)
-import System.IO (IO, writeFile)
-import Prelude (Num((+), (-)))
-import Data.String (String)
+import Prelude
 
 import Control.Monad
 import Data.IORef

@@ -34,24 +34,7 @@ A command test is a code block with the following format:
 module Tests.Command (tests)
 where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger, maybe)
-
-import Data.List (break, drop, dropWhile, filter, lines, map, null,
-                  span, take, takeWhile, unlines, unwords, zipWith, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (snd)
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((/=), (==)))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show(show))
-import System.IO (FilePath, IO)
-import Prelude (error)
+import Prelude
 
 import Data.Maybe (fromMaybe)
 import Data.Algorithm.Diff

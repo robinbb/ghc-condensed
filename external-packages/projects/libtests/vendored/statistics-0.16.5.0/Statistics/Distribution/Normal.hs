@@ -22,21 +22,8 @@ module Statistics.Distribution.Normal
     , standard
     ) where
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (otherwise, (&&))
-import Data.Function (const, id, ($), (.))
-import Control.Monad (Monad(return, (>>)), MonadFail(fail))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (<=), (>)))
-import Data.String (String)
-import Prelude (Double, Floating(exp, log, pi, sqrt), Fractional((/)),
-                Num((*), (+), (-)), error, ($!))
 
 import Control.Applicative
 import Data.Aeson            (FromJSON(..), ToJSON, Value(..), (.:))

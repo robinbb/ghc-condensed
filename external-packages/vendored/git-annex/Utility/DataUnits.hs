@@ -57,18 +57,7 @@ module Utility.DataUnits (
         readSize
 ) where
 
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Tuple (curry)
-import Data.Bool (Bool, otherwise, (||))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare, (<), (>), (>=)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (reads)
-import Text.Show (Show(show))
-import Prelude (Double, Fractional((/)), Integer, Integral(div),
-                Num(fromInteger, negate, (*), (+), (-)), RealFrac(round),
-                fromIntegral, (^))
+import Prelude
 
 import Data.List
 import Data.Char
@@ -77,7 +66,6 @@ import Data.Function
 import Author
 import Utility.HumanNumber
 import qualified Data.List.NonEmpty as NE
-import Prelude (error)
 
 copyright :: Copyright
 copyright = author JoeyHess (40*50+10)

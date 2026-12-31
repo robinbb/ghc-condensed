@@ -9,18 +9,7 @@
 
 module P2P.Http.Url where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False), not, otherwise, (||))
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show)
+import Prelude
 
 import Data.List
 import Network.URI

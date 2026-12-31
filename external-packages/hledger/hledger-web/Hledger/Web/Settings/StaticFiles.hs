@@ -4,13 +4,7 @@ Serving of the web app's static files, and type-safe routes for them.
 -}
 module Hledger.Web.Settings.StaticFiles where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Bool (Bool(True))
-import Data.Function (($))
-import Control.Monad (Monad(return, (>>)))
-import System.IO (IO, putStrLn)
+import Prelude
 
 import Data.FileEmbed (embedDir)
 import Network.Wai.Application.Static (defaultFileServerSettings, embeddedSettings, staticApp)

@@ -7,10 +7,7 @@
 
 module Annex.WorkerPool where
 
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (otherwise)
-import Data.Function (const, ($), (.))
-import Data.Eq (Eq((/=), (==)))
+import Prelude
 
 import Annex
 import Annex.Common

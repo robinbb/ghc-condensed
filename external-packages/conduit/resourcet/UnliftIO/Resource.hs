@@ -10,8 +10,7 @@ module UnliftIO.Resource
   , module Control.Monad.Trans.Resource
   ) where
 
-import Data.Function (($), (.))
-import System.IO (IO)
+import Prelude
 
 import qualified Control.Monad.Trans.Resource as Res
 import Control.Monad.Trans.Resource.Internal (ResourceT (..))

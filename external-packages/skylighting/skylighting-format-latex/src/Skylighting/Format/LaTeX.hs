@@ -7,19 +7,7 @@ module Skylighting.Format.LaTeX (
        ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (lookup, map, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Data.Eq (Eq((==)))
-import Data.Enum (Enum(enumFromTo))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mconcat))
-import Text.Show (Show(show))
-import Prelude (Double)
+import Prelude
 
 import Control.Monad (mplus)
 import Data.Char (isSpace)

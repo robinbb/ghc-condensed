@@ -2,13 +2,8 @@
 
 module CSVImport.ImportHelperTurtleTests where
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger, maybe, error)
-
-import Data.Either (Either(Right))
-import Data.Function (($), (.))
-import Data.Semigroup (Semigroup((<>)))
 
 import Control.Concurrent.STM (newTChanIO)
 import Data.Either (lefts)

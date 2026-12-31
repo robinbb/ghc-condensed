@@ -69,9 +69,7 @@ module Text.XmlHtml (
     renderDocType
     ) where
 
-import Data.Maybe (Maybe)
-import Data.Either (Either)
-import Data.String (String)
+import Prelude
 
 ------------------------------------------------------------------------------
 import           Blaze.ByteString.Builder (Builder)

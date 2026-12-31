@@ -25,9 +25,7 @@ module Backend (
 
 import Data.String (fromString)
 
-import Data.Bool (Bool(False), not)
-import Data.Function (($), (.))
-import Data.String (String)
+import Prelude
 
 import qualified Data.Map as M
 

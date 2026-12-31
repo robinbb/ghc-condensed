@@ -65,18 +65,7 @@ module System.Console.CmdArgs.Explicit(
     Complete(..), complete
     ) where
 
-import Prelude (fromInteger, error)
-
-import Data.List (all, concatMap, elem, foldl, length, lookup, map,
-                  words, (++), (!!))
-import Data.Either (Either(Left, Right))
-import Data.Bool ((&&))
-import Data.Function (($), (.))
-import Data.Ord (Ord((<), (>=)))
-import Data.String (String)
-import Text.Read (Read, lex, read, reads)
-import Text.Show (Show(show))
-import Prelude (Num((-)), errorWithoutStackTrace)
+import Prelude
 
 import System.Console.CmdArgs.Explicit.Type
 import System.Console.CmdArgs.Explicit.Process

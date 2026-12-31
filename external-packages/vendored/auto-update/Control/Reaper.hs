@@ -42,18 +42,7 @@ module Control.Reaper (
     mkListAction,
 ) where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.List (null, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (id, ($), (.))
-import Control.Monad (Monad(return))
-import Data.Int (Int)
-import Data.String (String)
-import System.IO (IO)
-import Prelude (error)
+import Prelude
 
 import Control.Concurrent (ThreadId, forkIO, killThread, threadDelay)
 import Control.Exception (mask_)

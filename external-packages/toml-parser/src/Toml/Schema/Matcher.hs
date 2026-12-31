@@ -42,23 +42,7 @@ module Toml.Schema.Matcher (
     inIndex,
     ) where
 
-import Data.List (reverse)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Function ((.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad((>>=)), MonadFail(fail))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Foldable (Foldable)
-import Data.Traversable (Traversable)
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Text.Read (Read)
-import Text.Show (Show)
+import Prelude
 
 import Control.Applicative (Alternative(..))
 import Control.Monad (MonadPlus, ap, liftM)

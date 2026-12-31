@@ -11,8 +11,7 @@ module Logs.ContentIdentifier (
         getContentIdentifiers,
 ) where
 
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
+import Prelude
 
 import Annex.Common
 import Logs

@@ -2,13 +2,7 @@
 -- | A regression test for issue #47.
 module T47Spec where
 
-import Control.Monad ((>>))
-
-import Data.Function (($))
-import Data.Eq (Eq)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO)
+import Prelude
 
 import qualified Data.Map as M
 import Data.Map (Map)

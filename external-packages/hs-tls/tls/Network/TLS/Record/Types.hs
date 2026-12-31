@@ -31,10 +31,7 @@ module Network.TLS.Record.Types (
     recordToHeader,
 ) where
 
-import Data.Function (($))
-import Data.Eq (Eq)
-import Text.Show (Show)
-import Prelude (fromIntegral)
+import Prelude
 
 import qualified Data.ByteString as B
 

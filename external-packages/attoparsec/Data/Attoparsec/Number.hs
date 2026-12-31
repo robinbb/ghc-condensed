@@ -20,15 +20,7 @@ module Data.Attoparsec.Number
       Number(..)
     ) where
 
-import Data.Function ((.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(compare, (<), (<=), (>), (>=)))
-import Text.Show (Show(show))
-import Prelude (Double, Fractional(fromRational, recip, (/)), Integer,
-                Num(abs, fromInteger, negate, signum, (*), (+), (-)),
-                Real(toRational),
-                RealFrac(ceiling, floor, properFraction, round, truncate),
-                fromIntegral, ($!))
+import Prelude
 
 import Control.DeepSeq (NFData(rnf))
 import Data.Data (Data)

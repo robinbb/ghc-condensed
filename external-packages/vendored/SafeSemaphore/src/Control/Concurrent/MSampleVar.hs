@@ -27,13 +27,7 @@ module Control.Concurrent.MSampleVar
          isEmptySV,  -- :: MSampleVar a -> IO Bool
        ) where
 
-import Control.Monad ((>>), (>>=))
-
-import Data.Bool (Bool)
-import Data.Function (($), (.))
-import Control.Monad (Monad(return), (=<<))
-import Data.Eq (Eq)
-import System.IO (IO)
+import Prelude
 
 import Control.Monad(void,join)
 import Control.Concurrent.MVar(MVar,newMVar,newEmptyMVar,tryTakeMVar,takeMVar,putMVar,withMVar,isEmptyMVar)

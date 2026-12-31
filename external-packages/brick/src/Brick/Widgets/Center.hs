@@ -17,17 +17,7 @@ module Brick.Widgets.Center
   )
 where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Nothing))
-import Data.Bool ((&&))
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(max))
-import Prelude (Integral(div), Num((*), (+), (-)))
+import Prelude
 
 import Lens.Micro ((^.), (&), (.~), to)
 import Data.Maybe (fromMaybe)

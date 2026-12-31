@@ -12,14 +12,7 @@
 module Build.DesktopFile where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True), not)
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import System.IO (FilePath)
-import Prelude (fromIntegral)
+import Prelude
 
 import Common
 import Utility.FreeDesktop

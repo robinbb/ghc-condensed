@@ -5,17 +5,7 @@ module Data.Graph.Inductive.Query.Indep (
   , indepSize
   ) where
 
-import Prelude (fromInteger)
-
-import Data.List (map)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (fst, snd)
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
-import Control.Monad ((=<<))
-import Data.Ord (Ord(compare, (>)))
-import Data.Int (Int)
-import Prelude (Num((+)), error)
+import Prelude
 
 import Data.Graph.Inductive.Graph
 

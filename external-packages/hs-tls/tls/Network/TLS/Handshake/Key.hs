@@ -18,16 +18,7 @@ module Network.TLS.Handshake.Key (
     logKey,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True))
-import Data.Function (($), (.))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (error)
+import Prelude
 
 import Control.Monad.State.Strict
 import Data.ByteArray (convert)

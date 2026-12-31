@@ -16,9 +16,7 @@ module Control.Comonad.Env.Class
   , asks
   ) where
 
-import Data.Tuple (fst)
-import Data.Function ((.))
-import Data.Monoid (Monoid)
+import Prelude
 
 import Control.Comonad
 import Control.Comonad.Trans.Class

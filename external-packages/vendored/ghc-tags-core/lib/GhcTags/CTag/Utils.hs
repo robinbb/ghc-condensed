@@ -5,8 +5,7 @@ module GhcTags.CTag.Utils
   , charToTagKind
   ) where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Char (Char)
+import Prelude
 
 import           GhcTags.Tag
 

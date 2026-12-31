@@ -22,15 +22,7 @@ module Graphics.Text.Width
   )
 where
 
-import Prelude (fromInteger)
-
-import Data.List (foldl')
-import Data.Char (Char)
-import Data.Function ((.))
-import Data.Ord (Ord(max))
-import Data.Int (Int)
-import Data.String (String)
-import Prelude (Num((+)))
+import Prelude
 
 import qualified Data.Text as T
 import qualified Data.Text.Lazy as TL

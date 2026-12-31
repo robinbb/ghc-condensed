@@ -2,11 +2,7 @@
 
 module Test.Self(main, cabalBuildDepends) where
 
-import Data.Bool (not, (||))
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure))
-import Data.String (String)
+import Prelude
 
 import Development.Shake
 import Development.Shake.Classes
@@ -17,7 +13,6 @@ import Control.Monad.Extra
 import Data.Char
 import Data.List.Extra
 import System.Info.Extra
-import Prelude (error)
 
 
 newtype GhcPkg = GhcPkg () deriving (Show,Eq,Hashable,Binary,NFData)

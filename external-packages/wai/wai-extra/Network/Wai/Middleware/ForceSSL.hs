@@ -7,16 +7,8 @@ module Network.Wai.Middleware.ForceSSL (
     forceSSL,
 ) where
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool(False), otherwise)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
 
 import Network.HTTP.Types (hLocation, methodGet, status301, status307)
 import Network.Wai (Middleware, Request (..), Response, responseBuilder)

@@ -7,19 +7,7 @@
 module PubKey.RSASpec (spec) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (and, filter, length, replicate, reverse, zipWith, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (snd)
-import Data.Bool (Bool(False, True), not, otherwise)
-import Data.Function (id, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<), (>)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import Prelude (Integer, Integral(div, mod), Num((*), (+), (-)), error,
-                fromIntegral, ($!), (^))
+import Prelude
 
 import Control.Concurrent (forkIO)
 import Control.Concurrent.MVar

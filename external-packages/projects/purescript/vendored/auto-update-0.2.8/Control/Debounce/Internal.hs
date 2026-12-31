@@ -10,22 +10,7 @@ module Control.Debounce.Internal (
     mkDebounceInternal,
 ) where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq)
-import Data.Ord (Ord((<), (>)))
-import Data.Bounded (Bounded(minBound))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show)
-import System.IO (IO)
-import Prelude (Integral(div), Num((-)), fromIntegral)
+import Prelude
 
 import Control.Concurrent (forkIO)
 import Control.Concurrent.MVar (

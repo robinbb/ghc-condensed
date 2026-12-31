@@ -15,15 +15,7 @@ module Text.Pandoc.Readers.Xlsx.Sheets
   ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (all, concatMap, length, map, maximum, minimum, replicate)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (($), (.))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show(show))
+import Prelude
 
 import qualified Data.Map.Strict as M
 import qualified Data.Text as T

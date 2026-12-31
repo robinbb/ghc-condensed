@@ -16,14 +16,7 @@ module Network.TLS.Handshake.Server.Common (
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True), otherwise, (&&))
-import Data.Function (const, id, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import System.IO (IO)
-import Prelude (Num((+)), fromIntegral)
+import Prelude
 
 import Control.Monad.State.Strict
 import Data.X509 (ExtKeyUsageFlag (..))

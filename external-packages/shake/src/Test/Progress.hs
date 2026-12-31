@@ -1,18 +1,6 @@
 module Test.Progress(main) where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger, fromRational, maybe, error)
-
-import Data.List (all, drop, map, scanl, zip, zipWith, (++))
-import Data.Function (($), (.))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(max, min, (<=), (>)))
-import Data.Int (Int)
-import Data.Monoid (Monoid(mempty))
-import System.IO (IO)
-import Prelude (Double, Fractional((/)), Num(abs, (*), (+), (-)),
-                RealFloat(isNaN), RealFrac(round), fromIntegral)
+import Prelude
 
 import Development.Shake.Internal.Progress
 import Development.Shake.Internal.Options

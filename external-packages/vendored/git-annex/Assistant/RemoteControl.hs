@@ -10,7 +10,7 @@ module Assistant.RemoteControl (
         RemoteDaemon.Consumed(..)
 ) where
 
-import Data.Function (($))
+import Prelude
 
 import Assistant.Common
 import qualified RemoteDaemon.Types as RemoteDaemon

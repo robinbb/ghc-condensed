@@ -13,9 +13,7 @@ module Annex.CheckIgnore (
         mkConcurrentCheckIgnoreHandle,
 ) where
 
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import Data.Int (Int)
+import Prelude
 
 import Annex.Common
 import qualified Git.CheckIgnore as Git

@@ -3,10 +3,7 @@ module System.Console.Wizard.BasicIO
         ( BasicIO
         , basicIO
         ) where
-import Data.Function (id)
-import Data.Functor (Functor)
-import Control.Monad (Monad((>>), (>>=)))
-import System.IO (IO, getChar, getLine, putStr, putStrLn)
+import Prelude
 import System.Console.Wizard
 import System.Console.Wizard.Internal
 

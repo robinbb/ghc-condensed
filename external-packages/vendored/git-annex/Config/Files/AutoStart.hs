@@ -8,9 +8,7 @@
 
 module Config.Files.AutoStart where
 
-import Data.Bool (Bool(True), not)
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=)))
+import Prelude
 
 import Common
 import Config.Files

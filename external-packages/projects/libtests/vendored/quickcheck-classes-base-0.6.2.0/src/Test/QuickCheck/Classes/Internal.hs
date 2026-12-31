@@ -81,34 +81,15 @@ module Test.QuickCheck.Classes.Internal
   , readMaybe
   ) where
 
-import Prelude (fromInteger)
+import Prelude
 
-import Data.List (map, unlines, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool, (&&))
-import Data.Function (flip, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare, (<), (>)), Ordering)
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show, showList, showsPrec), ShowS, showChar,
-                  showParen, showString, shows)
-import Prelude (Integer, Integral(div), Num(abs, (*), (+), (-)), even, odd,
-                (^))
-
-import Control.Applicative
 import Control.Monad
-import Data.Foldable
-import Data.Traversable
-import Data.Monoid
 #if defined(HAVE_UNARY_LAWS)
 import Data.Functor.Classes (Eq1(..),Show1(..))
 import Data.Functor.Compose
 #endif
 #if defined(HAVE_BINARY_LAWS)
 #endif
-import Data.Semigroup (Semigroup)
 import Test.QuickCheck hiding ((.&.))
 import Test.QuickCheck.Property (Property(..))
 

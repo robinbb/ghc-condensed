@@ -3,16 +3,7 @@
 {-# LANGUAGE TypeOperators       #-}
 module Servant.LinksSpec where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True))
-import Data.Function (flip, ($))
-import Data.Eq (Eq)
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show)
+import Prelude
 
 import           GHC.Generics
                  (Generic)

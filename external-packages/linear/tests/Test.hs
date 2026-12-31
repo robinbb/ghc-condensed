@@ -1,8 +1,7 @@
 {-# LANGUAGE CPP #-}
 module Main (main) where
 
-import Data.Function (($))
-import System.IO (IO)
+import Prelude
 
 import Test.Tasty (defaultMain, testGroup, TestTree)
 

@@ -2,20 +2,8 @@
 
 module Text.XmlHtml.DocumentTests (documentTests) where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.List (length)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Right))
-import Data.Bool (Bool, not, (&&))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((>)))
-import Text.Show (Show(showList))
 
 import qualified Data.ByteString.Builder as B
 import           Data.Text ()                  -- for string instance

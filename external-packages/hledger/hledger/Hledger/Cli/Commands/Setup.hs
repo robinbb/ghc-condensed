@@ -48,21 +48,7 @@ module Hledger.Cli.Commands.Setup (
 where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right), either)
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Function (const, id, ($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((>), (>=)))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show(show))
-import System.IO (IO, putStr, putStrLn)
-import Prelude (IOError, Num((-)))
+import Prelude
 
 import Control.Concurrent (rtsSupportsBoundThreads)
 import Control.Exception

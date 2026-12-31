@@ -16,9 +16,8 @@
 
 module Main (main) where
 
-import Data.Eq ((==))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import           Control.Monad
 import           Data.List (intercalate)

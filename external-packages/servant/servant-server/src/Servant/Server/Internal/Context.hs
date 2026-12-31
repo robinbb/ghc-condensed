@@ -6,13 +6,7 @@ module Servant.Server.Internal.Context
   ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True), (&&))
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>)))
-import Text.Show (Show(show, showsPrec), showParen, showString, shows)
+import Prelude
 
 import           Data.Kind 
                  (Type)

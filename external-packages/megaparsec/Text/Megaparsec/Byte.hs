@@ -48,14 +48,7 @@ module Text.Megaparsec.Byte
   )
 where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool(False, True), otherwise, (&&), (||))
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (<=), (>=)))
-import Prelude (Num((+), (-)), fromIntegral, type (~))
+import Prelude
 
 import Control.Applicative
 import Data.Char hiding (isSpace, toLower, toUpper)

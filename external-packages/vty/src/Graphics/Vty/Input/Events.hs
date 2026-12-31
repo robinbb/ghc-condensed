@@ -10,14 +10,7 @@ module Graphics.Vty.Input.Events
   )
 where
 
-import Data.Maybe (Maybe)
-import Data.Char (Char)
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (Read)
-import Text.Show (Show)
+import Prelude
 
 import Control.DeepSeq
 import Data.ByteString

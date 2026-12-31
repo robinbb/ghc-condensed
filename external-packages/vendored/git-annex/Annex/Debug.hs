@@ -16,8 +16,7 @@ module Annex.Debug (
         parseDebugSelector,
 ) where
 
-import Data.Function (id, ($))
-import Data.String (String)
+import Prelude
 
 import Common
 import qualified Annex

@@ -11,27 +11,7 @@ module Tests.Control.Retry
     , testHandlersDynamic
     ) where
 
-import Prelude (fromRational)
-
-import Data.Tuple (snd)
-import Data.Bool (Bool(False, True), (&&))
-import Data.Function (const, flip, id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>), (>>=)), MonadFail(fail), (=<<))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (<=), (>), (>=)))
-import Data.Bounded (Bounded(maxBound))
-import Data.Enum (Enum(succ))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Text.Read (Read)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Fractional((/)), Integral(toInteger),
-                Num(fromInteger, (*), (+), (-)), error, fromIntegral,
-                realToFrac, (^))
+import Prelude
 
 -------------------------------------------------------------------------------
 import           Control.Applicative

@@ -13,11 +13,7 @@ module Utility.Process.Transcript (
         processTranscript'',
 ) where
 
-import Data.List (null, reverse, unlines)
-import Data.Bool (Bool(True))
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.String (String)
+import Prelude
 
 import Utility.Process
 

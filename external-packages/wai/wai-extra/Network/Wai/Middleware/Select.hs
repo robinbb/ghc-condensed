@@ -40,12 +40,7 @@ module Network.Wai.Middleware.Select (
 )
 where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool)
-import Data.Function (const, id, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
+import Prelude
 
 import Control.Applicative ((<|>))
 import Data.ByteString (ByteString)

@@ -10,17 +10,7 @@ module General.GetOpt(
     optionsEnumDesc
     ) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (not, otherwise, (&&))
-import Data.Function (flip, ($), (.))
-import Data.Functor (Functor(fmap))
-import Data.Ord (Ord((<=)))
-import Data.Bounded (Bounded)
-import Data.Enum (Enum)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Num((-)))
+import Prelude
 
 import qualified System.Console.GetOpt as O
 import System.Console.GetOpt hiding (getOpt)

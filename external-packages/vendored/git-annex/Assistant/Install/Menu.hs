@@ -12,10 +12,7 @@ module Assistant.Install.Menu where
 
 import Data.String (fromString)
 
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import Data.String (String)
-import System.IO (FilePath)
+import Prelude
 
 import Common
 import Utility.FreeDesktop

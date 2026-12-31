@@ -11,13 +11,7 @@
 module Command.Export where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (Bool(False, True), not, otherwise, (&&))
-import Data.Function (const, id, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Text.Show (Show(show))
+import Prelude
 
 import Command
 import qualified Annex

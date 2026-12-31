@@ -71,19 +71,7 @@ module Control.Concurrent.Async.Lifted.Safe
   )
   where
 
-import Data.List (replicate)
-import Data.Maybe (Maybe)
-import Data.Either (Either, either)
-import Data.Tuple (uncurry)
-import Data.Function (flip, id, ($), (.))
-import Data.Foldable (Foldable(foldMap))
-import Data.Traversable (Traversable(sequenceA, traverse))
-import Data.Bounded (Bounded(maxBound))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mappend, mempty))
-import System.IO (IO)
-import Prelude (type (~))
+import Prelude
 
 import Control.Applicative
 import Control.Concurrent (threadDelay)

@@ -8,7 +8,7 @@
 
 module Types.StoreRetrieve where
 
-import Data.Bool (Bool(False, True))
+import Prelude
 
 import Annex.Common
 import Types.NumCopies

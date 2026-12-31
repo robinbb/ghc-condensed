@@ -21,17 +21,7 @@ module Utility.Tmp (
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (dropWhile, reverse, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(True), otherwise, (||))
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Prelude (Num((-)), fromIntegral)
+import Prelude
 
 import System.IO
 import Control.Monad.IO.Class

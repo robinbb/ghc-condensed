@@ -1,7 +1,6 @@
 module HIE.Bios.Flags (getCompilerOptions) where
 
-import Control.Monad (Monad((>>)))
-import System.IO (IO)
+import Prelude
 
 import HIE.Bios.Types
 

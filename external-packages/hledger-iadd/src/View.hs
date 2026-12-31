@@ -10,17 +10,7 @@ module View
   ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (length, map, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (($), (.))
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show(show))
-import Prelude (Num((+)))
+import Prelude
 
 import           Brick
 import           Brick.Widgets.List

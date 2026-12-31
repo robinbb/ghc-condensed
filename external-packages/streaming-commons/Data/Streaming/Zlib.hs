@@ -43,19 +43,7 @@ module Data.Streaming.Zlib
     , PopperRes (..)
     ) where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Bool (Bool(False, True), (&&), (||))
-import Data.Function (const, id, ($), (.))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<)))
-import Data.Int (Int)
-import Text.Show (Show)
-import System.IO (IO)
-import Prelude (Num((-)), fromIntegral)
+import Prelude
 
 import Data.Streaming.Zlib.Lowlevel
 import Foreign.ForeignPtr

@@ -27,15 +27,7 @@ module Data.ByteString.Base64
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right))
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap, (<$)))
-import Data.Eq (Eq((/=), (==)))
-import Data.Monoid (Monoid(mempty))
-import Prelude (Integral(rem))
+import Prelude
 
 import Data.Base64.Types
 

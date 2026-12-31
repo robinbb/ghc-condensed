@@ -7,19 +7,7 @@ module Zinza.Generic (
     GZinzaFrom, genericFromValue, genericFromValueSFP,
     ) where
 
-import Control.Monad ((>>=))
-
-import Data.List (foldl, span, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either)
-import Data.Bool (otherwise)
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative((<*>)))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Prelude (undefined, type (~))
+import Prelude
 
 import Data.Char      (isLower, toLower)
 import Data.Kind      (Type)

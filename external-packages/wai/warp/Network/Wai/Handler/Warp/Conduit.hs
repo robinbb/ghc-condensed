@@ -2,15 +2,7 @@
 
 module Network.Wai.Handler.Warp.Conduit where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool, not, otherwise, (&&), (||))
-import Data.Function (id, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Bounded (Bounded(maxBound))
-import Text.Show (Show)
-import System.IO (IO)
-import Prelude (Integral(div), Num((*), (+), (-)), fromIntegral, ($!))
+import Prelude
 
 import Control.Exception (assert, throwIO)
 import qualified Data.ByteString as S

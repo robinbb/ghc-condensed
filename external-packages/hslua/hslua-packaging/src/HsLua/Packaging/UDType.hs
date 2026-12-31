@@ -39,12 +39,8 @@ module HsLua.Packaging.UDType
   , Possible (..)
   ) where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe, maybe)
-import Data.Function (($), (.))
 
 import Data.Map (Map)
 import Data.Text (Text)

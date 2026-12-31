@@ -23,16 +23,8 @@ module Text.Pandoc.Parsing.Smart
   )
 where
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-
-import Data.Bool (not)
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Data.Functor (Functor((<$)), (<$>))
-import Control.Monad (Monad(return, (>>)), (=<<))
-import Control.Applicative (Applicative(pure))
-import Data.Monoid (Monoid(mconcat))
 
 import Control.Monad (guard , void)
 import Text.Pandoc.Builder (Inlines)

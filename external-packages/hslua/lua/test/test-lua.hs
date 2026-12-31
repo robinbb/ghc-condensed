@@ -10,20 +10,7 @@ Tests for the raw Lua bindings.
 -}
 module Main (main) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger, fromRational)
-
-import Data.Bool (Bool)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>=)), (=<<))
-import Control.Applicative (Applicative((<*), (<*>)))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Read (read)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Num((+)), fromIntegral)
+import Prelude
 
 #ifdef ALLOW_UNSAFE_GC
 import Control.Monad (void)

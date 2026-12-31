@@ -146,21 +146,7 @@ module Codec.Picture (
                      , imageFromUnsafePtr
                      ) where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return))
-import Data.Ord (Ord(max, min))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (FilePath, IO)
-import Prelude (Num((*)), RealFrac(floor), fromIntegral, type (~))
-
+import Prelude
 
 import Control.Arrow( first )
 import Data.Bits( unsafeShiftR )

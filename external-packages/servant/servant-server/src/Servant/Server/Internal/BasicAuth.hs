@@ -4,19 +4,8 @@
 
 module Servant.Server.Internal.BasicAuth where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-
-import Data.List (lookup)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($))
-import Data.Functor (Functor)
-import Control.Monad (Monad(return, (>>=)))
-import Data.Eq (Eq((==)))
-import Data.Semigroup (Semigroup((<>)))
-import Text.Read (Read)
-import Text.Show (Show)
-import System.IO (IO)
 
 import           Control.Monad
                  (guard)

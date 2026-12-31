@@ -24,18 +24,7 @@ module Database.Persist.Class.PersistStore
 
 import Data.String (fromString)
 
-import Data.List (filter, zip)
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Tuple (uncurry)
-import Data.Function (($))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>), (>>=)), mapM, mapM_)
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Text.Read (Read)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (error, type (~))
+import Prelude
 
 import Control.Exception (throwIO)
 import Data.Kind (Type)

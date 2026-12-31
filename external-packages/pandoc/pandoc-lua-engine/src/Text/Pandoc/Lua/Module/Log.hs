@@ -12,15 +12,8 @@ module Text.Pandoc.Lua.Module.Log
   ( documentedModule
   ) where
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Function (const, ($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure))
-import Data.Semigroup (Semigroup((<>)))
-import Prelude (subtract)
 
 import Data.Version (makeVersion)
 import HsLua

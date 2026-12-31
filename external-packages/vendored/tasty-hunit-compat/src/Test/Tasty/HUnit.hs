@@ -30,9 +30,7 @@ module Test.Tasty.HUnit
   , HasCallStack
   ) where
 
-import Data.Function (($), (.))
-import Data.String (String)
-import System.IO (IO)
+import Prelude
 
 import Control.Exception (handle, throwIO)
 import GHC.Stack (HasCallStack)

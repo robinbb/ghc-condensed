@@ -10,12 +10,7 @@
 module Command.Recompute where
 
 import Data.String (fromString)
-import Data.String (String)
-
-import Data.Either (Either(Left))
-import Data.Bool (Bool(False, True), otherwise, (&&))
-import Data.Function (const, ($), (.))
-import Data.Eq (Eq((/=), (==)))
+import Prelude
 
 import Command
 import qualified Remote.Compute

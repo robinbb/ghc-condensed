@@ -16,20 +16,7 @@ module Statistics.Test.KruskalWallis
   , module Statistics.Test.Types
   ) where
 
-import Prelude (fromInteger)
-
-import Data.List (all, length, map, zip)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (fst, snd, uncurry)
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Data.Foldable (Foldable(foldMap))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import Prelude (Double, Fractional((/)), Num((*), (+), (-)), fromIntegral)
-import qualified Prelude (Foldable(sum))
+import Prelude
 
 import Data.Ord (comparing)
 import qualified Data.Vector.Unboxed as U

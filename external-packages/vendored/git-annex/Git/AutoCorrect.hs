@@ -10,17 +10,7 @@
 module Git.AutoCorrect where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Tuple (fst, snd)
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(compare, (<)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Float, Fractional((/)), Num((*)), fromIntegral)
+import Prelude
 
 import Common
 import Git.Types

@@ -18,9 +18,7 @@ module Git.DiffTree (
         parseDiffRaw,
 ) where
 
-import Data.Bool (Bool(True))
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
+import Prelude
 
 import qualified Data.ByteString.Lazy as L
 import qualified Data.Attoparsec.ByteString.Lazy as A

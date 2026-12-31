@@ -5,18 +5,12 @@ module Language.JavaScript.Process.Minify
       minifyJS
     ) where
 
-import Data.List (filter, map, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Bool (Bool(False, True), not)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Data.String (String)
+import Prelude
 
 import Language.JavaScript.Parser.AST
 import Language.JavaScript.Parser.SrcLocation
 import Language.JavaScript.Parser.Token
 import qualified Data.List.NonEmpty as NE
-import Prelude (error)
 
 -- ---------------------------------------------------------------------
 

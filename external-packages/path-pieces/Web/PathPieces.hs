@@ -13,24 +13,7 @@ module Web.PathPieces
 
 import Data.String (fromString)
 
-import Data.List (filter, map, null)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Right))
-import Data.Tuple (snd)
-import Data.Bool (Bool, (&&))
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return), mapM)
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<=), (>=)))
-import Data.Bounded (Bounded(maxBound, minBound))
-import Data.Int (Int)
-import Data.Word (Word)
-import Data.String (String)
-import Text.Read (Read, reads)
-import Text.Show (Show(show))
-import Prelude (Integer, Integral(toInteger), Num(fromInteger), asTypeOf)
-import Prelude (error)
+import Prelude
 
 import Data.Int (Int8, Int16, Int32, Int64)
 import Data.Word (Word8, Word16, Word32, Word64)

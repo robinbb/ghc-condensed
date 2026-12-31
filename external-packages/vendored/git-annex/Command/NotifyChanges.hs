@@ -7,7 +7,7 @@
 
 module Command.NotifyChanges where
 
-import Data.Function (($), (.))
+import Prelude
 
 import Command
 import Annex.ChangedRefs

@@ -13,13 +13,7 @@ module RemoteDaemon.Common
         , robustConnection
         ) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (const, ($))
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import Prelude (Num((*)))
+import Prelude
 
 import qualified Annex
 import Annex.Common

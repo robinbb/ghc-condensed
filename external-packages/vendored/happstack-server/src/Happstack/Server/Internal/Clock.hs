@@ -7,14 +7,7 @@ module Happstack.Server.Internal.Clock
     , formatHttpDate
     ) where
 
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Data.Int (Int)
-import Data.String (String)
-import System.IO (IO)
-import Prelude ((^))
+import Prelude
 
 import Control.Concurrent
 import Control.Monad

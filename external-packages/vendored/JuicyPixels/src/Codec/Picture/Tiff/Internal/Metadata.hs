@@ -5,21 +5,7 @@ module Codec.Picture.Tiff.Internal.Metadata
     , exifOffsetIfd
     ) where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (uncurry)
-import Data.Bool (Bool, otherwise)
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Applicative (Applicative(pure))
-import Data.Foldable (Foldable(foldMap))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare, (<), (>)))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Prelude (Integral(div), Num((*), (-)), error, fromIntegral)
-
+import Prelude
 
 import Data.Bits( unsafeShiftL, (.|.) )
 import Data.Foldable( find )

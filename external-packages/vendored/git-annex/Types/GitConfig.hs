@@ -30,20 +30,7 @@ module Types.GitConfig (
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational)
-
-import Data.Either (either)
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), otherwise, (&&))
-import Data.Function (const, id, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Bounded (Bounded(maxBound, minBound))
-import Data.Enum (Enum)
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show)
-import System.IO (FilePath)
-import Prelude (Double, Fractional((/)), Integer, Num((*)))
+import Prelude
 
 import Common
 import qualified Git

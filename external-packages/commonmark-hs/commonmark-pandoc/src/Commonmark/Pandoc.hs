@@ -10,18 +10,7 @@ module Commonmark.Pandoc
 where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (elem, foldr, lookup, map, null, (++))
-import Data.Maybe (Maybe(Just))
-import Data.Tuple (fst)
-import Data.Bool (Bool, not, otherwise)
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Data.Eq (Eq((==)))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show(show))
+import Prelude
 
 import Data.Maybe (fromMaybe)
 import Data.Kind (Type)

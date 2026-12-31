@@ -9,16 +9,7 @@
 
 module Assistant.Alert where
 
-import Prelude (fromInteger)
-
-import Data.Either (Either, either)
-import Data.Bool (Bool(False, True), not, otherwise)
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<), (<=), (>=)))
-import Text.Show (Show(show))
-import System.IO (FilePath)
-import Prelude (Integral(div), Num((+), (-)), ($!))
+import Prelude
 
 import Annex.Common
 import Assistant.Types.Alert

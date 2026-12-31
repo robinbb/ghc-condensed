@@ -18,9 +18,7 @@ module Text.Pandoc.Readers.ODT.Generic.SetMap
   , union3
   ) where
 
-import Data.List (foldr)
-import Data.Tuple (uncurry)
-import Data.Ord (Ord)
+import Prelude
 
 import qualified Data.Map as M
 import qualified Data.Set as S

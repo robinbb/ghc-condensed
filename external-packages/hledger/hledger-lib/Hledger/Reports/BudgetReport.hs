@@ -14,19 +14,7 @@ module Hledger.Reports.BudgetReport (
 where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (concatMap, filter, null, unwords, unzip, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (either)
-import Data.Tuple (fst)
-import Data.Bool (Bool(False), otherwise)
-import Data.Function (const, id, ($), (.))
-import Data.Functor ((<$>))
-import Control.Monad ((=<<))
-import Data.Ord (Ord(max, min))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
+import Prelude
 
 import Control.Applicative ((<|>))
 import Control.Monad ((>=>))

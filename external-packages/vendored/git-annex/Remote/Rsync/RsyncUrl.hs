@@ -9,11 +9,7 @@
 
 module Remote.Rsync.RsyncUrl where
 
-import Data.List (map)
-import Data.Bool (Bool, otherwise, (&&))
-import Data.Function (($))
-import Data.String (String)
-import System.IO (FilePath)
+import Prelude
 
 import Types
 import Annex.Locations

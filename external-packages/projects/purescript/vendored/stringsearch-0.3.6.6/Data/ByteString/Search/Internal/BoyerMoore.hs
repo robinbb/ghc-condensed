@@ -43,17 +43,7 @@ module Data.ByteString.Search.Internal.BoyerMoore (
                                          ) where
 
 
-import Prelude (fromInteger)
-
-import Data.List (repeat)
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (const, flip, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(max, (<)))
-import Data.Bounded (Bounded(maxBound))
-import Data.Enum (Enum(enumFromTo))
-import Data.Int (Int)
-import Prelude (Num((*), (+), (-)), error, fromIntegral)
+import Prelude
 
 import Data.ByteString.Search.Internal.Utils
                 (occurs, suffShifts, strictify)

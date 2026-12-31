@@ -25,13 +25,7 @@ module Control.Monad.Error.Lens
   , throwing, throwing_
   ) where
 
-import Data.List (foldr)
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right), either)
-import Data.Function (const, flip, ($), (.))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Prelude (undefined)
+import Prelude
 
 import Control.Applicative
 import Control.Lens

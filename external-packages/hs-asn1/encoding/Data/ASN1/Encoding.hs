@@ -17,8 +17,7 @@ module Data.ASN1.Encoding
     , encodeASN1'
     ) where
 
-import Data.Either (Either)
-import Data.Function (($), (.))
+import Prelude
 
 import qualified Data.ByteString as B
 import qualified Data.ByteString.Lazy as L

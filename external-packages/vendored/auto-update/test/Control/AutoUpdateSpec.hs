@@ -1,6 +1,6 @@
 module Control.AutoUpdateSpec (spec) where
 
-import Control.Monad (Monad(return))
+import Prelude
 
 -- import Control.AutoUpdate
 -- import Control.Concurrent (threadDelay)

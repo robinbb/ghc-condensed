@@ -33,21 +33,7 @@ module Data.Colour.SRGB
  )
 where
 
-import Prelude (fromInteger, fromRational)
-
-import Data.List (splitAt, (++))
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<=)))
-import Data.Bounded (Bounded(maxBound))
-import Data.String (String)
-import Text.Read (ReadS)
-import Text.Show (ShowS)
-import Prelude (Floating((**)), Fractional(recip, (/)), Integral,
-                Num((*), (+), (-)), RealFrac, asTypeOf, error, fromIntegral,
-                undefined)
+import Prelude
 
 import Data.Word (Word8)
 import Numeric (readHex, showHex)

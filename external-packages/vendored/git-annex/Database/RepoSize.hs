@@ -33,13 +33,7 @@ module Database.RepoSize (
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Tuple (fst, uncurry)
-import Data.Bool (Bool(False, True), otherwise, (&&))
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Prelude (Num((+), (-)))
+import Prelude
 
 import Annex.Common
 import qualified Annex

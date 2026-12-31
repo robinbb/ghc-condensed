@@ -3,17 +3,7 @@
 module StreamCipher.SalsaSpec (spec) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (map, zipWith)
-import Data.Tuple (snd)
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(min, (<)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import Prelude (Num((+), (-)), error)
+import Prelude
 
 import qualified Crypto.Cipher.Salsa as Salsa
 import qualified Data.ByteString as B

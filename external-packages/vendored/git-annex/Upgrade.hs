@@ -9,17 +9,7 @@
 
 module Upgrade where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=)))
-import Data.Ord (Ord((>=)))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Num((+)))
+import Prelude
 
 import Annex.Common
 import Types.Upgrade

@@ -67,15 +67,7 @@ module Yamlet.Internal.Chars
   ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (elem, foldr, map)
-import Data.Bool (Bool, not, otherwise, (&&), (||))
-import Data.Function ((.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<), (<=), (>), (>=)))
-import Data.Int (Int)
-import Prelude (Integer, Num((+), (-)), fromIntegral)
+import Prelude
 
 import Data.Bits
 import Data.Char

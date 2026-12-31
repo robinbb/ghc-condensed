@@ -11,10 +11,7 @@ module Command.Undo where
 
 import Data.String (fromString)
 
-import Data.Bool (Bool(False, True))
-import Data.Function (($), (.))
-import Data.String (String)
-import System.IO (FilePath)
+import Prelude
 
 import Command
 import Git.DiffTree

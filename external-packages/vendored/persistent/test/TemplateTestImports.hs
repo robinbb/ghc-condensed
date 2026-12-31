@@ -9,13 +9,11 @@ module TemplateTestImports
 
 import Data.String (fromString)
 
-import Data.Eq (Eq)
-import Text.Show (Show)
+import Prelude
 
 import Data.Aeson.TH
 import Test.QuickCheck
 
-import Control.Monad
 import Data.Int as X
 import Data.Proxy as X
 import Data.Text as X (Text)

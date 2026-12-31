@@ -14,9 +14,7 @@ module Data.Generics.Product.Internal.Fields
   , derived
   ) where
 
-import Data.Maybe (Maybe(Just))
-import Data.Function ((.))
-import Prelude (type (~))
+import Prelude
 
 import Data.Generics.Internal.Families
 import Data.Generics.Product.Internal.GLens

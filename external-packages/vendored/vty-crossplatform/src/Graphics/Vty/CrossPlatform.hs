@@ -10,7 +10,7 @@ module Graphics.Vty.CrossPlatform
   )
 where
 
-import System.IO (IO)
+import Prelude
 
 import Graphics.Vty (Vty)
 import Graphics.Vty.Config (VtyUserConfig)

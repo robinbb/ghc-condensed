@@ -48,18 +48,7 @@ module Yesod.Core.Content
     ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Tuple (fst, snd)
-import Data.Char (Char)
-import Data.Function (flip, id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad((>>=)))
-import Data.Foldable (Foldable(foldMap))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Data.Monoid (Monoid(mempty))
-import System.IO (IO)
+import Prelude
 
 import qualified Data.ByteString as B
 import qualified Data.ByteString.Lazy as L
@@ -84,7 +73,6 @@ import Text.Lucius (Css, renderCss)
 import Text.Julius (Javascript, unJavascript)
 import Data.Word8 (_semicolon, _slash)
 import Control.Arrow (second)
-import Data.Maybe
 
 -- | Zero-length enumerator.
 emptyContent :: Content

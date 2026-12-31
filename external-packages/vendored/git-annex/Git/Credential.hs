@@ -11,12 +11,7 @@ module Git.Credential where
 
 import Data.String (fromString)
 
-import Data.Bool (Bool(False, True))
-import Data.Function (const, flip, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord)
-import Data.String (String)
-import Text.Show (Show)
+import Prelude
 
 import Common
 import Git

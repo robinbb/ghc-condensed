@@ -7,7 +7,7 @@
 
 module Logs.Line where
 
-import Data.Either (Either(Left, Right))
+import Prelude
 
 import Common
 

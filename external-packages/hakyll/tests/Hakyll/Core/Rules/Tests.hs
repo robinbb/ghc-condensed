@@ -5,16 +5,8 @@ module Hakyll.Core.Rules.Tests
     ) where
 
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-
-import Data.List (map)
-import Data.Maybe (Maybe(Just))
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import Control.Monad (Monad((>>=)))
-import Data.Eq (Eq((==)))
 
 --------------------------------------------------------------------------------
 import           Data.IORef                     (IORef, newIORef, readIORef,

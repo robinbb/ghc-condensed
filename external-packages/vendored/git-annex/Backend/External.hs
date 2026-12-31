@@ -10,19 +10,7 @@
 module Backend.External (makeBackend) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True))
-import Data.Function (const, flip, id, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord)
-import Data.Enum (Enum(succ))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (FilePath)
-import Prelude (fromIntegral)
+import Prelude
 
 import Annex.Common
 import Annex.ExternalAddonProcess

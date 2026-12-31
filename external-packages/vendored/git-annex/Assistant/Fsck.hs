@@ -7,9 +7,7 @@
 
 module Assistant.Fsck where
 
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (flip, ($), (.))
-import Data.Eq (Eq((==)))
+import Prelude
 
 import Assistant.Common
 import Types.ScheduledActivity

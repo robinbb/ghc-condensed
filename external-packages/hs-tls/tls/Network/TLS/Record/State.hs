@@ -20,14 +20,7 @@ module Network.TLS.Record.State (
     getMacSequence,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool)
-import Data.Function (($), (.))
-import Data.Eq (Eq)
-import Text.Show (Show)
-import Prelude (Num((+)))
+import Prelude
 
 import Control.Monad.State.Strict
 import qualified Data.ByteArray as BA

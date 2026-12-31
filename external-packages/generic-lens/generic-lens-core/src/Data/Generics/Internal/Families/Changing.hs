@@ -14,8 +14,7 @@ module Data.Generics.Internal.Families.Changing
   , UnifyHead
   ) where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Prelude (type (~))
+import Prelude
 
 import Data.Kind (Type)
 import GHC.TypeLits (Nat, type (-), type (+), TypeError, ErrorMessage (..))

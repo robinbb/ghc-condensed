@@ -59,14 +59,7 @@ module Test.Tasty.HUnit
   , AssertionPredicate
   ) where
 
-import Control.Monad ((>>=))
-
-import Data.Either (Either(Left, Right))
-import Data.Function (const, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return))
-import Data.String (String)
-import System.IO (IO)
+import Prelude
 
 import Test.Tasty.Providers
 

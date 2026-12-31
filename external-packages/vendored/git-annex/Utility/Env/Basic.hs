@@ -11,10 +11,7 @@ module Utility.Env.Basic (
         getEnvDefault,
 ) where
 
-import Data.Function ((.))
-import Data.Functor ((<$>))
-import Data.String (String)
-import System.IO (IO)
+import Prelude
 
 import Utility.Exception
 import Data.Maybe

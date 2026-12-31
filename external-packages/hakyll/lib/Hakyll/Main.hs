@@ -21,19 +21,7 @@ module Hakyll.Main
     ) where
 
 
-import Data.List (foldr, (++))
-import Data.Bool (Bool, not)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>), (>>=)))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show)
-import System.IO (IO)
-import Prelude (error)
+import Prelude
 
 --------------------------------------------------------------------------------
 import           System.Environment        (getProgName)

@@ -12,10 +12,7 @@ ascii equivalents (used in constructing HTML identifiers).
 -}
 module Text.Pandoc.Asciify (toAsciiChar, toAsciiText)
 where
-import Data.List (all)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Char (Char)
-import Data.Function ((.))
+import Prelude
 import Data.Char (isAscii, isMark)
 import qualified Data.Text.Normalize as TN
 import Data.Text (Text)

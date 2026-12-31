@@ -3,18 +3,8 @@
 
 module Network.Wai.ParseSpec (main, spec) where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (length, lookup, map)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (($))
-import Control.Monad (Monad(return, (>>=)), mapM_)
-import Data.Eq (Eq((==)))
-import Data.Semigroup (Semigroup((<>)))
-import System.IO (IO)
 
 import Control.Monad.Trans.Resource (runResourceT, withInternalState)
 import qualified Data.ByteString as S

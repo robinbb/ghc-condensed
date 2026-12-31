@@ -14,8 +14,7 @@ module Tests.Readers.Org.Block.Figure (tests) where
 
 import Data.String (fromString)
 
-import Data.Function (($), (.))
-import Data.Monoid (Monoid(mempty))
+import Prelude
 
 import Test.Tasty (TestTree)
 import Tests.Helpers ((=?>))

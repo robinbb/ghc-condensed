@@ -13,12 +13,7 @@ module Crypto.Random.Types
     , withDRG
     ) where
 
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>=)))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Int (Int)
-import System.IO (IO)
+import Prelude
 
 import Crypto.Random.Entropy
 import Crypto.Internal.ByteArray

@@ -11,15 +11,8 @@
 
 module Assistant.WebApp.Form where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (either)
-import Data.Function (id, ($))
-import Data.String (String)
 
 import Assistant.WebApp.Types
 import Assistant.Gpg

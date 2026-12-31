@@ -13,10 +13,7 @@ module Crypto.Random.Entropy.Backend
     , EntropyError(..)
     ) where
 
-import Data.Maybe (Maybe)
-import Data.Functor (Functor(fmap))
-import Data.Int (Int)
-import System.IO (IO)
+import Prelude
 
 import Foreign.Ptr
 import Data.Proxy

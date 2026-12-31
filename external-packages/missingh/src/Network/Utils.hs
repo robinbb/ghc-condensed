@@ -26,17 +26,7 @@ module Network.Utils (niceSocketsDo, connectTCP, connectTCPAddr,
                         listenTCPAddr, showSockAddr)
     where
 
-import Control.Monad (fail, (>>=))
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import Control.Monad (Monad(return, (>>)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO)
+import Prelude
 
 import Network.BSD
     ( getHostByName,
@@ -61,7 +51,6 @@ import Network.Socket
 import qualified System.Posix.Signals
 #endif
 import           Control.Exception (bracketOnError)
-import Prelude (error)
 
 {- | Sets up the system for networking.  Similar to the built-in
 withSocketsDo (and actually, calls it), but also sets the SIGPIPE

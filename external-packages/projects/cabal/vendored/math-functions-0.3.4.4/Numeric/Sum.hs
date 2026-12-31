@@ -47,23 +47,12 @@ module Numeric.Sum (
     -- $references
     ) where
 
-import Prelude (fromInteger)
-
-import Data.Tuple (uncurry)
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Data.Eq (Eq)
-import Data.Ord (Ord((<=), (>=)))
-import Data.Monoid (Monoid(mappend, mempty))
-import Text.Show (Show)
-import Prelude (Double, Num(abs, (+), (-)))
+import Prelude
 
 import Control.Arrow ((***))
 import Control.DeepSeq (NFData(..))
 import Data.Bits (shiftR)
 import Data.Data (Data)
-import Data.Semigroup               (Semigroup(..)) -- Needed for GHC <8.4
 import Data.Vector.Generic          (Vector(..))
 import Data.Vector.Generic.Mutable (MVector(..))
 

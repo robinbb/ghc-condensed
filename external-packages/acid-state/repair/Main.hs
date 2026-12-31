@@ -1,9 +1,7 @@
 module Main where
 
 
-import Control.Monad ((>>=), (>>))
-
-import System.IO (IO)
+import Prelude
 
 import Data.Acid.Repair
 import System.Directory

@@ -25,20 +25,7 @@ module Data.UUID.V1(nextUUID)
 where
 
 
-import Prelude (fromInteger)
-
-import Data.List (filter, map)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>=)))
-import Control.Applicative (Applicative((<*>)))
-import Data.Eq (Eq((/=)))
-import Data.Ord (Ord((<=), (>)))
-import Data.Bounded (Bounded(minBound))
-import Data.Enum (Enum(succ))
-import Text.Show (Show)
-import System.IO (IO)
-import Prelude (Num((*)), RealFrac(floor), fromIntegral)
+import Prelude
 
 import Data.Bits
 import Data.Maybe

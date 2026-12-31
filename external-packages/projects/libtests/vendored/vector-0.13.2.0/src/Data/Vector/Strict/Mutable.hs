@@ -77,9 +77,8 @@ import qualified Data.Vector.Mutable as MV
 import           Data.Primitive.Array
 import           Control.Monad.Primitive
 
-import Prelude
-  ( Ord, Monad(..), Bool, Int, Maybe, Ordering(..)
-  , return, ($), (<$>) )
+import Prelude hiding (drop, foldl, foldl', foldr, length, mapM_, null,
+                       read, replicate, splitAt, take)
 
 
 #include "vector.h"

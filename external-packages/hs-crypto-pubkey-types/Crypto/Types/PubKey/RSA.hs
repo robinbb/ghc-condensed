@@ -15,18 +15,7 @@ module Crypto.Types.PubKey.RSA
     , toPrivateKey
     , private_e) where
 
-import Prelude (fromInteger, maybe, error)
-
-import Data.List (foldl, map, reverse, (++))
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (<=), (>)))
-import Data.Int (Int)
-import Text.Read (Read)
-import Text.Show (Show(show))
-import Prelude (Integer, Num(abs, (*), (+)), fromIntegral, (^))
+import Prelude
 
 import Data.Data
 import Data.ASN1.Types

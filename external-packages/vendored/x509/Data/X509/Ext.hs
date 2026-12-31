@@ -30,20 +30,7 @@ module Data.X509.Ext
     , extensionEncode
     ) where
 
-import Prelude (fromInteger)
-
-import Data.List (concat, concatMap, foldl, lookup, map, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right), either)
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (const, flip, id, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((>=)))
-import Data.Enum (Enum(fromEnum, toEnum))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Integer, Num((-)), error, fromIntegral, undefined)
+import Prelude
 
 import qualified Data.ByteString as B
 import qualified Data.ByteString.Char8 as BC
@@ -56,7 +43,6 @@ import Data.Proxy
 import Data.List (find)
 import Data.X509.ExtensionRaw
 import Data.X509.DistinguishedName
-import Control.Applicative
 import Control.Monad
 
 -- | key usage flag that is found in the key usage extension field.

@@ -11,19 +11,7 @@
 module Command.Info where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right), either)
-import Data.Tuple (fst, snd, uncurry)
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (const, flip, id, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup)
-import Text.Show (Show(show))
-import System.IO (FilePath)
-import Prelude (Integer, Num((*), (+), (-)), fromIntegral, ($!))
+import Prelude
 
 import "mtl" Control.Monad.State.Strict
 import qualified Data.Map.Strict as M

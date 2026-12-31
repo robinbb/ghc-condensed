@@ -10,7 +10,7 @@ module Servant.API.Description (
     reflectDescription,
     ) where
 
-import Data.String (String)
+import Prelude
 
 import           Data.Kind
                  (Type)

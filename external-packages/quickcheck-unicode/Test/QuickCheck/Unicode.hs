@@ -48,21 +48,7 @@ module Test.QuickCheck.Unicode
     , shrinkChar
     ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.List (filter, map, or)
-import Data.Bool (Bool, not, (&&), (||))
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (<=), (>), (>=)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (Read)
-import Text.Show (Show)
+import Prelude
 
 import Data.Bits ((.&.))
 import Data.Char (chr, ord)

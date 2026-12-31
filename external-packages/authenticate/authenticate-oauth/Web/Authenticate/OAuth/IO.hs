@@ -14,8 +14,7 @@ module Web.Authenticate.OAuth.IO
       getAccessTokenProxy, getTokenCredentialProxy,
       getAccessToken'
     ) where
-import Data.Maybe (Maybe)
-import Data.Function (($), (.))
+import Prelude
 import Network.HTTP.Client
 import qualified Web.Authenticate.OAuth as OA
 import Web.Authenticate.OAuth hiding

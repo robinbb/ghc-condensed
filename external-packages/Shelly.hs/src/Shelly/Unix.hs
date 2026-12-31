@@ -7,9 +7,7 @@ module Shelly.Unix
 
 import Data.String (fromString)
 
-import Data.Function (($))
-import Data.Int (Int)
-import Text.Show (Show(show))
+import Prelude
 
 import Shelly
 import qualified Data.Text as T

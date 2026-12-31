@@ -24,7 +24,7 @@ module Data.Generics.Product.Any
     HasAny (..)
   ) where
 
-import Prelude (type (~))
+import Prelude
 
 import "this" Data.Generics.Internal.VL.Lens
 import "this" Data.Generics.Product.Fields

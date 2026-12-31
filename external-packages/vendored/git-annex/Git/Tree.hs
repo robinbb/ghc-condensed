@@ -30,18 +30,7 @@ module Git.Tree (
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (Bool(False, True), not, otherwise, (||))
-import Data.Function (id, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show)
-import System.IO (FilePath)
-import Prelude (Num((+), (-)), error)
+import Prelude
 
 import Common
 import Git

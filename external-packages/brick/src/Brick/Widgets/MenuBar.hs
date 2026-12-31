@@ -70,19 +70,7 @@ module Brick.Widgets.MenuBar
   )
 where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.List (filter, zip)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True), not)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Prelude (Num((+), (-)), error)
+import Prelude
 
 import Control.Monad (when)
 import Data.Maybe (isJust, listToMaybe, fromMaybe)

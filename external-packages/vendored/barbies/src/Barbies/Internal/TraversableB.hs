@@ -14,11 +14,7 @@ module Barbies.Internal.TraversableB
 
 where
 
-import Data.Function (const, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Traversable (Traversable(traverse))
-import Data.Monoid (Monoid)
+import Prelude
 
 import Barbies.Generics.Traversable(GTraversable(..))
 import Barbies.Internal.FunctorB(FunctorB (..))

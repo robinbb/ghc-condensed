@@ -36,15 +36,7 @@ module OpenSSL.X509.Request
     )
     where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False))
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<)))
-import Data.String (String)
-import System.IO (IO)
-import Prelude (fromIntegral)
+import Prelude
 
 import           Control.Monad
 import           Data.Maybe

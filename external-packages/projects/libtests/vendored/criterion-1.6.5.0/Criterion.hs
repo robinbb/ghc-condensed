@@ -39,12 +39,7 @@ module Criterion
     , benchmarkWith'
     ) where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import System.IO (IO)
+import Prelude
 
 import Control.Monad (void)
 import Criterion.IO.Printf (note)

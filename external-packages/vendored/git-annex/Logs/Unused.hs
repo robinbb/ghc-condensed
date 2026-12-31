@@ -30,10 +30,7 @@ module Logs.Unused (
 
 import Data.String (fromString)
 
-import Data.Function (flip, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Text.Show (Show(show))
+import Prelude
 
 import qualified Data.Map as M
 import qualified Data.Set as S

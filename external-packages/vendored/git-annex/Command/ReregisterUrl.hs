@@ -7,12 +7,7 @@
 
 module Command.ReregisterUrl where
 
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True))
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.String (String)
+import Prelude
 
 import Command
 import Logs.Web

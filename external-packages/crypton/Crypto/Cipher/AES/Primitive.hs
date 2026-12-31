@@ -59,23 +59,7 @@ module Crypto.Cipher.AES.Primitive (
     ccmInit,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool, otherwise, (||))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>), (>>=)))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<), (<=), (>), (>=)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Integral(quotRem, toInteger), Num((*), (+), (-)), error,
-                fromIntegral, (^))
+import Prelude
 
 import Data.Word
 import Foreign.C.String

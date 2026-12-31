@@ -85,26 +85,8 @@ module Brick.Forms
   )
 where
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger, maybe, error)
-
-import Data.List (concatMap, elem, filter, length, null, unzip, (!!))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (snd)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Char (Char)
-import Data.Function (const, id, ($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Read (Read)
-import Text.Show (Show(show))
-import Prelude (Num((+), (-)))
 
 import Graphics.Vty hiding (showCursor)
 import Data.Maybe (fromJust, isJust, isNothing)

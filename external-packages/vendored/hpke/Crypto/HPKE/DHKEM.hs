@@ -39,14 +39,7 @@ module Crypto.HPKE.DHKEM (
     SharedSecret (..),
 ) where
 
-import Control.Monad ((>>=))
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (snd)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
+import Prelude
 
 import Crypto.ECC (
     Curve_P256R1,

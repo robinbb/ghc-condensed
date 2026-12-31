@@ -15,19 +15,8 @@ module Text.Pandoc.Class.IO.HTTP
   ( openURL
   ) where
 
-import Data.Eq ((==))
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-
-import Data.List (lookup, map, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>=)))
-import Control.Applicative (Applicative(pure))
-import Text.Show (Show(show))
 
 import Network.URI (URI(..), parseURI)
 import Data.Text (Text)

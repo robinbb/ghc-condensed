@@ -7,10 +7,7 @@
 
 module Backend.VURL.Utilities where
 
-import Data.Bool (Bool, otherwise, (&&))
-import Data.Function (const, ($))
-import Data.Eq (Eq((==)))
-import Prelude (error)
+import Prelude
 
 import Annex.Common
 import Types.Key

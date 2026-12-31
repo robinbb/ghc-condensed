@@ -15,10 +15,7 @@
 
 module Generic.Data.Internal.Microsurgery where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False))
-import Data.Function (id)
-import Prelude (type (~))
+import Prelude
 
 import Data.Coerce (Coercible, coerce)
 import Data.Kind (Type)

@@ -10,16 +10,7 @@ module Data.ASN1.Pretty
     , PrettyType(..)
     ) where
 
-import Prelude (fromInteger)
-
-import Data.List (replicate, (++))
-import Data.Char (Char)
-import Data.Function (id, ($))
-import Data.Eq (Eq)
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Num((+), (-)))
+import Prelude
 
 import           Data.ASN1.Types
 import           Data.ASN1.BitArray

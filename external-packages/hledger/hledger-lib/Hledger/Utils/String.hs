@@ -37,22 +37,7 @@ module Hledger.Utils.String (
  ) where
 
 
-import Prelude (fromInteger, error)
-
-import Data.List (any, concatMap, drop, dropWhile, elem, filter, 
-                  length, lines, map, null, replicate, reverse, take,
-                  unwords, (++))
-import Data.Maybe (Maybe, maybe)
-import Data.Either (either)
-import Data.Bool (Bool(False), not, otherwise, (&&), (||))
-import Data.Char (Char)
-import Data.Function (id, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<=), (>)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show), showChar, showString)
-import Prelude (Num((-)), errorWithoutStackTrace)
+import Prelude
 
 import Data.Char (isSpace, toLower, toUpper)
 import Data.List (intercalate, dropWhileEnd)

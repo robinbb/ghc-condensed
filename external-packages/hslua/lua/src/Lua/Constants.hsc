@@ -80,10 +80,7 @@ module Lua.Constants
   , data FALSE
   ) where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.String (String)
+import Prelude
 
 import Foreign.C (CInt (..))
 import Lua.Types

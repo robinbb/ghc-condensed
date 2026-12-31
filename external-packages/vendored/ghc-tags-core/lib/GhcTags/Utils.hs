@@ -9,20 +9,7 @@ module GhcTags.Utils
 
 import Data.String (fromString)
 
-import Data.List (
-                  take,
-                  (++))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool, (&&))
-import Data.Char (Char)
-import Data.Function (($))
-import Control.Monad (Monad((>>=)))
-import Control.Applicative (Applicative((*>), (<*), pure))
-import Data.Eq (Eq((/=)))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (
-                Num(fromInteger))
+import Prelude
 
 import           Control.Applicative ((<|>), optional)
 import           Data.Attoparsec.ByteString (Parser)

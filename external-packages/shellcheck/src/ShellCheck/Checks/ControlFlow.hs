@@ -24,14 +24,13 @@
 
 module ShellCheck.Checks.ControlFlow (checker, optionalChecks, ShellCheck.Checks.ControlFlow.runTests) where
 
-import Data.Function (const, ($))
+import Prelude
 
 import ShellCheck.CFG
 import ShellCheck.CFGAnalysis
 import ShellCheck.AnalyzerLib
 import ShellCheck.Interface
 
-import Control.Monad
 import Control.Monad.Reader
 import Data.Graph.Inductive.Graph
 import qualified Data.Map as M

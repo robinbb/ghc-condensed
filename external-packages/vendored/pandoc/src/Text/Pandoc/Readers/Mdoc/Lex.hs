@@ -20,21 +20,8 @@ module Text.Pandoc.Readers.Mdoc.Lex
   )
 where
 
-import Control.Monad (fail, (>>=), (>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True), not, otherwise, (||))
-import Data.Char (Char)
-import Data.Function (const, id, ($))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative((*>), (<*)))
-import Data.Eq (Eq((/=), (==)))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mconcat, mempty))
-import Text.Show (Show)
 
 import Control.Monad (void, guard, when)
 import Control.Monad.Except (throwError)

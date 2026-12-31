@@ -25,15 +25,7 @@ module Logs.VerifiedRemote (
         removeVerifyingLog
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True), otherwise)
-import Data.Function (const, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord)
-import Data.Enum (Enum(succ))
-import Data.String (String)
-import Prelude (Integer)
+import Prelude
 
 import Annex.Common
 import qualified Annex

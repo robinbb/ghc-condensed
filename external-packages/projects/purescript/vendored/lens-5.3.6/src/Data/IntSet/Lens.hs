@@ -14,7 +14,7 @@ module Data.IntSet.Lens
   , setOf
   ) where
 
-import Data.Int (Int)
+import Prelude
 
 import Control.Lens
 import qualified Data.IntSet as IntSet

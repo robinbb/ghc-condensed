@@ -8,17 +8,7 @@ module Network.Wai.Handler.Warp.HTTP1 (
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (map, null)
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True), otherwise, (&&))
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Enum (Enum(fromEnum))
-import Text.Read (reads)
-import System.IO (IO)
-import Prelude (Num((-)), error)
+import Prelude
 
 import qualified Control.Concurrent as Conc (yield)
 import Control.Exception (SomeException, catch, fromException, throwIO, try)

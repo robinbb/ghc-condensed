@@ -8,8 +8,7 @@
 
 module Remote.Helper.Messages where
 
-import Data.Function (id, ($))
-import Data.String (String)
+import Prelude
 
 import Annex.Common
 import qualified Git

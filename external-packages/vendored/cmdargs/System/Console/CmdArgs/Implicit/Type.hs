@@ -7,17 +7,7 @@ module System.Console.CmdArgs.Implicit.Type(
     CmdArgsPrivate, incArgsSeen, getArgsSeen
     ) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool, (&&))
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Num((+)))
+import Prelude
 
 import System.Console.CmdArgs.Verbosity
 

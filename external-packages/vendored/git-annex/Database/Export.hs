@@ -43,12 +43,7 @@ module Database.Export (
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (const, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((>)))
+import Prelude
 
 import Database.Types
 import qualified Database.Queue as H

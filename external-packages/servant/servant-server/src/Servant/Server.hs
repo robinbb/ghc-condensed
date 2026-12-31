@@ -115,7 +115,7 @@ module Servant.Server
 
   ) where
 
-import Data.Function (id, ($), (.))
+import Prelude
 
 import           Data.Proxy
                  (Proxy (..))

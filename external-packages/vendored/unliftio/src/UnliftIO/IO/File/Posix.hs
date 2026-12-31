@@ -12,23 +12,7 @@ module UnliftIO.IO.File.Posix
   where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right), either)
-import Data.Tuple (fst, uncurry)
-import Data.Bool (Bool(False), otherwise, (&&))
-import Data.Function (const, ($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad((>>), (>>=)))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>)))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (FilePath, IO)
-import Prelude (error)
+import Prelude
 
 import Control.Monad (forM_, guard, unless, void, when)
 import Control.Monad.IO.Unlift

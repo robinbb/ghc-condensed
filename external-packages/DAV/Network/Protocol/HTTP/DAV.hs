@@ -52,21 +52,7 @@ module Network.Protocol.HTTP.DAV (
 
 import Data.String (fromString)
 
-import Data.List (elem, lookup, map, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either, either)
-import Data.Bool (Bool(False, True), not, otherwise, (&&))
-import Data.Function (flip, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>), (>>=)), (=<<))
-import Control.Applicative (Applicative(liftA2))
-import Data.Eq (Eq((==)))
-import Data.Enum (Enum(fromEnum))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (error, fromIntegral)
+import Prelude
 
 import Network.Protocol.HTTP.DAV.TH
 

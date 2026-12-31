@@ -2,9 +2,7 @@
 
 module T68Spec (main, spec) where
 
-import Data.Maybe (Maybe)
-import Control.Monad (Monad(return))
-import System.IO (IO)
+import Prelude
 
 import Data.Kind (Type)
 import Generics.Deriving.TH

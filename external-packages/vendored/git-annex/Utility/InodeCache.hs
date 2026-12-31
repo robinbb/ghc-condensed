@@ -44,14 +44,7 @@ module Utility.InodeCache (
         prop_read_show_inodecache
 ) where
 
-import Data.Bool (Bool(False, True), not, otherwise, (&&))
-import Data.Function (id, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<)))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Num(abs, fromInteger, (+), (-)), RealFrac(floor),
-                realToFrac)
+import Prelude
 
 import Common
 import Utility.TimeStamp

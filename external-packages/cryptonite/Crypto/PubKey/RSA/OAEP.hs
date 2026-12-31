@@ -20,18 +20,7 @@ module Crypto.PubKey.RSA.OAEP
     , decryptSafer
     ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right))
-import Data.Bool (otherwise)
-import Data.Function (id, ($))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<), (>)))
-import Data.Int (Int)
-import Prelude (Num((*), (+), (-)))
+import Prelude
 
 import           Crypto.Hash
 import           Crypto.Random.Types

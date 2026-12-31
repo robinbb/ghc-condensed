@@ -17,13 +17,7 @@ module Brick.Widgets.Edit.EmacsBindings
   , renderEditor
   ) where
 
-import Data.Maybe (Maybe)
-import Data.Bool (Bool)
-import Data.Function (($), (.))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Text.Show (Show)
+import Prelude
 
 import           Brick
 import           Graphics.Vty

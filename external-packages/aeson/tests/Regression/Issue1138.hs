@@ -3,13 +3,7 @@ module Regression.Issue1138 (issue1138) where
 
 import Data.String (fromString)
 
-import Data.List (map, (++))
-import Data.Either (Either(Left, Right))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO)
+import Prelude
 
 import Test.Tasty (TestTree, testGroup)
 import Test.Tasty.HUnit (testCase, assertFailure)

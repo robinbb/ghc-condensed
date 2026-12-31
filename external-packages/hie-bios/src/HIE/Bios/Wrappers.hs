@@ -8,8 +8,7 @@ module HIE.Bios.Wrappers (
   cabalWithReplWrapperHs,
 ) where
 
-import Control.Monad (Monad((>>=)))
-import Data.String (String)
+import Prelude
 
 import Data.FileEmbed ( embedStringFile )
 import Language.Haskell.TH.Syntax ( makeRelativeToProject )

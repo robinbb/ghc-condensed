@@ -13,11 +13,7 @@
 --   [@Status@] Alpha
 module Control.Monad.IfElse where
 
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Bool (Bool(False, True), not, (&&), (||))
-import Data.Function (id, ($))
-import System.IO (IO)
-import Prelude (($!))
+import Prelude
 
 import Control.Monad
 

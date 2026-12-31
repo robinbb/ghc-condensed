@@ -11,11 +11,7 @@ module Logs.Multicast (
         knownFingerPrints,
 ) where
 
-import Data.Function (($), (.))
-import Data.Eq (Eq)
-import Data.String (String)
-import Text.Read (Read)
-import Text.Show (Show(show))
+import Prelude
 
 import Annex.Common
 import qualified Annex.Branch

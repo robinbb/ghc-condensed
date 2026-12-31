@@ -79,26 +79,7 @@ module Text.Parser.Token
   , styleHighlights
   ) where
 
-import Control.Monad ((>>), (>>=))
-
-import Data.List (length, map, null, splitAt, take, zip, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (not, otherwise, (&&))
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<=), (>)))
-import Data.Bounded (Bounded(maxBound))
-import Data.Enum (Enum(fromEnum, toEnum))
-import Data.Int (Int)
-import Data.Monoid (Monoid)
-import Text.Show (Show(show))
-import Prelude (Double, Integer, Integral(toInteger),
-                Num(fromInteger, negate, (*), (+), (-)), error,
-                fromIntegral)
-import qualified Prelude (Foldable(foldr))
+import Prelude
 
 import Control.Applicative
 import Control.Monad (MonadPlus(..), when)

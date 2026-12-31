@@ -29,10 +29,7 @@ module Control.Monad.Representable.State
    , MonadState(..)
    ) where
 
-import Data.Tuple (fst, snd)
-import Data.Function (($), (.))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Prelude (type (~))
+import Prelude
 
 import Control.Monad
 import Data.Functor.Bind

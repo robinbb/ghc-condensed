@@ -43,13 +43,7 @@ module Lens.Micro.Mtl.Internal
 where
 
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mappend, mempty))
+import Prelude
 
 import Control.Applicative
 import Control.Monad (liftM, liftM2)

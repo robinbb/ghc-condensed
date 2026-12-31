@@ -11,20 +11,8 @@ module Commonmark.Extensions.Alerts
   , HasAlerts(..)
   )
 where
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool(False, True))
-import Data.Function (const, ($), (.))
-import Data.Functor (Functor((<$)), (<$>))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative((<*)))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mconcat, mempty))
-import Text.Show (Show)
 import Commonmark.Types
 import Commonmark.Syntax
 import Commonmark.Blocks

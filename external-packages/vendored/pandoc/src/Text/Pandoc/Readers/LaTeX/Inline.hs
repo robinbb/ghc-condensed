@@ -23,21 +23,8 @@ module Text.Pandoc.Readers.LaTeX.Inline
   )
 where
 
-import Control.Monad (fail, (>>=))
+import Prelude
 import Data.String (fromString)
-
-import Data.List (lookup)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (not)
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Data.Functor (Functor((<$)), (<$>))
-import Control.Monad (Monad(return, (>>)))
-import Control.Applicative (Applicative(pure, (*>)))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Data.Monoid (Monoid(mconcat, mempty))
-import qualified Prelude (MonadFail(fail))
 
 import qualified Data.Map as M
 import Data.Text (Text)

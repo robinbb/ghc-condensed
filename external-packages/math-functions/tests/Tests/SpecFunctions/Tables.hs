@@ -1,8 +1,6 @@
 module Tests.SpecFunctions.Tables where
 
-import Prelude (fromInteger, fromRational)
-
-import Prelude (Double)
+import Prelude
 
 tableIncompleteBeta :: [(Double,Double,Double,Double)]
 tableIncompleteBeta =

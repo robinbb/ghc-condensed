@@ -34,14 +34,7 @@ module Text.Pandoc.XML.Light.Types
   , fromXLContent
   ) where
 
-import Data.List (map, (++))
-import Data.Maybe (Maybe(Nothing))
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare), Ordering(EQ))
-import Text.Show (Show)
-import Prelude (Integer)
+import Prelude
 
 import Data.Text (Text)
 import qualified Data.Text as T

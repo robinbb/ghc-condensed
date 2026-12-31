@@ -10,17 +10,7 @@
 
 module Remote.Ddar (remote) where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (Bool(False, True), not, otherwise, (&&))
-import Data.Char (Char)
-import Data.Function (const, id, ($), (.))
-import Data.Eq (Eq((/=)))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (error)
+import Prelude
 
 import qualified Data.Map as M
 import qualified Data.ByteString.Lazy as L

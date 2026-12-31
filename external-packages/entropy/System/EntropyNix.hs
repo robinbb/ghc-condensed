@@ -16,20 +16,7 @@ module System.EntropyNix
         , hardwareRandom
         ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool)
-import Data.Function (flip, ($))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return), MonadFail(fail))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<=)))
-import Data.Int (Int)
-import System.IO (FilePath, IO)
-import Prelude (Num((-)), error, fromIntegral)
+import Prelude
 
 import Control.Exception
 import Control.Monad (when)

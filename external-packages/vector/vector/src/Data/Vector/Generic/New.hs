@@ -24,7 +24,7 @@ module Data.Vector.Generic.New (
   -- $references
 ) where
 
-import Control.Monad ((>>), (>>=))
+import Prelude hiding (drop, take)
 
 import qualified Data.Vector.Generic.Mutable as MVector
 
@@ -38,10 +38,6 @@ import           Data.Vector.Fusion.Bundle.Size
 import Control.Monad.Primitive
 import Control.Monad.ST ( ST )
 import Control.Monad  ( liftM )
-import Prelude
-  ( Monad, Int
-  , return, seq
-  , (.), (=<<) )
 
 -- Data.Vector.Internal.Check is unused
 #define NOT_VECTOR_MODULE

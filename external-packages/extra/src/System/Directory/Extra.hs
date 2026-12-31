@@ -13,14 +13,7 @@ module System.Directory.Extra(
     listContents, listDirectories, listFiles, listFilesInside, listFilesRecursive
     ) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True), not)
-import Data.Function (const, ($))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import System.IO (IO)
+import Prelude
 
 import System.Directory
 import Control.Monad.Extra

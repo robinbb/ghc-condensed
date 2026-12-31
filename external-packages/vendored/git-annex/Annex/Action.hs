@@ -12,10 +12,7 @@ module Annex.Action (
         stopCoProcesses,
 ) where
 
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import Text.Show (Show(show))
+import Prelude
 
 import qualified Data.Map as M
 

@@ -11,7 +11,7 @@ module Utility.DirWatcher.Types (
         mkWatchHooks,
 ) where
 
-import Data.String (String)
+import Prelude
 
 import Common
 

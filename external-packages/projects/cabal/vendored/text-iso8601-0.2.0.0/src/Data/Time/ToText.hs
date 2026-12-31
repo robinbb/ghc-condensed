@@ -13,16 +13,7 @@ module Data.Time.ToText (
     buildQuarterOfYear,
 ) where
 
-import Data.Bool (otherwise)
-import Data.Char (Char)
-import Data.Function ((.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (>=)))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Prelude (Integral(quotRem), Num(abs, fromInteger, negate, (+)),
-                fromIntegral)
+import Prelude
 
 import           Data.Char                         (chr)
 import           Data.Fixed                        (Fixed (..))

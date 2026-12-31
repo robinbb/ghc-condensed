@@ -1,11 +1,8 @@
 module Network.PublicSuffixList.Serialize (getDataStructure, putDataStructure) where
 
-import Prelude (fromInteger)
+import Prelude
 
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
 import Data.Foldable (Foldable(foldMap))
-import Data.Eq (Eq((==)))
 import Data.Monoid (Monoid(mappend))
 
 import           Blaze.ByteString.Builder           (Builder, fromWord8,

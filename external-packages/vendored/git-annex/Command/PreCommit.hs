@@ -9,8 +9,7 @@
 
 module Command.PreCommit where
 
-import Data.Bool (Bool(True), otherwise)
-import Data.Function (flip, ($), (.))
+import Prelude
 
 import Command
 import qualified Command.Fix

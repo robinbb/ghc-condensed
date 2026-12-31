@@ -43,13 +43,7 @@ module Control.Concurrent.STM.TMChan
     , isEmptyTMChan
     ) where
 
-import Control.Monad ((>>=))
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return))
-import System.IO (IO)
+import Prelude
 
 import Control.Monad.STM   (STM)
 import Control.Concurrent.STM.TVar

@@ -12,9 +12,7 @@ module Data.ASN1.Error
       ASN1Error(..)
     ) where
 
-import Data.Eq (Eq)
-import Data.String (String)
-import Text.Show (Show)
+import Prelude
 
 import Control.Exception (Exception)
 

@@ -9,10 +9,7 @@
 module Network.Connection.Types
 where
 
-import Data.Maybe (Maybe)
-import Data.Bool (Bool(False))
-import Data.String (String)
-import Text.Show (Show)
+import Prelude
 
 import Control.Concurrent.MVar (MVar)
 

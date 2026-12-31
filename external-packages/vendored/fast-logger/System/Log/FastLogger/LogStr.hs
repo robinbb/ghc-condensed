@@ -11,13 +11,7 @@ module System.Log.FastLogger.LogStr (
     (<>),
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Function (id, (.))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Double, Float, Integer, Num((+)), fromIntegral)
+import Prelude
 
 import qualified Data.ByteString as BS
 import Data.ByteString.Builder (Builder)

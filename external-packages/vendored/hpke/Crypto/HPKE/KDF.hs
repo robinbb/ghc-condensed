@@ -12,17 +12,7 @@ module Crypto.HPKE.KDF (
 where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (otherwise, (||))
-import Data.Function (id, ($), (.))
-import Data.Ord (Ord((<), (>)))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show(show))
-import Prelude (Num((*)), error, fromIntegral, undefined)
+import Prelude
 
 import Crypto.Hash.Algorithms (
     HashAlgorithm,

@@ -13,17 +13,8 @@ module Text.Pandoc.Lua.Marshal.Sources
   , typeSource
   ) where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (map)
-import Data.Tuple (fst, snd)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>=)))
-import Control.Applicative (Applicative((<*>)))
-import Data.Monoid (Monoid(mconcat))
 
 import Control.Monad ((<$!>))
 import Data.Text (Text)

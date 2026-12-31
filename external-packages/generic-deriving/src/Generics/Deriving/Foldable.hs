@@ -31,13 +31,7 @@ module Generics.Deriving.Foldable (
   , GFoldable'(..)
   ) where
 
-import Data.Either (Either)
-import Data.Bool (Bool, not)
-import Data.Function (flip, id, (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(max, min), Ordering(GT))
-import Data.Monoid (Monoid(mappend, mempty))
-import Prelude (Num, error, ($!))
+import Prelude
 
 import           Control.Applicative (Const, ZipList)
 

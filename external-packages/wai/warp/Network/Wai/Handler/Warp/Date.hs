@@ -5,9 +5,7 @@ module Network.Wai.Handler.Warp.Date (
     GMTDate,
 ) where
 
-import Data.Functor ((<$>))
-import Control.Monad (Monad((>>=)))
-import System.IO (IO)
+import Prelude
 
 import Control.AutoUpdate (
     defaultUpdateSettings,

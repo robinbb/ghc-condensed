@@ -18,19 +18,8 @@ module Text.Pandoc.Error (
   renderError,
   handleError) where
 
-import Data.Eq ((==))
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right))
-import Data.Function (($), (.))
-import Control.Monad (Monad(return))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show)
-import System.IO (IO)
-import Prelude (IOError, undefined)
 
 import Control.Exception (Exception, displayException)
 import Data.Word (Word8)

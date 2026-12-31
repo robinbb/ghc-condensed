@@ -23,23 +23,8 @@ If not, see <https://www.gnu.org/licenses/>.
 
 module Hledger.UI.Main where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (elem, map, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), not, otherwise, (||))
-import Data.Function (const, ($), (.))
-import Control.Monad (Monad(return, (>>=)), mapM, (=<<))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((>=)))
-import Data.String (String)
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
 
 import Control.Applicative ((<|>))
 import Control.Concurrent (threadDelay)

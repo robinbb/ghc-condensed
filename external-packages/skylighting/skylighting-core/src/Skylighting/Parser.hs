@@ -9,24 +9,7 @@ module Skylighting.Parser ( parseSyntaxDefinition
                           ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (filter, foldr, map, words, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right), either)
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Data.String (String)
-import Data.Monoid (Monoid(mconcat, mempty))
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (error)
+import Prelude
 
 import qualified Data.String as String
 import qualified Data.ByteString.Lazy.Char8 as BL

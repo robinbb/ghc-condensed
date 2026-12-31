@@ -9,13 +9,7 @@ module Data.Aeson.Decoding.Conversion (
     Result (..),
 ) where
 
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True), (||))
-import Data.Function (id, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.Enum (Enum(succ))
-import Data.Int (Int)
-import Prelude (Num(fromInteger))
+import Prelude
 
 import           Data.Aeson.Key             (Key)
 import           Data.Scientific            (Scientific)

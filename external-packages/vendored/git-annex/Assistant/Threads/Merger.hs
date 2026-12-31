@@ -12,12 +12,7 @@ module Assistant.Threads.Merger where
 import Data.String (fromString)
 import qualified Data.List.NonEmpty as NE
 
-import Data.Either (either)
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (const, id, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.String (String)
-import Prelude (error)
+import Prelude
 
 import Assistant.Common
 import Assistant.TransferQueue

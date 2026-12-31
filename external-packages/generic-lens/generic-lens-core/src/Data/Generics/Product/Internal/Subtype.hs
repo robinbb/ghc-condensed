@@ -23,9 +23,7 @@ module Data.Generics.Product.Internal.Subtype
   , GUpcast (..)
   ) where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (id, (.))
-import Prelude (type (~))
+import Prelude
 
 import Data.Generics.Internal.Families
 import Data.Generics.Product.Internal.GLens

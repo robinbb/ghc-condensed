@@ -1,10 +1,7 @@
 {-# OPTIONS_GHC -Wno-missing-signatures #-}
 module Spec.Types.Usages where
 
-import Data.Function (const, id)
-import Data.Functor (Functor(fmap))
-import Data.Bounded (Bounded(minBound))
-import Prelude (Integer, Num(fromInteger))
+import Prelude
 
 import Spec.Types.Types
 

@@ -1,13 +1,7 @@
 {-# LANGUAGE CPP #-}
 module ReifyNatSpec where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import System.IO (IO)
-import Prelude (Integer, Integral(toInteger), Num((-)), (^))
+import Prelude
 
 import Data.Reflection
 import Test.Hspec.QuickCheck

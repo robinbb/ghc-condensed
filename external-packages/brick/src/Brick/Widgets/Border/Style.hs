@@ -21,10 +21,7 @@ module Brick.Widgets.Border.Style
   )
 where
 
-import Data.Char (Char)
-import Data.Eq (Eq)
-import Text.Read (Read)
-import Text.Show (Show)
+import Prelude
 
 import GHC.Generics
 import Control.DeepSeq

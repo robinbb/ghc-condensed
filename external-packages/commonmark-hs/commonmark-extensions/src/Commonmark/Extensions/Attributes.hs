@@ -11,24 +11,8 @@ module Commonmark.Extensions.Attributes
   , pAttributes
   )
 where
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger, maybe, error)
-import Data.List (any, drop, length, takeWhile)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True), not, (&&), (||))
-import Data.Char (Char)
-import Data.Function (const, ($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>=)))
-import Control.Applicative (Applicative((*>), (<*)))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<=), (>=)))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mconcat, mempty))
-import Prelude (Num((-)), ($!))
 import Commonmark.Types
 import Commonmark.Tag (htmlAttributeName, htmlDoubleQuotedAttributeValue)
 import Commonmark.Tokens

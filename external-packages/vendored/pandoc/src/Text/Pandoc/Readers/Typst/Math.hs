@@ -6,26 +6,9 @@ module Text.Pandoc.Readers.Typst.Math
   )
 where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
 import GHC.IsList (fromListN, toList)
-import Prelude (fromInteger, maybe, error)
-
-import Data.List (any, cycle, length, map, maximum, null, replicate,
-                  reverse, take)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Right))
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), not, otherwise)
-import Data.Function (const, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad((>>=)), MonadFail(fail), mapM)
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Eq (Eq((==)))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show(show))
-import Prelude (Fractional((/)), Real(toRational), fromIntegral)
 
 import Control.Monad (MonadPlus (mplus))
 import Data.Char (isAlphaNum, isDigit)

@@ -7,7 +7,7 @@
 
 module Command.Satisfy (cmd) where
 
-import Data.Function (($))
+import Prelude
 
 import Command
 import Command.Sync hiding (cmd)

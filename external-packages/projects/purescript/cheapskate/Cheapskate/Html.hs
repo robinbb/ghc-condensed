@@ -1,16 +1,8 @@
 {-# LANGUAGE CPP, OverloadedStrings #-}
 module Cheapskate.Html (renderDoc, renderBlocks, renderInlines) where
 import Data.String (fromString)
-import Prelude (fromInteger)
-import Data.List (map, span, (++), (!!))
-import Data.Bool (Bool(..), not, otherwise, (&&), (||))
-import Data.Function (id, ($), (.))
-import Control.Monad (mapM_)
+import Prelude
 import Data.Foldable (Foldable(..))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (<=), (>=)))
-import Data.String (String)
-import Prelude (Num((-)))
 import Cheapskate.Types
 import Data.Text (Text)
 import Data.Char (isDigit, isHexDigit, isAlphaNum)
@@ -18,7 +10,6 @@ import qualified Text.Blaze.XHtml5 as H
 import qualified Text.Blaze.Html5.Attributes as A
 import qualified Text.Blaze.Html.Renderer.Text as BT
 import Text.Blaze.Html hiding(contents)
-import Data.Monoid
 import qualified Data.Text as T
 import qualified Data.Text.Lazy as TL
 import Data.List (intersperse)

@@ -24,9 +24,7 @@ module Control.Comonad.Density
   , densityToLan, lanToDensity
   ) where
 
-import Data.Tuple (fst, snd)
-import Data.Function (const, (.))
-import Control.Applicative (Applicative(liftA2, pure, (<*>)))
+import Prelude
 
 import Control.Comonad
 import Control.Comonad.Trans.Class

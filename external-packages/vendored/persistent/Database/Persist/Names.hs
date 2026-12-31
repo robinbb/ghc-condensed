@@ -6,10 +6,7 @@
 -- @since 2.13.0.0
 module Database.Persist.Names where
 
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Text.Read (Read)
-import Text.Show (Show)
+import Prelude
 
 import Data.Text (Text)
 import Language.Haskell.TH.Syntax (Lift)

@@ -21,24 +21,13 @@
 {-# LANGUAGE TemplateHaskell #-}
 module ShellCheck.Fixer (applyFix, removeTabStops, mapPositions, Ranged(..), runTests) where
 
-import Data.Bool (Bool, not, (&&), (||))
-import Data.Function (flip, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(compare, (<=), (>)), Ordering(EQ, GT, LT))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Monoid (Monoid(mappend, mconcat, mempty))
-import Text.Show (Show)
-import Prelude (Integral(mod), Num(fromInteger, (+), (-)), error,
-                fromIntegral)
+import Prelude
 
 import ShellCheck.Interface
 import ShellCheck.Prelude
 import Control.Monad
 import Control.Monad.State
 import Data.Array
-import Data.List
-import Data.Semigroup
 import GHC.Exts (sortWith)
 import Test.QuickCheck
 

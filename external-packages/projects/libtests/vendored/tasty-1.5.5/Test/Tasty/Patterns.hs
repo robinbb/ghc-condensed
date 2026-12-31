@@ -12,18 +12,7 @@ module Test.Tasty.Patterns
   , testPatternMatches
   ) where
 
-import Data.List (all, elem, foldr1, null)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(True), otherwise, (||))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return), (=<<))
-import Data.Eq (Eq)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show)
-import Prelude (error)
+import Prelude
 
 import Test.Tasty.Options
 import Test.Tasty.Patterns.Types

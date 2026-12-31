@@ -1,11 +1,6 @@
 module Control.AutoUpdate.Types where
 
-import Prelude (fromInteger)
-
-import Control.Monad (Monad(return))
-import Data.Int (Int)
-import Data.String (String)
-import System.IO (IO)
+import Prelude
 
 -- | Settings to control how values are updated.
 --

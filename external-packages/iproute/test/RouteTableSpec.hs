@@ -2,19 +2,7 @@
 
 module RouteTableSpec where
 
-import Prelude (fromInteger)
-
-import Data.List (map, null, reverse, zip, (++))
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(True), not, (&&))
-import Data.Function (flip, ($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative((<*>)))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Prelude (Num((+)))
+import Prelude
 
 import Control.Monad
 import qualified Data.Foldable as Foldable

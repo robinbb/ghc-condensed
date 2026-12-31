@@ -13,17 +13,7 @@ module Data.Torrent
         , showTorrent
         ) where
 
-import Control.Monad ((>>=))
-
-import Data.List (map, sum, (++))
-import Data.Either (Either(Left, Right))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return), MonadFail(fail))
-import Data.String (String)
-import Text.Read (Read)
-import Text.Show (Show)
-import Prelude (Integer)
+import Prelude
 
 import Data.BEncode
 import Data.BEncode.Reader

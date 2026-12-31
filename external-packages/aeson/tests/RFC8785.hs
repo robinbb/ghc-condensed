@@ -2,12 +2,7 @@
 module RFC8785 (rfc8785Tests) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Prelude (Double)
+import Prelude
 
 import Data.Text (Text)
 import Data.Word (Word64)

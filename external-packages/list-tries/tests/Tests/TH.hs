@@ -15,7 +15,7 @@ import qualified Data.List.NonEmpty as NE
 import Control.Arrow ((***))
 import Data.Char     (isDigit)
 import Data.Maybe    (isJust, fromMaybe)
-import Data.List     (break, isPrefixOf, isSuffixOf)
+import Data.List (isPrefixOf, isSuffixOf)
 import Language.Haskell.TH
    ( Exp(..), Lit(..), Stmt(..), Dec(..), Type(..), Clause(..), Pat(..)
    , Guard(..), Body(..), Match(..)

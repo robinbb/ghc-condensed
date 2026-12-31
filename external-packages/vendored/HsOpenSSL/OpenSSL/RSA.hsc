@@ -26,16 +26,7 @@ module OpenSSL.RSA
     , rsaKeyPairFinalize -- private
     )
     where
-import Data.List (concat)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool, otherwise, (&&))
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(compare, (<), (>)), Ordering(EQ, GT, LT))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Integer, fromIntegral)
+import Prelude
 #include "HsOpenSSL.h"
 import Control.Monad
 

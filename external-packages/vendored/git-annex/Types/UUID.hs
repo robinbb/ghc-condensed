@@ -10,15 +10,7 @@
 
 module Types.UUID where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool, otherwise)
-import Data.Function (id, (.))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Semigroup (Semigroup)
-import Text.Read (Read)
-import Text.Show (Show)
+import Prelude
 
 import qualified Data.ByteString as B
 import qualified Data.ByteString.Short as SB

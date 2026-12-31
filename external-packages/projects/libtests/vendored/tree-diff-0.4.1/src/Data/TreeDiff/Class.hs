@@ -14,20 +14,7 @@ module Data.TreeDiff.Class (
     GToExpr,
     ) where
 
-import Prelude (fromInteger)
-
-import Data.List (map, null, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (snd)
-import Data.Bool (Bool, otherwise)
-import Data.Char (Char)
-import Data.Function (id, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ordering)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Double, Float, Integer, Integral, Num((+)))
+import Prelude
 
 import Data.Foldable (toList)
 import Data.List     (sort, uncons)

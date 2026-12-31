@@ -40,24 +40,8 @@ module Brick.Widgets.Edit
   )
 where
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (concat)
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right))
-import Data.Tuple (snd)
-import Data.Bool (Bool)
-import Data.Function (id, ($), (.))
-import Data.Functor ((<$>))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid)
-import Text.Show (Show(show))
 
 import Lens.Micro
 import Graphics.Vty (Event(..), Key(..), Modifier(..))

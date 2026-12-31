@@ -18,13 +18,7 @@ module Types.Export (
         exportDirectories,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.List (map, reverse)
-import Data.Function (($), (.))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Text.Show (Show)
+import Prelude
 
 import Git.FilePath
 import Utility.Split

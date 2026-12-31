@@ -7,16 +7,7 @@ module Graphics.Vty.UnicodeWidthTable.Install
   )
 where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.Bool (Bool)
-import Data.Function (const, ($))
-import Data.Functor ((<$>))
-import Data.Eq (Eq((/=), (==)))
-import Data.Int (Int)
-import Text.Show (Show)
-import System.IO (IO)
+import Prelude
 
 import Control.Monad (when, forM_)
 import qualified Control.Exception as E

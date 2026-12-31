@@ -63,16 +63,7 @@ module Test.QuickCheck.Monadic (
   , runSTGen
   ) where
 
-import Control.Monad ((>>))
-
-import Data.List ((++))
-import Data.Bool (Bool(False, True))
-import Data.Function (const, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>=)), MonadFail(fail))
-import Data.String (String)
-import Text.Show (Show)
-import System.IO (IO)
+import Prelude
 
 --------------------------------------------------------------------------
 -- imports
@@ -84,7 +75,6 @@ import Test.QuickCheck.Property
 import Control.Monad(liftM)
 
 import Control.Monad.ST
-import Control.Applicative
 
 import Control.Monad.IO.Class
 import Control.Monad.Trans.Class

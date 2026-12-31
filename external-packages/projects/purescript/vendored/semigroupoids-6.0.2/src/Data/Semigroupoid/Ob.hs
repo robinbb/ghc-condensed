@@ -12,8 +12,7 @@
 ----------------------------------------------------------------------------
 module Data.Semigroupoid.Ob where
 
-import Data.Function (id)
-import Control.Monad (Monad(return))
+import Prelude
 
 import Data.Semigroupoid
 import Data.Functor.Bind

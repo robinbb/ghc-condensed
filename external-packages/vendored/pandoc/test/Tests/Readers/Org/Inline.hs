@@ -14,8 +14,7 @@ module Tests.Readers.Org.Inline (tests) where
 
 import Data.String (fromString)
 
-import Data.Function (($), (.))
-import Data.Monoid (Monoid(mconcat, mempty))
+import Prelude
 
 import Data.List (intersperse)
 import Test.Tasty (TestTree, testGroup)

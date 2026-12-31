@@ -10,11 +10,8 @@
 -- | Tests using the OverloadedStrings language extension.
 module OverloadedStrings (test) where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-
-import Data.Function (($))
-import System.IO (IO, print)
 
 --------------------------------------------------------------------------------
 

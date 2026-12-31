@@ -71,11 +71,7 @@ module Data.Text.Builder.Linear.Buffer (
   (%<|),
 ) where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.Word (Word)
-import Prelude (fromIntegral)
+import Prelude
 
 import Data.Text.Array qualified as A
 import Data.Text.Internal (Text (..))

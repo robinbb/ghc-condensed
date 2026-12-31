@@ -19,9 +19,7 @@ module Generics.SOP.GGP
   , gdatatypeInfo
   ) where
 
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool(False, True))
-import Data.Function (id, (.))
+import Prelude
 
 import Data.Proxy (Proxy (..))
 import Data.Kind (Type)

@@ -20,15 +20,7 @@ module Toml.Schema.Generic.FromValue (
     genericFromArray,
     ) where
 
-import Control.Monad ((>>=))
-
-import Data.List (length, null, (++))
-import Data.Maybe (Maybe)
-import Data.Bool (Bool(True))
-import Data.Functor ((<$>))
-import Control.Monad (MonadFail(fail))
-import Control.Applicative (Applicative(pure))
-import Text.Show (Show(show))
+import Prelude
 
 import Control.Monad.Trans.State (StateT(..))
 import Data.Coerce (coerce)

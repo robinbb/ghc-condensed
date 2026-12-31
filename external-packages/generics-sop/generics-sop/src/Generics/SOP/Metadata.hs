@@ -20,12 +20,7 @@ module Generics.SOP.Metadata
   , SourceUnpackedness(..)
   ) where
 
-import Data.Functor (Functor)
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show)
+import Prelude
 
 import Data.Kind (Type)
 import GHC.Generics

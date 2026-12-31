@@ -16,7 +16,7 @@ module Hledger.Data.Currency (
 )
 where
 import Data.String (fromString)
-import Data.Maybe (Maybe)
+import Prelude
 import Data.Map qualified as M
 import           Data.Text (Text)
 

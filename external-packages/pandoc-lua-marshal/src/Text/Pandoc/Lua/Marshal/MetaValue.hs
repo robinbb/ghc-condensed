@@ -13,18 +13,8 @@ module Text.Pandoc.Lua.Marshal.MetaValue
   , metaValueConstructors
   ) where
 
-import Data.Eq ((==))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool(False, True))
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad((>>=)))
-import Data.Ord (Ord((<=)))
-import Text.Show (Show(show))
-import Prelude (Double, Integer)
 
 import Control.Applicative ((<|>), optional)
 import Control.Monad ((<$!>))

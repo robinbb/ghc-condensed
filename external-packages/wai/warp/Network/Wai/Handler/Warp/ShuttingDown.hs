@@ -8,10 +8,7 @@ module Network.Wai.Handler.Warp.ShuttingDown (
     writeShuttingDown,
 ) where
 
-import Data.Bool (Bool(False))
-import Data.Function (($))
-import Data.Functor ((<$>))
-import System.IO (IO)
+import Prelude
 
 import Control.Concurrent.STM (
     STM,

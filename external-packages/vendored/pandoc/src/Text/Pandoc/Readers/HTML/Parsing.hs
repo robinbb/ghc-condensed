@@ -30,20 +30,8 @@ module Text.Pandoc.Readers.HTML.Parsing
   )
 where
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-
-import Data.List (elem, filter, lookup)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (snd)
-import Data.Bool (Bool(False, True), otherwise, (&&), (||))
-import Data.Char (Char)
-import Data.Function (const, id, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((/=), (==)))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mconcat, mempty))
 
 import Control.Monad (void, mzero, mplus)
 import Data.Maybe (fromMaybe)

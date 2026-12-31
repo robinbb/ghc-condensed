@@ -50,27 +50,7 @@ module Test.QuickCheck.Function
   )
  where
 
-import Control.Monad ((>>=))
-import Prelude (negate)
-
-import Data.List (concat, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right), either)
-import Data.Tuple (curry, uncurry)
-import Data.Bool (Bool(False, True), not, otherwise)
-import Data.Function ((.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<)), Ordering(EQ, GT, LT))
-import Data.Bounded (Bounded(maxBound, minBound))
-import Data.Enum (Enum)
-import Data.String (String)
-import Text.Read (Read, read)
-import Text.Show (Show(show))
-import Prelude (Double, Float, Fractional(fromRational), Integer,
-                Integral(div, mod), Num(abs, fromInteger, (*), (+), (-)),
-                Real(toRational), RealFloat, RealFrac, fromIntegral)
+import Prelude
 
 --------------------------------------------------------------------------
 -- imports

@@ -46,23 +46,7 @@ module HsLua.ObjectOrientation.Generic
   , AliasIndex (..)
   ) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (map, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (uncurry)
-import Data.Bool (not)
-import Data.Function (flip, ($), (.))
-import Data.Functor (Functor((<$)))
-import Control.Monad (Monad(return, (>>=)), MonadFail(fail))
-import Control.Applicative (Applicative((*>)))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import System.IO (IO)
-import Prelude (Num((+)))
+import Prelude
 
 import Control.Monad (forM_, void, when)
 import Data.Maybe (mapMaybe)

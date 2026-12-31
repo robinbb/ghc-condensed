@@ -7,15 +7,7 @@
 
 module Remote.Helper.Chunked.Legacy where
 
-import Prelude (fromInteger)
-
-import Data.Either (either)
-import Data.Bool (Bool, otherwise)
-import Data.Function (($))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (FilePath)
-import Prelude (Integer)
+import Prelude
 
 import Annex.Common
 import Remote.Helper.Chunked

@@ -5,22 +5,7 @@
 
 module Data.Map.Util where
 
-import Control.Monad (fail, (>>=))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe, maybe)
-import Data.Tuple (fst)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return))
-import Data.Foldable (Foldable)
-import Data.Traversable (Traversable)
-import Data.Eq (Eq)
-import Data.Ord (Ord((>)))
-import Data.Enum (Enum(pred, succ))
-import Data.Int (Int)
-import Text.Read (Read, ReadS, lex, readParen, reads)
-import Text.Show (Show, ShowS, showParen, showString, shows)
+import Prelude
 
 import Data.Data (Data)
 import Data.Map (Map)

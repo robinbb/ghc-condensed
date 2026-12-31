@@ -10,17 +10,7 @@ module Database.Persist.Compatible.TH
 
 import Data.String (fromString)
 
-import Data.Function (($))
-import Control.Monad (Monad(return, (>>=)), MonadFail(fail))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord)
-import Data.Bounded (Bounded)
-import Data.Enum (Enum)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Read (Read)
-import Text.Show (Show)
-import Prelude (Integral, Num, Real)
+import Prelude
 
 import Data.Aeson
 import Database.Persist.Class

@@ -20,14 +20,7 @@ module Crypto.Types.PubKey.DSA
     , toPrivateKey
     ) where
 
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right))
-import Data.Bool (otherwise)
-import Data.Eq (Eq((==)))
-import Text.Read (Read)
-import Text.Show (Show)
-import Prelude (Integer)
+import Prelude
 
 import Data.Data
 import Data.ASN1.Types

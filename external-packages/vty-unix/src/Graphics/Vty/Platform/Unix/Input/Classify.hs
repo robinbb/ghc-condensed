@@ -7,18 +7,7 @@ module Graphics.Vty.Platform.Unix.Input.Classify
   )
 where
 
-import Prelude (fromInteger, maybe, error)
-
-import Data.List (concatMap, length, map, maximum, reverse, 
-                  take)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Data.Ord (Ord((<), (>=)))
-import Data.Int (Int)
-import Prelude (Num((+), (-)))
+import Prelude
 
 import Graphics.Vty.Input.Events
 

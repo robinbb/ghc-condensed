@@ -5,17 +5,7 @@ module Data.Yaml.Include (
 , decodeFileWithWarnings
 ) where
 
-import Control.Monad ((>>))
-
-import Data.List (elem, notElem)
-import Data.Maybe (Maybe(Nothing))
-import Data.Either (Either, either)
-import Data.Tuple (snd)
-import Data.Function (const, id, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>=)))
-import System.IO (IO)
-
+import Prelude
 
 import Control.Exception (throwIO)
 import Control.Monad (when)

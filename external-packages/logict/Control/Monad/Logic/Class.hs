@@ -25,22 +25,17 @@
 
 module Control.Monad.Logic.Class (MonadLogic(..), reflect) where
 
-import Control.Applicative (Alternative(..), Applicative(..))
+import Prelude
+import Control.Applicative (Alternative(..))
 import Control.Exception (Exception, evaluate, catch, throw)
-import Control.Monad (MonadPlus, Monad(..))
+import Control.Monad (MonadPlus)
 import Control.Monad.Reader (ReaderT(..))
 import Control.Monad.Trans (MonadTrans(..))
 import qualified Control.Monad.State.Lazy as LazyST
 import qualified Control.Monad.State.Strict as StrictST
-import Data.Bool (Bool(..), otherwise)
-import Data.Function (const, ($))
-import Data.List (null)
-import Data.Maybe (Maybe(..), maybe)
 import System.IO.Unsafe (unsafePerformIO)
-import Text.Show (Show)
 
 import qualified Control.Monad.Writer.CPS as CpsW
-import Data.Monoid
 
 -- | A backtracking, logic programming monad.
 --

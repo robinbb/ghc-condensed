@@ -5,13 +5,8 @@ module Network.Wai.Middleware.ApprootSpec (
     spec,
 ) where
 
-import Control.Monad ((>>), (>>=))
+import Prelude
 import Data.String (fromString)
-
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import System.IO (IO)
 
 import Data.ByteString (ByteString)
 import Network.HTTP.Types (RequestHeaders, status200)

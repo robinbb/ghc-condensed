@@ -4,7 +4,7 @@
 module Data.ListTrie.Base.Map.Internal
    (module Data.ListTrie.Base.Map, difference) where
 
-import Data.Maybe (Maybe(Nothing))
+import Prelude
 
 import Data.ListTrie.Base.Map
 

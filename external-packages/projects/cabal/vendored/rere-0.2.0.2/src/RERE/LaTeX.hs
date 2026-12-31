@@ -20,27 +20,7 @@ module RERE.LaTeX (
 #endif
     ) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (concatMap, map, null, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (either)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Char (Char)
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>=)), mapM_)
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (<=), (>), (>=)))
-import Data.Enum (Enum)
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mappend, mconcat, mempty))
-import Text.Show (Show(show), ShowS, showChar, showString)
-import System.IO (IO, print, putStrLn)
-import Prelude (Num((+)))
+import Prelude
 
 import Control.Monad.Trans.State (State, evalState, get, put)
 import Data.Char                 (ord)

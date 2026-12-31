@@ -21,17 +21,7 @@ module Data.Type.Dec (
     absurdNo,
     ) where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True))
-import Data.Function (id, ($))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare), Ordering(EQ))
-import Data.String (String)
-import Text.Show (Show(showsPrec))
+import Prelude
 
 import Data.Void (Void)
 import Data.Boring (Absurd (..), Boring (..))

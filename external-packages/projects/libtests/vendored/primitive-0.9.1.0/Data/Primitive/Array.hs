@@ -26,21 +26,7 @@ module Data.Primitive.Array (
   traverseArrayP
 ) where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Bool (otherwise, (&&))
-import Data.Function (flip, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>), (>>=)), MonadFail(fail))
-import Data.Traversable (Traversable(traverse))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare, max, min, (<)))
-import Data.String (String)
-import Data.Monoid (Monoid(mappend, mconcat, mempty))
-import Text.Show (Show(showList, showsPrec), ShowS)
-import System.IO (IO)
-import Prelude (Num((*), (+), (-)), error, fromIntegral, ($!))
+import Prelude
 
 import Control.DeepSeq
 import Control.Monad.Primitive

@@ -16,15 +16,7 @@ module HsLua.Class.Exposable
   , registerHaskellFunction
   ) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Function (($), (.))
-import Data.Functor (Functor((<$)))
-import Control.Monad (Monad((>>=)))
-import Text.Show (Show(show))
-import Prelude (Num((+)))
+import Prelude
 
 import Data.String (fromString)
 import HsLua.Core as Lua

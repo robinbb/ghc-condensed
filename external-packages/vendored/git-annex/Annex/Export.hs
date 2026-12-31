@@ -9,14 +9,8 @@
 
 module Annex.Export where
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-
-import Data.List (unwords, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import Data.Functor ((<$>))
 
 import Annex
 import Annex.CatFile

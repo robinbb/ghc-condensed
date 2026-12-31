@@ -79,21 +79,17 @@ module Data.Vec.Lazy (
     VecEach (..),
     )  where
 
-import Prelude
-       (Bool (..), Eq (..), Functor (..), Int, Maybe (..), Monad (..), Num (..),
-       Ord (..), Ordering (..), Show (..), flip, id, seq, showParen, showString,
-       uncurry, ($), (&&), (.))
+import Prelude hiding (concat, concatMap, drop, foldMap, foldl', foldr,
+                       length, map, null, product, repeat, reverse, sum,
+                       take, traverse, zipWith, (++))
 
-import Control.Applicative (Applicative (..), (<$>))
 import Control.DeepSeq     (NFData (..))
 import Control.Lens.Yocto  ((<&>))
 import Data.Boring         (Boring (..))
 import Data.Fin            (Fin (..))
 import Data.Hashable       (Hashable (..))
 import Data.List.NonEmpty  (NonEmpty (..))
-import Data.Monoid         (Monoid (..))
 import Data.Nat            (Nat (..))
-import Data.Semigroup      (Semigroup (..))
 
 import SafeCompat (coerce)
 

@@ -1,12 +1,6 @@
 module Foreign.Storable.OrphansSpec (main, spec) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (Double, Num((*)), undefined)
+import Prelude
 
 import Test.Hspec
 import Data.Complex

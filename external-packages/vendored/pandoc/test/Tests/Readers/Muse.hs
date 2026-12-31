@@ -13,14 +13,7 @@ Tests for the Muse reader.
 module Tests.Readers.Muse (tests) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (map, null, replicate)
-import Data.Bool (not)
-import Data.Function (($), (.))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Monoid (Monoid(mconcat, mempty))
+import Prelude
 
 import Data.List (intersperse)
 import Data.Text (Text)

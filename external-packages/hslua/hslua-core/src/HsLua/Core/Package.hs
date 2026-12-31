@@ -14,14 +14,7 @@ module HsLua.Core.Package
   )
 where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import Control.Monad (Monad((>>=)))
-import Control.Applicative (Applicative(pure))
-import Prelude (Num((+)))
+import Prelude
 
 import Control.Monad (void)
 import HsLua.Core.Auxiliary

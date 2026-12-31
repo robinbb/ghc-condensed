@@ -14,18 +14,7 @@
 
 module DBusTests.Signature (test_Signature) where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.List (concat, length, replicate, unzip, (++))
-import Data.Bool (Bool(False))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>)))
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 import Data.Maybe
 import Test.QuickCheck

@@ -140,14 +140,7 @@ where
 
 import Data.String (fromString)
 
-import Data.List (reverse)
-import Data.Maybe (maybe)
-import Data.Bool (Bool(False, True))
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Data.String (String)
-import Text.Read (read)
-import System.IO (FilePath, IO)
+import Prelude
 
 --- ** imports
 import           Control.Monad

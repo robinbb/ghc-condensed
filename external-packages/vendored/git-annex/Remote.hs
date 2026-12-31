@@ -72,13 +72,7 @@ module Remote (
         isThirdPartyPopulated,
 ) where
 
-import Data.Either (Either(Left, Right), either)
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Function (const, flip, id, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Text.Show (Show(show))
-import Prelude (error)
+import Prelude
 
 import Data.Ord
 import Data.String

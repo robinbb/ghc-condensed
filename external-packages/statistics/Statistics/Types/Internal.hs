@@ -11,7 +11,7 @@
 module Statistics.Types.Internal where
 
 
-import Prelude (Double)
+import Prelude
 
 import qualified Data.Vector.Unboxed as U (Vector)
 

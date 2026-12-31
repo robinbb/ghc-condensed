@@ -10,7 +10,7 @@ module Data.Bifunctor.Functor
   , biliftW
   ) where
 
-import Data.Function (id, (.))
+import Prelude
 
 -- | Using parametricity as an approximation of a natural transformation in two arguments.
 type (:->) p q = forall a b. p a b -> q a b

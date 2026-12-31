@@ -23,14 +23,7 @@ module Control.Lens.Internal.Exception
   , HandlingException(..)
   ) where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe)
-import Data.Function (const, ($), (.))
-import Data.Functor (Functor(fmap))
-import Data.Ord (Ord((>)))
-import Text.Show (Show(showsPrec), showParen, showString)
-import System.IO (IO)
+import Prelude
 
 import Control.Exception as Exception
 import Control.Lens.Fold

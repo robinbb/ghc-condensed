@@ -10,9 +10,7 @@ module Backend.VURL (
         backends,
 ) where
 
-import Data.Bool (Bool(False, True))
-import Data.Function (const, flip, ($))
-import Data.Eq (Eq((/=)))
+import Prelude
 
 import Annex.Common
 import Types.Key

@@ -4,24 +4,7 @@ module HIE.Bios.Ghc.Logger (
     withLogger
   ) where
 
-import Data.List (
-                  map,
-                  reverse,
-                  unlines,
-                  (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool, otherwise)
-import Data.Function (const, id, ($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad((>>), (>>=), return))
-import Control.Applicative (Applicative(pure))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (
-                ($!))
+import Prelude
 
 import GHC (DynFlags(..), SrcSpan(..), GhcMonad, getSessionDynFlags)
 import qualified GHC as G

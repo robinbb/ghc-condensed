@@ -29,21 +29,7 @@ module Codec.Picture.BitWriter( BoolReader
                               , runBoolReaderWith
                               ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool, otherwise)
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>)))
-import Control.Applicative (Applicative((<*>)))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<), (>), (>=)))
-import Data.Int (Int)
-import Prelude (Num((*), (+), (-)), fromIntegral)
-
+import Prelude
 
 import Data.STRef
 import Control.Monad( when )

@@ -44,19 +44,7 @@ module System.IO.Temp (
     getCanonicalTemporaryDirectory
   ) where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (uncurry)
-import Data.Bool (otherwise)
-import Data.Function (const, ($), (.))
-import Control.Monad (Monad(return, (>>), (>>=)))
-import Data.Int (Int)
-import Data.Word (Word)
-import Data.String (String)
-import System.IO (FilePath, IO)
-import Prelude (IOError, Integral(div), ioError, undefined)
+import Prelude
 
 import qualified Control.Monad.Catch as MC
 

@@ -7,10 +7,7 @@
 
 module Command.GCryptSetup where
 
-import Data.Bool (Bool(True), (||))
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.String (String)
+import Prelude
 
 import Command
 import Annex.UUID

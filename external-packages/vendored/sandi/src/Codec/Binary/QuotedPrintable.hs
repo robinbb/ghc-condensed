@@ -15,19 +15,7 @@ module Codec.Binary.QuotedPrintable
     , decode
     ) where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just))
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (not)
-import Data.Function (($), (.))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(max))
-import Data.Enum (Enum(fromEnum, toEnum))
-import System.IO (IO)
-import Prelude (Num((*)))
+import Prelude
 
 import Data.List
 import Foreign

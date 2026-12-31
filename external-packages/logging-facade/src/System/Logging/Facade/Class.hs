@@ -2,10 +2,7 @@
 {-# OPTIONS_GHC -Wno-deprecations #-} -- to suppress deprecation warning for ErrorT
 module System.Logging.Facade.Class where
 
-import Data.Function ((.))
-import Control.Monad (Monad((>>=)))
-import Data.Monoid (Monoid)
-import System.IO (IO)
+import Prelude
 
 import           Control.Monad.Trans.Class
 import           Control.Monad.Trans.Cont

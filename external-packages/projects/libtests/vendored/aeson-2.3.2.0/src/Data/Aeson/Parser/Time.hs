@@ -10,11 +10,7 @@ module Data.Aeson.Parser.Time (
     FT.parseZonedTime,
 ) where
 
-import Data.List ((++))
-import Data.Either (Either(Left, Right))
-import Data.Function (($))
-import Control.Monad (Monad(return), MonadFail(fail))
-import Data.String (String)
+import Prelude
 
 import Data.Text (Text)
 

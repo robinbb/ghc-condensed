@@ -11,9 +11,7 @@ module Command.VCycle where
 
 import Data.String (fromString)
 
-import Data.Bool (Bool(True), otherwise)
-import Data.Function (($))
-import Data.Eq (Eq((==)))
+import Prelude
 
 import Command
 import Annex.View

@@ -7,8 +7,7 @@
 
 module Annex.Content.Presence.LowLevel where
 
-import Data.Bool (Bool(False, True))
-import Data.Function ((.))
+import Prelude
 
 import Annex.Common
 import Annex.Verify

@@ -140,29 +140,8 @@ module Brick.Widgets.FileBrowser
   )
 where
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational)
-
-import Data.List (elem, filter, length, maximum)
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right))
-import Data.Tuple (snd)
-import Data.Bool (Bool(False, True), otherwise, (&&))
-import Data.Function (const, flip, id, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return), (=<<))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(compare, (>=)), Ordering(GT, LT))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Text.Read (Read)
-import Text.Show (Show(show))
-import System.IO (FilePath, IO)
-import Prelude (Double, Floating((**)), Fractional((/)), Num((+), (-)),
-                fromIntegral, (^))
 
 import qualified Control.Exception as E
 import Control.Monad (forM, when)

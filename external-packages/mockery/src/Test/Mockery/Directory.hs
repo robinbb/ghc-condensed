@@ -5,9 +5,7 @@ module Test.Mockery.Directory (
 , touch
 ) where
 
-import Data.Bool (Bool(True))
-import Data.Function (const, ($), (.))
-import Data.String (String)
+import Prelude
 
 import           Control.Exception
 import           Control.Monad

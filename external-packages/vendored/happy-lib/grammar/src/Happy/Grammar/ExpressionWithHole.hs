@@ -1,9 +1,6 @@
 module Happy.Grammar.ExpressionWithHole where
 
-import Data.List ((++))
-import Data.Eq (Eq)
-import Data.String (String)
-import Text.Show (Show)
+import Prelude
 
 -- | The overall expression is
 -- 'tokLeft ++ substitutedForHole ++ tokRight'.

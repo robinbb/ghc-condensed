@@ -1,11 +1,7 @@
 module Database.Persist.ClassSpec where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational)
-
-import Data.Either (Either(Right))
-import Data.Function (($))
 
 import Data.Time
 import Database.Persist.Class

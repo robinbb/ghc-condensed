@@ -19,17 +19,7 @@ so no call to pandoc is made while completing.
 module Text.Pandoc.App.Completion ( generateCompletion ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (concat, concatMap, map, take, unwords, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (($), (.))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import System.IO (IO)
+import Prelude
 
 import Data.List (intercalate)
 import Data.Text (Text)

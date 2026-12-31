@@ -5,9 +5,7 @@ module Network.Wai.Middleware.AcceptOverride (
 
 import Data.String (fromString)
 
-import Data.List (lookup)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($))
+import Prelude
 
 import Control.Monad (join)
 import Network.Wai

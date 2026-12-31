@@ -13,8 +13,7 @@ module Types.CatFileHandles (
         emptyCatMap,
 ) where
 
-import Data.Functor ((<$>))
-import System.IO (FilePath, IO)
+import Prelude
 
 import Control.Concurrent.STM
 import qualified Data.Map as M

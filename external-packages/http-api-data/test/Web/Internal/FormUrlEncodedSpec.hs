@@ -1,16 +1,8 @@
 {-# LANGUAGE OverloadedStrings   #-}
 module Web.Internal.FormUrlEncodedSpec (spec) where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-
-import Data.Maybe (Maybe(Just))
-import Data.Either (Either(Right), either)
-import Data.Bool (Bool(True))
-import Data.Function (const, id, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Data.Int (Int)
-import Data.Monoid (Monoid(mempty))
 
 import Control.Monad ((<=<))
 import qualified Data.ByteString.Lazy.Char8 as BSL

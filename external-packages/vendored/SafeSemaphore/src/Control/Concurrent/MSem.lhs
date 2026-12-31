@@ -49,17 +49,12 @@ The 'new', 'wait', and 'signal' operations mimic the QSem API.  The peekAvail
 query is also provided, primarily for monitoring or debugging purposes.  The
 with combinator is used to safely and conveniently bracket operations.
 
-> import Control.Monad ((>>), (>>=))
-> import Prelude (fromInteger)
-> import Prelude( Integral,Eq,IO,Int,Integer,Maybe(Just,Nothing)
->               , seq,pred,succ,return
->               , (.),(<),($),($!) )
+> import Prelude
 > import Control.Concurrent.MVar( MVar
 >                               , withMVar,modifyMVar,modifyMVar_,tryPutMVar
 >                               , newMVar,newEmptyMVar,putMVar,takeMVar,tryTakeMVar)
 > import Control.Exception(bracket_,uninterruptibleMask_,mask_)
 > import Control.Monad(join)
-> import Data.Word(Word)
 
 The import list shows that most of the power of MVar's will be exploited, and
 that the rather dangerous uninterruptibleMask_ will be employed (in 'signal').

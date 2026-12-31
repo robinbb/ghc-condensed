@@ -10,31 +10,12 @@
 {-# LANGUAGE EmptyDataDecls #-}
 module Text.Internal.Css where
 
-import Control.Monad ((>>=))
-
-import Data.List (concat, concatMap, foldr, lookup, map, null, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right), either)
-import Data.Tuple (snd, uncurry)
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Char (Char)
-import Data.Function (const, id, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return), mapM)
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Eq (Eq)
-import Data.String (String)
-import Data.Semigroup (Semigroup)
-import Data.Monoid (Monoid(mappend, mconcat, mempty))
-import Text.Show (Show(show))
-import System.IO (FilePath)
-import Prelude (error)
+import Prelude
 
 import Data.List (intersperse, intercalate)
 import Data.Text.Lazy.Builder (Builder, singleton, toLazyText, fromLazyText, fromString)
 import qualified Data.Text.Lazy as TL
 import qualified Data.Text.Lazy.Builder as TLB
-import Data.Semigroup (Semigroup(..))
 import Data.Text (Text)
 import qualified Data.Text as T
 import Language.Haskell.TH.Syntax

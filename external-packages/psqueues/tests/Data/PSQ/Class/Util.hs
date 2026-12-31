@@ -11,19 +11,7 @@ module Data.PSQ.Class.Util
     , largerThanMaxPrio
     ) where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Data.Eq (Eq)
-import Data.Ord (Ord(max))
-import Data.Enum (Enum(fromEnum, toEnum))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show, showList, showsPrec))
-import Prelude (Integral(mod), Num((+)), Real, seq)
+import Prelude
 
 import           Data.Hashable       (Hashable (..))
 import           Control.Exception   (ErrorCall (..), fromException, handle)

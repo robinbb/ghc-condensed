@@ -17,16 +17,7 @@ module Utility.Debug (
         fastDebug
 ) where
 
-import Data.Tuple (snd)
-import Data.Bool (Bool, otherwise, (||))
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>=)), (=<<))
-import Data.Eq (Eq)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show)
-import System.IO (IO)
+import Prelude
 
 import qualified Data.ByteString as S
 import Data.IORef

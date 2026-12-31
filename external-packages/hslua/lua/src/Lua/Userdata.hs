@@ -17,16 +17,7 @@ module Lua.Userdata
   , hslua_putuserdata
   ) where
 
-import Control.Monad ((>>))
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Eq (Eq((==)))
-import System.IO (IO)
-import Prelude (fromIntegral)
+import Prelude
 
 import Foreign.C (CInt (CInt), CString)
 import Lua.Auxiliary (luaL_testudata)

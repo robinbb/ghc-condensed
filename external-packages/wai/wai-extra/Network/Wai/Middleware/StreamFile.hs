@@ -3,11 +3,7 @@
 -- Since 3.0.4
 module Network.Wai.Middleware.StreamFile (streamFile) where
 
-import Control.Monad ((>>=))
-
-import Data.Function (($))
-import Text.Show (Show(show))
-import System.IO (IO)
+import Prelude
 
 import qualified Data.ByteString.Char8 as S8
 import Network.HTTP.Types (hContentLength)

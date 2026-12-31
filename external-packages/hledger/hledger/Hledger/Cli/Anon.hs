@@ -14,11 +14,7 @@ module Hledger.Cli.Anon
     )
 where
 
-import Data.List (map)
-import Data.Function (flip, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Data.Int (Int)
-import Prelude (fromIntegral)
+import Prelude
 
 import Control.Arrow (first)
 import Data.Hashable (hash)

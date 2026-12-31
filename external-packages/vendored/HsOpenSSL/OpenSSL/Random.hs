@@ -9,13 +9,7 @@ module OpenSSL.Random
     , prandBytes
     , add
     ) where
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Data.Function (($))
-import Control.Monad (Monad((>>=)))
-import Data.Eq (Eq((/=)))
-import System.IO (IO)
-import Prelude (fromIntegral)
+import Prelude
 import           Foreign
 import           Foreign.C.Types
 import qualified Data.ByteString as BS

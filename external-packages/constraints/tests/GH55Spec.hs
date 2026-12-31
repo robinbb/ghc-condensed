@@ -3,13 +3,7 @@
 
 module GH55Spec (main, spec) where
 
-import Data.Bool (otherwise)
-import Data.Function (id, ($))
-import Data.Eq (Eq((==)))
-import Text.Show (Show)
-import System.IO (IO)
-import Prelude (Integer, Integral(mod),
-                Num(abs, fromInteger, signum, (*), (+), (-)), lcm)
+import Prelude
 
 import Data.Constraint
 import Data.Constraint.Nat

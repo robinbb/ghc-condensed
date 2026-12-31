@@ -25,10 +25,7 @@
 -- order to support older versions you should import this module.
 module Language.Haskell.TH.Instances () where
 
-import Data.Bool (Bool(True))
-import Data.Function (const, ($), (.))
-import Control.Monad (Monad((>>=)))
-import Data.Monoid (Monoid)
+import Prelude
 
 import Language.Haskell.TH hiding (newName)
 import Language.Haskell.TH.Instances.Internal

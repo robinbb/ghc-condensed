@@ -29,20 +29,7 @@ module Hakyll.Core.Compiler
     ) where
 
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (Maybe)
-import Data.Either (either)
-import Data.Function (($), (.))
-import Data.Functor (Functor((<$)), (<$>))
-import Control.Monad (Monad(return, (>>=)), MonadFail(fail), (=<<))
-import Control.Applicative (Applicative(pure))
-import Data.String (String)
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show(show))
-import System.IO (FilePath, IO)
+import Prelude
 
 --------------------------------------------------------------------------------
 import           Control.Monad                 (unless, when, (>=>))

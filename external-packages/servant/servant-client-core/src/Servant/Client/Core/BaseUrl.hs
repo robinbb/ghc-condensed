@@ -8,19 +8,7 @@ module Servant.Client.Core.BaseUrl (
     ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger, maybe, error)
-
-import Data.List (null, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool ((&&), (||))
-import Data.Function (($), (.))
-import Control.Monad (Monad(return), MonadFail(fail))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (seq)
+import Prelude
 
 import           Control.DeepSeq
                  (NFData (..))

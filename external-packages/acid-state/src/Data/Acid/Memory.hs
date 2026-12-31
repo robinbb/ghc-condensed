@@ -16,11 +16,7 @@ module Data.Acid.Memory
     ) where
 
 
-import Control.Monad ((>>=), (>>))
-
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import System.IO (IO)
+import Prelude
 
 import Data.Acid.Core
 import Data.Acid.Common

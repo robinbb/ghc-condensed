@@ -10,9 +10,7 @@
 module Assistant.WebApp.Configurators where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Function (($))
+import Prelude
 
 import Assistant.WebApp.Common
 import Assistant.WebApp.RepoList

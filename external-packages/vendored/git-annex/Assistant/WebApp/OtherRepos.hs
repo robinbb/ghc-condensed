@@ -10,12 +10,7 @@
 module Assistant.WebApp.OtherRepos where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (not)
-import Data.Function (($))
-import Data.String (String)
-import System.IO (FilePath)
+import Prelude
 
 import Assistant.Common
 import Assistant.WebApp.Types

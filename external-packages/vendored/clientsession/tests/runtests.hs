@@ -1,17 +1,5 @@
 {-# OPTIONS_GHC -Wno-orphans #-}
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-import Data.List (replicate, (++))
-import Data.Maybe (Maybe(Just), maybe)
-import Data.Either (Either(Right), either)
-import Data.Bool (Bool, not)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((/=), (==)))
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Num((+)), error)
+import Prelude
 import Test.HUnit (assertBool)
 import Test.Hspec
 import Test.QuickCheck

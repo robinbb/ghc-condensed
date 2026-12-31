@@ -4,9 +4,7 @@ module Documentation.Haddock.Doc (docParagraph, docAppend,
                                   metaDocAppend, emptyMetaDoc,
                                   metaAppend, metaConcat) where
 
-import Data.List (all, dropWhile, elem, foldr, reverse, (++))
-import Data.Bool ((&&))
-import Data.Function (($))
+import Prelude
 
 import Control.Applicative ((<|>), empty)
 import Documentation.Haddock.Types

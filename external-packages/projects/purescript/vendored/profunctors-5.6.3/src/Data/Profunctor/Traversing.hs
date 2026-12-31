@@ -16,12 +16,7 @@ module Data.Profunctor.Traversing
   , rightTraversing
   ) where
 
-import Data.Either (Either(Left, Right), either)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad)
-import Data.Foldable (Foldable(foldMap))
-import Data.Monoid (Monoid)
+import Prelude
 
 import Control.Applicative
 import Control.Arrow (Kleisli(..))

@@ -9,13 +9,7 @@ module Crypto.Random.Entropy (
     EntropyError (..),
 ) where
 
-import Control.Monad ((>>=))
-
-import Data.Maybe (maybe)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Int (Int)
-import System.IO (IO)
+import Prelude
 
 import Crypto.Internal.ByteArray (ByteArray)
 import qualified Crypto.Internal.ByteArray as B

@@ -7,13 +7,7 @@ module Text.XmlHtml.XML.Render where
 import Data.String (fromString)
 import qualified Data.List.NonEmpty as NE
 
-import Data.List (elem, map, null)
-import Data.Bool (not, otherwise, (&&))
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.Monoid (Monoid(mappend, mconcat, mempty))
-import Text.Show (Show(show))
-import Prelude (error)
+import Prelude
 
 import           Blaze.ByteString.Builder
 import           Data.Char

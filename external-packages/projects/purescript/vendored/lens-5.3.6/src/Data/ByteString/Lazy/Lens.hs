@@ -20,8 +20,7 @@ module Data.ByteString.Lazy.Lens
   , data Chars
   ) where
 
-import Data.Char (Char)
-import Data.String (String)
+import Prelude
 
 import Control.Lens
 import Control.Lens.Internal.ByteString

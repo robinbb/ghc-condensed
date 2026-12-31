@@ -19,14 +19,7 @@ module Data.Vector.Unboxed.Deriving
       derivingUnbox
     ) where
 
-import Data.List (all, concat, foldl, unzip, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool ((||))
-import Data.Function (id, ($), (.))
-import Data.Functor ((<$>))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 import Control.Arrow
 import Control.Monad

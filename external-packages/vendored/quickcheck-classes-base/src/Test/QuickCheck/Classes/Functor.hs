@@ -14,12 +14,8 @@ module Test.QuickCheck.Classes.Functor
 #endif
   ) where
 
-import Data.Function (const, id, ($), (.))
-import Data.Eq (Eq)
-import Text.Show (Show)
-import Prelude (Integer)
+import Prelude
 
-import Data.Functor
 import Test.QuickCheck hiding ((.&.))
 #if HAVE_UNARY_LAWS
 #endif

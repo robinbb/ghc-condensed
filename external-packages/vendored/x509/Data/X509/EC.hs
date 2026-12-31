@@ -17,15 +17,7 @@ module Data.X509.EC
     , lookupCurveNameByOID
     ) where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False), (&&))
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Data.Eq (Eq((/=), (==)))
-import Data.Enum (Enum(enumFrom, toEnum))
-import Prelude (Integral(div), Num((*), (+)), undefined)
+import Prelude
 
 import Data.ASN1.OID
 import Data.List (find)

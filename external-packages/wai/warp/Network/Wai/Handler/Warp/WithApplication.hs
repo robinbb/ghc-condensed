@@ -9,14 +9,8 @@ module Network.Wai.Handler.Warp.WithApplication (
     withFreePort,
 ) where
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-
-import Data.Either (Either(Left, Right))
-import Data.Tuple (snd)
-import Data.Function (($), (.))
-import Control.Monad (Monad(return, (>>)))
-import System.IO (IO)
 
 import Control.Concurrent
 import Control.Concurrent.Async

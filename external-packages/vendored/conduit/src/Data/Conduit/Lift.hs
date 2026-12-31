@@ -58,22 +58,12 @@ module Data.Conduit.Lift (
     execRWSC
     ) where
 
-import Control.Monad ((>>=), (>>))
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst, snd)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return))
-import Data.Monoid (Monoid)
+import Prelude
 
 import Data.Conduit
 import Data.Conduit.Internal (ConduitT (..), Pipe (..))
 
 import Control.Monad.Trans.Class (MonadTrans(..))
-
-import Data.Monoid (Monoid(..))
 
 
 import qualified Control.Monad.Trans.Except as Ex

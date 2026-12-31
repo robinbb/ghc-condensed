@@ -19,25 +19,7 @@ module Text.Pandoc.Writers.LaTeX (
   , writeBeamer
   ) where
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, error)
-import Data.List (all, any, break, concat, elem, filter, foldr, 
-                  length, lookup, map, notElem, null, reverse, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right))
-import Data.Tuple (snd)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Function (const, id, ($), (.))
-import Data.Functor (Functor(fmap, (<$)), (<$>))
-import Control.Monad (Monad(return, (>>), (>>=)), mapM, mapM_)
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<), (>)))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mappend, mconcat, mempty))
-import Text.Show (Show(show))
-import Prelude (Double, Fractional((/)), Num((+), (-)), fromIntegral)
+import Prelude
 import Control.Monad.State.Strict
     ( MonadState(get, put),
       gets,

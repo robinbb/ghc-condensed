@@ -38,20 +38,7 @@ module Web.Authenticate.OAuth
     ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (elem, filter, foldr, length, lookup, map, replicate, (++))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst, snd, uncurry)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Function (const, flip, id, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord)
-import Data.Enum (Enum)
-import Data.String (String)
-import Text.Read (Read)
-import Text.Show (Show(show))
-import Prelude (Integer, Num((-)), RealFrac(floor), error)
+import Prelude
 
 import           Blaze.ByteString.Builder     (toByteString)
 import           Control.Exception

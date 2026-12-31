@@ -10,7 +10,7 @@ module Logs.Difference.Pure (
         parseDifferencesLog,
 ) where
 
-import Data.Function ((.))
+import Prelude
 
 import qualified Data.Map as M
 import qualified Data.ByteString.Lazy as L

@@ -15,12 +15,7 @@ module Annex.RemoteTrackingBranch
         , getRemoteTrackingBranchImportHistory
         ) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Text.Show (Show)
+import Prelude
 
 import Annex.Common
 import Annex.CatFile

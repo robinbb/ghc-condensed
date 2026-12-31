@@ -17,7 +17,7 @@ module P2P.Http (
         module P2P.Http.Types,
 ) where
 
-import Data.Bool (Bool)
+import Prelude
 
 import P2P.Http.Types
 

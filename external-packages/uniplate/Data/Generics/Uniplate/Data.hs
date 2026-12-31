@@ -40,8 +40,7 @@ module Data.Generics.Uniplate.Data(
     transformBis, Transformer, transformer
     ) where
 
-import Data.Function (($))
-import Prelude (undefined)
+import Prelude
 
 import Data.Generics.Uniplate.Operations
 

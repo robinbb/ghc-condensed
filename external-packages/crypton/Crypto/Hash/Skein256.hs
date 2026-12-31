@@ -17,10 +17,7 @@ module Crypto.Hash.Skein256 (
     Skein256_256 (..),
 ) where
 
-import Prelude (fromInteger)
-
-import Text.Show (Show)
-import System.IO (IO)
+import Prelude
 
 import Crypto.Hash.Types
 import Crypto.Internal.Nat

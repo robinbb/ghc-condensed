@@ -9,17 +9,7 @@ module System.Random.MWC.SeedSource (
   , randomSourceName
   ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import Data.Int (Int)
-import Data.String (String)
-import System.IO (IO)
-import Prelude (Integral(div), Num((*)), Real(toRational), fromIntegral,
-                undefined)
+import Prelude
 
 import Data.Word               (Word32,Word64)
 import Data.Bits               (shiftR)

@@ -7,7 +7,7 @@
 
 module RemoteDaemon.Transport where
 
-import Data.String (String)
+import Prelude
 
 import RemoteDaemon.Types
 import qualified RemoteDaemon.Transport.Ssh

@@ -3,10 +3,9 @@
 -}
 module Happstack.Server.Internal.Monads where
 
-import Control.Monad (fail)
-import Prelude (fromInteger)
+import Prelude
 
-import Control.Applicative                       (Applicative, pure, (<*>), Alternative(empty,(<|>)))
+import Control.Applicative (Alternative(empty,(<|>)))
 
 import Control.Concurrent                        (newMVar)
 import Control.Exception                         (throwIO)
@@ -18,7 +17,6 @@ import Control.Monad.Catch                       ( MonadCatch(..), MonadMask(..)
 import Control.Monad.Except                      ( MonadError, throwError
                                                  , catchError
                                                  )
-import Control.Monad.Fail                        (MonadFail)
 import qualified Control.Monad.Fail              as Fail
 import Control.Monad.Reader                      ( ReaderT(ReaderT), runReaderT
                                                  , MonadReader, ask, local, mapReaderT
@@ -48,7 +46,7 @@ import qualified Data.ByteString.Lazy.UTF8       as LU (fromString)
 import Data.Char                                 (ord)
 import Data.List                                 (inits, isPrefixOf, stripPrefix, tails)
 import Data.Maybe                                (fromMaybe)
-import Data.Monoid                               (Monoid(mempty, mappend), Dual(..), Endo(..))
+import Data.Monoid (Dual(..), Endo(..))
 import qualified Data.Semigroup                  as SG
 import qualified Paths_happstack_server          as Cabal
 import qualified Data.Version                    as DV
@@ -59,7 +57,6 @@ import Happstack.Server.Internal.RFC822Headers   (parseContentType)
 import Happstack.Server.Internal.Types           (EscapeHTTP(..), canHaveBody)
 import Happstack.Server.Internal.TimeoutIO       (TimeoutIO)
 import Happstack.Server.Types
-import Prelude                                   (Bool(..), Either(..), Eq(..), Functor(..), IO, Monad(..), return, (>>), Char, Maybe(..), String, Show(..), ($), (.), (>), (++), (&&), (=<<), const, concatMap, flip, id, otherwise, zip)
 
 -- | An alias for 'WebT' when using 'IO'.
 type Web a = WebT IO a

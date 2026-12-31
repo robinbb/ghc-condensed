@@ -17,7 +17,7 @@ module Unicode.Internal.Unfold
     , toList
     ) where
 
-import Data.Functor (Functor(fmap))
+import Prelude
 
 import GHC.Base (build)
 

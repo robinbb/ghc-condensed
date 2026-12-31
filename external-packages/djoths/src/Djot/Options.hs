@@ -5,10 +5,7 @@ module Djot.Options
 , SourcePosOption(..) )
 where
 
-import Data.Bool (Bool)
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Text.Show (Show)
+import Prelude
 
 newtype ParseOptions =
   ParseOptions

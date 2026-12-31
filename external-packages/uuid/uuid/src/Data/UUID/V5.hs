@@ -26,7 +26,7 @@ module Data.UUID.V5
     ,Shared.namespaceX500
     ) where
 
-import Prelude (fromInteger)
+import Prelude
 
 import Data.Word
 

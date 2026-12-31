@@ -4,10 +4,7 @@ module Text.Internal.Cassius (i2bMixin) where
 
 import Data.String (fromString)
 
-import Data.List (lines, map, unlines, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($))
-import Data.String (String)
+import Prelude
 
 import qualified Data.Text.Lazy as TL
 import Text.IndentToBrace (i2b)

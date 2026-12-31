@@ -29,11 +29,7 @@ module Data.Generics.Product.Internal.HList
   , TupleToList
   ) where
 
-import Data.Tuple (snd)
-import Data.Function (const, id, (.))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Prelude (type (~))
+import Prelude
 
 import GHC.TypeLits
 

@@ -70,12 +70,7 @@ module Network.TLS.Extra.Cipher (
     cipher_DHE_RSA_CHACHA20POLY1305_SHA256,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (not, otherwise)
-import Data.Function (($))
-import Data.Int (Int)
-import Prelude (Num((-)))
+import Prelude
 
 import Crypto.Cipher.AES
 import qualified Crypto.Cipher.AES.GCM as GCM

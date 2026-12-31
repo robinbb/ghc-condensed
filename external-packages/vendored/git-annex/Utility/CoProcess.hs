@@ -18,15 +18,7 @@ module Utility.CoProcess (
         receive,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Data.Function (const, ($))
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import Data.String (String)
-import System.IO (FilePath)
-import Prelude (Num((-)))
+import Prelude
 
 import Common
 

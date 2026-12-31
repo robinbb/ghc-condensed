@@ -16,15 +16,7 @@
 
 module DBusTests.Variant (test_Variant) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger, fromRational)
-
-import Data.List (replicate)
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import Data.String (String)
-import Text.Show (Show(show, showsPrec))
-import Prelude (Double)
+import Prelude
 
 import Test.Tasty
 import Test.Tasty.HUnit

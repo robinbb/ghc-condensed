@@ -51,20 +51,7 @@ module System.IO.HVFS(-- * Implementation Classes \/ Types
                     )
 where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Nothing))
-import Data.Bool (Bool(False, True))
-import Data.Function (($), (.))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Eq (Eq)
-import Data.Enum (Enum(fromEnum, toEnum))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (FilePath, IO)
-import Prelude (ioError)
+import Prelude
 
 import qualified Control.Exception (catch, IOException)
 import System.IO.HVIO ( HVIO(vGetContents, vPutStr, vClose) )

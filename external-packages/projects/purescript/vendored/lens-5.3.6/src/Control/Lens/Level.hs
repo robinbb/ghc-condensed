@@ -19,11 +19,7 @@ module Control.Lens.Level
   , ilevels
   ) where
 
-import Prelude (fromInteger)
-
-import Data.Function (($), (.))
-import Data.Int (Int)
-import Prelude (Num((+)), error, seq, ($!))
+import Prelude
 
 import Control.Applicative
 import Control.Lens.Internal.Bazaar

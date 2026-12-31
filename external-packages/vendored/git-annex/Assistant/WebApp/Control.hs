@@ -10,12 +10,7 @@
 module Assistant.WebApp.Control where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Tuple (snd)
-import Data.Bool (Bool(False))
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=)))
+import Prelude
 
 import Assistant.WebApp.Common
 import Assistant.DaemonStatus

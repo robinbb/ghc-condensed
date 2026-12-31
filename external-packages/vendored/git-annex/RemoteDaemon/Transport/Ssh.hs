@@ -7,12 +7,7 @@
 
 module RemoteDaemon.Transport.Ssh (transport, transportUsingCmd) where
 
-import Prelude (fromInteger)
-
-import Data.Either (Either(Right), either)
-import Data.Function (id, ($))
-import System.IO (FilePath)
-import Prelude (error)
+import Prelude
 
 import Annex.Common
 import Annex.Ssh

@@ -56,20 +56,8 @@ module Network.HTTP.Proxy(  ProxyProtocol(..), EnvHelper(..),
                             httpProtocol,
                             ProxySettings ) where
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (any, lookup, map, null, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Right))
-import Data.Tuple (uncurry)
-import Data.Bool (Bool(False, True), not, otherwise, (||))
-import Data.Function (const, id, ($), (.))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Text.Show (Show(show))
-import System.IO (IO)
 
 import qualified Control.Applicative         as A
 import           Control.Arrow               (first)

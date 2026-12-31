@@ -13,10 +13,7 @@ module Data.ASN1.BinaryEncoding.Writer
   , toLazyByteString
   ) where
 
-import Data.Bool (Bool(False, True))
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Prelude (error)
+import Prelude
 
 import           Data.ASN1.Serialize ( putHeader )
 import           Data.ASN1.Types.Lowlevel

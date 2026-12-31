@@ -4,12 +4,7 @@ module Commonmark.Extensions.Strikethrough
   , strikethroughSpec )
 where
 import Data.String (fromString)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(True))
-import Data.Functor ((<$>))
-import Control.Monad (Monad)
-import Control.Applicative (Applicative((<*)))
-import Data.Monoid (Monoid(mempty))
+import Prelude
 import Commonmark.Types
 import Commonmark.Syntax
 import Commonmark.Inlines

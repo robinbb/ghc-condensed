@@ -14,12 +14,7 @@ module Utility.ShellEscape (
         prop_isomorphic_shellEscape_multiword,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool, otherwise, (&&))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Prelude (Num((+), (-)))
+import Prelude
 
 import Author
 import Utility.QuickCheck

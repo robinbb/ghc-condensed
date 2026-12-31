@@ -10,15 +10,7 @@
 
 module Utility.MonotonicClock where
 
-import Data.Either (either)
-import Data.Function (const, ($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Text.Show (Show)
-import System.IO (IO)
-import Prelude (Integer, Num, fromIntegral)
+import Prelude
 
 import qualified System.Clock as Clock
 #ifdef linux_HOST_OS

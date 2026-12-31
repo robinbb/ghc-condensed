@@ -7,23 +7,8 @@ module Text.Pandoc.Readers.Roff.Escape
     RoffLikeLexer(..),
   )
 where
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-import Data.List (map)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (snd)
-import Data.Bool ((&&))
-import Data.Char (Char)
-import Data.Function (($))
-import Data.Functor (Functor((<$)), (<$>))
-import Control.Monad (Monad(return, (>>=)))
-import Control.Applicative (Applicative((*>), (<*)))
-import Data.Eq (Eq((/=)))
-import Data.Ord (Ord((>)))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import qualified Prelude (MonadFail(fail))
 import Text.Pandoc.Class.PandocMonad
     ( PandocMonad(..), report, PandocMonad(..), report )
 import Control.Monad

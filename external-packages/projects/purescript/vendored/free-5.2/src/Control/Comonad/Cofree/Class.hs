@@ -16,10 +16,7 @@ module Control.Comonad.Cofree.Class
   ( ComonadCofree(..)
   ) where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (fst)
-import Data.Function (flip, (.))
-import Data.Monoid (Monoid)
+import Prelude
 
 import Control.Applicative
 import Control.Comonad

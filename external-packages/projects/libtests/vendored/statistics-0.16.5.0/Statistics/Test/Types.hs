@@ -7,18 +7,7 @@ module Statistics.Test.Types (
   , PositionTest(..)
   ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True))
-import Data.Function (($), (.))
-import Data.Functor (Functor)
-import Control.Monad (Monad(return, (>>)), MonadFail(fail))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>=)))
-import Data.Int (Int)
-import Text.Show (Show)
-import Prelude (Double)
+import Prelude
 
 import Control.DeepSeq  (NFData(..))
 import Control.Monad    (liftM3)

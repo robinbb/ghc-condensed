@@ -40,7 +40,7 @@ module Semigroupoids.Do
   )
 where
 
-import Prelude (String, fmap, pure, return)
+import Prelude hiding (fail, (<*), (*>), (<*>), (>>), (>>=))
 import Data.Functor.Apply (Apply, (<.), (.>), (<.>))
 import Data.Functor.Bind (Bind, (>>-), join)
 import Data.Functor.Plus (Plus, zero)

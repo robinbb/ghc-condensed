@@ -43,15 +43,7 @@ module Text.Pandoc.XMLFormat
 where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (all, concat, length, map, replicate, take, (++))
-import Data.Bool (Bool, not, otherwise, (&&), (||))
-import Data.Char (Char)
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<=), (>=)))
-import Prelude (Num((*), (+), (-)))
+import Prelude
 
 import Data.Char (chr, digitToInt, isAsciiLower, isAsciiUpper, isDigit, isHexDigit, ord, toUpper)
 import Data.Text (Text)

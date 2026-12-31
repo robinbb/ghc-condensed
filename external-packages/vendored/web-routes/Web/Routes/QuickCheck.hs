@@ -1,9 +1,6 @@
 module Web.Routes.QuickCheck where
 
-import Data.Either (Either(Right))
-import Data.Bool (Bool(False))
-import Data.Function (($))
-import Data.Eq (Eq((==)))
+import Prelude
 
 import qualified Data.Text.Encoding as Text
 import Web.Routes.PathInfo (PathInfo, toPathInfo, fromPathInfo)

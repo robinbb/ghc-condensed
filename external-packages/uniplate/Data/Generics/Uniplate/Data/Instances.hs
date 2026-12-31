@@ -60,16 +60,7 @@ module Data.Generics.Uniplate.Data.Instances(
     IntSet, fromIntSet, toIntSet
     ) where
 
-import Data.List (unzip, zip, (++))
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare))
-import Data.Int (Int)
-import Text.Read (Read)
-import Text.Show (Show(show))
-import Prelude (asTypeOf, error)
+import Prelude
 
 import Data.Data
 import qualified Data.Map as Map

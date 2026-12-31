@@ -16,12 +16,7 @@ module Generics.Deriving.Traversable (
 
   ) where
 
-import Data.Maybe (Maybe)
-import Data.Either (Either)
-import Data.Function (id, ($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad)
-import Control.Applicative (Applicative(pure, (<*>)))
+import Prelude
 
 import           Control.Applicative (Const, WrappedMonad(..), ZipList)
 

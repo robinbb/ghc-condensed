@@ -3,17 +3,8 @@
 
 module Hledger.Flow.Import.ImportHelpers (withStagedOutput, extractImportDirs, groupIncludesUpTo, includeFileName) where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (filter, (++))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(True), otherwise, (&&))
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Semigroup (Semigroup((<>)))
-import System.IO (IO)
 
 import qualified Data.Map.Strict as Map
 import Data.Maybe (fromMaybe)

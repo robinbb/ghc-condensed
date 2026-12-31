@@ -4,12 +4,7 @@
 
 module TypeInTypeSpec (main, spec) where
 
-import Control.Monad ((>>))
-
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import System.IO (IO)
-import Prelude (seq)
+import Prelude
 
 import Data.Proxy (Proxy(..))
 import Generics.Deriving.TH

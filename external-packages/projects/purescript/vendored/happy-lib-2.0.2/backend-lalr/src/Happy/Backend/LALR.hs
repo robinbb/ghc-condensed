@@ -1,16 +1,10 @@
 module Happy.Backend.LALR where
 
-import Data.List (concat, unlines, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Bool (Bool, otherwise)
-import Data.Function (id)
-import Data.String (String)
-import System.IO (IO)
+import Prelude
 
 import Paths_happy_lib
 import Data.Char
 import qualified Data.List.NonEmpty as NE
-import Prelude (error)
 
 lalrBackendDataDir :: IO String
 lalrBackendDataDir = getDataDir

@@ -29,12 +29,7 @@ module Data.Colour.RGBSpace.HSL
  )
 where
 
-import Prelude (fromInteger, fromRational)
-
-import Data.Bool (otherwise)
-import Data.Functor (Functor(fmap))
-import Data.Ord (Ord((<)))
-import Prelude (Fractional((/)), Num((*), (+), (-)), RealFrac)
+import Prelude
 
 import Data.Colour.RGB
 

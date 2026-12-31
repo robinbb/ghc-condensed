@@ -38,26 +38,7 @@ module TOML.Decode (
   decodeError,
 ) where
 
-import Data.Eq ((==))
-
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right))
-import Data.Tuple (uncurry)
-import Data.Bool (Bool, otherwise)
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad((>>=)), MonadFail(fail), (=<<))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Ord (Ord((<), (>), (>=)), Ordering(EQ, GT, LT))
-import Data.Bounded (Bounded(maxBound, minBound))
-import Data.Int (Int)
-import Data.Word (Word)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import System.IO (FilePath, IO)
-import Prelude (Double, Float, Fractional, Integer, Integral(toInteger),
-                Num(fromInteger), realToFrac)
+import Prelude
 
 import Control.Applicative (Alternative (..), Const (..))
 import Control.Monad (zipWithM)

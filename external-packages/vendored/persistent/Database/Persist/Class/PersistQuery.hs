@@ -8,13 +8,7 @@ module Database.Persist.Class.PersistQuery
     , selectKeysList
     ) where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe)
-import Data.Bool (Bool)
-import Data.Function (($))
-import Data.Int (Int)
+import Prelude
 
 import Control.Monad.IO.Class (MonadIO, liftIO)
 import Control.Monad.Reader (MonadReader, ReaderT)

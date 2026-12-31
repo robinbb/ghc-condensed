@@ -9,17 +9,7 @@
 
 module Remote.WebDAV.DavLocation where
 
-import Prelude (fromInteger)
-
-import Data.List (any, elem, length, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (otherwise, (||))
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Data.Ord (Ord((>)))
-import Data.String (String)
-import System.IO (FilePath)
+import Prelude
 
 import Types
 import Types.Export

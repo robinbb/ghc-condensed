@@ -38,17 +38,7 @@ module Text.Megaparsec.Error.Builder
   )
 where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(max))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mappend, mempty))
-import Prelude (error)
+import Prelude
 
 import Data.Data (Data)
 import Data.List.NonEmpty (NonEmpty (..))

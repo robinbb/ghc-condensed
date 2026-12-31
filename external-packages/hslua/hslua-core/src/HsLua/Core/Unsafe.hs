@@ -15,8 +15,7 @@ module HsLua.Core.Unsafe
   )
 where
 
-import Data.Bool (Bool)
-import Data.Function (($))
+import Prelude
 
 import Control.Monad ((<$!>))
 import HsLua.Core.Types (LuaE, StackIndex, liftLua, fromLuaBool)

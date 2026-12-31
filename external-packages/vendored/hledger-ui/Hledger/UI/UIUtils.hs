@@ -45,22 +45,7 @@ module Hledger.UI.UIUtils (
 where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Tuple (snd)
-import Data.Bool (Bool(True), not, otherwise, (&&))
-import Data.Function (id, ($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>), (>>=)), mapM_)
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(max, (<), (<=), (>), (>=)))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Integral(div), Num((*), (+), (-)))
+import Prelude
 
 import Brick
 import Brick.Widgets.Border

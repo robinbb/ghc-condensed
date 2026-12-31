@@ -13,7 +13,7 @@ module Assistant.CredPairCache (
         expireCachedCred,
 ) where
 
-import Data.Function (($))
+import Prelude
 
 import Assistant.Types.CredPairCache
 import Types.Creds

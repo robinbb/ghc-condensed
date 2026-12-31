@@ -20,11 +20,9 @@ module Data.Foldable.WithIndex (
 ) where
 
 
-import Prelude (Bool, Maybe (..), Monad (..), flip, not, (.), curry)
+import Prelude
 
-import Control.Applicative (Applicative (..))
 import Control.Monad       (liftM, void)
-import Data.Foldable       (Foldable, any)
 import Data.Monoid         (All (..), Any (..))
 
 import CoerceCompat ((#.), (#..))

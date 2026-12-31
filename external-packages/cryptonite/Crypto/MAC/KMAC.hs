@@ -22,17 +22,7 @@ module Crypto.MAC.KMAC
     , finalize
     ) where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>=)))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Prelude (Integral(mod), Num((*), (-)), fromIntegral, undefined)
+import Prelude
 
 import qualified Crypto.Hash as H
 import           Crypto.Hash.SHAKE (HashSHAKE(..))

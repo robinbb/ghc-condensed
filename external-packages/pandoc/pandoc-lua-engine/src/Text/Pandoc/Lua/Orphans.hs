@@ -12,8 +12,7 @@ Orphan instances for Lua's Pushable and Peekable type classes.
 -}
 module Text.Pandoc.Lua.Orphans () where
 
-import Data.Function ((.))
-import Text.Show (Show(show))
+import Prelude
 
 import Data.Version (Version)
 import HsLua

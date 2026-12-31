@@ -10,12 +10,7 @@
 module Upgrade.V9 where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True), not, otherwise)
-import Data.Function (($))
-import Data.Ord (Ord((<)))
-import Prelude (Num((*), (+)))
+import Prelude
 
 import Annex.Common
 import qualified Annex

@@ -13,13 +13,7 @@ module Crypto.PubKey.RSA.Prim
     , ep
     ) where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe, maybe)
-import Data.Bool (otherwise, (&&))
-import Data.Function (($))
-import Data.Eq (Eq((/=)))
-import Prelude (Integer, Integral(mod), Num((*), (+), (-)))
+import Prelude
 
 import           Crypto.PubKey.RSA.Types
 import           Crypto.Number.ModArithmetic (expFast, expSafe)

@@ -10,12 +10,8 @@
 
 module Database.Persist.TH.MultiBlockSpec where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.Function (($))
 
 import TemplateTestImports
 

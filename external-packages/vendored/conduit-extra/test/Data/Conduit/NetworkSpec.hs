@@ -1,13 +1,8 @@
 {-# LANGUAGE OverloadedStrings #-}
 module Data.Conduit.NetworkSpec (spec) where
 
-import Control.Monad ((>>), (>>=))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import System.IO (IO)
 
 import Data.Conduit
 import Data.Conduit.Network

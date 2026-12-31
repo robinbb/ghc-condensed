@@ -7,7 +7,7 @@
 
 module Command.Test where
 
-import Data.Function (const, ($))
+import Prelude
 
 import Command
 import Types.Test

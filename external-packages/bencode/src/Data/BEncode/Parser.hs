@@ -26,13 +26,7 @@ module Data.BEncode.Parser {-#
     ) where
 
 
-import Data.List (foldr, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Function (($), (.))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Integer)
+import Prelude
 
 import           Control.Applicative        hiding (optional)
 import           Control.Monad

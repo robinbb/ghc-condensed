@@ -15,15 +15,8 @@ module Yesod.Form.Nic
     , nicHtmlField
     ) where
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Either (Either(Right), either)
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return))
-import Prelude (type (~))
 
 import Yesod.Core
 import Yesod.Form

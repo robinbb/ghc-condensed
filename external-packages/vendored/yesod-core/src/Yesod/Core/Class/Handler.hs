@@ -10,9 +10,7 @@ module Yesod.Core.Class.Handler
     , liftWidgetT
     ) where
 
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Data.Monoid (Monoid)
+import Prelude
 
 import Yesod.Core.Types
 import Control.Monad.Logger (MonadLogger)

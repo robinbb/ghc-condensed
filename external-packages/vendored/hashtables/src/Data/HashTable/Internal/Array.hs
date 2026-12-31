@@ -8,7 +8,7 @@ module Data.HashTable.Internal.Array
   ) where
 
 
-import Data.Int (Int)
+import Prelude
 
 import           Control.Monad.ST
 #ifdef BOUNDS_CHECKING

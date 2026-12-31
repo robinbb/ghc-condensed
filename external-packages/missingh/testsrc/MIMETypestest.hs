@@ -7,10 +7,7 @@ For license and copyright information, see the file LICENSE
 -}
 
 module MIMETypestest(tests) where
-import Control.Monad ((>>=))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
+import Prelude hiding (exp)
 import Test.HUnit
 import Data.List
 import Data.MIME.Types

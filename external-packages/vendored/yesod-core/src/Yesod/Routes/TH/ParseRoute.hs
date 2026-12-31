@@ -11,15 +11,7 @@ module Yesod.Routes.TH.ParseRoute
     , generateParseRouteClause
     ) where
 
-import Data.List (concat, map, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (flip, id, ($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure))
-import Data.Traversable (Traversable(traverse))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
+import Prelude
 
 import qualified Control.Monad.Trans as Trans
 import qualified Data.Set as Set

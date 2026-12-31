@@ -22,18 +22,7 @@ module Text.Pandoc.MediaBag (
                      mediaItems
                      ) where
 import Data.String (fromString)
-import Prelude (fromInteger)
-import Data.List (elem, map, notElem, take, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Bool (Bool, not, otherwise, (&&))
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid)
-import Text.Show (Show(show))
-import Prelude (fromIntegral)
+import Prelude
 import Crypto.Hash (hashlazy, Digest, SHA1)
 import qualified Data.ByteString.Lazy as BL
 import Data.Char (toLower)

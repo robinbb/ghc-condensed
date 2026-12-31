@@ -34,10 +34,7 @@ module System.Daemon (
 #endif
                    )
                        where
-import Control.Monad ((>>), (>>=))
-import Data.Function (($))
-import Control.Monad (mapM_)
-import System.IO (IO)
+import Prelude
 #if !(defined(mingw32_HOST_OS) || defined(mingw32_TARGET_OS) || defined(__MINGW32__))
 
 import System.Directory ( setCurrentDirectory )

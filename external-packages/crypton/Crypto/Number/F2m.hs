@@ -23,18 +23,7 @@ module Crypto.Number.F2m (
     quadraticF2m,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.List (foldr, iterate, take)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (otherwise, (||))
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(max, (<), (<=), (>)))
-import Data.Int (Int)
-import Prelude (Integer, Integral(div), Num((*), (+), (-)), error, even,
-                fromIntegral)
+import Prelude
 
 import Crypto.Internal.WordArray
 import Crypto.Number.Basic

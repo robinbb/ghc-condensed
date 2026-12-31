@@ -52,20 +52,7 @@ module Algebra.Graph.HigherKinded.Class (
     removeVertex, replaceVertex, mergeVertices, splitVertex, induce
     ) where
 
-import Data.Eq ((==))
-
-import Data.List (filter, map, null, zip, (++))
-import Data.Either (Either(Left, Right), either)
-import Data.Tuple (uncurry)
-import Data.Bool (Bool, not, (||))
-import Data.Function (const, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad((>>=)), mapM)
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((/=)))
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Prelude (Num(fromInteger), maybe, error)
+import Prelude
 
 import Control.Applicative (Alternative(empty, (<|>)))
 import Control.Monad (MonadPlus, mfilter)

@@ -17,22 +17,7 @@ module Data.Nat (
     nat0, nat1, nat2, nat3, nat4, nat5, nat6, nat7, nat8, nat9,
     ) where
 
-import Data.Eq ((==))
-
-import Data.List (iterate, (!!))
-import Data.Bool (Bool(False, True), not, otherwise)
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Data.Eq (Eq)
-import Data.Ord (Ord(compare, max, min, (<), (<=), (>), (>=)),
-                 Ordering(EQ, GT, LT))
-import Data.Enum (Enum(fromEnum, pred, succ, toEnum))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(showsPrec), ShowS, showParen, showString)
-import Prelude (Integral(quotRem, toInteger),
-                Num(abs, fromInteger, negate, signum, (*), (+)),
-                Real(toRational), error)
+import Prelude
 
 import Control.DeepSeq (NFData (..))
 import Data.Data       (Data)

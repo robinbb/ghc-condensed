@@ -6,9 +6,7 @@ module SDL.Internal.Types
   , Renderer(..)
   ) where
 
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Text.Show (Show)
+import Prelude
 
 import Data.Data (Data)
 import GHC.Generics (Generic)

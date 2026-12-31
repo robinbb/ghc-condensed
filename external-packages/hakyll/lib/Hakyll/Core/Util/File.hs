@@ -9,15 +9,7 @@ module Hakyll.Core.Util.File
     ) where
 
 
-import Control.Monad ((>>=))
-
-import Data.List (concat, elem)
-import Data.Bool (Bool(False, True), not, otherwise)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return), (=<<))
-import Control.Applicative (Applicative(pure))
-import System.IO (FilePath, IO)
+import Prelude
 
 --------------------------------------------------------------------------------
 import           Control.Exception   (throw)

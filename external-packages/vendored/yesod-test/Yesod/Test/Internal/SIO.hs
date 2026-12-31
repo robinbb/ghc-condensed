@@ -10,16 +10,7 @@
 -- @since 1.6.13
 module Yesod.Test.Internal.SIO where
 
-import Control.Monad ((>>=))
-
-import Data.Tuple (fst, snd)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad, MonadFail(fail))
-import Control.Applicative (Applicative(pure))
-import Data.String (String)
-import System.IO (IO)
-import Prelude (error, ($!))
+import Prelude
 
 import Control.Monad.Trans.Reader (ReaderT (..))
 import Conduit (MonadThrow)

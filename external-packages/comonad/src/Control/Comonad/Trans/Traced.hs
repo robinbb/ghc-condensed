@@ -36,9 +36,7 @@ module Control.Comonad.Trans.Traced
   , censor
   ) where
 
-import Data.Function (const, ($), (.))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Monoid (Monoid(mappend, mempty))
+import Prelude
 
 import Control.Monad (ap)
 import Control.Comonad

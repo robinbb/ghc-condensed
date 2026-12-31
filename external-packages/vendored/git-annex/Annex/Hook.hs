@@ -15,12 +15,7 @@ module Annex.Hook where
 
 import Data.String (fromString)
 
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True))
-import Data.Function (($), (.))
-import Data.Eq (Eq)
-import Data.String (String)
-import Text.Show (Show)
+import Prelude
 
 import Annex.Common
 import qualified Git.Hook as Git

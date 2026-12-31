@@ -8,10 +8,7 @@
 -- Basic utility for cipher related stuff
 module Crypto.Cipher.Types.Utils where
 
-import Data.List (map)
-import Data.Bool (otherwise)
-import Data.Ord (Ord((<=)))
-import Data.Int (Int)
+import Prelude
 
 import Crypto.Internal.ByteArray (ByteArray)
 import qualified Crypto.Internal.ByteArray as B

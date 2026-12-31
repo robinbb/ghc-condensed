@@ -1,10 +1,7 @@
 
 module Main where
 
-import Control.Monad ((>>))
-
-import Data.Function (($))
-import System.IO (IO)
+import Prelude
 
 import ReadFileSpec
 import WhichSpec

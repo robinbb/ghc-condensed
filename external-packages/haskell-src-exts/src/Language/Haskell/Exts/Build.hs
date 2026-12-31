@@ -72,17 +72,7 @@ module Language.Haskell.Exts.Build (
     metaConPat      -- :: String -> [Pat] -> Pat ()
   ) where
 
-import Prelude (fromInteger)
-
-import Data.List (map, null, reverse, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Data.Ord (Ord((>=)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Integer, Num(abs))
+import Prelude
 
 import Language.Haskell.Exts.Syntax
 

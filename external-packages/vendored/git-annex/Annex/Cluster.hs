@@ -10,15 +10,7 @@
 module Annex.Cluster where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Either (Either)
-import Data.Bool (Bool(False, True), not, otherwise)
-import Data.Function (const, flip, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(min))
-import Text.Show (Show(show))
-import Prelude (Num((-)))
+import Prelude
 
 import Annex.Common
 import qualified Annex

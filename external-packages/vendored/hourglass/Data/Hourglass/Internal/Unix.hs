@@ -21,19 +21,8 @@ module Data.Hourglass.Internal.Unix
     , systemGetElapsedP
     ) where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
+import Prelude
 
-import Data.Tuple (uncurry)
-import Data.Function (flip, ($), (.))
-import Control.Monad (mapM_)
-import Data.Eq (Eq((==)))
-import Data.Enum (Enum(toEnum))
-import Text.Show (Show)
-import System.IO (IO)
-import Prelude (Integral(div), Num((+)), error, fromIntegral)
-
-import Control.Applicative
 import Foreign.C.Types
 import Foreign.Storable
 import Foreign.Marshal.Alloc

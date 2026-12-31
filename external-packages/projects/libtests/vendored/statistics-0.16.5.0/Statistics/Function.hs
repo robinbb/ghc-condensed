@@ -36,16 +36,7 @@ module Statistics.Function
     , rfor
     ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
-import Control.Monad (Monad(return, (>>)))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(max, min))
-import Data.Int (Int)
-import Prelude (Double, Fractional((/)), Num((*), (+), (-)))
+import Prelude
 
 #include "MachDeps.h"
 

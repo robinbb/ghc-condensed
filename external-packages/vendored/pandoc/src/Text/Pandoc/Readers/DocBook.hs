@@ -13,21 +13,7 @@ Conversion of DocBook XML to 'Pandoc' document.
 -}
 module Text.Pandoc.Readers.DocBook ( readDocBook ) where
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational)
-import Data.List (any, break, drop, elem, filter, length, map, maximum,
-                  minimum, null, replicate, sum, take, zip, zipWith, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Function (flip, id, ($), (.))
-import Data.Functor (Functor(fmap, (<$)), (<$>))
-import Control.Monad (Monad(return, (>>), (>>=)), mapM, mapM_, sequence)
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<), (<=), (>), (>=)))
-import Data.Int (Int)
-import Data.Monoid (Monoid(mconcat, mempty))
-import Text.Show (Show)
-import Prelude (Fractional((/)), Num((*), (+), (-)))
+import Prelude
 import Control.Monad (MonadPlus(mplus))
 import Control.Applicative ()
 import Control.Monad.State.Strict

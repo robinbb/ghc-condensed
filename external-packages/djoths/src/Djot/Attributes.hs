@@ -8,21 +8,7 @@ module Djot.Attributes
   )
 where
 import Data.String (fromString)
-import Prelude (fromInteger)
-import Data.List (break, map, reverse)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True), not, (&&), (||))
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Control.Monad (Monad((>>), (>>=)))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mconcat, mempty))
-import Text.Show (Show)
-import Prelude (Num((+)))
+import Prelude
 import Data.Char (isAlphaNum, isPunctuation)
 import Djot.AST (Attr(..))
 import Djot.Parse

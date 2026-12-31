@@ -3,12 +3,7 @@
 {-# LANGUAGE PatternSynonyms            #-}
 module Servant.Server.Internal.Handler where
 
-import Data.Either (Either)
-import Data.Function ((.))
-import Data.Functor (Functor)
-import Control.Monad (Monad, MonadFail(fail))
-import Control.Applicative (Applicative)
-import System.IO (IO)
+import Prelude
 
 import           Control.Monad.Base
                  (MonadBase (..))

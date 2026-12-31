@@ -10,14 +10,7 @@
 module Git.Ref where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False), not, otherwise, (&&))
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<)))
-import Data.String (String)
-import Prelude (Num((-)), fromIntegral)
+import Prelude
 
 import Common
 import Git

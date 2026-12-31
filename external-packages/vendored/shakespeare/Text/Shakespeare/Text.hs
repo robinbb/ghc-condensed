@@ -42,17 +42,7 @@ module Text.Shakespeare.Text
     , codegenFileReload
     ) where
 
-import Control.Monad ((>>=))
-import Prelude (error, fromInteger)
-
-import Data.List (drop, filter, map, reverse)
-import Data.Bool (Bool(True))
-import Data.Char (Char)
-import Data.Function (id, ($), (.))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((/=)))
-import Data.Int (Int)
-import System.IO (FilePath)
+import Prelude
 
 import Language.Haskell.TH.Quote (QuasiQuoter (..))
 import Language.Haskell.TH.Syntax

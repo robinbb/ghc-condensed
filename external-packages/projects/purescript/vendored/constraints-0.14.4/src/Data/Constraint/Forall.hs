@@ -28,8 +28,7 @@ module Data.Constraint.Forall
   , forall_
   ) where
 
-import Data.Function (($))
-import Prelude (type (~))
+import Prelude
 
 import Data.Kind (Type)
 import Data.Constraint

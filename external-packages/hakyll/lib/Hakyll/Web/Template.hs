@@ -153,10 +153,7 @@ module Hakyll.Web.Template
     ) where
 
 
-import Data.Either (Either(Left, Right))
-import Data.Function (($))
-import System.IO (FilePath)
-import Prelude (error)
+import Prelude
 
 --------------------------------------------------------------------------------
 import           Hakyll.Web.Template.Internal

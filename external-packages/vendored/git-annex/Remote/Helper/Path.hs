@@ -7,8 +7,7 @@
 
 module Remote.Helper.Path where
 
-import Data.Bool (Bool, not, otherwise)
-import Data.Function (($))
+import Prelude
 
 import Annex.Common
 import Types.Availability

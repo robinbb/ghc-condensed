@@ -59,14 +59,7 @@ module Text.Coffee
 #endif
     ) where
 
-import Prelude (error)
-import Control.Monad ((>>=))
-
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool(False))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import System.IO (FilePath)
+import Prelude
 
 import Language.Haskell.TH.Quote (QuasiQuoter (..))
 import Language.Haskell.TH.Syntax

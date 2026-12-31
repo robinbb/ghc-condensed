@@ -18,7 +18,7 @@ module Data.Text.Normalize
     , normalize
     ) where
 
-import Data.Function ((.))
+import Prelude
 
 import Data.Text (Text)
 import Data.Unicode.Types (NormalizationMode(..))

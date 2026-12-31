@@ -1,16 +1,7 @@
 
 module Test.FilePattern(main) where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (snd)
-import Data.Bool (Bool(False, True), not)
-import Data.Function (($), (.))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((/=), (==)))
-import Text.Show (Show(show))
+import Prelude
 
 import Development.Shake.Internal.FilePattern
 import Development.Shake.FilePath

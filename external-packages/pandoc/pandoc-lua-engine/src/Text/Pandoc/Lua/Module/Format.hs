@@ -12,11 +12,7 @@ module Text.Pandoc.Lua.Module.Format
   ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Maybe (maybe)
-import Data.Function ((.))
-import Data.Functor (Functor(fmap))
+import Prelude
 
 import Data.Version (makeVersion)
 import HsLua

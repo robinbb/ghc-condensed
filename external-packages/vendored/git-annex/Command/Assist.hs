@@ -7,8 +7,7 @@
 
 module Command.Assist (cmd) where
 
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
+import Prelude
 
 import Command
 import qualified Command.Sync

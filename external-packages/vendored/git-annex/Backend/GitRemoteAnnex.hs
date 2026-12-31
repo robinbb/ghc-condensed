@@ -19,13 +19,7 @@ module Backend.GitRemoteAnnex (
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True))
-import Data.Function (const, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Prelude (Num((-)))
+import Prelude
 
 import Annex.Common
 import Types.Key

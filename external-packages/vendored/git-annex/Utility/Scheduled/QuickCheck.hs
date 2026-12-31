@@ -9,13 +9,7 @@
 
 module Utility.Scheduled.QuickCheck (prop_schedule_roundtrips) where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool)
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Eq (Eq((==)))
+import Prelude
 
 import Utility.Scheduled
 import Utility.QuickCheck

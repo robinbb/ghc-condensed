@@ -19,16 +19,7 @@ module Annex.View.ViewedFile (
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True), otherwise, (||))
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<=)))
-import Data.Int (Int)
-import Data.String (String)
-import Prelude (Num((+)))
+import Prelude
 
 import Annex.Common
 import Utility.QuickCheck

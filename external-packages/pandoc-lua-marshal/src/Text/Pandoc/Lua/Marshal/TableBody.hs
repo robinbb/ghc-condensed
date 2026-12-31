@@ -16,17 +16,7 @@ module Text.Pandoc.Lua.Marshal.TableBody
   ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Maybe (maybe)
-import Data.Bool (Bool(False))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>=)), (=<<))
-import Control.Applicative (Applicative((<*>)))
-import Data.Eq (Eq((==)))
-import Text.Show (Show(show))
-import Prelude (($!))
+import Prelude
 
 import Control.Applicative (optional)
 import Data.Aeson (encode)

@@ -2,8 +2,7 @@ module Data.Graph.Inductive.Query.TransClos(
     trc, rc, tc
 ) where
 
-import Data.List (map, (++))
-import Data.Function ((.))
+import Prelude
 
 import Data.Graph.Inductive.Graph
 import Data.Graph.Inductive.Query.BFS (bfen)

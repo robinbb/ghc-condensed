@@ -13,9 +13,7 @@ module Linear.Plucker.Coincides
   ( Coincides(..)
   ) where
 
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord)
-import Prelude (Fractional)
+import Prelude
 
 import Linear.Epsilon
 import Linear.Plucker

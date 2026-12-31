@@ -29,13 +29,7 @@ module Data.Colour.Ok
  )
 where
 
-import Prelude (fromInteger, fromRational)
-import Prelude (error)
-
-import Data.List (map, zipWith)
-import Data.Functor ((<$>))
-import Prelude (Floating(pi, (**)), Fractional((/)), Num(abs, signum, (*)),
-                RealFloat)
+import Prelude
 
 import Data.Complex (Complex((:+)), magnitude, mkPolar, phase)
 import Data.Fixed (mod')

@@ -25,8 +25,7 @@ module Data.Generics.Product.Internal.GLens
   , Eval
   ) where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function ((.))
+import Prelude
 
 import Data.Generics.Internal.Profunctor.Lens (Lens, choosing, first, second)
 import Data.Generics.Internal.Profunctor.Iso (kIso, sumIso, mIso)

@@ -16,19 +16,7 @@ module Text.Pandoc.CSV (
   ParseError
 ) where
 
-import Control.Monad ((>>=))
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either)
-import Data.Bool (Bool(False), (&&))
-import Data.Char (Char)
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>)))
-import Control.Applicative (Applicative((*>), (<*)))
-import Data.Eq (Eq((/=)))
-import Text.Read (Read)
-import Text.Show (Show)
+import Prelude
 
 import Control.Monad (unless, void, mzero)
 import Data.Text (Text)

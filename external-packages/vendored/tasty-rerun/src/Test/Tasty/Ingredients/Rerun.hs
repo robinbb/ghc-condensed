@@ -53,34 +53,23 @@ module Test.Tasty.Ingredients.Rerun
   , rerunningTests
   ) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
+import Prelude hiding (filter)
 
-import Prelude (Enum, Bounded, minBound, maxBound, error, (+))
-
-import Control.Applicative (Const(..), (<$>), pure, (<$))
+import Control.Applicative (Const(..))
 import Control.Arrow ((>>>))
-import Control.Monad (when, return, fmap, mapM, (>>=))
+import Control.Monad (when)
 import Control.Monad.Trans.Class (lift)
-import Data.Bool (Bool (..), otherwise, not, (&&))
 import Data.Char (isSpace, toLower)
-import Data.Eq (Eq)
 import Data.Foldable (asum)
-import Data.Function ((.), ($), flip, const)
-import Data.Int (Int)
-import Data.List (intercalate, lookup, map, (++), reverse, dropWhile)
+import Data.List (intercalate)
 import Data.List.Split (endBy)
-import Data.Maybe (fromMaybe, Maybe(..), maybe)
-import Data.Monoid (Any(..), Monoid(..))
-import Data.Ord (Ord)
+import Data.Maybe (fromMaybe)
+import Data.Monoid (Any(..))
 import Data.Proxy (Proxy(..))
-import Data.String (String)
 import System.FilePath ((<.>), takeBaseName)
-import System.IO (FilePath, IO, readFile', writeFile)
-import System.IO.Error (catchIOError, isDoesNotExistError, ioError)
+import System.IO (readFile')
+import System.IO.Error (catchIOError, isDoesNotExistError)
 import System.IO.Unsafe (unsafePerformIO)
-import Text.Read (Read, read)
-import Text.Show (Show, show)
 
 import qualified Control.Concurrent.STM as STM
 import qualified Control.Monad.State as State

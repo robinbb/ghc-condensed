@@ -23,32 +23,24 @@
 -- instead.\" (Agreed, it's not a great mangling scheme, input is welcome!)
 module Data.MonoTraversable where
 
-import Data.Eq ((==))
-import Prelude (fromInteger, error)
+import Prelude hiding (id, (.))
 
 import           Control.Applicative
 import           Control.Category
-import           Control.Monad        (Monad (..))
 import qualified Data.ByteString      as S
 import qualified Data.ByteString.Lazy as L
 import qualified Data.ByteString.Builder as B
 import qualified Data.Foldable        as F
-import           Data.Functor
 import           Data.Maybe           (fromMaybe)
-import           Data.Monoid (Dual(..), Monoid (..), Any (..), All (..))
+import Data.Monoid (Dual(..), Any (..), All (..))
 import           Data.Proxy
 import qualified Data.Text            as T
 import qualified Data.Text.Lazy       as TL
 import qualified Data.Text.Lazy.Builder as TB
-import           Data.Traversable
 import           Data.Word            (Word8)
-import Data.Int (Int, Int64)
+import Data.Int (Int64)
 import           GHC.Exts             (build)
 import           GHC.Generics         ((:.:), (:*:), (:+:)(..), K1(..), M1(..), Par1(..), Rec1(..), U1(..), V1)
-import           Prelude              (Bool (..), const, Char, flip, IO, Maybe (..), Either (..),
-                                       (+), Integral, Ordering (..), compare, fromIntegral, Num, (>=),
-                                       seq, otherwise, Eq, Ord, (-), (*))
-import qualified Prelude
 import qualified Data.ByteString.Internal as Unsafe
 import qualified Foreign.ForeignPtr.Unsafe as Unsafe
 import Foreign.Ptr (plusPtr)
@@ -92,9 +84,7 @@ import qualified Data.Vector.Storable as VS
 import qualified Data.Vector.Strict as VSC
 import qualified Data.IntSet as IntSet
 import Data.Semigroup
-  ( Semigroup
--- Option has been removed in base-4.16 (GHC 9.2)
-  , Arg
+  ( Arg
   )
 import qualified Data.ByteString.Unsafe as SU
 import Control.Monad.Trans.Identity (IdentityT)

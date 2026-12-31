@@ -41,16 +41,7 @@ module Annex.AdjustedBranch (
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), not, otherwise, (||))
-import Data.Function (const, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((>), (>=)))
-import Data.Enum (Enum(pred))
-import Data.String (String)
-import Prelude (Num((+)))
+import Prelude
 
 import Annex.Common
 import Types.AdjustedBranch

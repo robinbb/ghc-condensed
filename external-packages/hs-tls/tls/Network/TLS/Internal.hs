@@ -17,7 +17,7 @@ module Network.TLS.Internal (
     paddingIsValid,
 ) where
 
-import System.IO (IO)
+import Prelude
 
 import Data.IORef
 

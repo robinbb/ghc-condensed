@@ -34,20 +34,8 @@ module SDL.Input.GameController
   , ControllerDeviceConnection (..)
   ) where
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-
-import Data.Maybe (Maybe)
-import Data.Bool (Bool)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Text.Read (Read)
-import Text.Show (Show)
-import System.IO (FilePath)
-import Prelude (fromIntegral)
 
 import Control.Monad (guard)
 import Control.Monad.IO.Class (MonadIO, liftIO)

@@ -14,19 +14,8 @@ module Certificate (
     toPrivKeyEC,
 ) where
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (replicate, (++))
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative((<*>)))
-import Text.Show (Show(show))
-import Prelude (Integer, Integral(div), Num((+)), error)
 
 import Crypto.Number.Serialize (i2ospOf_)
 import qualified Crypto.PubKey.ECC.ECDSA as ECDSA

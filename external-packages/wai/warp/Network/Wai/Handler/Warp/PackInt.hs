@@ -3,15 +3,8 @@
 
 module Network.Wai.Handler.Warp.PackInt where
 
-import Data.Eq ((==))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Data.Eq (Eq((/=)))
-import System.IO (IO)
-import Prelude (Integer, Integral(divMod, mod, quot), Num((+), (-)), error,
-                fromIntegral)
 
 import Data.ByteString.Internal (unsafeCreate)
 import Data.Word8 (_0)

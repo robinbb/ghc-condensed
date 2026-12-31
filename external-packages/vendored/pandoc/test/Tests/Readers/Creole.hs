@@ -14,12 +14,7 @@ Tests for the creole reader.
 module Tests.Readers.Creole (tests) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True))
-import Data.Function (($))
-import Data.String (String)
-import Data.Monoid (Monoid(mempty))
+import Prelude
 
 import Data.Text (Text)
 import qualified Data.Text as T

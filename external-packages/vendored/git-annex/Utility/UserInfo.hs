@@ -13,15 +13,7 @@ module Utility.UserInfo (
         myUserGecos,
 ) where
 
-import Data.List ((++))
-import Data.Maybe (Maybe, maybe)
-import Data.Either (Either(Left, Right), either)
-import Data.Function (const, ($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return), (=<<))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (FilePath, IO)
+import Prelude
 
 import Utility.Env.Basic
 import Utility.Exception

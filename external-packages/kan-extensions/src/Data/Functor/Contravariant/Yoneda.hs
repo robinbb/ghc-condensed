@@ -15,8 +15,7 @@ module Data.Functor.Contravariant.Yoneda
   , liftYoneda, lowerYoneda
   ) where
 
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap))
+import Prelude
 
 import Data.Functor.Contravariant
 import Data.Functor.Contravariant.Adjunction

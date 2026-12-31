@@ -46,7 +46,7 @@ module Servant.API.Generic (
     Generic (Rep),
   ) where
 
-import Data.Function ((.))
+import Prelude
 
 -- Based on servant-generic licensed under MIT License
 --

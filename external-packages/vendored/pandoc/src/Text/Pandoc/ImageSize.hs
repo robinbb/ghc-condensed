@@ -34,22 +34,7 @@ module Text.Pandoc.ImageSize ( ImageType(..)
                              , showFl
                              ) where
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational)
-import Data.List (dropWhile, elem, lookup, notElem, reverse, takeWhile,
-                  (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right), either)
-import Data.Tuple (fst, snd, uncurry)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Function (const, id, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<), (<=), (>), (>=)))
-import Data.Int (Int)
-import Text.Read (Read)
-import Text.Show (Show(show))
-import Prelude (Double, Fractional((/)), Integer,
-                Integral(div, quot, toInteger), Num((*), (+), (-)),
-                RealFloat, RealFrac(floor, round), fromIntegral)
+import Prelude
 import Data.ByteString (ByteString)
 import qualified Data.ByteString.Char8 as B
 import qualified Data.ByteString.Lazy as BL

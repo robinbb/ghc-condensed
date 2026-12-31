@@ -14,16 +14,7 @@ module Tests.Readers.Docx (tests) where
 
 import Data.String (fromString)
 
-import Data.List (and, unlines, (++))
-import Data.Bool (Bool(True))
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>), (>>=)), mapM)
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Data.Monoid (Monoid(mempty))
-import System.IO (FilePath, IO)
-import Prelude (error)
+import Prelude
 
 import Codec.Archive.Zip
 import qualified Data.ByteString as BS

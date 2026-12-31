@@ -19,14 +19,7 @@ module Data.Singletons.Bool (
     trivialRefl,
     ) where
 
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare), Ordering(EQ, GT, LT))
-import Text.Read (lex)
-import Text.Show (Show(showsPrec), showString)
+import Prelude
 
 import Control.DeepSeq    (NFData (..))
 import Data.Boring        (Boring (..))

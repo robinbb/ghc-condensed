@@ -191,7 +191,7 @@ module Text.Regex.TDFA(getVersion_Text_Regex_TDFA
                       ,module Text.Regex.TDFA.Common
                       ,module Text.Regex.Base) where
 
-import Control.Monad ((>>=))
+import Prelude
 
 import qualified Control.Monad.Fail as Fail
 import Data.Version(Version)

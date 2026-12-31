@@ -9,7 +9,7 @@ module Git.DiffTreeItem (
         DiffTreeItem(..),
 ) where
 
-import Text.Show (Show)
+import Prelude
 
 import System.Posix.Types
 import qualified Data.ByteString as S

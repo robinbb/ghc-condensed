@@ -7,8 +7,7 @@
 
 module Backend.Variety where
 
-import Data.Function (($))
-import Prelude (error)
+import Prelude
 
 import qualified Data.Map as M
 

@@ -300,7 +300,7 @@ module Prettyprinter (
 
 
 
-import Data.Semigroup (Semigroup((<>)))
+import Prelude
 
 #if !(SEMIGROUP_MONOID_SUPERCLASS)
 import Data.Semigroup

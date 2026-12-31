@@ -7,8 +7,7 @@
 
 module Command.FindKeys where
 
-import Data.Bool (Bool(False, True))
-import Data.Function (const, ($), (.))
+import Prelude
 
 import Command
 import qualified Command.Find

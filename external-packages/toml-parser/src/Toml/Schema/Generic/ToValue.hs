@@ -23,9 +23,7 @@ module Toml.Schema.Generic.ToValue (
     genericToArray,
     ) where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (id, (.))
-import Data.Semigroup (Semigroup((<>)))
+import Prelude
 
 import Data.Text (Text)
 import Data.Text qualified as Text

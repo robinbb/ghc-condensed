@@ -19,11 +19,7 @@ where
 
 import Data.String (fromString)
 
-import Data.List (map)
-import Data.Tuple (fst, snd)
-import Data.Function (($))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
+import Prelude
 
 import Data.Map qualified as M
 import Data.Maybe

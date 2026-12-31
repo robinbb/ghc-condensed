@@ -15,15 +15,7 @@ module HsLua.Util
   , setglobal'
   ) where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.List (filter, map, reverse)
-import Data.Bool ((&&))
-import Data.Function ((.))
-import Control.Monad (Monad(return), mapM_)
-import Control.Applicative (Applicative((*>)))
-import Data.Eq (Eq((/=)))
+import Prelude
 
 import Data.List (groupBy)
 import Data.String (IsString (fromString))

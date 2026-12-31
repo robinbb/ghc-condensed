@@ -32,9 +32,7 @@ module Data.ByteString.Short.Base64.URL
 ) where
 
 
-import Data.Either (Either)
-import Data.Function ((.))
-import Data.Functor (Functor(fmap, (<$)))
+import Prelude
 
 import Data.Base64.Types
 

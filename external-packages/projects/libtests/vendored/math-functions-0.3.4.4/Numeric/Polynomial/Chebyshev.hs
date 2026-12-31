@@ -17,10 +17,7 @@ module Numeric.Polynomial.Chebyshev (
     -- $references
   ) where
 
-import Prelude (fromInteger, fromRational)
-
-import Data.Function (($), (.))
-import Prelude (Double, Num((*), (+), (-)))
+import Prelude
 
 import qualified Data.Vector.Generic as G
 

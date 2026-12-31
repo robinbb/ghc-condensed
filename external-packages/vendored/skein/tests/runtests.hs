@@ -1,7 +1,6 @@
 -- from base
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import qualified Data.List.NonEmpty as NE
-import Control.Applicative ((<$>))
 import Control.Monad (forM_, unless)
 import Data.Char (isNumber)
 import Data.Maybe (catMaybes)

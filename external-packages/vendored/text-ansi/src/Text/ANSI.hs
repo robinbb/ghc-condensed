@@ -52,7 +52,7 @@ module Text.ANSI
   )
 where
 
-import Data.Function ((.))
+import Prelude
 
 import Data.Text (Text)
 import Data.Text.Builder.Linear (Builder)

@@ -12,14 +12,7 @@ module Graphics.Vty.DisplayAttributes
   )
 where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Eq (Eq((==)))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mappend, mconcat, mempty))
-import Text.Show (Show)
+import Prelude
 
 import Graphics.Vty.Attributes
 

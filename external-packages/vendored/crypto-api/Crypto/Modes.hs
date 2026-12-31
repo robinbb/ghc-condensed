@@ -16,17 +16,7 @@ module Crypto.Modes (
         -- , ccm
         ) where
 
-import Prelude (error)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (<=), (>=)))
-import Data.Int (Int)
-import Prelude (Integral(div),
-                Num(fromInteger, (*), (+), (-)), fromIntegral, seq)
+import Prelude
 
 import qualified Data.ByteString as B
 import qualified Data.ByteString.Lazy as L

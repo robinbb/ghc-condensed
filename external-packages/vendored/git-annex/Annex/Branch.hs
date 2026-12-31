@@ -51,12 +51,7 @@ module Annex.Branch (
 
 import Data.String (fromString)
 
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), not, otherwise, (&&))
-import Data.Eq (Eq((/=), (==)))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Integer, Num(fromInteger, (+)), fromIntegral)
+import Prelude
 
 import qualified Data.ByteString as B
 import qualified Data.ByteString.Lazy as L

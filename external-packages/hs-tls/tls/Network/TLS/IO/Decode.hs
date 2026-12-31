@@ -5,13 +5,7 @@ module Network.TLS.IO.Decode (
     checkChangeCipherSpec,
 ) where
 
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(True), otherwise, (&&))
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Num((-)))
+import Prelude
 
 import Control.Concurrent.MVar
 import Control.Monad.State.Strict

@@ -5,17 +5,7 @@ module Data.Encoding.UTF16
     (UTF16(..)
     ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right))
-import Data.Bool (otherwise, (&&), (||))
-import Data.Function (($))
-import Control.Monad (Monad(return, (>>)), mapM_)
-import Data.Eq (Eq)
-import Data.Ord (Ord((<), (<=), (>), (>=)))
-import Text.Show (Show)
-import Prelude (Num((+), (-)), fromIntegral)
+import Prelude
 
 import Data.Encoding.Base
 import Data.Encoding.ByteSink

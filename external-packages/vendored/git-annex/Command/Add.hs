@@ -10,11 +10,7 @@
 module Command.Add where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=)))
+import Prelude
 
 import Command
 import Annex.Ingest

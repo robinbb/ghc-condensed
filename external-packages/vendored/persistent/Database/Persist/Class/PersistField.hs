@@ -10,33 +10,10 @@ module Database.Persist.Class.PersistField
     , OverflowNatural (..)
     ) where
 
-import Data.Eq ((==))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
 
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right), either)
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True))
-import Data.Char (Char)
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (mapM)
-import Control.Applicative (Applicative((<*>)))
-import Data.Eq (Eq((/=)))
-import Data.Ord (Ord)
-import Data.Int (Int)
 import Data.Word (Word)
-import Data.String (String)
-import Data.Ratio (Rational)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Read (reads)
-import Text.Show (Show(show))
-import Prelude (Double, Fractional(fromRational), Integral(toInteger), Num,
-                Real(toRational), RealFrac(truncate), fromIntegral,
-                realToFrac, undefined)
-import qualified Prelude (Show(show))
 
 import Control.Arrow (second)
 import Control.Monad ((<=<))

@@ -10,7 +10,7 @@
 
 module Unicode.Internal.Char.Version (unicodeVersion) where
 
-import Prelude (fromInteger)
+import Prelude
 
 import Data.Version (Version, makeVersion)
 

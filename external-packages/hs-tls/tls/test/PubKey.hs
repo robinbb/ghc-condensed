@@ -15,14 +15,7 @@ module PubKey (
     rsaParams,
 ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Tuple (fst)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return))
-import Prelude (Integral(div), Num((-)), error)
+import Prelude
 
 import Control.Concurrent.MVar
 import Crypto.Error

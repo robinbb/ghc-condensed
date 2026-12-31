@@ -6,12 +6,7 @@ module System.Console.Wizard.Haskeline
         , withSettings
         , WithSettings(..)
         ) where
-import Data.Maybe (maybe)
-import Data.Function (id, ($))
-import Data.Functor (Functor)
-import Control.Monad (Monad((>>), (>>=)))
-import Text.Show (Show)
-import System.IO (IO)
+import Prelude
 import System.Console.Wizard
 import System.Console.Wizard.Internal
 import System.Console.Haskeline    

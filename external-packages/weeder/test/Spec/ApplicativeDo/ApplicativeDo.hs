@@ -1,10 +1,6 @@
 module Spec.ApplicativeDo.ApplicativeDo where
 
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad((>>=)))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Int (Int)
-import Prelude (Num(fromInteger, (+)))
+import Prelude
 
 newtype Foo a = Foo a
 

@@ -7,9 +7,7 @@
 
 module Annex.UpdateInstead where
 
-import Data.Bool (Bool(False))
-import Data.Function ((.))
-import Data.Eq (Eq((==)))
+import Prelude
 
 import qualified Annex
 import Annex.Common

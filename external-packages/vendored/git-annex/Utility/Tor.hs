@@ -20,18 +20,7 @@ module Utility.Tor (
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Either (Either(Right))
-import Data.Tuple (fst, uncurry)
-import Data.Bool (Bool(True), not, otherwise, (&&))
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Num((-)), error, fromIntegral)
+import Prelude
 
 import Common
 import Utility.ThreadScheduler

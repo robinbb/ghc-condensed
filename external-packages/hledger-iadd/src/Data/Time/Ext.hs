@@ -5,8 +5,7 @@ module Data.Time.Ext
   , getLocalDay
   ) where
 
-import Data.Functor ((<$>))
-import System.IO (IO)
+import Prelude
 
 import Data.Time
 

@@ -16,9 +16,7 @@
 -----------------------------------------------------------------------------
 module Data.Generics.Internal.Profunctor.Prism where
 
-import Data.Either (Either(Left, Right), either)
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap))
+import Prelude
 
 import Data.Profunctor.Indexed
 import GHC.Generics

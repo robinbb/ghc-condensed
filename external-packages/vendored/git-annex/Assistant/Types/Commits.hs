@@ -7,7 +7,7 @@
 
 module Assistant.Types.Commits where
 
-import System.IO (IO)
+import Prelude
 
 import Utility.TList
 

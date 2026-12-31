@@ -9,14 +9,7 @@ module OpenSSL.EVP.PKey
     , SomeKeyPair
     )
     where
-import Prelude (fromInteger)
-import Data.List ((++))
-import Data.Bool (Bool(False))
-import Data.Function (id, ($), (.))
-import Control.Monad (Monad(return, (>>=)), MonadFail(fail), (=<<))
-import Data.Eq (Eq((/=), (==)))
-import Text.Show (Show(show))
-import System.IO (IO)
+import Prelude
 #include "HsOpenSSL.h"
 import Data.Typeable
 import Data.Maybe

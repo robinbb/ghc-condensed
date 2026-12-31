@@ -28,11 +28,7 @@ module Text.URI.QQ
   )
 where
 
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(True))
-import Control.Monad (MonadFail(fail))
-import Data.Eq (Eq((==)))
-import Prelude (error)
+import Prelude
 
 import Control.Exception (Exception (..), SomeException)
 import Data.Text (Text)

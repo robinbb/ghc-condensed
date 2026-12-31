@@ -7,14 +7,8 @@ module Network.Wai.Middleware.SelectSpec (
 )
 where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-
-import Data.Function (const, ($))
-import Data.Functor (Functor(fmap))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import System.IO (IO)
 
 import Data.ByteString (ByteString)
 import Network.HTTP.Types (Status, status200, status401, status500)

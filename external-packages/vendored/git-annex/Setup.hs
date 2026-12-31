@@ -1,10 +1,7 @@
 
 {- cabal setup file -}
 
-import Control.Monad ((>>))
-import Data.Maybe (Maybe(Nothing))
-import Control.Monad (return)
-import System.IO (IO)
+import Prelude
 import Distribution.Simple
 import qualified Build.Configure as Configure
 

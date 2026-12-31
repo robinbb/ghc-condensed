@@ -120,25 +120,7 @@ module System.IO.HVIO(-- * Implementation Classes
                     )
 where
 
-import Control.Monad ((>>))
-import Prelude (maybe, error)
-
-import Data.List (drop, length, replicate, splitAt, (++), (!!))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), not)
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Control.Monad (Monad(return, (>>=)), MonadFail(fail))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>)))
-import Data.Enum (Enum(succ))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (FilePath, IO)
-import Prelude (IOError, Integer, Num(fromInteger, (+), (-)), fromIntegral,
-                ioError, seq)
+import Prelude
 
 import safe Control.Concurrent.MVar
     ( newEmptyMVar, putMVar, readMVar, takeMVar, MVar )

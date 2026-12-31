@@ -2,26 +2,11 @@
 
 module Language.Javascript.JMacro.TypeCheck where
 
-import Prelude (fromInteger, maybe)
-
-import Data.List (concat, drop, elem, filter, foldr, length, map,
-                  null, repeat, unlines, unzip, zip, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (snd, uncurry)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Function (const, flip, id, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<)))
-import Data.Enum (Enum(fromEnum, toEnum))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Integral(divMod), Num((+)), error, undefined)
+import Prelude
 
 import Language.Javascript.JMacro.Base
 import Language.Javascript.JMacro.Types
 
-import Control.Applicative
 import Control.Monad
 import Control.Monad.Identity
 import Control.Monad.State

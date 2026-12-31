@@ -18,24 +18,8 @@
 
 module Database.Persist.THSpec where
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True))
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad ((=<<))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (>)))
-import Data.String (String)
-import Data.Monoid (Monoid(mempty))
-import Text.Read (read)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Num(fromInteger, (-)), subtract)
-import Prelude (error)
 
 import Control.Applicative (Const (..))
 import Data.Aeson (decode, encode)

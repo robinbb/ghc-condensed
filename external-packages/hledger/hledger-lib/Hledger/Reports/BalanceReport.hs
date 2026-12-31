@@ -17,17 +17,8 @@ module Hledger.Reports.BalanceReport (
 )
 where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.List (map)
-import Data.Maybe (Maybe(Just))
-import Data.Either (Either(Right))
-import Data.Bool (Bool(True))
-import Data.Function (($), (.))
-import Data.Int (Int)
 
 import Data.Time.Calendar
 

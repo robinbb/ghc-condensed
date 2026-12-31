@@ -33,21 +33,7 @@ module Crypto.Cipher.Types.Block
     --, cfb8Decrypt
     ) where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.List (iterate, (!!))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<)))
-import Data.Int (Int)
-import Data.Monoid (Monoid(mconcat))
-import System.IO (IO)
-import Prelude (Integral(divMod), Num((+), (-)), asTypeOf, fromIntegral,
-                undefined)
+import Prelude
 
 import           Data.Kind (Type)
 import           Data.Word

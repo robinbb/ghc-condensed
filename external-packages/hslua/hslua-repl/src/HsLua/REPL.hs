@@ -18,22 +18,8 @@ module HsLua.REPL
   , defaultConfig
   ) where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (reverse)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True))
-import Data.Function (($), (.))
-import Data.Functor (Functor((<$)), (<$>))
-import Control.Monad (Monad((>>=)), mapM_)
-import Control.Applicative (Applicative(pure))
-import Data.Ord (Ord((>)))
-import Data.Semigroup (Semigroup((<>)))
-import System.IO (FilePath)
-import Prelude (Num((+)), fromIntegral)
 
 import Control.Applicative ((<|>))
 import Control.Monad (void, when)

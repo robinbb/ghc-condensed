@@ -7,9 +7,7 @@
 
 module Command.OldKeys where
 
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (const, ($), (.))
-import Data.String (String)
+import Prelude
 
 import Command
 import Git.Types

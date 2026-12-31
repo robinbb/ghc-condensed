@@ -4,16 +4,7 @@ module Network.TLS.Record.Recv (
     recvRecord13,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (Bool, otherwise)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Num((+)), fromIntegral)
+import Prelude
 
 import qualified Data.ByteString as B
 

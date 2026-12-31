@@ -8,13 +8,7 @@
 {-# LANGUAGE Safe #-}
 module Test.QuickCheck.Exception where
 
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either)
-import Data.Bool (Bool(False))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Eq (Eq((==)))
-import System.IO (IO)
+import Prelude
 
 
 import qualified Control.Exception as E

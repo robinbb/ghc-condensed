@@ -12,7 +12,7 @@ module Lua.Debug
   )
 where
 
-import System.IO (IO)
+import Prelude
 
 import Foreign.C
 import Lua.Types as Lua

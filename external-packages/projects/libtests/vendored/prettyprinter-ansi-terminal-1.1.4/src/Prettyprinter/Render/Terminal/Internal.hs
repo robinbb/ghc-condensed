@@ -40,19 +40,7 @@ module Prettyprinter.Render.Terminal.Internal (
 
 import Data.String (fromString)
 
-import Data.List (length, (++))
-import Data.Bool (Bool(True))
-import Data.Function ((.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad((>>), (>>=)))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Data.Semigroup (Semigroup)
-import Data.Monoid (Monoid(mappend, mempty))
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (error)
+import Prelude
 
 import           Control.Applicative
 import           Data.IORef

@@ -26,18 +26,7 @@ module Data.Bytes.Get
   , runGetS
   ) where
 
-import Control.Monad ((>>), (>>=))
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (Bool)
-import Data.Function (id, ($), (.))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative)
-import Data.Ord (Ord((>=)))
-import Data.String (String)
-import Data.Monoid (Monoid)
-import Prelude (Integral, type (~))
+import Prelude
 
 import Data.Kind (Type)
 import Control.Monad (liftM, unless)

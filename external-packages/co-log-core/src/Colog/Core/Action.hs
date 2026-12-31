@@ -65,28 +65,13 @@ module Colog.Core.Action
 
 import Data.String (fromString)
 
-import Data.Maybe (Maybe, maybe)
-import Data.Either (Either, either)
-import Data.Bool (Bool)
-import Data.Function (flip, ($), (.))
-import Data.Functor (Functor((<$), fmap))
-import Control.Monad (Monad((>>=)))
-import Control.Applicative (Applicative((*>), pure))
-import Data.Foldable (Foldable)
-import Data.Traversable (Traversable)
-import Data.Semigroup (Semigroup)
-import Data.Monoid (Monoid)
-import System.IO (IO)
-import Prelude (
-                Integral,
-                error)
+import Prelude
 
 import           Control.Monad              (when, (<=<), (>=>))
 import           Data.Coerce                (coerce)
 import           Data.Foldable              (fold, for_, traverse_)
 import           Data.Kind                  (Constraint)
 import           Data.List.NonEmpty         (NonEmpty (..))
-import           Data.Monoid                (Monoid (..))
 import           Data.Semigroup             (Semigroup (..), stimesMonoid)
 import           Data.Void                  (Void, absurd)
 import           GHC.TypeLits               (ErrorMessage (..), TypeError)

@@ -10,7 +10,7 @@
 module Database.Persist.TH.PersistWith.Model where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
+import Prelude
 
 import TemplateTestImports
 

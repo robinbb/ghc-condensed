@@ -12,12 +12,7 @@ module Control.AutoUpdate.Event (
 )
 where
 
-import Data.Bool (Bool(False, True))
-import Data.Function (const, ($))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Int (Int)
-import System.IO (IO)
+import Prelude
 
 import Control.Concurrent.STM
 import Control.Monad

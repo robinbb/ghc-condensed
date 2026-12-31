@@ -1,16 +1,7 @@
 
 module Test.Parallel(main) where
 
-import Prelude (fromInteger, fromRational)
-
-import Data.List (map, replicate, (++))
-import Data.Function (($), (.))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(max))
-import Data.Enum (Enum(pred, succ))
-import Text.Show (Show(show))
-import System.IO (appendFile, writeFile)
+import Prelude
 
 import Development.Shake
 import Test.Type

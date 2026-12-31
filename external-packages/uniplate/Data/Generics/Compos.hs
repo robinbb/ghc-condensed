@@ -15,10 +15,7 @@
 
 module Data.Generics.Compos where
 
-import Data.List (foldr, map)
-import Data.Function ((.))
-import Control.Applicative (Applicative)
-import Data.Monoid (Monoid(mappend, mempty))
+import Prelude
 
 import Control.Monad
 import Data.Generics.Uniplate.Operations

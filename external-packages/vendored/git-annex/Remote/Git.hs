@@ -15,16 +15,7 @@ module Remote.Git (
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational)
-
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Function (const, id, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Num((+)), error)
+import Prelude
 
 import Annex.Common
 import Annex.Ssh

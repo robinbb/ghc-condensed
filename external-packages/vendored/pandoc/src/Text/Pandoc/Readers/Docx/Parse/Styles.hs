@@ -44,19 +44,7 @@ module Text.Pandoc.Readers.Docx.Parse.Styles (
   , defaultRunStyle
   , checkOnOff
   ) where
-import Data.List (concatMap, map, (++))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (id, ($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>=)), (=<<))
-import Control.Applicative (Applicative((<*>)))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare, (>)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show)
-import Prelude (Integer, Num(fromInteger))
+import Prelude
 import Codec.Archive.Zip
 import Control.Applicative ((<|>))
 import Data.Function (on)

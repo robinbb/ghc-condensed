@@ -7,22 +7,7 @@ module Skylighting.Format.HTML (
     , styleToCss
     ) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (filter, map, null, reverse, unlines, unwords, zipWith,
-                  (++))
-import Data.Maybe (maybe)
-import Data.Bool (Bool(False, True))
-import Data.Function (($), (.))
-import Control.Monad (mapM_)
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((/=), (==)))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mconcat, mempty))
-import Text.Show (Show(show))
-import Prelude (Num((-)))
+import Prelude
 
 import Data.List (intersperse, sort)
 import qualified Data.Map as Map

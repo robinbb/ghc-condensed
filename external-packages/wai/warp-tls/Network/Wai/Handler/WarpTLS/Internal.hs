@@ -11,14 +11,7 @@ module Network.Wai.Handler.WarpTLS.Internal (
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Nothing))
-import Data.Bool (Bool(False))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (FilePath)
+import Prelude
 
 import qualified Data.ByteString as S
 import qualified Data.ByteString.Lazy as L

@@ -9,11 +9,7 @@ module Text.HTML.TagSoup.Render
     RenderOptions(..), renderOptions
     ) where
 
-import Data.List (break, concatMap, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool, (&&))
-import Data.Function ((.))
-import Data.Eq (Eq((==)))
+import Prelude
 
 import Text.HTML.TagSoup.Entity
 import Text.HTML.TagSoup.Type

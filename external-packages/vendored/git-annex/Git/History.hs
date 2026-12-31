@@ -9,16 +9,7 @@
 
 module Git.History where
 
-import Prelude (fromInteger)
-
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), not, otherwise, (&&))
-import Data.Function (flip, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((>=)))
-import Data.Enum (Enum(succ))
-import Text.Show (Show)
-import Prelude (Integer, Num((+)), error)
+import Prelude
 
 import Common
 import Git

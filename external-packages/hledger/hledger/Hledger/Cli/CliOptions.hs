@@ -88,27 +88,7 @@ module Hledger.Cli.CliOptions (
 where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.List (all, break, concat, drop, dropWhile, elem, filter, 
-                  lines, map, null, reverse, takeWhile, unlines, unwords,
-                  zipWith, (++))
-import Data.Either (Either(Left, Right), either)
-import Data.Tuple (curry, snd)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Function (const, id, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>), (>>=)), mapM)
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Read (read)
-import Text.Show (Show(show))
-import System.IO (IO, putStr, putStrLn)
-import Prelude (type (~))
+import Prelude
 
 import Control.Exception qualified as C
 import Control.Monad (when)

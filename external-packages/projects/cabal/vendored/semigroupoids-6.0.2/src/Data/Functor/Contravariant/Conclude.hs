@@ -21,9 +21,7 @@ module Data.Functor.Contravariant.Conclude (
   , gconcluded
   ) where
 
-import Data.Tuple (fst)
-import Data.Function (id, ($), (.))
-import Control.Applicative (Applicative(pure))
+import Prelude
 
 import Control.Applicative.Backwards
 import Control.Monad.Trans.Identity

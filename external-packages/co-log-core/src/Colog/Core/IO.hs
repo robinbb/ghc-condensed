@@ -33,12 +33,7 @@ module Colog.Core.IO
        , logFlush
        ) where
 
-import Data.Function (const, ($), (.))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show)
-import System.IO (FilePath, IO,
-                  print, putStrLn)
+import Prelude
 
 import Colog.Core.Action      (LogAction (..))
 import Control.Monad.IO.Class (MonadIO, liftIO)

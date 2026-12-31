@@ -4,11 +4,7 @@ module Barbies.Generics.Traversable
 
 where
 
-import Data.Function ((.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Traversable (Traversable(traverse))
-import Prelude (undefined)
+import Prelude
 
 import Data.Generics.GenericN
 import Data.Proxy (Proxy (..))

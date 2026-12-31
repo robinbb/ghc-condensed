@@ -17,13 +17,7 @@
 -}
 module Data.UUID.V4 (nextRandom) where
 
-import Control.Monad (fail, (>>=))
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return))
-import System.IO (IO)
+import Prelude
 
 import Data.UUID
 import Data.UUID.Types.Internal ( buildFromBytes )

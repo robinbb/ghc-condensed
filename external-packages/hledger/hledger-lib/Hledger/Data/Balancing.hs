@@ -24,28 +24,8 @@ module Hledger.Data.Balancing
 )
 where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, error)
-
-import Data.List (all, concat, concatMap, elem, filter, foldr, length,
-                  map, null, sum, unlines, zip, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right), either)
-import Data.Tuple (fst, snd, uncurry)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Function (flip, id, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>=)), mapM, mapM_)
-import Data.Foldable (Foldable(foldMap))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(max, (<), (>), (>=)))
-import Data.Bounded (Bounded(maxBound))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mconcat))
-import Text.Show (Show(show))
-import Prelude (Integer, Integral(toInteger), Num(negate, signum, (+), (-)))
 
 import Control.Monad (forM, forM_, when, unless)
 import Control.Monad.Except (ExceptT(..), runExceptT, throwError)

@@ -18,22 +18,9 @@ module Data.Hourglass.Diff
     , dateAddPeriod
     ) where
 
-import Prelude (fromInteger)
-
-import Data.Tuple (fst)
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<=)))
-import Data.Enum (Enum(fromEnum, toEnum))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup)
-import Text.Read (Read)
-import Text.Show (Show)
-import Prelude (Integral(divMod), Num((+), (-)), seq)
+import Prelude
 
 import Data.Data
-import Data.Monoid
 import Data.Hourglass.Types
 import Data.Hourglass.Calendar
 import Control.DeepSeq

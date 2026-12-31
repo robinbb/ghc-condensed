@@ -2,19 +2,7 @@
 -- | Linux system-dependent code for 'sendfile'.
 module Network.Socket.SendFile.Linux (_sendFile, sendFileIter, sendfile) where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(min, (<=), (>)))
-import Data.Bounded (Bounded(maxBound))
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Num((+), (-)), error, fromIntegral)
+import Prelude
 
 import Data.Int (Int64)    -- Int64 is imported on 64-bit systems
 import Data.Word (Word64) -- Word64 is imported on 64-bit systems

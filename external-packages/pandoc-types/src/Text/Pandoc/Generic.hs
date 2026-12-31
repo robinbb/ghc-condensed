@@ -119,8 +119,7 @@ linked to in a document:
 -}
 module Text.Pandoc.Generic where
 
-import Control.Monad (Monad)
-import Data.Monoid (Monoid(mappend, mempty))
+import Prelude
 
 import Data.Generics
 

@@ -6,9 +6,7 @@ module Data.Generics.Uniplate.Internal.Utils(
     unsafeCoerce, builder, unsafePerformIO, inlinePerformIO, concatCont, SPEC(SPEC)
     ) where
 
-import Data.List (foldr)
-import Data.Function (($))
-import System.IO (IO)
+import Prelude
 
 import System.IO.Unsafe(unsafePerformIO)
 import Unsafe.Coerce(unsafeCoerce)

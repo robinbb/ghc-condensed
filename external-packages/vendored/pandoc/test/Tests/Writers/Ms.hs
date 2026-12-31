@@ -3,9 +3,7 @@ module Tests.Writers.Ms (tests) where
 
 import Data.String (fromString)
 
-import Data.List (unlines)
-import Data.Function ((.))
-import Data.String (String)
+import Prelude
 
 import Test.Tasty
 import Test.Tasty.HUnit (HasCallStack)

@@ -9,11 +9,7 @@
 
 module Assistant.Types.Changes where
 
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (($))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Text.Show (Show)
+import Prelude
 
 import Common
 import Types.KeySource

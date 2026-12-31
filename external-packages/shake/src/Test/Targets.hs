@@ -1,12 +1,6 @@
 module Test.Targets(main) where
 
-import Control.Monad ((>>), (>>=))
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($))
-import Control.Applicative (Applicative(pure))
-import Data.String (String)
-import System.IO (IO)
+import Prelude hiding ((*))
 
 import Development.Shake
 import Development.Shake.Internal.Core.Rules (getHelpSuffix)

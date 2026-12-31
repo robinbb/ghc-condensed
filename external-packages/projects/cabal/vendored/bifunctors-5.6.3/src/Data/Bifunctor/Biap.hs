@@ -20,17 +20,7 @@ module Data.Bifunctor.Biap
  ( Biap(..)
  ) where
 
-import Data.Foldable (Foldable)
-import Data.Traversable (Traversable)
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Bounded (Bounded(maxBound, minBound))
-import Data.Enum (Enum)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Text.Read (Read)
-import Text.Show (Show)
-import Prelude (Num(abs, fromInteger, negate, signum, (*), (+)))
+import Prelude
 
 import Control.Applicative
 import Control.Monad

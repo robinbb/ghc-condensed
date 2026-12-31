@@ -7,10 +7,7 @@
 
 module CmdLine.GitAnnexShell.Fields where
 
-import Data.Bool (Bool, (||))
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.String (String)
+import Prelude
 
 import Annex.Common
 import qualified Annex

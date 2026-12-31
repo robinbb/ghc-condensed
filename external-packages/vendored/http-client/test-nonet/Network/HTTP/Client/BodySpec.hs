@@ -1,18 +1,8 @@
 {-# LANGUAGE OverloadedStrings #-}
 module Network.HTTP.Client.BodySpec where
 
-import Control.Monad ((>>), (>>=))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (map, replicate, (++))
-import Data.Maybe (Maybe(Nothing))
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import System.IO (IO)
-import Prelude (fromIntegral)
 
 import Test.Hspec
 import Network.HTTP.Client

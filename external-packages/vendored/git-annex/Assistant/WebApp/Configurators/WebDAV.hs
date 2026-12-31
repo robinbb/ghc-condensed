@@ -10,13 +10,7 @@
 module Assistant.WebApp.Configurators.WebDAV where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False))
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.String (String)
+import Prelude
 
 import Assistant.WebApp.Common
 import Creds

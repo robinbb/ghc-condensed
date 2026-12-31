@@ -16,11 +16,7 @@ module Data.Base64.Types.Internal
 ) where
 
 
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>=)))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Eq (Eq((==)))
-import Text.Show (Show(show))
+import Prelude
 
 import Control.DeepSeq (NFData, rnf)
 

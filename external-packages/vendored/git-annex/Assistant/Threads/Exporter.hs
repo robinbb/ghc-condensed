@@ -7,13 +7,7 @@
 
 module Assistant.Threads.Exporter where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True), not)
-import Data.Function (($), (.))
-import Data.Ord (Ord((>)))
-import Text.Show (Show(show))
-import Prelude (fromIntegral)
+import Prelude
 
 import Assistant.Common
 import Assistant.Commits

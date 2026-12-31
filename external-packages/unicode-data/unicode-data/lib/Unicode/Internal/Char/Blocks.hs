@@ -12,11 +12,7 @@ module Unicode.Internal.Char.Blocks
 (Block(..), block, blockDefinition)
 where
 
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Bounded (Bounded)
-import Data.Enum (Enum)
-import Text.Show (Show)
+import Prelude
 
 import Data.Ix (Ix)
 import Data.Word (Word32)

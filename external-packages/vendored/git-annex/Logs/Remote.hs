@@ -18,7 +18,7 @@ module Logs.Remote (
         prop_parse_show_Config,
 ) where
 
-import Data.Function (($), (.))
+import Prelude
 
 import Annex.Common
 import qualified Annex

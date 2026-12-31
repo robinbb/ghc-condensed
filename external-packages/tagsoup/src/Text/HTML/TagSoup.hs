@@ -38,15 +38,7 @@ module Text.HTML.TagSoup(
     TagRep(..), (~==),(~/=)
     ) where
 
-import Data.List (all, dropWhile, elem, filter, map, (++))
-import Data.Maybe (Maybe(Just))
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False), not, (&&), (||))
-import Data.Function (const, ($), (.))
-import Data.Functor (Functor(fmap))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Prelude (error, maybe)
+import Prelude
 
 import Text.HTML.TagSoup.Type
 import Text.HTML.TagSoup.Parser

@@ -12,8 +12,7 @@ module Remote.Helper.Hooks (addHooks) where
 
 import Data.String (fromString)
 
-import Data.Function (($), (.))
-import Data.String (String)
+import Prelude
 
 import qualified Data.Map as M
 

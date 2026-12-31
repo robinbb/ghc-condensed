@@ -101,33 +101,14 @@ module Control.Monad.Logger
     , defaultOutput
     ) where
 
-import Data.Eq ((==))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (drop, (++))
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True))
-import Data.Function (const, flip, id, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>), (>>=)), MonadFail(fail),
-                      sequence_, (=<<))
-import Control.Applicative (Applicative)
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mappend, mempty))
-import Text.Show (Show(show))
-import System.IO (FilePath, IO)
-import Prelude (type (~))
-import qualified Prelude (Read, Show)
 
 #if WITH_TEMPLATE_HASKELL
 import Language.Haskell.TH.Syntax (Lift (lift, liftTyped), Q, Exp, Loc (..), qLocation, unsafeCodeCoerce)
 #endif
 
-import Control.Applicative (Alternative (..), Applicative (..))
+import Control.Applicative (Alternative (..))
 import Control.Concurrent.Chan (Chan(),writeChan,readChan)
 import Control.Concurrent.STM
 import Control.Concurrent.STM.TBChan

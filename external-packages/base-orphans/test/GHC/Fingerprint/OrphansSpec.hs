@@ -1,10 +1,6 @@
 module GHC.Fingerprint.OrphansSpec (main, spec) where
 
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Text.Show (Show(show))
-import System.IO (IO)
+import Prelude
 
 import Test.Hspec
 

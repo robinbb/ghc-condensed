@@ -10,14 +10,7 @@
 module Database.Persist.TH.PersistWithSpec where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe)
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.Monoid (Monoid(mconcat))
-import Text.Show (Show(show))
-import System.IO (IO)
+import Prelude
 
 import Control.Monad
 import Database.Persist.TH.PersistWith.Model as Model (IceCream, IceCreamId)

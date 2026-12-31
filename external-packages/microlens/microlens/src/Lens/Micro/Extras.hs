@@ -14,7 +14,7 @@ module Lens.Micro.Extras
 where
 
 
-import Data.Maybe (Maybe(Just))
+import Prelude
 
 import Lens.Micro
 import Lens.Micro.Internal

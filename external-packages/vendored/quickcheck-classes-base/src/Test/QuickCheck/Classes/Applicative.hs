@@ -13,13 +13,8 @@ module Test.QuickCheck.Classes.Applicative
 #endif
   ) where
 
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Data.Eq (Eq)
-import Text.Show (Show)
-import Prelude (Integer)
+import Prelude
 
-import Control.Applicative
 import Test.QuickCheck hiding ((.&.))
 #if HAVE_UNARY_LAWS
 #endif

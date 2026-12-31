@@ -43,17 +43,7 @@ module Happstack.Server.Internal.RFC822Headers
       parseM
       ) where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (maybe)
-import Data.Either (Either(Left, Right))
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord)
-import Data.String (String)
-import Text.Read (Read)
-import Text.Show (Show(show))
+import Prelude
 
 import Control.Monad
 import Data.Char

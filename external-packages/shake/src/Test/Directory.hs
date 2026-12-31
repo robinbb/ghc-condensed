@@ -2,12 +2,7 @@
 
 module Test.Directory(main) where
 
-import Data.Bool (Bool(False, True))
-import Data.Eq (Eq((/=), (==)))
-import Text.Show (Show(show))
-import System.IO (IO, writeFile)
-import Prelude (error)
-import Data.String (String)
+import Prelude
 
 import Development.Shake
 import Development.Shake.FilePath

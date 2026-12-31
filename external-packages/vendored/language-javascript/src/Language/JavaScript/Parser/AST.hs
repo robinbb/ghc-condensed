@@ -43,12 +43,7 @@ module Language.JavaScript.Parser.AST
     , showStripped
     ) where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool, not)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Show (Show)
+import Prelude
 
 import Data.Data
 import Data.List

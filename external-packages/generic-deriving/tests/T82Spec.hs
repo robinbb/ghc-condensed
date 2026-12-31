@@ -4,8 +4,7 @@
 
 module T82Spec (main, spec) where
 
-import Control.Monad (Monad(return))
-import System.IO (IO)
+import Prelude
 
 import Test.Hspec
 

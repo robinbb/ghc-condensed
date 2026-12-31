@@ -7,9 +7,7 @@
 
 module Command.Reinit where
 
-import Data.Bool (Bool(True))
-import Data.Function (($), (.))
-import Data.String (String)
+import Prelude
 
 import Command
 import Annex.Init

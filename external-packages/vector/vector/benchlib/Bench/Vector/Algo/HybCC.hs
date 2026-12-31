@@ -1,14 +1,6 @@
 module Bench.Vector.Algo.HybCC (hybcc) where
 
-import Prelude (fromInteger)
-
-import Data.Tuple (fst, snd)
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import Prelude (Num((+), (-)))
+import Prelude
 
 import Data.Vector.Unboxed as V
 

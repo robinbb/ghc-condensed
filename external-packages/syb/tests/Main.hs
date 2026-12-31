@@ -1,7 +1,7 @@
 
 module Main where
 
-import Data.Function (($))
+import Prelude
 
 import Test.Tasty
 import Test.Tasty.HUnit

@@ -10,14 +10,7 @@ module GhcTags.CTag.Header
   , headerTypeSing
   ) where
 
-import Data.Maybe (Maybe)
-import Data.Bool (Bool(False), (&&))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Text.Show (Show)
-import Prelude (
-                seq)
+import Prelude
 
 import           Control.DeepSeq (NFData (..))
 import           Data.Text (Text)

@@ -17,12 +17,7 @@ module Utility.Batch (
         batchCommandEnv,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool)
-import Data.Function (id, ($), (.))
-import Data.String (String)
+import Prelude
 
 import Common
 

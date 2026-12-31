@@ -14,10 +14,7 @@ module Test.QuickCheck.Classes.Bifoldable
 #endif
   ) where
 
-import Data.Function (id, ($), (.))
-import Data.Eq (Eq((==)))
-import Text.Show (Show)
-import Prelude (Integer)
+import Prelude
 
 #if HAVE_BINARY_LAWS
 import Data.Bifoldable(Bifoldable(..))

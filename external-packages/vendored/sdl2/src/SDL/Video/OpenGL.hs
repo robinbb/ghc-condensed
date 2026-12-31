@@ -26,22 +26,8 @@ module SDL.Video.OpenGL
   , Raw.glGetProcAddress
   ) where
 
-import Data.Eq ((==))
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Function (($))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Applicative (Applicative((<*>)))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Bounded (Bounded)
-import Data.Enum (Enum)
-import Text.Read (Read)
-import Text.Show (Show(show))
-import Prelude (error)
 
 import Control.Monad.IO.Class (MonadIO, liftIO)
 import Data.Data (Data)

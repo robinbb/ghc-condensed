@@ -38,18 +38,8 @@ module Text.Pandoc.Templates ( Template
                              , compileDefaultTemplate
                              ) where
 
-import Data.Eq ((==))
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-
-import Data.Maybe (Maybe(Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Function (($), (.))
-import Data.Functor (Functor, (<$>))
-import Control.Monad (Monad(return, (>>=)))
-import Control.Applicative (Applicative)
-import Data.Semigroup (Semigroup((<>)))
-import System.IO (FilePath)
 
 import System.FilePath ((<.>), (</>), takeFileName)
 import Text.DocTemplates (Template, TemplateMonad(..), compileTemplate, renderTemplate)

@@ -2,16 +2,7 @@
 
 module System.Console.CmdArgs.Implicit.Global(global) where
 
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right), either)
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), not, otherwise)
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(compare, (<), (<=), (>)), Ordering(EQ, GT, LT))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Num((+)), error)
+import Prelude
 
 import System.Console.CmdArgs.Implicit.Local
 import System.Console.CmdArgs.Implicit.Reform

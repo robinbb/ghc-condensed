@@ -12,12 +12,7 @@ module Utility.Directory where
 
 import Data.String (fromString)
 
-import Data.List (elem, filter, map, notElem, reverse, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True), otherwise, (&&))
-import Data.Function (const, ($), (.))
-import Data.Functor ((<$>))
-import System.IO (IO)
+import Prelude
 
 #ifdef WITH_OSPATH
 import System.Directory.OsPath

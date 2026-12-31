@@ -6,10 +6,7 @@
 
 module Servant.Server.Experimental.Auth where
 
-import Data.Either (either)
-import Data.Function ((.))
-import Data.Functor (Functor)
-import Control.Monad (Monad(return, (>>=)))
+import Prelude
 
 import           Control.Monad.Trans
                  (liftIO)

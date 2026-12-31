@@ -39,21 +39,7 @@ module HsLua.Core.Auxiliary
   , preload
   ) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>=)))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Data.String (String)
-import System.IO (FilePath, IO)
-import Prelude (fromIntegral, ($!))
+import Prelude
 
 import Control.Monad ((<$!>))
 import Data.ByteString (ByteString)

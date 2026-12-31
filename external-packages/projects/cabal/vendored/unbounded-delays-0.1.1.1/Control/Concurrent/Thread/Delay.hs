@@ -11,16 +11,10 @@ module Control.Concurrent.Thread.Delay ( delay ) where
 -------------------------------------------------------------------------------
 
 -- from base:
-import Control.Monad ((>>))
+import Prelude
 
 import Control.Concurrent ( threadDelay )
-import Control.Monad      ( when, return )
-import Data.Eq            ( (/=) )
-import Data.Function      ( ($) )
-import Data.Int           ( Int )
-import Data.Ord           ( min, (<=) )
-import Prelude            ( Integer, toInteger, fromInteger, maxBound, (-) )
-import System.IO          ( IO )
+import Control.Monad (when)
 
 
 

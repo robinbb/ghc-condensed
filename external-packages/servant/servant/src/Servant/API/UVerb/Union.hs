@@ -52,12 +52,7 @@ module Servant.API.UVerb.Union
 )
 where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True))
-import Data.Function ((.))
-import Data.Functor (Functor(fmap))
-import Data.Int (Int)
-import Prelude (type (~))
+import Prelude
 
 import Data.Kind (Type)
 import Data.Proxy (Proxy)

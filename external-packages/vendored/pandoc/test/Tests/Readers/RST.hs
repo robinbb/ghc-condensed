@@ -14,10 +14,7 @@ module Tests.Readers.RST (tests) where
 
 import Data.String (fromString)
 
-import Data.Bool (Bool(True))
-import Data.Function (($))
-import Data.String (String)
-import Data.Monoid (Monoid(mempty))
+import Prelude
 
 import Data.Text (Text)
 import qualified Data.Text as T

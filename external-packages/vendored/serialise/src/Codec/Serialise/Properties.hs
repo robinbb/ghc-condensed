@@ -48,10 +48,7 @@ module Codec.Serialise.Properties
   , hasValidFlatTerm  -- ::  Serialise a        => a -> Bool
   ) where
 
-import Data.Either (Either(Right))
-import Data.Bool (Bool)
-import Data.Function ((.))
-import Data.Eq (Eq((==)))
+import Prelude
 
 import           Codec.CBOR.FlatTerm
 import           Codec.Serialise       (deserialise, serialise)

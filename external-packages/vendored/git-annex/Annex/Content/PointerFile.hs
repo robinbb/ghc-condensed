@@ -9,9 +9,7 @@
 
 module Annex.Content.PointerFile where
 
-import Data.Bool (Bool(False, True))
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
+import Prelude
 
 import Annex.Common
 import Annex.Perms

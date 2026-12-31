@@ -29,20 +29,7 @@ module Text.XML.Stream.Render.Internal
     ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (elem, foldl', foldr, length, lookup, unzip, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Bool (Bool(False, True), not, otherwise)
-import Data.Function (const, id, ($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>), (>>=)), mapM_)
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(max))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Prelude (Num((*), (+), (-)), error)
+import Prelude
 
 import           Data.ByteString              (ByteString)
 import           Data.ByteString.Builder      (Builder)

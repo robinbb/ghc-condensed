@@ -15,12 +15,7 @@ module Git.Config.Url (
 
 import Data.String (fromString)
 
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), otherwise, (&&), (||))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(compare))
-import Data.String (String)
-import Prelude (error)
+import Prelude
 
 import qualified Data.Map as M
 import Network.URI

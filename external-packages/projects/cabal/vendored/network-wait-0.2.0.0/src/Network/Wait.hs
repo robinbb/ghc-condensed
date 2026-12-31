@@ -28,15 +28,7 @@ module Network.Wait (
     recoveringWith
 ) where
 
-import Control.Monad ((>>=))
-
-import Data.Maybe (Maybe(Just), maybe)
-import Data.Bool (Bool(True))
-import Data.Function (const, ($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad((>>)))
-import Control.Applicative (Applicative(pure))
-import Data.String (String)
+import Prelude
 
 -------------------------------------------------------------------------------
 
@@ -44,11 +36,9 @@ import Control.Monad.Catch
 import Control.Monad.IO.Class
 import Control.Retry
 -- Only needed for base < 4.11, redundant otherwise
-import Data.Semigroup
 
 import Network.Socket
 import qualified Data.List.NonEmpty as NE
-import Prelude (error)
 
 -------------------------------------------------------------------------------
 

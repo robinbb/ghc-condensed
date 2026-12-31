@@ -8,22 +8,8 @@ module Yesod.Core.Types.TypedContent
   , typedContentToSnippet
   ) where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (lookup)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), otherwise, (||))
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad ((=<<))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>)))
-import Data.Semigroup (Semigroup((<>)))
-import Prelude (fromIntegral, subtract)
 
 import Control.Applicative ((<|>))
 import Control.Monad (void, guard)

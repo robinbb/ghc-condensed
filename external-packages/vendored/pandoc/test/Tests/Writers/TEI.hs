@@ -3,8 +3,7 @@ module Tests.Writers.TEI (tests) where
 
 import Data.String (fromString)
 
-import Data.Function ((.))
-import Data.String (String)
+import Prelude
 
 import Test.Tasty
 import Test.Tasty.HUnit (HasCallStack)

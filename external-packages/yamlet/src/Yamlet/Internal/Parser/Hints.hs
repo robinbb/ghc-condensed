@@ -17,18 +17,7 @@ module Yamlet.Internal.Parser.Hints
 
 import Data.String (fromString)
 import GHC.Records (getField)
-import Prelude (fromInteger)
-
-import Data.List (any, filter, length, map, replicate, (++))
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(max, (<), (<=), (>), (>=)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Num((+), (-)), fromIntegral)
+import Prelude
 
 import Control.Monad
 import Data.Char

@@ -2,16 +2,7 @@
 
 module Tree (tests) where
 
-import Control.Monad ((>>))
-import Prelude (fromRational)
-import Prelude (error)
-
-import Data.List (length)
-import Data.Tuple (snd)
-import Data.Bool (Bool(True))
-import Data.Function (const, (.))
-import Data.Eq (Eq((==)))
-import Data.String (String)
+import Prelude
 
 {-
 

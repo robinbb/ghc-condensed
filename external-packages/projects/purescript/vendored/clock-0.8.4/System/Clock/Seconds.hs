@@ -9,22 +9,7 @@ module System.Clock.Seconds
   , diffTimeSpec
   ) where
 
-import Data.Eq ((==))
-
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
-import Data.Eq (Eq)
-import Data.Ord (Ord((>=)))
-import Data.Bounded (Bounded)
-import Data.Enum (Enum(fromEnum, pred, succ, toEnum))
-import Text.Read (Read)
-import Text.Show (Show)
-import System.IO (IO)
-import Prelude (Fractional(fromRational, recip, (/)), Integer,
-                Integral(div, toInteger),
-                Num(abs, fromInteger, negate, signum, (*), (+), (-)),
-                Real(toRational), RealFrac(floor, properFraction),
-                fromIntegral, ($!))
+import Prelude
 
 import Data.Coerce
 import Data.Ratio

@@ -6,16 +6,7 @@
 module ParameterisedState (main) where
 
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Data.String (String)
-import System.IO (IO, putStrLn)
+import Prelude
 
 import Control.Monad.State.Strict
 

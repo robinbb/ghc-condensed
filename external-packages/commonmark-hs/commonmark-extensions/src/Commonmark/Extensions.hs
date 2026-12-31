@@ -43,8 +43,7 @@ module Commonmark.Extensions
     , gfmExtensions
     ) where
 
-import Control.Monad (Monad)
-import Data.Semigroup (Semigroup((<>)))
+import Prelude
 
 import           Commonmark.Extensions.Smart
 import           Commonmark.Extensions.HardLineBreaks

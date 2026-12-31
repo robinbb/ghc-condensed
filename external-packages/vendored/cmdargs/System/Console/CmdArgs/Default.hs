@@ -3,11 +3,7 @@
 --   To use the default value simply write 'def'.
 module System.Console.CmdArgs.Default where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Nothing))
-import Data.Bool (Bool(False))
-import Prelude (Double, Float, Integer)
+import Prelude
 
 import Data.Int
 import Data.Word

@@ -1,9 +1,5 @@
 module Unit.Plucker (tests) where
-import Prelude (fromInteger)
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Prelude (Float, Num(negate, (-)))
+import Prelude
 import Linear
 import Linear.Plucker
 import Linear.Plucker.Coincides

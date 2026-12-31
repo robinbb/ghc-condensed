@@ -7,8 +7,7 @@
 
 module Command.ConfigList where
 
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=)))
+import Prelude
 
 import Command
 import Annex.UUID

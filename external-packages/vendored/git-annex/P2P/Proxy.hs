@@ -9,18 +9,8 @@
 
 module P2P.Proxy where
 
-import Prelude (fromInteger)
-import Prelude (Integer)
+import Prelude
 import Control.Monad.IO.Class (MonadIO)
-
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), otherwise, (||))
-import Data.Function (const, flip, id, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(min, (<), (>), (>=)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import Prelude (Num((+), (-)), fromIntegral)
 
 import Annex.Common
 import qualified Annex

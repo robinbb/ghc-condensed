@@ -16,12 +16,6 @@ To illustate, I have used the @Expr@ type as below:
 
 module Data.Generics.Uniplate.Operations where
 
-import Data.List (map, (++))
-import Data.Maybe (Maybe, maybe)
-import Data.Tuple (fst, uncurry)
-import Data.Function (id, ($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>=)), (=<<))
-import Control.Applicative (Applicative)
+import Prelude
 
 #include "Internal/OperationsInc.hs"

@@ -13,10 +13,7 @@ Test parsing of citations in org input.
 module Tests.Readers.Org.Inline.Citation (tests) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Data.Monoid (Monoid(mempty))
+import Prelude
 
 import Test.Tasty (TestTree, testGroup)
 import Tests.Helpers ((=?>))

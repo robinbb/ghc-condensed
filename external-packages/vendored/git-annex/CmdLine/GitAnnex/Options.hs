@@ -9,15 +9,8 @@
 
 module CmdLine.GitAnnex.Options where
 
-import Data.Eq ((==))
+import Prelude
 import Data.String (fromString)
-
-import Data.Bool (Bool(False, True), otherwise, (&&))
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=)))
-import Data.String (String)
-import Prelude (Num((+)))
 
 import Control.Monad.Fail as Fail (MonadFail(..))
 import Options.Applicative

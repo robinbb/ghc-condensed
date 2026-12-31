@@ -12,15 +12,8 @@ module Yesod.EmbeddedStatic.Css.AbsoluteUrl (
   , absCssUrlsProd
 ) where
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-
-import Data.Maybe (Maybe(Nothing))
-import Data.Either (either)
-import Data.Function (id, ($), (.))
-import Control.Monad (Monad(return))
-import System.IO (FilePath, IO)
-import Prelude (error)
 
 import Yesod.EmbeddedStatic.Generators
 import Yesod.EmbeddedStatic.Types

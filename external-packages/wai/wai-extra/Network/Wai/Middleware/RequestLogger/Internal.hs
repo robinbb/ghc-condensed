@@ -8,10 +8,7 @@ module Network.Wai.Middleware.RequestLogger.Internal (
     logToByteString,
 ) where
 
-import Control.Monad ((>>=))
-
-import Control.Monad (Monad(return))
-import System.IO (IO)
+import Prelude
 
 import Data.ByteString (ByteString)
 import Network.Wai.Logger (clockDateCacher)

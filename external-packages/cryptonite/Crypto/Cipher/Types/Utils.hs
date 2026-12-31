@@ -9,9 +9,7 @@
 --
 module Crypto.Cipher.Types.Utils where
 
-import Data.Bool (otherwise)
-import Data.Ord (Ord((<=)))
-import Data.Int (Int)
+import Prelude
 
 import           Crypto.Internal.ByteArray (ByteArray)
 import qualified Crypto.Internal.ByteArray as B

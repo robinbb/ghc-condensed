@@ -6,14 +6,7 @@
 module SlowCheckpoint (main) where
 
 
-import Prelude (fromInteger, maybe)
-
-import Data.List ((++))
-import Data.Function (($))
-import Data.Ord (Ord((<)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import Prelude (Num((+)), error, (^))
+import Prelude
 
 import           Data.Acid
 
@@ -24,7 +17,6 @@ import           Control.Monad.State   (get, put)
 import           Data.SafeCopy
 import           Data.Time
 import           System.Directory
-import           System.IO
 import qualified Data.List.NonEmpty as NE
 
 ------------------------------------------------------

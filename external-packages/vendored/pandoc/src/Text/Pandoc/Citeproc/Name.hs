@@ -21,14 +21,7 @@ module Text.Pandoc.Citeproc.Name
 
 import Data.String (fromString)
 
-import Data.List (break, map, null, span)
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Function (($), (.))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show)
+import Prelude
 
 import Text.Pandoc.Definition
 import Text.Pandoc.Shared (stringifyInlines)
@@ -40,7 +33,6 @@ import           Data.List.Split        (splitWhen, wordsBy)
 import Data.Char (isUpper, isDigit)
 import qualified Data.List as L
 import qualified Data.List.NonEmpty as NE
-import Prelude (error)
 
 emptyName :: Name
 emptyName =

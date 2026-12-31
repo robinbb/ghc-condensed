@@ -8,15 +8,7 @@
 
 module Data.Generics.Product.Internal.Types where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True))
-import Data.Char (Char)
-import Data.Function (id)
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Int (Int)
-import Data.Word (Word)
-import Prelude (Double, Float, Integer)
+import Prelude
 
 import Data.Kind
 import Data.Int (Int8, Int16, Int32, Int64)

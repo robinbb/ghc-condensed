@@ -90,18 +90,7 @@ module Data.Serialize.Put (
   ) where
 
 
-import Prelude (fromInteger)
-
-import Data.List (length)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>), (>>=)), mapM_)
-import Control.Applicative (Applicative(pure, (*>), (<*>)))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Prelude (fromIntegral, ($!))
+import Prelude
 
 import           Data.ByteString.Builder (Builder, toLazyByteString)
 import qualified Data.ByteString.Builder as B

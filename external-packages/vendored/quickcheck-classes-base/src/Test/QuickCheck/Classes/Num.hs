@@ -5,14 +5,7 @@ module Test.QuickCheck.Classes.Num
   ( numLaws
   ) where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Bool (Bool(False, True))
-import Data.Function (const, id, (.))
-import Data.Eq (Eq)
-import Text.Show (Show(show))
-import Prelude (Num(abs, negate, signum, (*), (+), (-)))
+import Prelude
 
 import Data.Proxy (Proxy)
 import Test.QuickCheck hiding ((.&.))

@@ -1,12 +1,6 @@
 module Number.F2mSpec (spec) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True), (||))
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (>=)))
-import Prelude (Integer, Num((*), (+), (-)), (^))
+import Prelude
 
 import Crypto.Number.Basic (log2)
 import Crypto.Number.F2m

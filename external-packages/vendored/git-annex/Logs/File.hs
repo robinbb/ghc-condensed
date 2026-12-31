@@ -24,10 +24,7 @@ module Logs.File (
         fileLines',
 ) where
 
-import Data.Bool (Bool(False))
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=)))
-import Data.String (String)
+import Prelude
 
 import Annex.Common
 import Annex.Perms

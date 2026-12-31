@@ -4,23 +4,7 @@ module Data.Csv.Conversion.Internal
     , realFloat
     ) where
 
-import Prelude (negate)
-
-import Data.List (map, reverse)
-import Data.Bool (Bool(False, True), otherwise, (&&), (||))
-import Data.Function ((.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (<=), (>), (>=)))
-import Data.Bounded (Bounded(minBound))
-import Data.Enum (Enum)
-import Text.Read (Read)
-import Text.Show (Show)
-import Prelude (Double, Float, Floating(log), Fractional((/)), Integer,
-                Integral(quot, quotRem, rem),
-                Num(fromInteger, (*), (+), (-)), RealFloat(decodeFloat,
-                  floatDigits, floatRadix, floatRange, isInfinite, isNaN,
-                  isNegativeZero), RealFrac(ceiling), error, fromIntegral,
-                ($!), (^))
+import Prelude
 
 import Data.ByteString.Builder (Builder, toLazyByteString, word8, char8,
                                 string8, byteString)

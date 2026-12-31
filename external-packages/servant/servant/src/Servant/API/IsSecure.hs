@@ -4,10 +4,7 @@ module Servant.API.IsSecure
     IsSecure(..)
   ) where
 
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Text.Read (Read)
-import Text.Show (Show)
+import Prelude
 
 import           GHC.Generics
                  (Generic)

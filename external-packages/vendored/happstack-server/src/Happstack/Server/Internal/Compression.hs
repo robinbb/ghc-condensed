@@ -11,18 +11,7 @@ module Happstack.Server.Internal.Compression
     , encodings
     , standardEncodingHandlers
     ) where
-import Prelude (fromInteger, fromRational)
-import Data.Either (Either(Left, Right), either)
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Char (Char)
-import Data.Function (flip, id, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare, (>)))
-import Data.String (String)
-import Text.Read (read)
-import Text.Show (Show(show))
-import Prelude (Double)
+import Prelude
 import Happstack.Server.SimpleHTTP
 import Text.ParserCombinators.Parsec
 import Control.Monad

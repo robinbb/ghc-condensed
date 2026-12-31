@@ -90,20 +90,7 @@ module Network.HTTP.Simple
 
 import Data.String (fromString)
 
-import Data.List (filter, map, (++))
-import Data.Maybe (Maybe(Just))
-import Data.Either (Either(Left, Right), either)
-import Data.Tuple (snd)
-import Data.Bool (Bool)
-import Data.Function (const, id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>=)))
-import Control.Applicative (Applicative((*>), (<*)))
-import Data.Eq (Eq((/=), (==)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show)
-import System.IO (FilePath, IO)
+import Prelude
 
 import qualified Data.ByteString as S
 import qualified Data.ByteString.Lazy as L
@@ -123,7 +110,6 @@ import qualified Data.Aeson as A
 
 import qualified Data.Traversable as T
 import Control.Exception (throw, throwIO, Exception)
-import Data.Monoid
 import qualified Data.Conduit as C
 import Data.Conduit (runConduit, (.|), ConduitM)
 import qualified Data.Conduit.Attoparsec as C

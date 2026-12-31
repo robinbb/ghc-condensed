@@ -31,12 +31,7 @@ module Data.Primitive.MutVar (
   mutVarToSTRef
 ) where
 
-import Control.Monad ((>>=))
-
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Prelude (seq)
+import Prelude
 
 import Control.Monad.Primitive ( PrimMonad(..), primitive_ )
 import GHC.IORef (IORef(IORef))

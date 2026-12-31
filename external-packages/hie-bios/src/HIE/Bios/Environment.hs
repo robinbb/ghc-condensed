@@ -2,21 +2,7 @@
 {-# LANGUAGE TupleSections #-}
 module HIE.Bios.Environment (initSession, initSession', getRuntimeGhcLibDir, getRuntimeGhcVersion, makeDynFlagsAbsolute, makeTargetsAbsolute, getCacheDir, resolveCacheDir, addCmdOpts, extractUnits) where
 
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(True), not)
-import Data.Char (Char)
-import Data.Function (const, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad((>>), (>>=), return), mapM,
-                      (=<<))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import System.IO (IO,
-                  readFile)
-import Prelude (
-                Num(fromInteger))
+import Prelude
 
 import GHC (GhcMonad)
 import qualified GHC as G

@@ -16,14 +16,8 @@ module HsLua.Class.Invokable
   , invoke
   ) where
 
-import Control.Monad ((>>), (>>=))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative((*>)))
-import Prelude (Num((+)))
 
 import Data.ByteString (append)
 import HsLua.Core as Lua

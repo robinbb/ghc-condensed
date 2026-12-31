@@ -13,10 +13,7 @@ module Test.QuickCheck.Classes.Alternative
 #endif
   ) where
 
-import Data.Function (($))
-import Data.Eq (Eq)
-import Text.Show (Show)
-import Prelude (Integer)
+import Prelude
 
 import Control.Applicative (Alternative(..))
 import Test.QuickCheck hiding ((.&.))

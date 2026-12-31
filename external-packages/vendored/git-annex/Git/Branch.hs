@@ -12,10 +12,7 @@ module Git.Branch where
 
 import Data.String (fromString)
 
-import Data.Bool (Bool(False, True), not, otherwise)
-import Data.Function (flip, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.String (String)
+import Prelude
 
 import Common
 import Git

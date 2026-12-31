@@ -1,7 +1,6 @@
 module Spec.TypeFamilies.TypeFamilyUsage where
 
-import Data.Bool (Bool(True))
-import Data.Int (Int)
+import Prelude
 
 import Spec.TypeFamilies.TypeFamilies
 

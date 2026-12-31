@@ -28,10 +28,7 @@ module Control.Monad.Permutations
   )
 where
 
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad((>>=)))
+import Prelude
 
 import Control.Applicative
 

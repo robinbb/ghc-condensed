@@ -15,7 +15,7 @@ module Logs.Cluster (
         recordCluster,
 ) where
 
-import Data.Function (id, ($), (.))
+import Prelude
 
 import qualified Annex
 import Annex.Common

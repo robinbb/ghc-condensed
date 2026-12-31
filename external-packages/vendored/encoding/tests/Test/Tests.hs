@@ -1,12 +1,6 @@
 module Test.Tests where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (concat, map, (++))
-import Data.Function (($), (.))
-import System.IO (IO, putStrLn)
-import Prelude (fromIntegral)
+import Prelude
 
 import Test.Tester
 import Data.Encoding

@@ -17,22 +17,8 @@ module Text.Pandoc.Readers.Djot
   )
 where
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (filter, map, reverse)
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True), not, otherwise)
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (mapM)
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord)
-import Data.Monoid (Monoid(mconcat, mempty))
-import Text.Show (Show(show))
 
 import Text.Pandoc.Class
 import Text.Pandoc.Sources

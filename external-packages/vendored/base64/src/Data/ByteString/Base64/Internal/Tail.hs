@@ -16,16 +16,7 @@ module Data.ByteString.Base64.Internal.Tail
 , loopTailNoPad
 ) where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import System.IO (IO)
-import Prelude (Num((+)))
+import Prelude
 
 import Data.Bits
 import Data.ByteString.Internal

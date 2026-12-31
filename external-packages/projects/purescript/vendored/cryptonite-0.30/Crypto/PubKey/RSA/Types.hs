@@ -19,12 +19,7 @@ module Crypto.PubKey.RSA.Types
     , private_e
     ) where
 
-import Data.Function ((.))
-import Data.Eq (Eq)
-import Data.Int (Int)
-import Text.Read (Read)
-import Text.Show (Show)
-import Prelude (Integer, seq)
+import Prelude
 
 import           Data.Data
 import           Crypto.Internal.Imports

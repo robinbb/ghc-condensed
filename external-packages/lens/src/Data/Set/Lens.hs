@@ -19,7 +19,7 @@ module Data.Set.Lens
   , setOf
   ) where
 
-import Data.Ord (Ord)
+import Prelude
 
 import Control.Lens.Getter ( Getting, views )
 import Control.Lens.Setter ( setting )

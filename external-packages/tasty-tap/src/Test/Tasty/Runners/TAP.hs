@@ -7,16 +7,7 @@ module Test.Tasty.Runners.TAP
     ) where
 
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool, otherwise)
-import Data.Function (const, ($), (.))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show(show))
-import Prelude (Num((+)))
+import Prelude
 
 -------------------------------------------------------------------------------
 import           Control.Concurrent.STM

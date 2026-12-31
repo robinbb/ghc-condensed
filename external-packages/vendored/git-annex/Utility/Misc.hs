@@ -27,15 +27,7 @@ module Utility.Misc (
         prop_segment_regressionTest,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (id, ($), (.))
-import Data.Functor ((<$>))
-import Data.Eq (Eq((/=), (==)))
-import Data.Enum (Enum(pred))
-import Data.String (String)
-import Prelude (fromIntegral, seq)
+import Prelude
 
 import System.IO
 import Control.Monad

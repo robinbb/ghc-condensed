@@ -7,8 +7,7 @@
 
 module Types.CleanupActions where
 
-import Data.Eq (Eq)
-import Data.Ord (Ord)
+import Prelude
 
 import Types.UUID
 import Utility.Url

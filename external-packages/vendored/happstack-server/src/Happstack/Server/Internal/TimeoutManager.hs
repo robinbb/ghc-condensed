@@ -12,13 +12,7 @@ module Happstack.Server.Internal.TimeoutManager
     , forceTimeoutAll
     ) where
 
-import Control.Monad ((>>=), (>>))
-
-import Data.Function (id, ($), (.))
-import Control.Monad (Monad(return), mapM_)
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (($!))
+import Prelude
 
 import qualified Data.IORef as I
 import Control.Concurrent (forkIO, threadDelay, myThreadId, killThread)

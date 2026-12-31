@@ -21,14 +21,7 @@ module Generic.Random.DerivingVia
   )
 where
 
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Data.Eq (Eq)
-import Data.Int (Int)
-import Text.Show (Show)
-import Prelude (Num((+)), fromIntegral, type (~))
+import Prelude
 
 import Data.Coerce (Coercible, coerce)
 import Data.Kind (Type)

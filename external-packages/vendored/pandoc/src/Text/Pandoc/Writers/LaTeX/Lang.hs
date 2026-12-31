@@ -11,11 +11,8 @@
 module Text.Pandoc.Writers.LaTeX.Lang
   ( toBabel
   ) where
-import Data.Eq ((==))
+import Prelude
 import Data.String (fromString)
-import Data.List (elem)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (otherwise)
 import Data.Text (Text)
 import Text.Collate.Lang (Lang(..))
 

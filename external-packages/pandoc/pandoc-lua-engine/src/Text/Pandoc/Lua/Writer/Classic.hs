@@ -14,18 +14,9 @@ Conversion of Pandoc documents using a \"classic\" custom Lua writer.
 module Text.Pandoc.Lua.Writer.Classic
   ( runCustom
   ) where
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-import Data.List (map)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (void, Monad(return), mapM, (=<<))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mconcat, mempty))
-import Text.Show (Show(show))
+import Control.Monad (void)
 import Control.Applicative (optional)
 import Control.Arrow ((***))
 import Data.List (intersperse)

@@ -10,18 +10,7 @@
 module Command.Log where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Function (const, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(max, (<), (>=)))
-import Data.Enum (Enum(toEnum))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Num(negate, (+), (-)))
+import Prelude
 
 import qualified Data.Set as S
 import qualified Data.Map as M

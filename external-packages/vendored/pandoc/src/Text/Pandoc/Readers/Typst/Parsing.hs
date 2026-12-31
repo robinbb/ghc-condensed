@@ -12,17 +12,8 @@ module Text.Pandoc.Readers.Typst.Parsing
     chunks,
   )
 where
-import Control.Monad ((>>=), (>>))
+import Prelude
 import GHC.IsList (fromListN, toList)
-import Data.List (drop, reverse, take)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool)
-import Data.Function (($), (.))
-import Control.Monad (MonadFail)
-import Control.Applicative (Applicative(pure))
-import Data.Int (Int)
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show(show))
 import Control.Monad (MonadPlus)
 import Control.Monad.Reader (lift)
 import Data.Default (def)

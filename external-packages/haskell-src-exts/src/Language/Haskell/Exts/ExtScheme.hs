@@ -17,12 +17,7 @@
 -----------------------------------------------------------------------------
 module Language.Haskell.Exts.ExtScheme where
 
-import Data.List (all, any, elem)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(True))
-import Data.Function (const)
-import Data.Eq (Eq)
-import Text.Show (Show)
+import Prelude
 
 import Language.Haskell.Exts.Extension
 

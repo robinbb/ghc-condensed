@@ -7,11 +7,7 @@
 
 module Database.Keys.Tables where
 
-import Data.Bool (Bool(False, True), (||))
-import Data.Eq (Eq)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show)
+import Prelude
 
 data DbTable = AssociatedTable | ContentTable
         deriving (Eq, Show)

@@ -28,11 +28,7 @@ module Utility.SshConfig (
 
 import Data.String (fromString)
 
-import Data.Bool (otherwise, (||))
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.String (String)
-import Text.Show (Show)
+import Prelude
 
 import Common
 import Utility.UserInfo

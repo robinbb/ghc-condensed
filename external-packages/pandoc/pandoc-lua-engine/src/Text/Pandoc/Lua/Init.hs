@@ -12,15 +12,8 @@ module Text.Pandoc.Lua.Init
   , userInit
   ) where
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=)))
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show(show))
-import System.IO (FilePath)
 
 import Control.Monad (when)
 import Control.Monad.Catch (throwM)

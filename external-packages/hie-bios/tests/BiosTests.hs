@@ -3,33 +3,8 @@
 {-# LANGUAGE TypeApplications #-}
 module Main (main) where
 
-import Data.List (all, and, any, concat,
-                  elem,
-                  length, map,
-                  replicate,
-                  unlines, unwords,
-                  (++))
+import Prelude
 import qualified Data.List.NonEmpty as NE
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Char (Char)
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor((<$), fmap), (<$>))
-import Control.Monad (Monad((>>), (>>=), return))
-import Control.Applicative (Applicative((*>), pure))
-import Data.Eq (Eq)
-import Data.Ord (Ord((>=)))
-import Data.Bounded (Bounded(minBound))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show(show))
-import System.IO (FilePath, IO, appendFile,
-                  readFile,
-                  writeFile)
-import Prelude (
-                Num(fromInteger))
 
 import Utils
 

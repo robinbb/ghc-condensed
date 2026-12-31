@@ -15,14 +15,7 @@ module Text.Pandoc.Lua.Topdown
   )
 where
 
-import Data.List (map, (++))
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import Data.Traversable (Traversable(traverse))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mconcat))
-import Prelude (error)
+import Prelude
 
 import Control.Monad ((>=>))
 import Text.Pandoc.Definition

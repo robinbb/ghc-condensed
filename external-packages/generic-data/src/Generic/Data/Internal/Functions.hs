@@ -15,7 +15,7 @@
 
 module Generic.Data.Internal.Functions where
 
-import Prelude (Integer)
+import Prelude
 
 import Data.Kind
 import Data.Proxy

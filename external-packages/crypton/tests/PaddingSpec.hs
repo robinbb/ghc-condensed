@@ -3,13 +3,7 @@
 module PaddingSpec (spec) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import Prelude (Num((-)), fromIntegral)
+import Prelude
 
 import Control.Exception (ErrorCall (..), evaluate)
 import qualified Data.ByteString as B

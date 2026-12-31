@@ -18,23 +18,7 @@ module HIE.Bios.Process
   )
   where
 
-import Data.List (
-                  filter,
-                  lines, lookup,
-                  (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (flip, ($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure))
-import Data.Traversable (Traversable(traverse))
-import Data.Eq (Eq((/=), (==)))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import System.IO (IO)
-import Prelude (
-                IOError)
+import Prelude
 
 import Control.Applicative (optional)
 import Control.DeepSeq

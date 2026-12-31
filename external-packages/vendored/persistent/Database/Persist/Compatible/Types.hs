@@ -10,14 +10,7 @@ module Database.Persist.Compatible.Types
     , BackendKey (..)
     ) where
 
-import Data.Function (($), (.))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Bounded (Bounded)
-import Data.Enum (Enum)
-import Text.Read (Read)
-import Text.Show (Show)
-import Prelude (Integral, Num, Real)
+import Prelude
 
 import Control.Monad.Trans.Reader (withReaderT)
 import Data.Aeson

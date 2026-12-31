@@ -24,15 +24,7 @@ module Network.Wai.UrlMap (
 
 import Data.String (fromString)
 
-import Data.List (foldl, foldr, map)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (snd)
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Foldable (Foldable)
-import Data.Traversable (Traversable(traverse))
-import Data.Eq (Eq)
+import Prelude
 
 import Control.Applicative
 import qualified Data.ByteString as B

@@ -29,23 +29,7 @@ module Yesod.Routes.TH.RenderRoute
     , discoveryMode
     ) where
 
-import Prelude (fromInteger, error)
-
-import Data.List (filter, map, splitAt, zip, (++))
-import Data.Either (Either(Left, Right), either)
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), not, otherwise)
-import Data.Function (const, id, ($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((/=)))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mconcat))
-import Text.Read (Read)
-import Text.Show (Show(show))
-import Prelude (Num((+), (-)))
+import Prelude
 
 import Data.Maybe
 import Yesod.Routes.TH.Types
@@ -55,7 +39,6 @@ import Control.Monad
 import Data.Text (pack)
 import Web.PathPieces (PathPiece (..), PathMultiPiece (..))
 import Yesod.Routes.Class
-import Data.Foldable
 import Yesod.Routes.TH.Internal
 import Data.Char
 import Yesod.Core.Class.Dispatch.ToParentRoute

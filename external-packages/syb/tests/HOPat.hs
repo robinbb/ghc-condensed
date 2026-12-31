@@ -1,13 +1,7 @@
 
 module HOPat (tests) where
 
-import Prelude (fromInteger, fromRational)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Text.Show (Show)
-import Prelude (Double, Num((+)), undefined)
+import Prelude
 
 {-
 

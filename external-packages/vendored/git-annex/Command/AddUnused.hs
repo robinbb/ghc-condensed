@@ -11,10 +11,7 @@ module Command.AddUnused where
 
 import Data.String (fromString)
 
-import Data.Bool (Bool(True))
-import Data.Function (($))
-import Data.Int (Int)
-import Text.Show (Show(show))
+import Prelude
 
 import Logs.Location
 import Command

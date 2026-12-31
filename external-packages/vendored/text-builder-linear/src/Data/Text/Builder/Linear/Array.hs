@@ -15,14 +15,7 @@ module Data.Text.Builder.Linear.Array (
   unsafeReplicate,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool, otherwise)
-import Data.Function (($))
-import Control.Applicative (Applicative((*>)))
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import Prelude (Num((*), (+), (-)))
+import Prelude
 
 import Data.Text.Array qualified as A
 import GHC.ST (ST (..))

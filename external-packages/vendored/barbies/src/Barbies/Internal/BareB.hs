@@ -13,8 +13,7 @@ module Barbies.Internal.BareB
 
 where
 
-import Data.Function ((.))
-import Data.Functor (Functor(fmap))
+import Prelude
 
 import Barbies.Generics.Bare(GBare(..))
 import Barbies.Internal.FunctorB (FunctorB(..))

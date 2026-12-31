@@ -16,9 +16,7 @@ where
 
 import Data.String (fromString)
 
-import Data.Maybe (Maybe)
-import Data.String (String)
-import System.IO (FilePath)
+import Prelude
 
 import Control.Monad.Except (throwError)
 import Control.Monad.IO.Class (MonadIO)

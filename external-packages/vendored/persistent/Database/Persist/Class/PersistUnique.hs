@@ -25,17 +25,7 @@ where
 
 import Data.String (fromString)
 
-import Data.List (concatMap, map, zip, zipWith)
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst, snd, uncurry)
-import Data.Bool (Bool)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>), (>>=)), mapM, mapM_)
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Prelude (error, type (~))
+import Prelude
 
 import Control.Monad (liftM)
 import Control.Monad.IO.Class (MonadIO)

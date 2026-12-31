@@ -12,16 +12,8 @@ module PandocCLI.Server
   , runServer
   )
 where
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-import Data.Maybe (maybe)
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show(show))
-import System.IO (IO)
 import qualified Network.Wai.Handler.CGI as CGI
 import qualified Network.Wai.Handler.Warp as Warp
 import Network.Wai.Middleware.Timeout (timeout)

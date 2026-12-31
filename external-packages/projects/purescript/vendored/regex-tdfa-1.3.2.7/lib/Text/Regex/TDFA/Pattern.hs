@@ -19,21 +19,7 @@ module Text.Regex.TDFA.Pattern
     ,starTrans',simplify',dfsPattern
     ) where
 
-import Prelude (fromInteger, error)
-
-import Data.List (all, concat, concatMap, elem, filter, foldl, foldr,
-                  length, map, replicate, span, take, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Char (Char)
-import Data.Function (flip, id, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (<=), (>)))
-import Data.Enum (Enum(fromEnum, pred, succ, toEnum))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show, showsPrec), showChar, shows)
-import Prelude (Num((+), (-)))
+import Prelude
 
 {- By Chris Kuklewicz, 2007. BSD License, see the LICENSE file. -}
 

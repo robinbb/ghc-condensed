@@ -7,10 +7,7 @@
 
 module Command.Merge where
 
-import Data.Bool (Bool(True), otherwise)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.String (String)
+import Prelude
 
 import Command
 import qualified Annex.Branch

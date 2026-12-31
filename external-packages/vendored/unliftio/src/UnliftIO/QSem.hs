@@ -9,8 +9,7 @@ module UnliftIO.QSem
   , withQSem
   ) where
 
-import Data.Function (($), (.))
-import Data.Int (Int)
+import Prelude
 
 import Control.Concurrent.QSem (QSem)
 import Control.Monad.IO.Unlift

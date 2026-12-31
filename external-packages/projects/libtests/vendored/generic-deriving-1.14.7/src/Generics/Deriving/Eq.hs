@@ -18,11 +18,7 @@ module Generics.Deriving.Eq (
 
   ) where
 
-import Data.Maybe (Maybe)
-import Data.Either (Either)
-import Data.Bool ((&&))
-import Data.Eq (Eq((==)))
-import Prelude (IOError, Integer)
+import Prelude
 
 import           Control.Applicative (Const, ZipList)
 

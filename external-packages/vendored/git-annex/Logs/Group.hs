@@ -16,10 +16,7 @@ module Logs.Group (
         inUnwantedGroup
 ) where
 
-import Data.Bool (Bool)
-import Data.Function (const, ($), (.))
-import Data.Eq (Eq((/=)))
-import Prelude (error)
+import Prelude
 
 import qualified Data.Map as M
 import qualified Data.Set as S

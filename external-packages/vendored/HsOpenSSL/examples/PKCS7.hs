@@ -1,10 +1,4 @@
-import Data.Eq ((==))
-import Prelude (fromInteger, fromRational)
-import Data.List (concatMap, (++))
-import Data.Function (($), (.))
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (error)
+import Prelude
 import Control.Monad
 import Data.Time.Clock
 import Data.Time.Calendar

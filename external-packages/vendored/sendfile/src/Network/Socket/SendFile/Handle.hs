@@ -11,10 +11,7 @@ module Network.Socket.SendFile.Handle (
   sendFileIterWith'
   ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import System.IO (IO)
+import Prelude
 
 import System.IO (Handle, hFileSize)
 

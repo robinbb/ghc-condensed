@@ -11,15 +11,9 @@
 -- @since 1.0.0
 module Data.MonoTraversable.Unprefixed where
 
-import Data.Bool (Bool)
-import Control.Monad (Monad)
+import Prelude
 import Control.Applicative (Applicative)
-import Data.Eq (Eq)
-import Data.Ord (Ordering)
-import Data.Int (Int)
-import Data.Semigroup (Semigroup)
 import Data.Monoid (Monoid)
-import Prelude (Integral, Num, type (~))
 
 import Data.Int (Int64)
 import Data.MonoTraversable

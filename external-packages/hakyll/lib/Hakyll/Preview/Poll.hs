@@ -5,15 +5,7 @@ module Hakyll.Preview.Poll
     ) where
 
 
-import Control.Monad ((>>=))
-
-import Data.List (drop, dropWhile, elem, length)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True), not, (&&))
-import Data.Function (($), (.))
-import Control.Monad (Monad(return))
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
+import Prelude
 
 --------------------------------------------------------------------------------
 import           Control.Concurrent             (forkIO)

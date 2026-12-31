@@ -9,8 +9,7 @@ module Types.UrlContents (
         UrlContents(..),
 ) where
 
-import Data.Maybe (Maybe)
-import Prelude (Integer)
+import Prelude
 
 import Utility.Url
 import Utility.OsPath

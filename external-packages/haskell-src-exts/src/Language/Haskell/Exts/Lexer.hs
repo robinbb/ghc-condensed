@@ -25,10 +25,7 @@ module Language.Haskell.Exts.Lexer
 
     ) where
 
-import Control.Monad ((>>=))
-
-import Control.Monad (Monad(return))
-import Data.String (String)
+import Prelude
 
 import Language.Haskell.Exts.InternalLexer
 import Language.Haskell.Exts.ParseMonad

@@ -22,11 +22,7 @@ module Control.Alternative.Free
   , hoistAlt
   ) where
 
-import Data.List (foldr, map, (++))
-import Data.Function (flip, id, ($), (.))
-import Control.Monad (Monad((>>=)))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mappend, mconcat, mempty))
+import Prelude
 
 import Control.Applicative
 import Data.Functor.Apply

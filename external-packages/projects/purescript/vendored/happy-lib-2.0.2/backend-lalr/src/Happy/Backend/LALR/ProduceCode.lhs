@@ -6,22 +6,7 @@ The code generator.
 
 > module Happy.Backend.LALR.ProduceCode (produceParser) where
 
-> import Control.Monad ((>>=))
-> import Prelude (fromInteger, negate, maybe)
-> import Data.List (concatMap, drop, elem, filter, foldl1, foldr, foldr1,
->                   length, lookup, map, notElem, null, replicate,
->                   reverse, take, unlines, unwords, zip, zipWith, (++))
-> import Data.Maybe (Maybe(Just, Nothing))
-> import Data.Tuple (fst)
-> import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-> import Data.Char (Char)
-> import Data.Function (flip, id, ($), (.))
-> import Control.Monad (Monad(return, (>>)))
-> import Data.Eq (Eq((/=), (==)))
-> import Data.Ord (Ord(compare, max, (<), (<=), (>), (>=)), Ordering(GT, LT))
-> import Data.String (String)
-> import Text.Show (Show(show), ShowS, showChar, showString, shows)
-> import Prelude (Integral(div, mod), Num((*), (+), (-)), error, fromIntegral)
+> import Prelude
 > import Paths_happy_lib  ( version )
 > import Data.Version              ( showVersion )
 > import Happy.Grammar

@@ -37,18 +37,9 @@ module Text.Megaparsec.Byte.Lexer
   )
 where
 
-import Control.Monad ((>>=))
+import Prelude
 
 import Data.List (foldl')
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool, otherwise, (&&), (||))
-import Data.Function (id, ($), (.))
-import Control.Monad (Monad(return, (>>)))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<), (<=), (>=)))
-import Data.Int (Int)
-import Prelude (Integer, Num(fromInteger, negate, (*), (+), (-)), RealFloat,
-                fromIntegral, type (~))
 
 import Control.Applicative
 import Data.Functor (void)

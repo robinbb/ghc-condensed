@@ -11,14 +11,7 @@ module Remote.WebDAV (remote, davCreds, configUrl) where
 
 import Data.String (fromString)
 
-import Data.Either (Either(Left, Right), either)
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True))
-import Data.Function (const, id, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (FilePath)
+import Prelude
 
 import Network.Protocol.HTTP.DAV
 import qualified Data.Map as M

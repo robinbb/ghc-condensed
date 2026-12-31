@@ -1,20 +1,7 @@
 -- |HUnit tests and QuickQuick properties for Happstack.Server.*
 module Happstack.Server.Tests (allTests) where
 
-import Prelude (fromInteger, fromRational, maybe)
-import Prelude (error)
-
-import Data.List (map, notElem, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (Bool(False, True))
-import Data.Function (flip, ($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.String (String)
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show(show))
-import System.IO (IO)
+import Prelude
 
 import qualified Codec.Compression.GZip as GZ
 import qualified Codec.Compression.Zlib as Z

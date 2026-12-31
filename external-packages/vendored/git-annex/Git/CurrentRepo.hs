@@ -11,10 +11,7 @@ module Git.CurrentRepo where
 
 import Data.String (fromString)
 
-import Data.Bool (Bool(False, True), not, otherwise)
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Prelude (error)
+import Prelude
 
 import Common
 import Git

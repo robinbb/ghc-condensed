@@ -20,18 +20,7 @@ module Hledger.Cli.Commands.Accounts (
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Right))
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), not, otherwise)
-import Data.Function (id, ($), (.))
-import Data.Ord (Ord(max))
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Num((*), (-)))
+import Prelude
 
 import Control.Monad (forM_)
 import Data.List

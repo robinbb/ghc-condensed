@@ -7,7 +7,7 @@
 
 module Git.RefLog where
 
-import Data.Function (($), (.))
+import Prelude
 
 import Common
 import Git

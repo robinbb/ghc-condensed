@@ -1,8 +1,6 @@
 module Text.Tabular.Csv where
 
-import Data.List (map, zipWith)
-import Data.Function (($))
-import Data.String (String)
+import Prelude
 
 import Text.CSV (printCSV)
 import Text.Tabular

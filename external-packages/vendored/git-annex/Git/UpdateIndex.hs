@@ -24,11 +24,7 @@ module Git.UpdateIndex (
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Function (($), (.))
-import System.IO (FilePath)
-import Prelude (error)
+import Prelude
 
 import Common
 import Git

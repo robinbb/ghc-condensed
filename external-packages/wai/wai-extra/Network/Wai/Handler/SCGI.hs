@@ -6,22 +6,8 @@ module Network.Wai.Handler.SCGI (
     runSendfile,
 ) where
 
-import Data.Eq ((==))
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (minimum)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($), (.))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative(pure))
-import Data.Enum (Enum(fromEnum))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (reads)
-import System.IO (IO)
-import Prelude (Num((*), (+), (-)), error, fromIntegral)
 
 import Control.Monad (forever)
 import Data.ByteString (ByteString)

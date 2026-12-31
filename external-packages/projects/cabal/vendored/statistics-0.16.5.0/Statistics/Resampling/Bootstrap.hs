@@ -16,15 +16,7 @@ module Statistics.Resampling.Bootstrap
     -- $references
     ) where
 
-import Prelude (fromInteger, fromRational)
-
-import Data.Bool (otherwise, (||))
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(max, min, (<)))
-import Prelude (Double, Floating((**)), Fractional((/)), Num((*), (+), (-)),
-                RealFloat(isInfinite), RealFrac(round, truncate),
-                fromIntegral)
+import Prelude
 
 import           Data.Vector.Generic ((!))
 import qualified Data.Vector.Unboxed as U

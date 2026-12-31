@@ -20,22 +20,7 @@ module Yesod.Form.Types
     , FieldViewFunc
     ) where
 
-import Data.List ((++))
-import Data.Maybe (Maybe(Nothing))
-import Data.Either (Either)
-import Data.Bool (Bool)
-import Data.Function (const, id, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>=)))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Eq (Eq)
-import Data.Bounded (Bounded)
-import Data.Enum (Enum)
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mappend, mempty))
-import Text.Read (Read)
-import Text.Show (Show(show))
+import Prelude
 
 import Control.Monad.Trans.RWS (RWST)
 import Control.Monad.Trans.Writer (WriterT)

@@ -7,11 +7,7 @@
 
 {-# LANGUAGE CPP #-}
 
-import Control.Monad ((>>=), (>>))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($))
-import Control.Monad ((=<<))
-import System.IO (IO)
+import Prelude
 import System.Environment (getArgs, getProgName)
 import System.FilePath
 import Network.Socket (withSocketsDo)

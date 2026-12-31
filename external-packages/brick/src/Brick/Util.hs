@@ -9,7 +9,7 @@ module Brick.Util
   )
 where
 
-import Data.Ord (Ord(max, min))
+import Prelude
 
 import Graphics.Vty
 

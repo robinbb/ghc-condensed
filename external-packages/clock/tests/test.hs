@@ -1,14 +1,4 @@
-import Control.Monad ((>>=))
-import Data.Bool ((&&), (||))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<)))
-import Text.Show (Show)
-import Prelude (Fractional(recip, (/)), Integer,
-                Integral(div, divMod, mod, quot, quotRem, rem, toInteger),
-                Num(abs, fromInteger, negate, signum, (*), (+), (-)),
-                Real(toRational), RealFrac(truncate), realToFrac)
+import Prelude
 import Test.Tasty
 import Test.Tasty.QuickCheck as QuickCheck
 import Data.Fixed

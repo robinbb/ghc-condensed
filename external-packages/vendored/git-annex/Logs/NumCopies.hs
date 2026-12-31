@@ -16,9 +16,7 @@ module Logs.NumCopies (
         globalMinCopiesLoad,
 ) where
 
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=)))
-import Text.Show (Show(show))
+import Prelude
 
 import Annex.Common
 import qualified Annex

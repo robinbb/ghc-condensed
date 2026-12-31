@@ -2,19 +2,7 @@
 
 module Development.Shake.Internal.Profile(writeProfile) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.Either (Either)
-import Data.Bool (not, otherwise, (||))
-import Data.Functor ((<$>))
-import Control.Monad ((=<<))
-import Control.Applicative (Applicative(pure))
-import Data.Ord (Ord(compare, (<=)))
-import Data.Int (Int)
-import Data.String (String)
-import Prelude (Double, Fractional((/)), Num((*), (+), (-)))
+import Prelude
 
 import General.Template
 import Data.Tuple.Extra

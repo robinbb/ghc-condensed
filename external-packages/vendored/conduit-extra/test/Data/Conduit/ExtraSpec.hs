@@ -1,14 +1,6 @@
 module Data.Conduit.ExtraSpec where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.List (map, reverse)
-import Data.Maybe (Maybe(Just))
-import Data.Function (id, ($), (.))
-import Control.Monad (Monad(return, (>>)), mapM_)
-import Data.Int (Int)
-import System.IO (IO)
+import Prelude
 
 import Data.Conduit
 import Test.Hspec

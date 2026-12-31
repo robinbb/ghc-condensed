@@ -1,23 +1,12 @@
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(True), otherwise)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Enum (Enum(enumFrom))
-import Text.Show (Show(show))
-import Prelude (Num((*), (-)), error, (^))
+import Prelude
 
 import Test.Tasty
 import Test.Tasty.QuickCheck
 
 import qualified Data.ByteString as B
 
-import Control.Applicative
 import Control.Monad
 
 import Data.List (nub, sort)

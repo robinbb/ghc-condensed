@@ -2,13 +2,7 @@
 
 module Test.Lint(main) where
 
-import Prelude (fromRational)
-
-import Data.List ((++))
-import Data.Function (($))
-import Control.Applicative (Applicative(pure))
-import System.IO (IO, writeFile)
-import Data.String (String)
+import Prelude
 
 import Development.Shake
 import Development.Shake.Classes

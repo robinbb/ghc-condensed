@@ -26,9 +26,8 @@ module Data.Strict.These (
     ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
+import Prelude
 
-import Control.Applicative  (Applicative (..), (<$>))
 import Control.DeepSeq      (NFData (..))
 import Data.Bifoldable      (Bifoldable (..))
 import Data.Bifunctor       (Bifunctor (..))
@@ -36,18 +35,10 @@ import Data.Binary          (Binary (..))
 import Data.Bitraversable   (Bitraversable (..))
 import Data.Data            (Data)
 import Data.Either          (partitionEithers)
-import Data.Foldable        (Foldable (..))
 import Data.Hashable        (Hashable (..))
 import Data.Hashable.Lifted (Hashable1 (..), Hashable2 (..))
 import Data.List.NonEmpty   (NonEmpty (..))
-import Data.Monoid          (Monoid (..))
-import Data.Semigroup       (Semigroup (..))
-import Data.Traversable     (Traversable (..))
 import GHC.Generics         (Generic)
-import Prelude
-       (Bool (..), Either (..), Eq (..), Functor (..), Int, Monad (..),
-       Ord (..), Ordering (..), Read (..), Show (..), id, lex, readParen,
-       seq, showParen, showString, ($), (&&), (.))
 
 import qualified Data.These as L
 

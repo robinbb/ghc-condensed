@@ -6,18 +6,7 @@
 #define MIN_VERSION_Cabal(x,y,z) 0
 #endif
 
-import Data.List (
-                  dropWhile,
-                  reverse,
-                  (++))
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad((>>=), return))
-import Data.Eq (Eq((==)))
-import Text.Read (read)
-import Text.Show (Show(show))
-import Prelude (
-                error)
+import Prelude
 import Distribution.Simple
 import Distribution.Simple.Setup
 import Distribution.PackageDescription
@@ -29,7 +18,6 @@ import qualified Distribution.Simple.PackageIndex as Pkg
 import Distribution.Verbosity (defaultVerbosityHandles, mkVerbosity)
 #endif
 
-import System.IO
 import Data.Char
 import Data.Maybe
 import System.Directory

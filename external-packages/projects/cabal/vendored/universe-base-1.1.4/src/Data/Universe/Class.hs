@@ -9,20 +9,7 @@ module Data.Universe.Class
   , Finite(..)
   ) where
 
-import Prelude (fromInteger, negate)
-
-import Data.List (map, zip, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (sequence)
-import Data.Ord (Ord, Ordering)
-import Data.Bounded (Bounded(maxBound, minBound))
-import Data.Enum (Enum(succ))
-import Prelude (Integer, Integral, Num((*), (+), (-)), fromIntegral, (^))
+import Prelude
 
 import Data.Universe.Helpers
 
@@ -34,14 +21,14 @@ import Data.Functor.Compose (Compose (..))
 import Data.Functor.Identity (Identity (..))
 import Data.Functor.Product (Product (..))
 import Data.Functor.Sum (Sum (..))
-import Data.Int (Int, Int8, Int16, Int32, Int64)
+import Data.Int (Int8, Int16, Int32, Int64)
 import Data.List (genericLength)
 import Data.List.NonEmpty (NonEmpty (..))
 import Data.Map ((!), fromList)
 import Data.Proxy (Proxy (..))
 import Data.Ratio (Ratio, numerator, denominator)
 import Data.Void (Void)
-import Data.Word  (Word, Word8, Word16, Word32, Word64)
+import Data.Word (Word8, Word16, Word32, Word64)
 import GHC.Real (Ratio (..))
 
 import qualified Data.Monoid as Mon

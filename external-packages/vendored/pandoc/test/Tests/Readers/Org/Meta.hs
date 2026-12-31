@@ -14,9 +14,7 @@ module Tests.Readers.Org.Meta (tests) where
 
 import Data.String (fromString)
 
-import Data.List ((++))
-import Data.Function (($), (.))
-import Data.Monoid (Monoid(mconcat, mempty))
+import Prelude
 
 import Test.Tasty (TestTree, testGroup)
 import Tests.Helpers ((=?>))

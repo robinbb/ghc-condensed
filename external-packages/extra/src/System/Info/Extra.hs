@@ -7,7 +7,7 @@ module System.Info.Extra(
     isMac,
     ) where
 
-import Data.Bool (Bool(False))
+import Prelude
 
 import System.Info
 

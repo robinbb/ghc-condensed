@@ -15,17 +15,7 @@ module Network.TLS.Util (
     restoreMVar,
 ) where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.Either (Either(Left, Right))
-import Data.Tuple (snd)
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=)))
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (Num((+), (-)))
+import Prelude
 
 import Control.Concurrent.MVar
 import qualified Control.Exception as E

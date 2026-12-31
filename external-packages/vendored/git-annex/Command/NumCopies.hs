@@ -7,15 +7,7 @@
 
 module Command.NumCopies where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True), otherwise)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 import Command
 import Annex.NumCopies

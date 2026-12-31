@@ -11,25 +11,14 @@ module Data.Some.Newtype (
     traverseSome,
     ) where
 
-import Prelude (fromInteger)
+import Prelude
 
-import Data.Bool ((||))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad((>>=)))
 import Control.Applicative (Applicative)
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare, (>)))
 import Data.Semigroup (Semigroup)
 import Data.Monoid (Monoid)
-import Text.Read (Read(readsPrec), lex, readParen)
-import Text.Show (Show(showsPrec), showParen, showString)
 
-import Control.Applicative (Applicative (..))
 import Control.DeepSeq     (NFData (..))
 import Data.Kind           (Type)
-import Data.Monoid         (Monoid (..))
-import Data.Semigroup      (Semigroup (..))
 import GHC.Exts            (Any)
 import Unsafe.Coerce       (unsafeCoerce)
 

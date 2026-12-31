@@ -13,13 +13,7 @@ Test parsing of org tables.
 module Tests.Readers.Org.Block.Table (tests) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (map, null, replicate, zip)
-import Data.Bool (not)
-import Data.Function (($), (.))
-import Data.Int (Int)
-import Data.Monoid (Monoid(mconcat, mempty))
+import Prelude
 
 import Test.Tasty (TestTree)
 import Tests.Helpers ((=?>))

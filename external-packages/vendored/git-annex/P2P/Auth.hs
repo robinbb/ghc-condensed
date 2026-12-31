@@ -11,11 +11,7 @@ module P2P.Auth where
 
 import Data.String (fromString)
 
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True))
-import Data.Function (id, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.String (String)
+import Prelude
 
 import Annex.Common
 import Creds

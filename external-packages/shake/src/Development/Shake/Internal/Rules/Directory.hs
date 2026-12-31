@@ -11,13 +11,7 @@ module Development.Shake.Internal.Rules.Directory(
     defaultRuleDirectory
     ) where
 
-import Data.Bool (Bool, not)
-import Data.Function (flip, id, ($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure))
-import Data.String (String)
-import System.IO (IO)
-import Prelude (error, type (~))
+import Prelude
 
 import Control.Exception.Extra
 import Control.Monad.Extra

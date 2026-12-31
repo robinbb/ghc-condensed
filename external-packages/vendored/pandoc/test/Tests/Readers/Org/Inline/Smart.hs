@@ -14,7 +14,7 @@ module Tests.Readers.Org.Inline.Smart (tests) where
 
 import Data.String (fromString)
 
-import Data.Function (($))
+import Prelude
 
 import Data.Text (Text)
 import Test.Tasty (TestTree)

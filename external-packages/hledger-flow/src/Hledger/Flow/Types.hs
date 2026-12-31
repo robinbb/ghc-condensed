@@ -1,10 +1,7 @@
 
 module Hledger.Flow.Types where
 
-import Data.Maybe (Maybe)
-import Data.Bool (Bool)
-import Data.Int (Int)
-import Text.Show (Show)
+import Prelude
 
 import qualified Data.Text as T
 import Hledger.Flow.PathHelpers

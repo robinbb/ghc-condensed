@@ -9,17 +9,7 @@ module Data.Terminfo.Eval
   )
 where
 
-import Prelude (fromInteger)
-
-import Data.Tuple (snd)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<), (>)))
-import Data.Enum (Enum(fromEnum, toEnum))
-import Data.Word (Word)
-import Text.Show (Show(show))
-import Prelude (Integral(div, mod), Num((*), (+), (-)), error, ($!))
+import Prelude
 
 import Blaze.ByteString.Builder.Word
 import Blaze.ByteString.Builder

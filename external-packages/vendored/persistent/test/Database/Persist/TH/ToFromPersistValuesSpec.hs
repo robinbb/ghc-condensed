@@ -18,16 +18,8 @@
 
 module Database.Persist.TH.ToFromPersistValuesSpec where
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (map)
-import Data.Either (Either(Left, Right))
-import Data.Function (($), (.))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq)
-import Text.Show (Show)
 
 import TemplateTestImports
 

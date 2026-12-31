@@ -20,13 +20,7 @@ module Data.Hourglass.Epoch
     , WindowsEpoch(..)
     ) where
 
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.String (String)
-import Text.Read (Read)
-import Text.Show (Show)
-import Prelude (Num(abs, fromInteger, negate, signum, (*), (+), (-)),
-                fromIntegral, seq, undefined)
+import Prelude
 
 import Data.Data
 import Control.DeepSeq

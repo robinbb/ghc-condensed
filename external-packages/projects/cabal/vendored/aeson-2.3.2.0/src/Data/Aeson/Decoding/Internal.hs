@@ -1,6 +1,6 @@
 module Data.Aeson.Decoding.Internal where
 
-import Prelude (Num(negate))
+import Prelude
 
 import Data.Aeson.Decoding.Tokens
 

@@ -16,12 +16,7 @@ module Data.Graph.Inductive.Basic
 where
 
 
-import Data.List (concatMap, elem, filter, map, null, (++))
-import Data.Maybe (Maybe)
-import Data.Tuple (fst)
-import Data.Bool (Bool, not)
-import Data.Function ((.))
-import Data.Eq (Eq)
+import Prelude
 
 import Data.Graph.Inductive.Graph
 import Data.Graph.Inductive.Internal.Thread (Collect, Split, SplitM, threadList,

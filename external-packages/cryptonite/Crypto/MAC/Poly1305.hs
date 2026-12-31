@@ -24,15 +24,7 @@ module Crypto.MAC.Poly1305
     , auth
     ) where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((/=), (==)))
-import System.IO (IO)
-import Prelude (error, fromIntegral)
+import Prelude
 
 import           Foreign.Ptr
 import           Foreign.C.Types

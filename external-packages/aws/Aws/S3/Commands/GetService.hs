@@ -2,13 +2,8 @@
 module Aws.S3.Commands.GetService
 where
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-
-import Data.Bool (Bool(True))
-import Data.Function (($), (.))
-import Control.Monad (Monad(return), sequence)
-import Text.Show (Show)
 
 import           Aws.Core
 import           Aws.S3.Core

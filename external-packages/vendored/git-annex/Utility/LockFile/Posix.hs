@@ -20,16 +20,7 @@ module Utility.LockFile.Posix (
         openLockFile,
 ) where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), (&&))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return), (=<<))
-import Data.Eq (Eq((==)))
+import Prelude
 
 import Utility.Exception
 import Utility.Applicative

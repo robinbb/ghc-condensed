@@ -25,20 +25,7 @@ module Crypto.KDF.Argon2
     , hash
     ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Data.Eq (Eq((/=)))
-import Data.Ord (Ord((<), (>)))
-import Data.Bounded (Bounded)
-import Data.Enum (Enum)
-import Data.Int (Int)
-import Text.Read (Read)
-import Text.Show (Show)
-import System.IO (IO)
-import Prelude (error, fromIntegral, (^))
+import Prelude
 
 import           Crypto.Internal.ByteArray (ByteArray, ByteArrayAccess)
 import qualified Crypto.Internal.ByteArray as B

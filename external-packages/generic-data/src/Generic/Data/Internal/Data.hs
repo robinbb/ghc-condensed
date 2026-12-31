@@ -17,21 +17,12 @@
 
 module Generic.Data.Internal.Data where
 
-import Data.Function (flip, (.))
-import Data.Foldable (Foldable)
-import Data.Traversable (Traversable)
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Bounded (Bounded(maxBound, minBound))
-import Data.Enum (Enum(fromEnum, toEnum))
-import Data.Monoid (Monoid)
-import Text.Show (Show(showList, showsPrec))
+import Prelude
 
 import Control.Applicative
 import Control.Monad
 import Data.Functor.Classes
 import Data.Functor.Contravariant (Contravariant, phantom)
-import Data.Semigroup
 import GHC.Generics
 
 import Generic.Data.Internal.Enum

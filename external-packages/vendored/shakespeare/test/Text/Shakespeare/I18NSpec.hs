@@ -5,11 +5,8 @@ module Text.Shakespeare.I18NSpec
     ( spec
     ) where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-
-import Data.Bool (Bool(False))
-import Data.Function (($))
 
 import           Data.Text             (Text)
 import           Text.Shakespeare.I18N

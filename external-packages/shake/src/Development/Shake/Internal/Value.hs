@@ -8,11 +8,7 @@ module Development.Shake.Internal.Value(
     ShakeValue
     ) where
 
-import Data.List ((++))
-import Data.Bool (Bool(False), otherwise)
-import Data.Function (($))
-import Data.Int (Int)
-import Data.String (String)
+import Prelude
 
 import Development.Shake.Classes
 import Development.Shake.Internal.Errors

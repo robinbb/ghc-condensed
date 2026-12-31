@@ -32,7 +32,7 @@ module Data.Generics.Product.Fields
   , setField
   ) where
 
-import Prelude (undefined)
+import Prelude
 
 import "this" Data.Generics.Internal.VL.Lens as VL
 

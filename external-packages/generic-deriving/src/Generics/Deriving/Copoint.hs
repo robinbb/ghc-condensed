@@ -14,9 +14,7 @@ module Generics.Deriving.Copoint (
 
   ) where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($), (.))
-import Prelude (error)
+import Prelude
 
 import           Control.Applicative (WrappedMonad)
 

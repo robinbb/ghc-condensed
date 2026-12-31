@@ -42,16 +42,7 @@ module Graphics.Vty.Attributes.Color
   )
 where
 
-import Prelude (fromInteger, fromRational)
-
-import Data.Bool (otherwise)
-import Data.Function ((.))
-import Data.Eq (Eq)
-import Data.Ord (Ord(max, min, (<=)))
-import Text.Read (Read)
-import Text.Show (Show)
-import Prelude (Double, Floating((**)), Fractional((/)), Integral,
-                Num((*), (+)), RealFrac(round), fromIntegral)
+import Prelude
 
 import Data.Word
 import GHC.Generics

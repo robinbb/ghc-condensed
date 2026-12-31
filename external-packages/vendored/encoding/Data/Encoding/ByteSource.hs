@@ -1,15 +1,7 @@
 {-# LANGUAGE CPP #-}
 module Data.Encoding.ByteSource where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.List (null)
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Prelude (fromIntegral)
+import Prelude
 
 import Data.Encoding.Exception
 

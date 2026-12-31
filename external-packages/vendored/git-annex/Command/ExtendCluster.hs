@@ -11,9 +11,7 @@ module Command.ExtendCluster where
 
 import Data.String (fromString)
 
-import Data.Bool (Bool(True))
-import Data.Function (($))
-import Data.String (String)
+import Prelude
 
 import Command
 import qualified Annex

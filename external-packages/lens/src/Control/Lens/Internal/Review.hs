@@ -17,7 +17,7 @@ module Control.Lens.Internal.Review
   , retagged
   ) where
 
-import Data.Function ((.))
+import Prelude
 
 import Data.Bifunctor
 import Data.Profunctor

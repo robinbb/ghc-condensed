@@ -1,10 +1,7 @@
 
 module Data.Aeson.BetterErrors.Utils where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool)
-import Data.Function ((.))
-import Text.Show (Show(show))
+import Prelude
 
 import Control.Monad.Error.Class (MonadError(..))
 

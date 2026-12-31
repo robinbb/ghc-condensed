@@ -4,10 +4,7 @@ module Spec.Types.Types where
 
 -- this Bounded will not depend on Modulo1 as intended
 
-import Data.Functor (Functor)
-import Data.Bounded (Bounded)
-import Data.Int (Int)
-import Prelude (Double)
+import Prelude
 
 data Modulo1 = Zero deriving Bounded 
 

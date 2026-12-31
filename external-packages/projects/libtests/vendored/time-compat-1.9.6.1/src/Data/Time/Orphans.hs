@@ -3,9 +3,7 @@
 {-# LANGUAGE StandaloneDeriving #-}
 module Data.Time.Orphans () where
 
-import Data.Function ((.))
-import Data.Enum (Enum(fromEnum))
-import Prelude (Real(toRational))
+import Prelude
 
 import Data.Orphans ()
 

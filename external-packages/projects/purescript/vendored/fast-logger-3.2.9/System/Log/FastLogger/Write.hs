@@ -6,12 +6,7 @@ module System.Log.FastLogger.Write (
     Loggers (..),
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Bool ((&&))
-import Data.Function (($))
-import System.IO (IO)
-import Prelude (Num((-)))
+import Prelude
 
 import Foreign.Marshal.Alloc (allocaBytes)
 import Foreign.Ptr (plusPtr)

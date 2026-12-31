@@ -20,12 +20,7 @@ module Data.HashTable.Internal.CacheLine
   , maskw#
   ) where
 
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Data.Enum (Enum(fromEnum))
-import System.IO (IO)
-import Prelude (Integral, Num((-)), fromIntegral, ($!))
+import Prelude
 
 import           Control.Monad
 import           Control.Monad.ST                 (ST)

@@ -31,8 +31,7 @@ module Control.Lens.Review
   , reviewing
   ) where
 
-import Data.Function ((.))
-import Data.Functor (Functor(fmap))
+import Prelude
 
 import Control.Monad.Reader as Reader
 import Control.Monad.State as State

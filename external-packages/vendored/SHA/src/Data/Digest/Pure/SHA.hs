@@ -39,20 +39,7 @@ module Data.Digest.Pure.SHA
        )
  where
  
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (foldl', foldr, map)
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Eq (Eq)
-import Data.Ord (Ord((<=), (>)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Integer, Integral(div, mod, toInteger), Num((*), (+), (-)),
-                error, fromIntegral, ($!))
+import Prelude
 
 import Data.Binary
 import Data.Binary.Get

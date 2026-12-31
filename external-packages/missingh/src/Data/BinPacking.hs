@@ -37,21 +37,7 @@ module Data.BinPacking (BinPacker,
 
 where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger, maybe, error)
-
-import Data.List (break, drop, length, (++))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst)
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<=), (>)))
-import Data.String (String)
-import Text.Read (Read)
-import Text.Show (Show(show))
-import Prelude (Num((+)))
+import Prelude
 
 import Data.List (sortOn)
 import qualified Data.List.NonEmpty as NE

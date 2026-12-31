@@ -27,13 +27,7 @@ module System.Console.GetOpt.Utils (parseCmdLine,
                         stdOptional
                        )
 where
-import Control.Monad ((>>=))
-import Data.List (concat, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Control.Monad (Monad(return))
-import Data.String (String)
-import System.IO (IO)
-import Prelude (ioError, userError)
+import Prelude
 import safe System.Console.GetOpt
     ( getOpt, usageInfo, ArgOrder, OptDescr )
 import safe System.Environment ( getArgs )

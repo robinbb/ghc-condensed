@@ -38,11 +38,7 @@ module Remote.Helper.Special (
 import Data.String (fromString)
 import Types.StallDetection (BwRate)
 
-import Data.Tuple (snd)
-import Data.Bool (Bool(True), not, otherwise, (&&))
-import Data.Function (const, id, ($), (.))
-import Data.String (String)
-import Prelude (Num((+)), error)
+import Prelude
 
 import Annex.Common
 import Annex.SpecialRemote.Config

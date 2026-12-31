@@ -14,7 +14,7 @@ module Text.Pandoc.Version (
                      pandocVersionText
                     ) where
 
-import Data.Function (($))
+import Prelude
 
 import Data.Version (Version, showVersion)
 import Paths_pandoc (version)

@@ -3,10 +3,7 @@ module UnitTests.OmitNothingFieldsNote (omitNothingFieldsNoteTests) where
 
 import Data.String (fromString)
 
-import Data.Maybe (Maybe(Nothing))
-import Data.Bool (Bool(True))
-import Data.Function (($))
-import Data.Int (Int)
+import Prelude
 
 -- prior aeson-2.2 the 'omitNothingFields' had the following note,
 -- which is no longer true as these tests illustrate.

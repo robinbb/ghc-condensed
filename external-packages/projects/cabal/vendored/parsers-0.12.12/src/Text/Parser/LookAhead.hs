@@ -19,12 +19,7 @@ module Text.Parser.LookAhead
     LookAheadParsing(..)
   ) where
 
-import Data.List (map)
-import Data.Tuple (fst)
-import Data.Function (($), (.))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Monoid (Monoid)
-import Text.Show (Show)
+import Prelude
 
 import Control.Monad (MonadPlus(..))
 import Control.Monad.Trans.State.Lazy as Lazy

@@ -11,10 +11,7 @@ module Command.DropUnused where
 
 import Data.String (fromString)
 
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import Data.Int (Int)
-import Text.Show (Show(show))
+import Prelude
 
 import Command
 import qualified Annex

@@ -20,7 +20,7 @@ module Data.Functor.Contravariant.Coyoneda
   , hoistCoyoneda
   ) where
 
-import Data.Function (id, (.))
+import Prelude
 
 import Control.Arrow
 import Data.Functor.Contravariant

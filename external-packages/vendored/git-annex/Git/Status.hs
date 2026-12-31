@@ -7,10 +7,7 @@
 
 module Git.Status where
 
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.String (String)
-import System.IO (FilePath)
+import Prelude
 
 import Common
 import Git

@@ -5,11 +5,7 @@ module HIE.Bios.Cradle.Resolved
   , ConcreteCradle(..)
   ) where
 
-import Data.Maybe (Maybe)
-import Data.Functor (Functor)
-import Data.String (String)
-import Text.Show (Show)
-import System.IO (FilePath)
+import Prelude
 
 import HIE.Bios.Cradle.ProgramVersions
 import HIE.Bios.Config

@@ -4,18 +4,7 @@ module General.Fence(
     exceptFence
     ) where
 
-import Prelude (fromInteger)
-
-import Data.List (length)
-import Data.Bool (otherwise)
-import Data.Function (const, ($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>=)))
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Num((-)))
+import Prelude
 
 import Control.Monad
 import Control.Monad.IO.Class

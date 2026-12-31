@@ -13,16 +13,7 @@ module GhcTags.CTag.Formatter
 
 import Data.String (fromString)
 
-import Data.List (concat,
-                  map)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either)
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
-import Data.Foldable (Foldable(foldMap))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
+import Prelude
 
 import           Control.Arrow ((|||))
 import           Data.ByteString.Builder (Builder)

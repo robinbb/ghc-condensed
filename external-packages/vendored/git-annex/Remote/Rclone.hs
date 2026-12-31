@@ -7,9 +7,7 @@
 
 module Remote.Rclone (remote) where
 
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool(False))
-import Data.Function (const, ($))
+import Prelude
 
 import Types
 import Types.Remote

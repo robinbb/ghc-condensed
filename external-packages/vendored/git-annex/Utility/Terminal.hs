@@ -12,10 +12,7 @@ module Utility.Terminal (
         checkIsTerminal,
 ) where
 
-import Control.Monad ((>>=))
-
-import Data.Bool (Bool)
-import Control.Monad (Monad(return))
+import Prelude
 
 import System.IO
 #ifdef mingw32_HOST_OS

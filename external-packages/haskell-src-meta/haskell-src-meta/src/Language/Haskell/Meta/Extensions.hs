@@ -13,7 +13,7 @@ module Language.Haskell.Meta.Extensions (
   fromExtension
  ) where
 
-import Data.Maybe (Maybe(Just, Nothing))
+import Prelude
 
 import qualified Language.Haskell.Exts.Extension as Exts
 import qualified Language.Haskell.TH.Syntax      as TH

@@ -5,18 +5,7 @@
 module Build.Version where
 
 import Data.String (fromString)
-import Prelude (fromInteger, maybe, error)
-
-import Data.List (concat, drop, null, takeWhile, unlines, words, (++),
-                  (!!))
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Eq (Eq((/=), (==)))
-import Data.String (String)
-import System.IO (IO)
+import Prelude
 
 import System.Environment
 import Data.Char

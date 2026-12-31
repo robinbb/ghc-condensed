@@ -6,13 +6,8 @@ module Hakyll.Web.Pandoc.Biblio.Tests
     ) where
 
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>=)))
-import System.IO (FilePath)
 
 --------------------------------------------------------------------------------
 import           System.FilePath            ((</>))

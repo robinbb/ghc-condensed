@@ -10,16 +10,12 @@ The Trie uses the Array type internally.
 -}
 module Text.Regex.TDFA.IntArrTrieSet where
 
-import Data.List (map)
-import Data.Function (id, (.))
-import Data.Enum (Enum(succ))
-import Data.Int (Int)
+import Prelude
 
 {- By Chris Kuklewicz, 2007. BSD License, see the LICENSE file. -}
 
 import Data.Array.IArray(Array,(!),listArray)
 import qualified Data.List.NonEmpty as NE
-import Prelude (maybe, error)
 
 data TrieSet v = TrieSet { value :: v
                          , next :: Array Int (TrieSet v) }

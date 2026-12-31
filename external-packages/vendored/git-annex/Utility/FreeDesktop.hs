@@ -29,14 +29,7 @@ module Utility.FreeDesktop (
 ) where
 
 import Data.String (fromString)
-import Prelude (fromRational)
-
-import Data.Bool (Bool(True), otherwise)
-import Data.Function (($), (.))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (FilePath)
-import Prelude (Float)
+import Prelude
 
 import Common
 import Utility.UserInfo

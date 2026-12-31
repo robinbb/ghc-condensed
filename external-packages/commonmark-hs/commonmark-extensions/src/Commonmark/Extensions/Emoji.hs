@@ -3,15 +3,8 @@ module Commonmark.Extensions.Emoji
   ( HasEmoji(..)
   , emojiSpec )
 where
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(True))
-import Data.Function (const, ($), (.))
-import Data.Functor (Functor((<$)))
-import Control.Monad (Monad(return), MonadFail(fail))
-import Data.Monoid (Monoid(mempty))
-import Prelude (($!))
 import Commonmark.Types
 import Commonmark.Tokens
 import Commonmark.Syntax

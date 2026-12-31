@@ -1,13 +1,6 @@
 module Zinza.Errors where
 
-import Data.List ((++))
-import Data.Either (Either(Left))
-import Data.Function (id, ($), (.))
-import Control.Monad (Monad)
-import Data.Eq (Eq)
-import Data.String (String)
-import Text.Show (Show)
-import System.IO (IO)
+import Prelude
 
 import Control.Exception         (Exception (..), throwIO)
 import Control.Monad.Trans.Class (lift)

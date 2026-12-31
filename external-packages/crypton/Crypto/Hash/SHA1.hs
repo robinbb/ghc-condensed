@@ -11,10 +11,7 @@
 -- SHA1 cryptographic hash.
 module Crypto.Hash.SHA1 (SHA1 (..)) where
 
-import Prelude (fromInteger)
-
-import Text.Show (Show)
-import System.IO (IO)
+import Prelude
 
 import Crypto.Hash.Types
 import Data.Data

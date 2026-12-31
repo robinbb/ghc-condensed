@@ -16,13 +16,7 @@
 -----------------------------------------------------------------------------
 module Algebra.Graph.Labelled.Example.Network where
 
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Bounded (Bounded)
-import Data.Enum (Enum)
-import Data.Int (Int)
-import Text.Show (Show)
-import Prelude (Num(fromInteger))
+import Prelude
 
 import Algebra.Graph.Labelled
 

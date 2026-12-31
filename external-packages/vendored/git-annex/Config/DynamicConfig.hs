@@ -7,10 +7,7 @@
 
 module Config.DynamicConfig where
 
-import Data.Bool (Bool, not)
-import Data.Function (($))
-import Data.String (String)
-import Text.Read (Read)
+import Prelude
 
 import Common
 

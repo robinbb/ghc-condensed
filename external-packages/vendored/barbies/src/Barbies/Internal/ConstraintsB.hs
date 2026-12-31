@@ -27,11 +27,7 @@ module Barbies.Internal.ConstraintsB
 
 where
 
-import Data.Function (($), (.))
-import Data.Functor (Functor, (<$>))
-import Control.Applicative (Applicative)
-import Data.Monoid (Monoid(mempty))
-import Prelude (type (~))
+import Prelude
 
 import Barbies.Generics.Constraints
   ( GConstraints(..)

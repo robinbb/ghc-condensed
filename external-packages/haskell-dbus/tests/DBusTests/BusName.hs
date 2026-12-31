@@ -14,18 +14,7 @@
 
 module DBusTests.BusName (test_BusName) where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.List (length, replicate, take, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False))
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>)))
-import Data.String (String)
+import Prelude
 
 import Data.List (intercalate)
 import Data.Maybe (isJust)

@@ -7,11 +7,7 @@
 
 module Assistant.Types.ThreadName where
 
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.String (String)
-import Text.Read (Read)
-import Text.Show (Show)
+import Prelude
 
 newtype ThreadName = ThreadName String
         deriving (Eq, Read, Show, Ord)

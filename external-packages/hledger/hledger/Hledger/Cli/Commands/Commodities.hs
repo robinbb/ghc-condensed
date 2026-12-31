@@ -14,12 +14,7 @@ module Hledger.Cli.Commands.Commodities (
 
 import Data.String (fromString)
 
-import Data.List (concat, filter, map)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($))
-import Control.Monad (mapM_)
-import Data.Semigroup (Semigroup((<>)))
-import System.IO (IO)
+import Prelude
 
 import Data.Map qualified as M
 import Data.Set qualified as S

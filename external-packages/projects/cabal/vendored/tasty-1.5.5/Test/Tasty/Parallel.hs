@@ -1,12 +1,7 @@
 -- | A helper module which takes care of parallelism
 module Test.Tasty.Parallel (ActionStatus(..), Action(..), runInParallel) where
 
-import Data.List (reverse, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($), (.))
-import Data.Eq (Eq)
-import Data.Int (Int)
-import System.IO (IO)
+import Prelude
 
 import Control.Monad
 import Control.Concurrent

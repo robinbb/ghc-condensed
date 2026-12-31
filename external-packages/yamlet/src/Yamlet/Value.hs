@@ -40,16 +40,7 @@ module Yamlet.Value
   ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger, negate)
-
-import Data.Bool (Bool, otherwise)
-import Data.Eq (Eq)
-import Data.Ord (Ord((>)))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show)
-import Prelude (Double, Float, Fractional((/)), Integer,
-                RealFloat(isInfinite, isNaN, isNegativeZero))
+import Prelude
 
 import Control.DeepSeq
 import Data.Scientific qualified as Sci

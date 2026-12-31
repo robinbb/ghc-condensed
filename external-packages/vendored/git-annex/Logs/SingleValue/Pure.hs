@@ -7,10 +7,7 @@
 
 module Logs.SingleValue.Pure where
 
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
+import Prelude
 
 import Annex.Common
 import Logs.Line

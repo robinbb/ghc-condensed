@@ -29,9 +29,7 @@ module Database.Persist.ImplicitIdDef
 
 import Data.String (fromString)
 
-import Data.Maybe (Maybe(Nothing))
-import Data.Function (($))
-import Data.Monoid (Monoid(mappend))
+import Prelude
 
 import Language.Haskell.TH
 

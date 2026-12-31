@@ -15,29 +15,7 @@ module Text.Pandoc.Readers.Org.Blocks
   ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (all, any, elem, filter, foldr, length, lookup, map,
-                  minimum, notElem, null, repeat, reverse, sum, take, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst, snd, uncurry)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Char (Char)
-import Data.Function (const, flip, id, ($), (.))
-import Data.Functor (Functor(fmap, (<$)), (<$>))
-import Control.Monad (Monad(return, (>>), (>>=)), mapM, sequence, (=<<))
-import Control.Applicative (Applicative(pure, (*>), (<*), (<*>)))
-import Data.Traversable (Traversable(traverse))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(min, (<=), (>)))
-import Data.Bounded (Bounded(maxBound))
-import Data.Enum (Enum(pred))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mappend, mconcat, mempty))
-import Text.Show (Show)
-import Prelude (Fractional((/)), Num((+), (-)), fromIntegral)
+import Prelude
 
 import Text.Pandoc.Readers.Org.BlockStarts
 import Text.Pandoc.Readers.Org.DocumentTree (documentTree,

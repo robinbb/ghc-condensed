@@ -14,28 +14,8 @@ module TOML.Parser (
   parseTOML,
 ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
+import Prelude
 import Data.String (fromString)
-
-import Data.List (elem, foldl', map, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Char (Char)
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap, (<$)), (<$>))
-import Control.Monad (Monad(return), mapM, sequence, (=<<))
-import Control.Applicative (Applicative(pure, (*>), (<*), (<*>)))
-import Data.Eq (Eq((/=)))
-import Data.Ord (Ord((<), (<=), (>)))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Read (ReadS, read)
-import Text.Show (Show(show))
-import Prelude (Double, Integer, Num(fromInteger, negate, (*), (+)),
-                RealFrac, error, fromIntegral)
 
 import Control.Monad (guard, unless, void, when)
 import Control.Monad.Combinators.NonEmpty (sepBy1)

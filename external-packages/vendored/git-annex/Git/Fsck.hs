@@ -18,17 +18,7 @@ module Git.Fsck (
         knownMissing,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Either (either)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Function (const, ($), (.))
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup)
-import Text.Show (Show)
-import Prelude (error)
+import Prelude
 
 import Common
 import Git

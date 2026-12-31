@@ -6,8 +6,7 @@
 -- guaranteed to be stable, even between minor releases of this library.
 module Language.Haskell.TH.Lift.Internal where
 
-import Data.String (String)
-import Prelude (error)
+import Prelude
 
 import GHC.Exts (RuntimeRep, TYPE)
 

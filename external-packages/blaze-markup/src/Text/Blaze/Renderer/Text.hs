@@ -14,9 +14,7 @@ module Text.Blaze.Renderer.Text
 
 import Data.String (fromString)
 
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Data.Monoid (Monoid(mappend, mempty))
+import Prelude
 
 import Data.List (isInfixOf)
 

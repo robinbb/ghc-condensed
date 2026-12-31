@@ -34,11 +34,7 @@ module UnliftIO.IO
   , getMonotonicTime
   ) where
 
-import Data.Bool (Bool)
-import Data.Function (($), (.))
-import Data.Int (Int)
-import System.IO (FilePath, IO)
-import Prelude (Double, Integer, seq)
+import Prelude
 
 import qualified System.IO as IO
 import System.IO (Handle, IOMode (..))

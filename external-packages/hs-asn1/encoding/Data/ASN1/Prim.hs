@@ -44,25 +44,7 @@ module Data.ASN1.Prim
     , putOID
     ) where
 
-import Prelude (fromInteger)
-
-import Data.List (foldl, length, map, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Char (Char)
-import Data.Function (const, id, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (<=), (>), (>=)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Double, Fractional((/)), Integer,
-                Integral(div, divMod, mod),
-                Num(negate, (*), (+), (-)),
-                RealFloat(decodeFloat, encodeFloat, isNaN), error,
-                fromIntegral, ($!))
+import Prelude hiding (exp, exponent)
 
 import Data.ASN1.Internal
 import Data.ASN1.Stream
@@ -72,7 +54,6 @@ import Data.ASN1.Types.Lowlevel
 import Data.ASN1.Error
 import Data.ASN1.Serialize
 import Data.Bits
-import Data.Monoid
 import Data.Word
 import Data.List (unfoldr)
 import Data.ByteString (ByteString)
@@ -82,7 +63,6 @@ import qualified Data.ByteString.Char8 as BC
 import qualified Data.ByteString.Unsafe as B
 import Data.Hourglass
 import Control.Arrow (first)
-import Control.Applicative
 import Control.Monad
 import qualified Data.List.NonEmpty as NE
 

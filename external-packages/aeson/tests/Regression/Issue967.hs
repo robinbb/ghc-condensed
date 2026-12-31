@@ -4,13 +4,7 @@
 -- {-# OPTIONS_GHC -ddump-simpl -ddump-to-file #-}
 module Regression.Issue967 (issue967) where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just))
-import Data.Function (($))
-import Data.Eq (Eq)
-import Data.Int (Int)
-import Text.Show (Show)
+import Prelude
 
 import Test.Tasty (TestTree)
 import Test.Tasty.HUnit (testCase, assertEqual)

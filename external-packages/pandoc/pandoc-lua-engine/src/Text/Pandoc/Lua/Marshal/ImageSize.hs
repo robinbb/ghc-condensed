@@ -14,9 +14,7 @@ module Text.Pandoc.Lua.Marshal.ImageSize
 
 import Data.String (fromString)
 
-import Data.List (map)
-import Data.Function ((.))
-import Text.Show (Show(show))
+import Prelude
 
 import Data.Char (toLower)
 import HsLua

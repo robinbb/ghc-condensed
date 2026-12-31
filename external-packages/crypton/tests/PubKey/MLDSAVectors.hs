@@ -21,11 +21,7 @@ module PubKey.MLDSAVectors (
     extMuVectors,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True))
-import Data.Int (Int)
-import Data.String (String)
+import Prelude
 
 -- | A seed in, the key pair out.
 data KeyGenVector = KeyGenVector

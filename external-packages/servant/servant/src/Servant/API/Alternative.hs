@@ -3,15 +3,7 @@
 {-# OPTIONS_HADDOCK not-home    #-}
 module Servant.API.Alternative ((:<|>)(..)) where
 
-import Data.Functor (Functor)
-import Control.Applicative (Applicative(liftA2))
-import Data.Foldable (Foldable)
-import Data.Traversable (Traversable)
-import Data.Eq (Eq)
-import Data.Bounded (Bounded)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mappend, mempty))
-import Text.Show (Show)
+import Prelude
 
 import           Data.Biapplicative
                  (Biapplicative (..))

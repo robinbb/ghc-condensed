@@ -10,18 +10,7 @@
 module Assistant.Threads.Committer where
 
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational)
-
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<), (<=), (>), (>=)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Integral(div), Num((*), (-)), RealFrac(truncate),
-                fromIntegral)
-import Prelude (error)
+import Prelude
 
 import Assistant.Common
 import Assistant.Changes

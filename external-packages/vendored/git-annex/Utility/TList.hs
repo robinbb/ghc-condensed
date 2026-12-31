@@ -26,8 +26,7 @@ module Utility.TList (
         headTList,
 ) where
 
-import Data.Bool (Bool)
-import Data.Function (const, ($), (.))
+import Prelude
 
 import Common
 

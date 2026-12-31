@@ -18,20 +18,7 @@ module Hakyll.Core.Provider.Internal
     ) where
 
 
-import Data.List (map, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Bool (Bool(False, True), (||))
-import Data.Function (flip, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>), (>>=)))
-import Control.Applicative (Applicative((<*>)))
-import Data.Eq (Eq((/=)))
-import Data.Ord (Ord(max, (>)))
-import Data.String (String)
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show(show))
-import System.IO (FilePath, IO, readFile)
-import Prelude (Fractional(fromRational), Real(toRational), error, seq)
+import Prelude
 
 --------------------------------------------------------------------------------
 import           Control.DeepSeq        (NFData (..), deepseq)

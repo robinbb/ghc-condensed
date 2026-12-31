@@ -1,17 +1,7 @@
 
 module Test.Resources(main) where
 
-import Prelude (fromInteger, fromRational)
-
-import Data.Bool ((&&), (||))
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (>=)))
-import Text.Read (read)
-import Text.Show (Show(show))
-import Prelude (Num((+), (-)))
-import Data.String (String)
-import System.IO (IO)
+import Prelude
 
 import Development.Shake
 import Test.Type

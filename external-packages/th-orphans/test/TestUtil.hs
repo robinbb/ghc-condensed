@@ -4,17 +4,8 @@
 
 module TestUtil where
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import System.IO (IO)
-import Prelude (Num((*), (-)), fromIntegral)
-
 
 import Language.Haskell.TH.Syntax
 import qualified Data.ByteString as BS

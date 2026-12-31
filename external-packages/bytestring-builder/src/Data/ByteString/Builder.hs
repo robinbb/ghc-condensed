@@ -266,7 +266,6 @@ import           Foreign
 
 -- HADDOCK only imports
 import qualified Data.ByteString               as S (concat)
-import           Data.Foldable                      (foldMap)
 import           Data.List                          (intersperse)
 
 

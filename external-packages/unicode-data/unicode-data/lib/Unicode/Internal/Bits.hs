@@ -23,11 +23,7 @@ module Unicode.Internal.Bits
       unpackCString#
     ) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool)
-import Data.Eq (Eq((/=)))
-import Data.Int (Int)
+import Prelude
 
 #include "MachDeps.h"
 

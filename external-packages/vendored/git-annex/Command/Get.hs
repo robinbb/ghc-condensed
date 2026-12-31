@@ -7,10 +7,7 @@
 
 module Command.Get where
 
-import Data.Either (either)
-import Data.Bool (Bool(False, True), otherwise, (||))
-import Data.Function (const, id, ($), (.))
-import Data.Ord (Ord((<)))
+import Prelude
 
 import Command
 import qualified Remote

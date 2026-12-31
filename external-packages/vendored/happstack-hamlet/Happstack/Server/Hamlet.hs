@@ -4,7 +4,7 @@ module Happstack.Server.Hamlet
     )
     where
 
-import Data.Function (($))
+import Prelude
 
 import Data.Text         (Text)
 import Text.Hamlet       (HtmlUrl)

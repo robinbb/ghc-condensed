@@ -71,12 +71,7 @@ module Network.TLS.State (
 
 import Data.String (fromString)
 
-import Data.Either (Either)
-import Data.Bool (Bool(False, True))
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Prelude (error)
+import Prelude
 
 import Control.Monad.State.Strict
 import Crypto.Random

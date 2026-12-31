@@ -1,11 +1,7 @@
 -- | TODO Use the built-in wrapping feature in brick-0.20
 module Brick.Widgets.WrappedText (wrappedText) where
 
-import Control.Monad ((>>=))
-
-import Data.List (concat, map)
-import Data.Function (($), (.))
-import Data.Int (Int)
+import Prelude
 
 import           Brick
 import           Data.Text (Text)

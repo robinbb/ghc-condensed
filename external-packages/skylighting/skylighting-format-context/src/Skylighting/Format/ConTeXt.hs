@@ -8,15 +8,7 @@ module Skylighting.Format.ConTeXt
 
 import Data.String (fromString)
 
-import Data.List (lookup, map, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Data.Enum (Enum(enumFromTo))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mconcat))
-import Text.Show (Show(show))
-import Prelude (Double)
+import Prelude
 
 import Control.Monad (mplus)
 import Data.Char (isSpace)

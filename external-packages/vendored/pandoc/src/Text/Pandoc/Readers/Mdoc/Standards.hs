@@ -13,8 +13,7 @@ module Text.Pandoc.Readers.Mdoc.Standards (standard) where
 
 import Data.String (fromString)
 
-import Data.Maybe (Maybe)
-import Data.Function (flip)
+import Prelude
 
 import Data.Map (fromList, Map)
 import qualified Data.Map as M

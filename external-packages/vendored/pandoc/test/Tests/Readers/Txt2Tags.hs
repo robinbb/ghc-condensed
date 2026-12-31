@@ -13,17 +13,8 @@ Tests for the Txt2Tags reader.
 -}
 module Tests.Readers.Txt2Tags (tests) where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (map, null, replicate, zip)
-import Data.Maybe (Maybe(Just))
-import Data.Bool (not)
-import Data.Function (($), (.))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Monoid (Monoid(mconcat, mempty))
 
 import Data.List (intersperse)
 import Data.Text (Text)

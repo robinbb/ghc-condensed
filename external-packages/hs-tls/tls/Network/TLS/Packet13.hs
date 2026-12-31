@@ -10,15 +10,7 @@ module Network.TLS.Packet13 (
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right))
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Num((+)), error, fromIntegral)
+import Prelude
 
 import Codec.Compression.Zlib
 import qualified Control.Exception as E

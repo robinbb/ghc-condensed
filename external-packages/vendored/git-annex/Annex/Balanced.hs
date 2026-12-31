@@ -9,16 +9,7 @@
 
 module Annex.Balanced where
 
-import Prelude (fromInteger)
-
-import Data.List (and, map)
-import Data.Bool (Bool)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Data.Monoid (Monoid(mconcat))
-import Text.Show (Show(show))
-import Prelude (Integer, Integral(mod), Num((+), (-)), fromIntegral)
+import Prelude
 
 import Key
 import Types.UUID

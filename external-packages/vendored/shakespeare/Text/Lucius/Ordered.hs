@@ -60,10 +60,7 @@ module Text.Lucius.Ordered
     , luciusUsedIdentifiers
     ) where
 
-import Data.Either (Either)
-import Data.Bool (Bool)
-import Data.String (String)
-import System.IO (FilePath)
+import Prelude
 
 import Text.Internal.CssCommon
 import Text.Internal.Lucius

@@ -11,12 +11,7 @@
 module Database.Benchmark (benchmarkDbs) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False))
-import Data.Function (($))
-import Text.Show (Show(show))
-import Prelude (Integer, Num((+)))
+import Prelude
 
 import Annex.Common
 import Annex.Tmp

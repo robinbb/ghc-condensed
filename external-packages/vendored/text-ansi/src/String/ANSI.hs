@@ -52,9 +52,7 @@ module String.ANSI
   )
 where
 
-import Data.Function ((.))
-import Data.Foldable (Foldable(foldMap))
-import Data.String (String)
+import Prelude
 
 import qualified Data.Text as Text
 import Data.Text.Builder.Linear (Builder)

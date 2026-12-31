@@ -11,12 +11,7 @@ module Crypto.PubKey.Internal (
     dsaTruncHashDigest,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function ((.))
-import Data.Ord (Ord((>)))
-import Prelude (Integer, Num((*), (-)), undefined)
+import Prelude
 
 import Data.Bits (shiftR)
 import qualified Data.List as L

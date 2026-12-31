@@ -35,11 +35,7 @@ module Logs.MetaData (
         copyMetaData,
 ) where
 
-import Prelude (fromInteger, error)
-
-import Data.Bool (Bool(False, True), not, otherwise)
-import Data.Function (const, flip, ($))
-import Data.Eq (Eq((==)))
+import Prelude
 
 import Annex.Common
 import Types.MetaData

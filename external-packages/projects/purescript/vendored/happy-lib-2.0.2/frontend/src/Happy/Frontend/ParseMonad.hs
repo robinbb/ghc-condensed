@@ -4,11 +4,7 @@
 
 module Happy.Frontend.ParseMonad where
 
-import Data.Either (Either(Left))
-import Data.Tuple (snd, uncurry)
-import Data.Function (($), (.))
-import Data.Int (Int)
-import Data.String (String)
+import Prelude
 
 import Control.Monad.Reader
 import Happy.Frontend.ParseMonad.Class

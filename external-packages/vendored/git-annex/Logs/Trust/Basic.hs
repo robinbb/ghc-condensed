@@ -13,9 +13,7 @@ module Logs.Trust.Basic (
         trustMapLoad',
 ) where
 
-import Data.Function (($), (.))
-import Data.Ord (Ord(min))
-import Prelude (error)
+import Prelude
 
 import Annex.Common
 import Types.TrustLevel

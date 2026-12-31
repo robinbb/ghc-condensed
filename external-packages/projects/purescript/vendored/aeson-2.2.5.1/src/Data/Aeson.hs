@@ -167,12 +167,7 @@ module Data.Aeson
     , parseIndexedJSON
     ) where
 
-import Data.Maybe (Maybe)
-import Data.Either (Either)
-import Data.Function ((.))
-import Data.Functor (Functor(fmap))
-import Data.String (String)
-import System.IO (FilePath, IO)
+import Prelude
 
 import Control.Monad.Catch (MonadThrow (..))
 import Data.Aeson.Types.FromJSON (parseIndexedJSON)

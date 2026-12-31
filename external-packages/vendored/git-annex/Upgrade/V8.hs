@@ -11,8 +11,7 @@ module Upgrade.V8 where
 
 import Data.String (fromString)
 
-import Data.Bool (Bool)
-import Data.Function (($))
+import Prelude
 
 import Annex.Common
 import Types.Upgrade

@@ -7,12 +7,7 @@
 
 module Assistant.WebApp.RepoId where
 
-import Data.Bool (Bool)
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord)
-import Data.String (String)
-import Text.Read (Read)
-import Text.Show (Show)
+import Prelude
 
 import Annex.Common
 import qualified Remote

@@ -1,12 +1,7 @@
 {-# OPTIONS_GHC -Wno-orphans #-}
 module Prop.Quaternion (tests) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool)
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative((<*>)))
-import Prelude (Double, Num((-)))
+import Prelude
 
 import Linear.Quaternion (Quaternion(..))
 import Linear.Epsilon (nearZero)

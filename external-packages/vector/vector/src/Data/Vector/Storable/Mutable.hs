@@ -72,9 +72,8 @@ module Data.Vector.Storable.Mutable(
   Storable, PrimMonad, PrimState, RealWorld
 ) where
 
-import Data.Eq ((==))
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
+import Prelude hiding (drop, foldl, foldl', foldr, length, mapM_, null,
+                       read, replicate, splitAt, take)
 
 import Control.DeepSeq ( NFData(rnf)
                        , NFData1(liftRnf)
@@ -99,11 +98,6 @@ import qualified Data.Primitive.Types as DPT
 
 import GHC.Word (Word8, Word16, Word32, Word64)
 import GHC.Ptr (Ptr(..))
-
-import Prelude
-  ( Ord, Bool, Maybe, IO, Ordering(..)
-  , return, otherwise, error, undefined, max, div, quot, maxBound, show
-  , (-), (*), (<), (>), (>=), (&&), (||), (.), ($), (++) )
 
 
 import Data.Coerce

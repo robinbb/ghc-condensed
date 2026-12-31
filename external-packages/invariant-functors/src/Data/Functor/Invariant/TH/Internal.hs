@@ -12,22 +12,7 @@ Template Haskell-related utilities.
 -}
 module Data.Functor.Invariant.TH.Internal where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.List (all, any, elem, length, map, take, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (snd)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Function (const, flip, ($), (.))
-import Control.Monad (Monad(return), mapM)
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord)
-import Data.Enum (Enum(fromEnum, toEnum))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Num((-)), error, seq)
+import Prelude
 
 import           Data.Coerce (coerce)
 import           Data.Foldable (foldr')

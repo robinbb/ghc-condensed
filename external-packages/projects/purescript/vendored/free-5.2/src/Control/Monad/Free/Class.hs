@@ -23,10 +23,7 @@ module Control.Monad.Free.Class
   , wrapT
   ) where
 
-import Data.Function (flip, ($), (.))
-import Data.Functor ((<$>))
-import Data.Monoid (Monoid)
-import Prelude (type (~))
+import Prelude
 
 import Control.Monad
 import Control.Monad.Trans.Class

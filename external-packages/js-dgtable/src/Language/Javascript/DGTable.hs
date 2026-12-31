@@ -27,11 +27,7 @@ module Language.Javascript.DGTable(
     version, file
     ) where
 
-import Prelude (fromInteger)
-
-import Data.List (take)
-import Data.Function (($))
-import System.IO (FilePath, IO)
+import Prelude
 
 import qualified Paths_js_dgtable as Paths
 import Data.Version

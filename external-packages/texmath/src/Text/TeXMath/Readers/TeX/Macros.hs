@@ -28,24 +28,7 @@ module Text.TeXMath.Readers.TeX.Macros
                            )
 where
 
-import Prelude (fromInteger)
-
-import Data.List (all, concat, drop, length, map, reverse, take, (++), (!!))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Char (Char)
-import Data.Function (id, ($))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative((<*), (<*>)))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((>), (>=)))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Read (read)
-import Text.Show (Show(show))
-import Prelude (Num((*), (+), (-)))
+import Prelude
 
 import Data.Char (isDigit, isLetter)
 import qualified Data.Text as T

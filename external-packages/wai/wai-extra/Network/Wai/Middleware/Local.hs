@@ -5,10 +5,7 @@ module Network.Wai.Middleware.Local (
     local,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Eq (Eq((==)))
-import Prelude (Integer, Num((*), (+)), fromIntegral)
+import Prelude
 
 import Network.Socket (SockAddr (..))
 import Network.Wai (Middleware, Response, remoteHost)

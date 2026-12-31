@@ -66,15 +66,7 @@ module Test.QuickCheck.Classes.Base
   , Proxy2(..)
   ) where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Function (flip, ($), (.))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid)
-import System.IO (IO, putStr, putStrLn)
-import Prelude (Num((+)))
+import Prelude
 
 --
 -- re-exports
@@ -127,7 +119,6 @@ import Test.QuickCheck
 import Test.QuickCheck.Classes.Internal (foldMapA, Laws(..))
 import Control.Monad
 import Data.Foldable
-import Data.Monoid (Monoid(..))
 import Data.Proxy (Proxy(..))
 import System.Exit (exitFailure)
 import qualified Data.List as List

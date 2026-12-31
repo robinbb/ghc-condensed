@@ -15,18 +15,7 @@ module Development.Shake.Internal.FilePattern(
     internalTest, isRelativePath, isRelativePattern
     ) where
 
-import Prelude (fromInteger)
-
-import Data.Tuple (snd)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Function (const, ($), (.))
-import Data.Functor ((<$>))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (FilePath, IO)
-import Prelude (Num((+)), error)
+import Prelude
 
 import Development.Shake.Internal.Errors
 import System.FilePath(isPathSeparator)

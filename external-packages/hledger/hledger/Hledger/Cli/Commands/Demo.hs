@@ -38,21 +38,7 @@ module Hledger.Cli.Commands.Demo (
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (concat, drop, length, map, replicate, takeWhile, unlines,
-                  unwords, zip, (++))
-import Data.Either (Either(Right))
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
-import Control.Monad (Monad((>>), (>>=)))
-import Data.Eq (Eq((/=), (==)))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show(show))
-import System.IO (IO, putStr, putStrLn)
-import Prelude (Float, Num((+)), subtract)
+import Prelude
 
 import Text.Printf
 import Control.Concurrent (threadDelay)

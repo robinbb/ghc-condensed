@@ -9,8 +9,7 @@
 
 module Assistant.DeleteRemote where
 
-import Data.Bool (Bool(True), otherwise)
-import Data.Function (id, ($))
+import Prelude
 
 import Assistant.Common
 import Assistant.Types.UrlRenderer

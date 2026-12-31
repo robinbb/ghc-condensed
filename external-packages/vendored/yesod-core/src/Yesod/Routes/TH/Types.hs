@@ -29,20 +29,7 @@ module Yesod.Routes.TH.Types
     , flatten
     ) where
 
-import Prelude (fromInteger)
-
-import Data.List (concatMap, foldl', map)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), (&&))
-import Data.Function (id, (.))
-import Data.Functor (Functor)
-import Data.Foldable (Foldable)
-import Data.Traversable (Traversable)
-import Data.Eq (Eq)
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show)
+import Prelude
 
 import Language.Haskell.TH.Syntax
 import Data.List.NonEmpty (NonEmpty (..))

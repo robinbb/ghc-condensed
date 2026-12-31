@@ -14,12 +14,7 @@ module Annex.SpecialRemote (
 
 import Data.String (fromString)
 
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False), otherwise)
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 import Annex.Common
 import Annex.SpecialRemote.Config

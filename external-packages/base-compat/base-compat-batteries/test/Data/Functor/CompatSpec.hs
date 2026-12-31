@@ -1,13 +1,6 @@
 module Data.Functor.CompatSpec (main, spec) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Int (Int)
-import System.IO (IO)
+import Prelude
 
 import           Test.Hspec
 import           Data.Functor.Compat

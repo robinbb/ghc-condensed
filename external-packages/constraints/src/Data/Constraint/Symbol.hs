@@ -30,11 +30,7 @@ module Data.Constraint.Symbol
   , takeTake
   ) where
 
-import Data.List (drop, length, take, (++))
-import Data.Function (($))
-import Data.Int (Int)
-import Data.String (String)
-import Prelude (fromIntegral, type (~))
+import Prelude
 
 import Data.Constraint
 import Data.Constraint.Nat

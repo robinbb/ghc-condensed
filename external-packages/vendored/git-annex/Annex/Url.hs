@@ -33,16 +33,7 @@ module Annex.Url (
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right))
-import Data.Tuple (uncurry)
-import Data.Bool (Bool(False, True), not, otherwise, (&&))
-import Data.Function (id, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Integer)
+import Prelude
 
 import Annex.Common
 import qualified Annex

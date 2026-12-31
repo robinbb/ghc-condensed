@@ -3,11 +3,8 @@ module Text.Pandoc.Citeproc.Util
  ( splitStrWhen
  , toIETF )
 where
-import Data.Eq ((==))
+import Prelude
 import Data.String (fromString)
-import Data.List (foldr, map, (++))
-import Data.Bool (Bool, not, (||))
-import Data.Char (Char)
 import qualified Data.Text as T
 import Data.Text (Text)
 import Text.Pandoc.Definition

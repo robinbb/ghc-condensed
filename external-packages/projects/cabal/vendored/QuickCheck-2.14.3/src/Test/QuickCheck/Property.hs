@@ -4,19 +4,7 @@
 {-# LANGUAGE Safe #-}
 module Test.QuickCheck.Property where
 
-import Prelude (fromInteger, fromRational)
-
-import Data.List (foldr, lines, map, unlines, (++))
-import Data.Either (Either(Left, Right), either)
-import Data.Tuple (uncurry)
-import Data.Bool (Bool(False, True), not, otherwise)
-import Data.Function (id, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Double, Fractional((/)), seq, undefined, (^))
+import Prelude
 
 --------------------------------------------------------------------------
 -- imports
@@ -30,7 +18,6 @@ import Test.QuickCheck.State( State(terminal), Confidence(..) )
 
 import System.Timeout(timeout)
 import Data.Maybe
-import Control.Applicative
 import Control.Monad
 import Control.DeepSeq
 

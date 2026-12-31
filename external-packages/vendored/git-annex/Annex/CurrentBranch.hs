@@ -7,7 +7,7 @@
 
 module Annex.CurrentBranch where
 
-import Data.Function (($))
+import Prelude
 
 import Annex.Common
 import Types.AdjustedBranch

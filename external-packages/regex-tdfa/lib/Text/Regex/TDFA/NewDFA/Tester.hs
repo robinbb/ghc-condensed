@@ -2,11 +2,7 @@
 --
 module Text.Regex.TDFA.NewDFA.Tester(matchTest) where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Char (Char)
+import Prelude
 
 import qualified Data.IntMap.CharMap2 as CMap(findWithDefault)
 import qualified Data.IntMap as IMap(null)

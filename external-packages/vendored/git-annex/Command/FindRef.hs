@@ -7,7 +7,7 @@
 
 module Command.FindRef where
 
-import Data.Function (($), (.))
+import Prelude
 
 import Command
 import qualified Command.Find as Find

@@ -19,22 +19,7 @@ module Database.Handle (
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (Bool(False, True), not, otherwise, (||))
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative((<*>)))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<)))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show(show))
-import Prelude (Num((-)), userError, type (~))
+import Prelude
 
 import Utility.Exception
 import Utility.FileSystemEncoding

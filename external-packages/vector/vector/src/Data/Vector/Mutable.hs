@@ -67,19 +67,14 @@ module Data.Vector.Mutable (
   PrimMonad, PrimState, RealWorld
 ) where
 
-import Data.Eq ((==))
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
+import Prelude hiding (drop, foldl, foldl', foldr, length, mapM_, null,
+                       read, replicate, splitAt, take)
 
 import           Control.Monad (when, liftM)
 import qualified Data.Vector.Generic.Mutable as G
 import           Data.Vector.Internal.Check
 import           Data.Primitive.Array
 import           Control.Monad.Primitive
-
-import Prelude
-  ( Ord, Monad, Bool, Ordering(..), Int, Maybe
-  , compare, return, otherwise, error, (+), (-), (*), (<), (>), (>=), (&&), (||), ($) )
 
 
 #include "vector.h"

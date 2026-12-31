@@ -65,8 +65,8 @@ module Data.Vector.Primitive.Mutable (
   Prim, PrimMonad, PrimState, RealWorld
 ) where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
+import Prelude hiding (drop, foldl, foldl', foldr, length, mapM_, null,
+                       read, replicate, splitAt, take)
 
 import qualified Data.Vector.Generic.Mutable as G
 import           Data.Primitive.ByteArray
@@ -79,11 +79,6 @@ import           Control.Monad ( liftM )
 import Control.DeepSeq ( NFData(rnf)
                        , NFData1(liftRnf)
                        )
-
-import Prelude
-  ( Ord, Bool, Int, Maybe, Ordering(..)
-  , otherwise, error, undefined, div, show, maxBound
-  , (+), (*), (<), (>), (>=), (&&), (||), ($), (++) )
 
 import Data.Coerce
 import Unsafe.Coerce

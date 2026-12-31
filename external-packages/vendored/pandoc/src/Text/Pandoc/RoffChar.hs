@@ -17,7 +17,7 @@ module Text.Pandoc.RoffChar (
   , combiningAccents
   ) where
 import Data.String (fromString)
-import Data.Char (Char)
+import Prelude
 import qualified Data.Text as T
 
 -- | These are the escapes specifically mentioned in groff_man(7),

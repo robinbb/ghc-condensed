@@ -11,13 +11,7 @@ module Utility.MoveFile (
         moveFile,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False), otherwise)
-import Data.Function (($))
-import System.IO (IO)
-import Prelude (Num((-)))
+import Prelude
 
 import Control.Monad
 import System.IO.Error

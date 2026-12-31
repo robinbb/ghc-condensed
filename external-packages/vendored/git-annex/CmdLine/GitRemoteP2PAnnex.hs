@@ -7,12 +7,7 @@
 
 module CmdLine.GitRemoteP2PAnnex where
 
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False))
-import Data.Function (($))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (error)
+import Prelude
 
 import Common
 import qualified Annex

@@ -12,10 +12,7 @@ module Types.GitRemoteAnnex
         , outManifest
         ) where
 
-import Data.List (notElem)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show)
+import Prelude
 
 import Types.Key
 

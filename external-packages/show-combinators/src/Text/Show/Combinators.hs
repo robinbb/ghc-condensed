@@ -48,13 +48,7 @@ module Text.Show.Combinators
   , (&|)
   ) where
 
-import Prelude (fromInteger)
-
-import Data.Function (flip, id, (.))
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import Data.String (String)
-import Prelude (Num((+)))
+import Prelude
 
 import Text.Show
 

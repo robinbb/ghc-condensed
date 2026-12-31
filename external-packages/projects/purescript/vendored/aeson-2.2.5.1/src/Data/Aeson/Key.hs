@@ -20,14 +20,11 @@ module Data.Aeson.Key (
     fromShortText,
 ) where
 
-import Prelude (Eq, Ord, (.), Show (..), String, Maybe (..))
+import Prelude
 
-import Control.Applicative ((<$>))
 import Control.DeepSeq (NFData(..))
 import Data.Data (Data)
 import Data.Hashable (Hashable(..))
-import Data.Monoid (Monoid(mempty, mappend))
-import Data.Semigroup (Semigroup((<>)))
 import Data.Text (Text)
 import Data.Type.Coercion (Coercion (..))
 import Text.Read (Read (..))

@@ -21,16 +21,9 @@ module Data.String.Builder (
 , BuilderM
 ) where
 
-import Data.Function (id, (.))
-import Data.Semigroup (Semigroup)
-import Text.Show (ShowS,
-                  showString)
-import Prelude (
-                type (~))
+import Prelude
 
-import           Control.Applicative
 import           Control.Monad
-import           Data.Monoid
 import           Data.String
 
 -- | A writer monad for string literals.

@@ -1,6 +1,6 @@
 module Codec.CBOR.FlatTerm where
 
-import Text.Show (Show)
+import Prelude
 
 import {-# SOURCE #-} Codec.CBOR.Encoding
 

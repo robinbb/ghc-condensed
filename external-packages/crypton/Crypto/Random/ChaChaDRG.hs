@@ -12,14 +12,7 @@ module Crypto.Random.ChaChaDRG (
     initializeWords,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Tuple (uncurry)
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Control.Monad (mapM_)
-import Data.Ord (Ord((<=)))
-import Data.Int (Int)
+import Prelude
 
 import Crypto.Internal.ByteArray (
     ByteArray,

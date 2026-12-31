@@ -66,18 +66,7 @@ module Data.Primitive.ByteArray (
 
 ) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (foldr, length, (++))
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Control.Monad (Monad(return, (>>=)))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare, (<)))
-import Data.String (String)
-import Prelude (Integral(quot), Num((*), (+)), error)
+import Prelude
 
 import Control.Monad.Primitive
 import Control.Monad.ST

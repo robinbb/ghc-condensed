@@ -13,9 +13,7 @@ module Data.PEM.Types
   ( PEM (..)
   ) where
 
-import Data.Eq (Eq)
-import Data.String (String)
-import Text.Show (Show)
+import Prelude
 
 import           Control.DeepSeq ( NFData (..) )
 import           Data.ByteString ( ByteString )

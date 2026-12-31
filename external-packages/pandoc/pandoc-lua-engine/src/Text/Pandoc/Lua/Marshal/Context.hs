@@ -16,15 +16,8 @@ module Text.Pandoc.Lua.Marshal.Context
   , pushContext
   ) where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Control.Monad (Monad(return, (>>=)), (=<<))
-import Control.Applicative (Applicative(pure))
-import Data.Ord (Ord((<=)))
-import Data.Semigroup (Semigroup((<>)))
 
 import Control.Monad (when, (<$!>))
 import Data.Text (Text)

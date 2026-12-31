@@ -15,13 +15,7 @@ Portability : POSIX
 module Text.Pretty.Simple.Internal.Color
   where
 
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Tuple (uncurry)
-import Data.Bool (Bool(False, True))
-import Data.Function (flip, ($))
-import Data.Eq (Eq)
-import Data.Monoid (Monoid(mconcat, mempty))
-import Text.Show (Show)
+import Prelude
 
 
 import GHC.Generics (Generic)

@@ -3,10 +3,7 @@
 
 module Ext1 (tests) where
 
-import Prelude (fromInteger)
-
-import Data.List (foldr, length)
-import Prelude (Num((+)))
+import Prelude
 
 {-
 
@@ -18,7 +15,6 @@ import Test.Tasty.HUnit
 
 import Data.Generics
 import GHC.Exts (unsafeCoerce#)
-import GHC.Base hiding (foldr)
 
 -- Unsafe coerce
 unsafeCoerce :: a -> b

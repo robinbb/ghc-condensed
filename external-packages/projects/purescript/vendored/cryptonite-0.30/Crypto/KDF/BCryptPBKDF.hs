@@ -13,20 +13,7 @@ module Crypto.KDF.BCryptPBKDF
     )
 where
 
-import Data.Eq ((==))
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise, (||))
-import Data.Function (const, ($))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>=)), (=<<))
-import Data.Eq (Eq((/=)))
-import Data.Ord (Ord((<), (>)))
-import Data.Int (Int)
-import Text.Show (Show)
-import System.IO (IO)
-import Prelude (Integral(div), Num((*), (+), (-)), error, fromIntegral)
+import Prelude
 
 import           Basement.Block                   (MutableBlock)
 import qualified Basement.Block                   as Block

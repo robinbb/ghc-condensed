@@ -7,8 +7,7 @@
 
 module Command.Put where
 
-import Data.Bool (Bool(True), (||))
-import Data.Function (flip, ($), (.))
+import Prelude
 
 import Command
 import qualified Annex

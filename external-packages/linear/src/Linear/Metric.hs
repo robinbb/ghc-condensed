@@ -16,15 +16,7 @@ module Linear.Metric
   ( Metric(..), normalize, project
   ) where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe)
-import Data.Bool ((||))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Prelude (Floating(sqrt), Fractional((/)), Num((*), (+), (-)))
+import Prelude
 
 import Control.Applicative
 import Data.Foldable as Foldable

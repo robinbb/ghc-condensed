@@ -31,11 +31,7 @@ module Crypto.Debug (
     debugShowBytes,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.List (concatMap, (++), (!!))
-import Data.String (String)
-import Prelude (fromIntegral)
+import Prelude
 
 import Data.Bits (shiftR, (.&.))
 import qualified Data.ByteArray as BA

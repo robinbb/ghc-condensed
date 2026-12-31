@@ -14,8 +14,7 @@
 --
 module Generics.SOP.Instances () where
 
-import Data.Maybe (Maybe)
-import Data.Either (Either)
+import Prelude
 
 -- GHC versions and base versions:
 --

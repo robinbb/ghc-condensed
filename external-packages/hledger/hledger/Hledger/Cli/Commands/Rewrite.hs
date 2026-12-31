@@ -12,26 +12,7 @@ where
 
 import Data.String (fromString)
 import qualified Data.List.NonEmpty as NE
-import Prelude (fromInteger, maybe, error)
-
-import Data.List (concatMap, drop, foldl', lookup, map, null,
-                  take, unwords, zip)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Right), either)
-import Data.Tuple (fst, uncurry)
-import Data.Bool (otherwise)
-import Data.Function (const, flip, id, ($), (.))
-import Data.Functor (Functor)
-import Control.Applicative (Applicative((<*)))
-import Data.Foldable (Foldable(foldMap))
-import Data.Traversable (Traversable(traverse))
-import Data.Eq (Eq((/=), (==)))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show)
-import System.IO (IO)
-import Prelude (Num((+), (-)))
+import Prelude
 
 import Data.Functor.Identity
 import Data.List (sortOn)

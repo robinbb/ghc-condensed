@@ -14,17 +14,7 @@ module Statistics.Distribution.Poisson.Internal
       probability, poissonEntropy
     ) where
 
-import Prelude (fromInteger, fromRational)
-
-import Data.List (dropWhile, map, sum, takeWhile, zip)
-import Data.Maybe (Maybe(Just))
-import Data.Tuple (uncurry)
-import Data.Bool (not, otherwise)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (<=)))
-import Prelude (Double, Floating(exp, log, sqrt), Fractional(recip, (/)),
-                Num(negate, (*), (+), (-)), RealFloat(isInfinite))
+import Prelude
 
 import Data.List (unfoldr)
 import Numeric.MathFunctions.Constants (m_sqrt_2_pi, m_tiny, m_epsilon)

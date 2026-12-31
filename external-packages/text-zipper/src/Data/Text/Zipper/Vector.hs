@@ -3,9 +3,7 @@ module Data.Text.Zipper.Vector
     )
 where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (otherwise)
-import Data.Char (Char)
+import Prelude
 
 import qualified Data.Vector as V
 

@@ -7,22 +7,7 @@
 
 module Text.Regex.TDFA.ReadRegex (parseRegex) where
 
-import Prelude (fromInteger)
-
-import Data.List (concat, null, unwords)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either)
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Control.Monad (Monad(return, (>>), (>>=)), MonadFail(fail), (=<<))
-import Data.Ord (Ord((<=), (>)))
-import Data.Enum (Enum(succ))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (read)
-import Text.Show (Show(show))
-import Prelude (seq)
+import Prelude
 
 {- By Chris Kuklewicz, 2007. BSD License, see the LICENSE file. -}
 

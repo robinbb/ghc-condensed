@@ -2,20 +2,7 @@
 
 module HPACK.DecodeSpec where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.List (concat, length, map, replicate, (++))
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<)))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mconcat))
-import Text.Show (Show(show))
-import Prelude (Integral(div, mod), Num((*), (+), (-)), fromIntegral)
+import Prelude
 
 import Control.Monad (forM_)
 import Data.Bits ((.|.))

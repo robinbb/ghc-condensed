@@ -10,8 +10,7 @@ module Text.Pandoc.Lua.Marshal.CitationMode
   , pushCitationMode
   ) where
 
-import Data.Function ((.))
-import Text.Show (Show(show))
+import Prelude
 
 import HsLua
 import Text.Pandoc.Definition (CitationMode)

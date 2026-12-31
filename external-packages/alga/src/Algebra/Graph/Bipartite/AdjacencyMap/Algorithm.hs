@@ -31,21 +31,7 @@ module Algebra.Graph.Bipartite.AdjacencyMap.Algorithm (
     augmentingPath, consistentMatching
     ) where
 
-import Data.Eq ((==))
-
-import Data.List (and, dropWhile, foldl', or)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (uncurry)
-import Data.Bool (Bool(False, True), not, (&&), (||))
-import Data.Function (flip, ($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>), (>>=)), mapM, mapM_)
-import Data.Eq (Eq((/=)))
-import Data.Ord (Ord(compare))
-import Data.Int (Int)
-import Text.Show (Show(showList, showsPrec), showString)
-import Prelude (Num(fromInteger, (+)), error, maybe)
+import Prelude
 
 import Algebra.Graph.Bipartite.AdjacencyMap
 

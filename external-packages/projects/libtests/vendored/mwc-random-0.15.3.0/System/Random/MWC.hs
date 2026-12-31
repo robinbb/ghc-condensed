@@ -154,22 +154,7 @@ module System.Random.MWC
     -- $references
     ) where
 
-import Prelude (fromInteger, fromRational)
-
-import Data.List ((++))
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor((<$)), (<$>))
-import Control.Monad (Monad(return, (>>), (>>=)), (=<<))
-import Control.Applicative (Applicative((<*>)))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<), (>=)))
-import Data.Bounded (Bounded(maxBound))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Double, Float, Integral(div, mod), Num((*), (+), (-)),
-                error, even, fromIntegral, odd, type (~), ($!))
+import Prelude
 
 #if !defined(__HADDOCK__)
 #include "MachDeps.h"

@@ -42,27 +42,8 @@ module Text.TeXMath.Shared
   ) where
 
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (elem, filter, foldr, lookup, map, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right), either)
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Char (Char)
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return), MonadFail(fail))
-import Control.Applicative (Applicative((<*>)))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (<=), (>=)))
-import Data.Ratio (Rational)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Read (reads)
-import Prelude (Double, Fractional((/)), Num((*), (-)),
-                RealFrac(properFraction, round))
 
 import Text.TeXMath.Types
 import Text.TeXMath.TeX

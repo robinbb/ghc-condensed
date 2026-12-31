@@ -7,15 +7,7 @@
 
 module CmdLine.Usage where
 
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(max))
-import Data.Bounded (Bounded(minBound))
-import Data.String (String)
-import Prelude (Num((+), (-)))
+import Prelude
 
 import Annex.Common
 import Types.Command

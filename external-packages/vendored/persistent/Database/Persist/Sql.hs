@@ -71,11 +71,7 @@ module Database.Persist.Sql
     , module Database.Persist.Sql.Types
     ) where
 
-import Control.Monad ((>>=))
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($))
-import Control.Monad (Monad((>>)))
+import Prelude
 
 import Control.Monad.IO.Class
 import Control.Monad.Trans.Reader (ReaderT, ask)

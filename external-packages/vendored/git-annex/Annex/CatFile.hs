@@ -26,13 +26,7 @@ module Annex.CatFile (
         catObjectMetaDataHidden,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Function (($), (.))
-import Data.Ord (Ord((<=)))
-import Data.Int (Int)
-import System.IO (FilePath)
-import Prelude (Integer, fromIntegral)
+import Prelude
 
 import qualified Data.ByteString.Lazy as L
 import qualified Data.Map as M

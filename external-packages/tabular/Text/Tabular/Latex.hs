@@ -1,11 +1,6 @@
 module Text.Tabular.Latex where
 
-import Data.List (concat, concatMap, map, repeat, unlines, (++))
-import Data.Either (either)
-import Data.Tuple (fst)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Data.String (String)
+import Prelude
 
 import Data.List (intersperse)
 import Text.Tabular

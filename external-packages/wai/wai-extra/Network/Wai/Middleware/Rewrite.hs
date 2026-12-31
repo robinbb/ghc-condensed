@@ -34,15 +34,8 @@ module Network.Wai.Middleware.Rewrite (
     rewriteRequestPure,
 ) where
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-
-import Data.Tuple (curry, fst, uncurry)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad)
-import Control.Applicative (Applicative(pure))
-import System.IO (IO)
 
 -- GHC ≤ 7.10 does not export Applicative functions from the prelude.
 import Control.Monad.IO.Class (liftIO)

@@ -4,13 +4,7 @@ module Hakyll.Core.Util.String.Tests
     ) where
 
 
-import Data.List (concat)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (const, ($), (.))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (read)
-import Text.Show (Show(show))
+import Prelude
 
 --------------------------------------------------------------------------------
 import           Test.Tasty              (TestTree, testGroup)

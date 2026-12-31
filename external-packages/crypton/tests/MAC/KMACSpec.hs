@@ -4,17 +4,7 @@
 module MAC.KMACSpec (spec) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (zip, (++))
-import Data.Maybe (maybe)
-import Data.Bool (Bool)
-import Data.Function (($), (.))
-import Data.Eq (Eq)
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (error)
+import Prelude
 
 import Crypto.Hash (
     HashAlgorithm,

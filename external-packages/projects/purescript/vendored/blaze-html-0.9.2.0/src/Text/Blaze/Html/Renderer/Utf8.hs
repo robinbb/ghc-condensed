@@ -4,7 +4,7 @@ module Text.Blaze.Html.Renderer.Utf8
     , renderHtmlToByteStringIO
     ) where
 
-import System.IO (IO)
+import Prelude
 
 import Blaze.ByteString.Builder (Builder)
 import Data.ByteString (ByteString)

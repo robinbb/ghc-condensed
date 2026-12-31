@@ -4,9 +4,7 @@
 -- instance of a certain shape does not trigger -Wunused-matches warnings.
 module T89Spec where
 
-import Data.Either (Either)
-import Control.Monad (Monad(return))
-import System.IO (IO)
+import Prelude
 
 import Data.Bifunctor.TH
 import Test.Hspec

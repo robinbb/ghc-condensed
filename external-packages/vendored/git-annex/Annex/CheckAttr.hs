@@ -13,10 +13,7 @@ module Annex.CheckAttr (
         mkConcurrentCheckAttrHandle,
 ) where
 
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Data.String (String)
+import Prelude
 
 import Annex.Common
 import qualified Git.CheckAttr as Git

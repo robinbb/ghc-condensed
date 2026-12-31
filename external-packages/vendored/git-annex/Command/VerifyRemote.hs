@@ -11,12 +11,7 @@ module Command.VerifyRemote where
 
 import Data.String (fromString)
 
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (flip, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(compare))
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 import Command
 import qualified Logs.Remote

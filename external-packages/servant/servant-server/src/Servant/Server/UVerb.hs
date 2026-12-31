@@ -15,10 +15,7 @@ where
 
 import Data.String (fromString)
 
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($), (.))
-import Control.Applicative (Applicative(pure))
+import Prelude
 
 import qualified Data.ByteString as B
 import qualified Data.ByteString.Lazy as BSL

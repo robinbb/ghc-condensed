@@ -7,13 +7,7 @@
 
 module Types.VectorClock where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool)
-import Data.Functor ((<$>))
-import Data.Eq (Eq)
-import Data.Ord (Ord((<)))
-import Text.Show (Show)
+import Prelude
 
 import Data.Time.Clock.POSIX
 

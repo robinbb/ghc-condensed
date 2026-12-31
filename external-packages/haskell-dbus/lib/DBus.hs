@@ -172,24 +172,7 @@ module DBus
     , randomUUID
     ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.List (concatMap)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either)
-import Data.Tuple (fst)
-import Data.Bool (Bool(True))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Bounded (Bounded(maxBound))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show)
-import System.IO (IO)
-import Prelude (fromIntegral)
+import Prelude
 
 import           Control.Monad (replicateM)
 import qualified Data.ByteString.Char8 as Char8

@@ -55,17 +55,7 @@ module OpenSSL.EVP.Internal (
     touchPKey
   ) where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>), (>>=)), mapM_, (=<<))
-import Data.Eq (Eq((/=)))
-import Data.Int (Int)
-import Data.String (String)
-import System.IO (IO)
-import Prelude (Num((+), (-)), fromIntegral)
+import Prelude
 
 #include "HsOpenSSL.h"
 

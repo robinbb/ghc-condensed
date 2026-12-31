@@ -21,20 +21,7 @@ module Yamlet.Error
 
 import Data.String (fromString)
 import GHC.Records (getField)
-import Prelude (fromInteger)
-
-import Data.List (concat, concatMap, length, map, notElem, take, zip,
-                  zipWith, (++))
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool, not, otherwise, (&&), (||))
-import Data.Function (const, id, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(max, min, (<), (<=), (>), (>=)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show, showsPrec), showParen, showString, shows)
-import System.IO (FilePath)
-import Prelude (Integral(div), Num((+), (-)))
+import Prelude
 
 import Control.DeepSeq
 import Data.Char

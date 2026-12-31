@@ -67,12 +67,7 @@ module  Data.List.Ordered
 
      )  where
 
-import Data.List (map)
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), otherwise, (&&))
-import Data.Function (($), (.))
-import Data.Ord (Ord(compare, (<), (<=)), Ordering(EQ, GT, LT))
-import Prelude (error, seq)
+import Prelude
 
 import Data.List(sort,sortBy)
 import Data.List(sortOn)

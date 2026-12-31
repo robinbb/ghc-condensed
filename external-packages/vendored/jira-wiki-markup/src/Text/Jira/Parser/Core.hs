@@ -33,20 +33,8 @@ module Text.Jira.Parser.Core
   , parameters
   ) where
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-
-import Data.List (map)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either)
-import Data.Bool (Bool(False, True), not)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative((*>), (<*), (<*>)))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Show (Show(show))
 
 import Control.Monad (join, void)
 import Data.Text (Text, pack)

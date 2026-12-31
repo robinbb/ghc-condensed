@@ -8,12 +8,7 @@
 
 module Utility.Attoparsec where
 
-import Prelude (fromInteger)
-
-import Data.Bool ((&&))
-import Data.Functor (Functor(fmap))
-import Data.Ord (Ord((<=), (>=)))
-import Prelude (Integral, Num((*), (+), (-)), fromIntegral)
+import Prelude
 
 import qualified Data.Attoparsec.ByteString as A
 import qualified Data.ByteString as B

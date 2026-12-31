@@ -9,18 +9,7 @@
 
 module Annex.SpecialRemote.Config where
 
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right), either)
-import Data.Tuple (fst, snd, uncurry)
-import Data.Bool (Bool(False, True), not, otherwise)
-import Data.Function (const, flip, id, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare), Ordering)
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (error)
+import Prelude
 
 import Common
 import Types.Remote (configParser, typename)

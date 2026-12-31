@@ -8,12 +8,8 @@
 
 module Database.Persist.TH.CompositeKeyStyleSpec where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True))
-import Data.Function (($))
 
 import Data.Data (Data, constrFields, toConstr)
 import Data.Text (Text)

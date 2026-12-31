@@ -2,12 +2,8 @@
 {-# LANGUAGE OverloadedLists #-}
 module Data.Version.OrphansSpec (main, spec) where
 
-import Control.Monad ((>>))
+import Prelude
 import GHC.IsList (fromListN)
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import System.IO (IO)
 
 import Test.Hspec
 

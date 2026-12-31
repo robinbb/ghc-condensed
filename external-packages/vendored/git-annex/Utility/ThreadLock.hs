@@ -11,8 +11,7 @@ module Utility.ThreadLock (
         withLock,
 ) where
 
-import Data.Function (const, (.))
-import System.IO (IO)
+import Prelude
 
 import Control.Concurrent.MVar
 

@@ -8,7 +8,7 @@
 -- which UndecidableInstances is not enabled.
 module T799 where
 
-import Data.Int (Int)
+import Prelude
 
 import Control.Lens
 

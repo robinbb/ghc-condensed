@@ -2,18 +2,7 @@
 
 module Tests.Chebyshev ( tests ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger, fromRational)
-
-import Data.List (map, sum, zipWith, (++))
-import Data.Tuple (snd)
-import Data.Bool (Bool(True))
-import Data.Function (($), (.))
-import Control.Monad (Monad(return))
-import Data.Ratio (Rational)
-import Text.Show (Show(show))
-import Prelude (Double, Num(abs, (*), (+), (-)), RealFrac(properFraction),
-                realToFrac, (^))
+import Prelude
 
 import Data.Vector.Unboxed                  (fromList)
 import Test.Tasty

@@ -9,8 +9,7 @@
 
 module Types.Benchmark where
 
-import Data.String (String)
-import System.IO (IO)
+import Prelude
 
 import Annex
 import Types.Command

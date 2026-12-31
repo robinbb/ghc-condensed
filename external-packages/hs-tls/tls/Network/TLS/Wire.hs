@@ -46,15 +46,7 @@ module Network.TLS.Wire (
     encodeWord64,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (otherwise)
-import Data.Function (const, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Int (Int)
-import Data.String (String)
-import Prelude (Integer, Num((*), (-)), error, fromIntegral, odd)
+import Prelude
 
 import qualified Data.ByteString as B
 import Data.Serialize.Get hiding (runGet)

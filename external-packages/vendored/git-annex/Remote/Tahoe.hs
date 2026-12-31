@@ -23,17 +23,7 @@
 module Remote.Tahoe (remote) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (Bool(False, True), otherwise, (||))
-import Data.Function (const, flip, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<=)))
-import Data.Enum (Enum(pred))
-import Data.Int (Int)
-import Data.String (String)
-import Prelude (Num((-)))
+import Prelude
 
 import qualified Data.Map as M
 import Utility.Aeson

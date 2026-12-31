@@ -27,22 +27,14 @@ module Data.CaseInsensitive.Internal ( CI
 --------------------------------------------------------------------------------
 
 -- from base:
-import Prelude (fromInteger)
+import Prelude hiding (map, traverse)
 
-import Control.Applicative (Applicative)
-import Data.Bool      ( (||) )
-import Data.Char      ( Char, toLower )
-import Data.Eq        ( Eq, (==) )
+import Data.Char (toLower)
 import Data.Function  ( on )
-import Data.Monoid    ( Monoid, mempty )
-import Data.Ord       ( Ord, compare )
 import Data.String    ( IsString, fromString )
 import Data.Data      ( Data )
 import Data.Word      ( Word8 )
-import Prelude        ( (.), fmap, (&&), (+), (<=), otherwise )
-import Text.Read      ( Read, readPrec )
-import Text.Show      ( Show, showsPrec )
-import Data.Semigroup ( Semigroup, (<>) )
+import Text.Read (readPrec)
 
 import qualified Data.List as L ( map )
 

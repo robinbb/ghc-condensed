@@ -9,11 +9,7 @@ module Assistant.Threads.ProblemFixer (
         problemFixerThread
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Function (($))
-import Data.Eq (Eq((==)))
+import Prelude
 
 import Assistant.Common
 import Assistant.Types.RepoProblem

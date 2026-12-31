@@ -14,24 +14,8 @@ Conversion of Pod to 'Pandoc' documents
 -}
 module Text.Pandoc.Readers.Pod (readPod) where
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-
-import Data.List (elem, length, replicate, reverse)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (not, (||))
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>)))
-import Control.Applicative (Applicative((*>), (<*)))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mconcat, mempty))
-import Text.Show (Show)
-import Prelude (Integer)
 
 import Control.Monad (void)
 import Control.Monad.Except (throwError)

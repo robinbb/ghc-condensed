@@ -10,8 +10,7 @@
 ----------------------------------------------------------------------------
 module System.IO.Error.Lens where
 
-import Data.Maybe (Maybe)
-import Data.String (String)
+import Prelude
 
 import Control.Lens
 import GHC.IO.Exception

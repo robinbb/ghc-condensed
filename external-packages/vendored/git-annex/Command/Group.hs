@@ -7,9 +7,7 @@
 
 module Command.Group where
 
-import Data.Bool (Bool(True), otherwise)
-import Data.Function (($), (.))
-import Data.String (String)
+import Prelude
 
 import Command
 import qualified Remote

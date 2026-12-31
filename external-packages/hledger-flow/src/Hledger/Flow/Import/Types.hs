@@ -1,8 +1,6 @@
 module Hledger.Flow.Import.Types where
 
-import Data.Eq (Eq)
-import Text.Show (Show)
-import System.IO (FilePath)
+import Prelude
 
 import qualified Data.Map.Strict as Map
 import Hledger.Flow.PathHelpers (RelFile)

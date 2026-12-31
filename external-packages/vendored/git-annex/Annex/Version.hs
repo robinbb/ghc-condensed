@@ -11,11 +11,7 @@
 module Annex.Version where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True))
-import Data.Ord (Ord((>=)))
-import Text.Show (Show(show))
+import Prelude
 
 import Annex.Common
 import Config

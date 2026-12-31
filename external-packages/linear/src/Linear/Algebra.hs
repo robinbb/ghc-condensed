@@ -14,10 +14,7 @@ module Linear.Algebra
   , comultRep, counitalRep
   ) where
 
-import Prelude (fromInteger)
-
-import Data.Function (($), (.))
-import Prelude (Num((*), (+), (-)))
+import Prelude
 
 import Control.Lens hiding (index)
 import Data.Functor.Rep

@@ -14,14 +14,7 @@ module Hledger.Data.BalanceData
 ) where
 
 
-import Prelude (fromInteger)
-
-import Data.Function (($), (.))
-import Data.Ord (Ord((>)))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show(showsPrec), showChar, showParen, showString, shows)
-import Prelude (Num((+)))
+import Prelude
 
 import Test.Tasty (testGroup)
 import Test.Tasty.HUnit ((@?=), testCase)

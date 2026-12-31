@@ -21,11 +21,7 @@ module Toml.Syntax.Types (
     SectionKind(..),
     ) where
 
-import Data.Bool (Bool)
-import Data.Eq (Eq)
-import Text.Read (Read)
-import Text.Show (Show)
-import Prelude (Double, Integer)
+import Prelude
 
 import Data.List.NonEmpty (NonEmpty)
 import Data.Text (Text)

@@ -8,12 +8,7 @@
 
 module Remote.Mask (remote) where
 
-import Data.Either (Either(Right))
-import Data.Bool (Bool(False, True), otherwise, (&&))
-import Data.Function (const, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Prelude (Num((+)))
+import Prelude
 
 import Annex.Common
 import Types.Remote

@@ -28,14 +28,7 @@ module Database.Keys (
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True), otherwise, (||))
-import Data.Function (const, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<=)))
-import Data.Int (Int)
-import Prelude (error, fromIntegral)
+import Prelude
 
 import qualified Database.Keys.SQL as SQL
 import Database.Types

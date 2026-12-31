@@ -24,10 +24,7 @@ module Data.Functor.Sum (
 import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Applicative
-import Data.Foldable (Foldable(foldMap))
 import Data.Functor.Classes
-import Data.Monoid (mappend)
-import Data.Traversable (Traversable(traverse))
 
 #ifndef HASKELL98
 import GHC.Generics

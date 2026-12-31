@@ -13,12 +13,7 @@ Tests for the LaTeX reader.
 module Tests.Readers.LaTeX (tests) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (map, repeat, replicate, zip, (++))
-import Data.Function (($), (.))
-import Data.String (String)
-import Data.Monoid (Monoid(mconcat))
+import Prelude
 
 import Data.Text (Text)
 import qualified Data.Text as T

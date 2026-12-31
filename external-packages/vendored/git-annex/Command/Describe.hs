@@ -7,9 +7,7 @@
 
 module Command.Describe where
 
-import Data.Bool (Bool(True), not)
-import Data.Function (($), (.))
-import Data.String (String)
+import Prelude
 
 import Command
 import qualified Remote

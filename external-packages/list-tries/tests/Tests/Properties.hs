@@ -9,11 +9,9 @@ import qualified Data.List.NonEmpty as NE
 
 import Control.Arrow    ((&&&), first)
 import Data.Binary      (encode,decode)
-import Data.Foldable    (foldMap)
 import Data.Function    (on)
 import Data.List        (nubBy)
 import Data.Maybe       (fromJust, isNothing)
-import Data.Monoid      (mappend, mempty)
 import Data.Traversable (fmapDefault, foldMapDefault)
 
 import Test.Framework                       (testGroup)

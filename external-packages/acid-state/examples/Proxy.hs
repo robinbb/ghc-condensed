@@ -3,14 +3,7 @@
 module Proxy (main) where
 
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Function (($))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Num((+), (-)))
+import Prelude
 
 import           Data.Acid
 import           Data.Acid.Advanced   (scheduleUpdate)

@@ -152,7 +152,13 @@ module Data.Vector.Primitive (
   Prim
 ) where
 
-import Data.Eq ((==))
+import Prelude hiding (all, any, break, concat, concatMap, drop, dropWhile,
+                       elem, enumFromThenTo, enumFromTo, filter, foldMap,
+                       foldl, foldl', foldl1, foldr, foldr1, length, map,
+                       mapM, mapM_, maximum, minimum, notElem, null,
+                       product, replicate, reverse, scanl, scanl1, scanr,
+                       scanr1, span, splitAt, sum, take, takeWhile, zipWith,
+                       zipWith3, (++))
 
 import qualified Data.Vector.Generic           as G
 import           Data.Vector.Primitive.Mutable ( MVector(..) )
@@ -168,11 +174,6 @@ import Control.DeepSeq ( NFData(rnf)
 import Control.Monad ( liftM )
 import Control.Monad.ST ( ST )
 import Control.Monad.Primitive
-
-import Prelude
-  ( Eq, Ord, Num, Enum, Monoid, Traversable, Monad, Read, Show, Bool, Ordering(..), Int, Maybe, Either
-  , compare, mempty, mappend, mconcat, showsPrec, return, otherwise, seq, error, undefined
-  , (+), (*), (<), (<=), (>), (>=), (/=), ($!) )
 
 import Data.Data      ( Data(..) )
 import Text.Read      ( Read(..), readListPrecDefault )

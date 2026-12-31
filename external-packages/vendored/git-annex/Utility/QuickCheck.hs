@@ -17,21 +17,7 @@ module Utility.QuickCheck
         , positive
         ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.List (any, filter, null)
-import Data.Bool (not)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(max, (>), (>=)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show)
-import System.IO (FilePath)
-import Prelude (Fractional(fromRational), Num((+)), fromIntegral)
+import Prelude
 
 import Test.QuickCheck as X
 import Data.Time.Clock.POSIX

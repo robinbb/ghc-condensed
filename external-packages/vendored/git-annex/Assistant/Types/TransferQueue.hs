@@ -7,11 +7,7 @@
 
 module Assistant.Types.TransferQueue where
 
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Data.Eq (Eq)
-import Data.Int (Int)
+import Prelude
 
 import Annex.Common
 import Types.Transfer

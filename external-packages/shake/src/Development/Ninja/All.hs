@@ -2,17 +2,7 @@
 
 module Development.Ninja.All(runNinja) where
 
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (Bool(False), not, otherwise, (||))
-import Data.Function (flip, ($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure))
-import Data.Ord (Ord((<), (>=)))
-import Data.String (String)
-import System.IO (FilePath, IO, putStr)
-import Prelude (Integral(div), Num((+), (-)), error, even, subtract)
+import Prelude
 
 import Development.Ninja.Env
 import Development.Ninja.Type

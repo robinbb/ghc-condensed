@@ -24,8 +24,7 @@ module Data.Functor.Invariant.Day
   , toContravariant, toCovariant
   ) where
 
-import Data.Tuple (fst, snd)
-import Data.Function (const, flip, id, (.))
+import Prelude
 
 import qualified Data.Functor.Contravariant.Day as Contravariant
 import qualified Data.Functor.Day               as Covariant

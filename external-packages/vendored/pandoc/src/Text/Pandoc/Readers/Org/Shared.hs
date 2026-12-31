@@ -18,12 +18,7 @@ module Text.Pandoc.Readers.Org.Shared
 
 import Data.String (fromString)
 
-import Data.List (any, elem, lookup)
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Bool (Bool(True), not, otherwise, (&&), (||))
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Semigroup (Semigroup((<>)))
+import Prelude
 
 import Control.Applicative ((<|>))
 import Data.Char (isAlphaNum)

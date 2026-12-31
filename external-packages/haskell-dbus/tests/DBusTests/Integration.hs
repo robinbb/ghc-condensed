@@ -16,21 +16,8 @@
 
 module DBusTests.Integration (test_Integration) where
 
-import Control.Monad ((>>), (>>=))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.List (map, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(True))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>=)))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (writeFile)
 
 import Control.Exception (finally)
 import System.Directory (removeFile)

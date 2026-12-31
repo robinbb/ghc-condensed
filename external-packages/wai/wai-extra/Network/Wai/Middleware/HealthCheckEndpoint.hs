@@ -20,9 +20,7 @@ where
 
 import Data.String (fromString)
 
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.Monoid (Monoid(mempty))
+import Prelude
 
 import Data.ByteString (ByteString)
 import Network.HTTP.Types (status200)

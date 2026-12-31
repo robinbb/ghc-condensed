@@ -7,7 +7,7 @@
 
 module Assistant.Types.RemoteControl where
 
-import System.IO (IO)
+import Prelude
 
 import qualified RemoteDaemon.Types as RemoteDaemon
 import Control.Concurrent

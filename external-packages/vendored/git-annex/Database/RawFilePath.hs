@@ -35,12 +35,7 @@
 
 module Database.RawFilePath where
 
-import Control.Monad ((>>=))
-
-import Data.Function (const, ($), (.))
-import Control.Monad (Monad(return))
-import Data.Monoid (Monoid(mempty))
-import System.IO (IO)
+import Prelude
 
 import Database.Persist.Sqlite
 import qualified Database.Sqlite as Sqlite

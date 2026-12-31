@@ -75,12 +75,7 @@ module Data.StateVar
   , mapStateVar
   ) where
 
-import Control.Monad ((>>=))
-
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap))
-import System.IO (IO)
-import Prelude (type (~), ($!))
+import Prelude
 
 import Control.Concurrent.STM
 import Control.Monad.IO.Class

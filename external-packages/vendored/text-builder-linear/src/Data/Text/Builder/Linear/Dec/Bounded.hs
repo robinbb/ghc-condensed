@@ -18,17 +18,7 @@ module Data.Text.Builder.Linear.Dec.Bounded (
   digits,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (($))
-import Control.Monad (Monad((>>), (>>=)))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (>), (>=)))
-import Data.Int (Int)
-import Data.Word (Word)
-import Prelude (Integral(quot), Num(abs, (*), (+), (-)), fromIntegral)
+import Prelude
 
 #include "MachDeps.h"
 

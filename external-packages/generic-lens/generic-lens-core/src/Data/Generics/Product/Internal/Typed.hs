@@ -9,8 +9,7 @@ module Data.Generics.Product.Internal.Typed
  , derived
  ) where
 
-import Data.Maybe (Maybe)
-import Data.Function ((.))
+import Prelude
 
 import Data.Generics.Internal.Families
 import Data.Generics.Product.Internal.GLens

@@ -15,14 +15,7 @@
 
 module Generic.Data.Internal.Show where
 
-import Prelude (fromInteger)
-
-import Data.List (foldl', (++))
-import Data.Tuple (curry, uncurry)
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (flip, (.))
-import Data.Int (Int)
-import Data.String (String)
+import Prelude
 
 import Data.Functor.Classes (Show1(..))
 import Data.Functor.Identity

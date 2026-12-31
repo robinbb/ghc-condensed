@@ -27,11 +27,7 @@ module Database.Persist.Sql.Types.Internal
     , SqlBackendHooks (..)
     ) where
 
-import Control.Monad ((>>=))
-
-import Data.Function (($), (.))
-import Control.Monad (Monad)
-import Prelude (type (~))
+import Prelude
 
 import Control.Monad.Trans.Class (lift)
 import Control.Monad.Trans.Reader (ReaderT, ask, runReaderT)

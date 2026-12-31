@@ -7,8 +7,7 @@
 
 module Assistant.Types.BranchChange where
 
-import Data.Functor ((<$>))
-import System.IO (IO)
+import Prelude
 
 import Control.Concurrent.MSampleVar
 

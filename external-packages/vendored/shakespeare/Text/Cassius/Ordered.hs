@@ -52,13 +52,9 @@ module Text.Cassius.Ordered
     , cassiusUsedIdentifiers
     ) where
 
-import Prelude (error)
-import Control.Monad ((>>=))
+import Prelude
 
-import Data.Bool (Bool(True))
-import Data.Function ((.))
-import Data.String (String, fromString)
-import System.IO (FilePath)
+import Data.String (fromString)
 
 import Language.Haskell.TH.Quote (QuasiQuoter (..))
 import Language.Haskell.TH.Syntax

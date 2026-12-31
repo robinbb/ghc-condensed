@@ -8,12 +8,7 @@
 
 module Data.ListTrie.Base.Classes where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False), not, (&&), (||))
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Prelude (error, ($!))
+import Prelude
 
 import qualified Control.Applicative as A
 import Control.Monad       (liftM2)

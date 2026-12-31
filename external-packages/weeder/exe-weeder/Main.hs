@@ -2,7 +2,7 @@ module Main ( main ) where
 
 -- weeder
 
-import System.IO (IO)
+import Prelude
 
 import qualified Weeder.Main
 

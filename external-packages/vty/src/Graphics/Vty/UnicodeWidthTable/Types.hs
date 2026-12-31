@@ -4,8 +4,7 @@ module Graphics.Vty.UnicodeWidthTable.Types
   )
 where
 
-import Data.Eq (Eq)
-import Text.Show (Show)
+import Prelude
 
 import Data.Word (Word8, Word32)
 

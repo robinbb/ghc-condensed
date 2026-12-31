@@ -4,14 +4,7 @@ module Crypto.PubKey.ECIES.Conduit
   , decrypt
   ) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad((>>=)))
-import Control.Applicative (Applicative(pure))
-import Data.Int (Int)
+import Prelude
 
 import           Control.Monad.Catch                  (MonadThrow, throwM)
 import           Control.Monad.Trans.Class            (lift)

@@ -16,24 +16,8 @@ module Hledger.Cli.Commands.Run (
  ,runOrReplStub
 ) where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-
-import Data.List (any, elem, lines, map, takeWhile, unwords, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (either)
-import Data.Tuple (snd)
-import Data.Bool (Bool(False, True), not, otherwise, (&&))
-import Data.Function (flip, ($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>=)), mapM)
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
-import Prelude (IOError)
-import Prelude (error)
 
 import Data.List.NonEmpty qualified as NE
 import Data.Map.Strict qualified as Map

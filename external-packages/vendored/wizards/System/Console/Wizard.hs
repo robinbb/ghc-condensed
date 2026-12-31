@@ -41,14 +41,7 @@ module System.Console.Wizard
     , readP
     ) where
 
-import Data.List (null)
-import Data.Tuple (fst)
-import Data.Bool (Bool, not, otherwise, (&&))
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Data.Ord (Ord((<=)))
-import Data.String (String)
-import Text.Read (Read, reads)
+import Prelude
 
 import System.Console.Wizard.Internal
 

@@ -3,11 +3,7 @@
 module Text.RawString.QQ (r, rQ)
        where
 
-import Data.List (span, (++))
-import Data.Function ((.))
-import Control.Monad (Monad(return), MonadFail(fail))
-import Data.Eq (Eq((==)))
-import Data.String (String)
+import Prelude
 
 import Language.Haskell.TH
 import Language.Haskell.TH.Quote

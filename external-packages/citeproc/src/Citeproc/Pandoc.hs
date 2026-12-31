@@ -5,19 +5,8 @@
 module Citeproc.Pandoc
   ()
 where
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger, maybe, error)
-import Data.List (elem, filter, map, null, reverse, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Char (Char)
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap, (<$)), (<$>))
-import Control.Monad (Monad(return, (>>)), mapM)
-import Data.Eq (Eq((/=), (==)))
-import Data.String (String)
-import Data.Monoid (Monoid(mconcat, mempty))
 import Text.Pandoc.Definition
 import Text.Pandoc.Builder as B
 import Text.Pandoc.Walk

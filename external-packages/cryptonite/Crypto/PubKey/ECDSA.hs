@@ -42,18 +42,7 @@ module Crypto.PubKey.ECDSA
     , verifyDigest
     ) where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Bool (Bool(False), not, otherwise, (&&), (||))
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (>), (>=)), Ordering(LT))
-import Data.Enum (Enum(succ))
-import Data.Int (Int)
-import Text.Show (Show)
-import System.IO (IO)
-import Prelude (Integer, Integral(divMod, mod), Num((*), (-)), seq)
+import Prelude
 
 import           Control.Monad
 

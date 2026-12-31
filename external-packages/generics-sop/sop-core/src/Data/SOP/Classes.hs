@@ -80,12 +80,7 @@ module Data.SOP.Classes
   , htoI
   ) where
 
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Applicative (Applicative)
-import Data.Int (Int)
-import Data.Monoid (Monoid)
-import Prelude (type (~))
+import Prelude
 
 import Data.Kind (Type)
 import Data.SOP.BasicFunctors

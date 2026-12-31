@@ -2,16 +2,7 @@ module Bench.Vector.TestData.Graph
   ( randomGraph
   ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.List (elem, unzip)
-import Data.Bool ((||))
-import Control.Monad (Monad(return, (>>)))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(max, min))
-import Data.Int (Int)
-import Prelude (Integral(div), Num((-)))
+import Prelude
 
 import System.Random.Stateful
 import qualified Data.Vector as V

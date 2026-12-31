@@ -15,14 +15,8 @@ module Text.Pandoc.Lua.Marshal.Reference
   ( pushReference
   ) where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Bool (Bool(False, True))
-import Data.Function (($), (.))
-import Data.Monoid (Monoid(mempty))
 
 import Citeproc.Types
   ( Date (..), DateParts (..), ItemId (..), Name (..), Reference (..)

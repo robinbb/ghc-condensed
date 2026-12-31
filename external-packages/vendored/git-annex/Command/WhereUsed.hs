@@ -11,11 +11,7 @@ module Command.WhereUsed where
 
 import Data.String (fromString)
 
-import Data.Bool (Bool(False, True), otherwise, (&&))
-import Data.Function (const, flip, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.String (String)
-import Prelude (fromIntegral)
+import Prelude
 
 import Command
 import Git

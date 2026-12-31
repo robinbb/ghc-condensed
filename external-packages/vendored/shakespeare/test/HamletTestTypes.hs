@@ -1,7 +1,6 @@
 module HamletTestTypes where
 
-import Data.Bool (Bool)
-import Data.Int (Int)
+import Prelude
 
 -- This record is defined outside of the HamletTest module
 -- because record wildcards use 'reify' and reify doesn't

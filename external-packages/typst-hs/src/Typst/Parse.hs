@@ -7,28 +7,7 @@ module Typst.Parse
 where
 
 import Data.String (fromString)
-import Prelude (fromInteger, error)
-
-import Data.List (all, any, concat, cycle, drop, filter, length, map,
-                  minimum, null, replicate, reverse, sum, take, takeWhile,
-                  zipWith, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right), either)
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Function (const, id, ($), (.))
-import Data.Functor (Functor((<$)), (<$>))
-import Control.Monad (Monad(return, (>>), (>>=)), MonadFail(fail))
-import Control.Applicative (Applicative(pure, (*>), (<*), (<*>)))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<), (<=), (>), (>=)))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mconcat, mempty))
-import Text.Show (Show(show))
-import System.IO (FilePath)
-import Prelude (Double, Integer, Num((*), (+), (-)), fromIntegral, (^))
+import Prelude
 
 import Data.List (sortOn, intercalate, dropWhileEnd)
 import Control.Applicative (some)

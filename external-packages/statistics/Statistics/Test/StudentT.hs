@@ -10,15 +10,7 @@ module Statistics.Test.StudentT
     , module Statistics.Test.Types
     ) where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (uncurry)
-import Data.Bool (Bool(False, True), otherwise, (||))
-import Data.Function (($))
-import Data.Ord (Ord((<)))
-import Prelude (Double, Floating(sqrt), Fractional((/)),
-                Num(abs, negate, (*), (+), (-)), fromIntegral)
+import Prelude
 
 import Statistics.Distribution hiding (mean)
 import Statistics.Distribution.StudentT

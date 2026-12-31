@@ -18,20 +18,7 @@ module Text.Megaparsec.Debug
   )
 where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.List (lines, null, splitAt, unlines, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (fst)
-import Data.Function (flip, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Applicative (Applicative(pure))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Monoid (Monoid)
-import Text.Show (Show(show))
-import Prelude (Num((-)))
+import Prelude
 
 import Control.Monad.Identity (IdentityT, mapIdentityT)
 import qualified Control.Monad.Trans.RWS.Lazy as L

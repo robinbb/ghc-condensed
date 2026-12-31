@@ -11,8 +11,7 @@ module Data.Memory.ExtendedWords
     ( Word128(..)
     ) where
 
-import Data.Eq (Eq)
-import Text.Show (Show)
+import Prelude
 
 import Data.Word (Word64)
 

@@ -15,18 +15,7 @@ module Text.DocLayout.ANSIFont
   , renderOSC8
   ) where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (otherwise)
-import Data.Function ((.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord)
-import Data.Enum (Enum(fromEnum))
-import Data.Semigroup (Semigroup((<>)))
-import Text.Read (Read)
-import Text.Show (Show(show))
-import Prelude (Num((+)))
+import Prelude
 
 import Data.Data (Data)
 import Data.String

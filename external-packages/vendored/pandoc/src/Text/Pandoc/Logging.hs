@@ -22,24 +22,7 @@ module Text.Pandoc.Logging (
   ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Bool (otherwise, (||))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<)))
-import Data.Bounded (Bounded)
-import Data.Enum (Enum)
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Text.Read (Read)
-import Text.Show (Show(show))
-import System.IO (FilePath)
-import Prelude (Integer)
+import Prelude
 
 import Control.Monad (mzero)
 import Data.Aeson

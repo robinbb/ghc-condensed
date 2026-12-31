@@ -26,17 +26,7 @@ module Happstack.Server.Response
     , ifModifiedSince
     ) where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>)))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show), showString, shows)
-import Prelude (Integer, error, undefined)
+import Prelude
 
 import qualified Data.ByteString.Builder         as L
 import qualified Data.ByteString.Char8           as B

@@ -16,14 +16,8 @@
 
 module DBusTests.Wire (test_Wire) where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Data.Semigroup (Semigroup((<>)))
 
 import Data.Bifunctor (first)
 import Data.Either

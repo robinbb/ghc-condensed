@@ -25,13 +25,9 @@ module Data.Vector.Internal.Check (
   inRange
 ) where
 
-import Prelude (fromInteger)
+import Prelude hiding (not, (||), (&&))
 
 import GHC.Exts (Int(..), Int#)
-import Prelude
-  ( Eq, Bool(..), Word, String
-  , otherwise, fromIntegral, show, unlines
-  , (-), (<), (<=), (>=), ($), (++) )
 import qualified Prelude as P
 import GHC.Stack (HasCallStack)
 

@@ -1,14 +1,6 @@
 module Data.IntSet.EnumSet2 where
 
-import Data.Bool (Bool)
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Enum (Enum(fromEnum, toEnum))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Monoid (Monoid(mappend, mempty))
-import Text.Read (Read)
-import Text.Show (Show)
+import Prelude
 
 import qualified Data.IntSet as S
 import qualified Data.List as L (map)

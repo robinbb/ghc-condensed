@@ -25,8 +25,7 @@ module Annex.Content.Presence (
 
 import Data.String (fromString)
 
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (flip, id, ($), (.))
+import Prelude
 
 import Annex.Content.Presence.LowLevel
 import Annex.Common

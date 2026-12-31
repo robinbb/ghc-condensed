@@ -15,12 +15,7 @@ module Hledger.Cli.Commands.Codes (
 
 import Data.String (fromString)
 
-import Data.List (filter, map)
-import Data.Maybe (Maybe(Just))
-import Data.Bool (not)
-import Data.Function (id, ($), (.))
-import Control.Monad (mapM_)
-import System.IO (IO)
+import Prelude
 
 import Data.Text qualified as T
 import Data.Text.IO qualified as T

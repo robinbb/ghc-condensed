@@ -13,7 +13,7 @@ module Text.Pandoc.Readers.Mdoc.Macros (isParsedMacro, isCallableMacro) where
 
 import Data.String (fromString)
 
-import Data.Bool (Bool)
+import Prelude
 
 import Data.Set (member, fromList, Set)
 import Data.Text

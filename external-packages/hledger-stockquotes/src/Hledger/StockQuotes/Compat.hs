@@ -4,7 +4,7 @@ module Hledger.StockQuotes.Compat
     ( allJournalCommodities
     ) where
 
-import Data.Semigroup (Semigroup((<>)))
+import Prelude
 
 import Hledger (CommoditySymbol, Journal (..))
 

@@ -30,20 +30,7 @@ module NoThunks.Class (
   , GWNoThunks(..)
   ) where
 
-import Data.List (concatMap, map, null, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either)
-import Data.Bool (Bool(False, True), not, otherwise)
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ordering(EQ))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Double, Float, Integer, error)
+import Prelude
 
 import Data.Kind (Type)
 import Data.Proxy

@@ -24,25 +24,7 @@ Portability: Template Haskell
 -}
 module BifunctorSpec where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (length, map, replicate, reverse, (++))
-import Data.Maybe (Maybe)
-import Data.Either (Either)
-import Data.Bool (Bool(True))
-import Data.Char (Char)
-import Data.Function (const, id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Foldable (Foldable(foldMap))
-import Data.Traversable (Traversable(traverse))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Text.Show (Show)
-import System.IO (IO)
-import Prelude (Num(abs, (*), (+)), type (~))
+import Prelude
 
 import Data.Bifunctor
 import Data.Bifunctor.TH

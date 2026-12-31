@@ -3,9 +3,7 @@ module Tests.Writers.FB2 (tests) where
 
 import Data.String (fromString)
 
-import Data.List ((++))
-import Data.Function (($), (.))
-import Data.String (String)
+import Prelude
 
 import Test.Tasty
 import Test.Tasty.HUnit (HasCallStack)

@@ -22,16 +22,7 @@ module Data.Hourglass.Local
     , localTimeConvert
     ) where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Bool (otherwise, (&&))
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare), Ordering(EQ))
-import Text.Show (Show(show))
-import Prelude (Num(negate, (-)))
+import Prelude
 
 import Data.Hourglass.Types
 import Data.Hourglass.Time

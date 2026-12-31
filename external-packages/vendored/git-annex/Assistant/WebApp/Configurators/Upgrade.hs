@@ -11,7 +11,7 @@ module Assistant.WebApp.Configurators.Upgrade where
 
 import Data.String (fromString)
 
-import Data.Function (($))
+import Prelude
 
 import Assistant.WebApp.Common
 import Types.Distribution

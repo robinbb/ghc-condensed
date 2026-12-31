@@ -16,15 +16,7 @@ module Crypto.Cipher.DES.Primitive
     , Block(..)
     ) where
 
-import Prelude (fromInteger, maybe)
-
-import Data.List (concat, drop, foldl, iterate, length, map, sum, 
-                  take, zipWith, (++), (!!))
-import Data.Bool (Bool)
-import Data.Function (flip, ($))
-import Data.Eq (Eq((/=), (==)))
-import Data.Int (Int)
-import Prelude (Integral(mod), Num((+), (-)), error, (^))
+import Prelude
 
 import Data.Word
 import Data.Bits

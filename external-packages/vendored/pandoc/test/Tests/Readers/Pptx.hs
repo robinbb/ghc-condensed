@@ -14,13 +14,7 @@ module Tests.Readers.Pptx (tests) where
 
 import Data.String (fromString)
 
-import Data.Maybe (Maybe(Just))
-import Data.Function ((.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad((>>=)))
-import Data.String (String)
-import Data.Monoid (Monoid(mempty))
-import System.IO (FilePath)
+import Prelude
 
 import qualified Data.ByteString as BS
 import qualified Data.ByteString.Lazy as B

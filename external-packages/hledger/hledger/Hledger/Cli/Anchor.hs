@@ -9,14 +9,7 @@ module Hledger.Cli.Anchor (
 
 import Data.String (fromString)
 
-import Data.List (all, filter, map)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (snd)
-import Data.Bool (not, (||))
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
+import Prelude
 
 import Data.Text qualified as Text
 import Data.Text (Text)

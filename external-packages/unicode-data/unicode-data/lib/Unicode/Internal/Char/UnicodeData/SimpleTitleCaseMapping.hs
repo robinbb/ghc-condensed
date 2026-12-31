@@ -12,7 +12,7 @@ module Unicode.Internal.Char.UnicodeData.SimpleTitleCaseMapping
 (toSimpleTitleCase)
 where
 
-import Data.Char (Char)
+import Prelude
 
 {-# NOINLINE toSimpleTitleCase #-}
 toSimpleTitleCase :: Char -> Char

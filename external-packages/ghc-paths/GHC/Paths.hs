@@ -4,7 +4,7 @@ module GHC.Paths (
         ghc, ghc_pkg, libdir, docdir
   ) where
 
-import System.IO (FilePath)
+import Prelude
 
 libdir, docdir, ghc, ghc_pkg :: FilePath
 

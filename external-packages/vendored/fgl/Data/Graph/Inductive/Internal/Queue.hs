@@ -5,9 +5,7 @@ module Data.Graph.Inductive.Internal.Queue(
     mkQueue, queuePut, queuePutList, queueGet, queueEmpty
 ) where
 
-import Data.List (foldl', null, reverse)
-import Data.Bool (Bool, (&&))
-import Data.Function (flip)
+import Prelude
 
 data Queue a = MkQueue [a] [a]
 

@@ -32,22 +32,7 @@ module Data.Acid.Local
     ) where
 
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return), mapM_, (=<<))
-import Control.Applicative (Applicative((<*>)))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(max))
-import Text.Show (Show(show))
-import System.IO (FilePath, IO)
-import Prelude (Num((-)), error, undefined)
+import Prelude
 
 import Data.Acid.Archive
 import Data.Acid.Log as Log

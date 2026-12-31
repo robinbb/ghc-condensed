@@ -1,6 +1,6 @@
 module Annex.Wanted where
 
-import Data.Bool (Bool)
+import Prelude
 
 import Annex.Common
 

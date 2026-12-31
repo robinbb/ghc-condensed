@@ -48,14 +48,7 @@ module Development.Shake.Forward(
     cache, cacheAction, cacheActionWith,
     ) where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True), not, otherwise)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure))
-import Data.String (String)
-import System.IO (IO)
-import Prelude (Num(abs), error)
+import Prelude
 
 import Control.Monad
 import Development.Shake

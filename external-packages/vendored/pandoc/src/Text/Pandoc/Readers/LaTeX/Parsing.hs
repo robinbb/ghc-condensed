@@ -94,34 +94,7 @@ module Text.Pandoc.Readers.LaTeX.Parsing
   ) where
 
 import Data.String (fromString)
-import Prelude (fromRational)
-
-import Data.List (all, any, concat, concatMap, drop, dropWhile, elem,
-                  filter, foldr, length, lookup, map, maximum, minimum,
-                  notElem, null, product, repeat, reverse, take, zip, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Char (Char)
-import Data.Function (const, flip, id, ($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure, (*>), (<*), (<*>)))
-import Data.Traversable (Traversable(traverse))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(max, (<), (<=), (>), (>=)))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup)
-import Data.Monoid (Monoid(mappend, mconcat, mempty))
-import Text.Read (read)
-import Text.Show (Show(show))
-import Prelude (Double, Floating(acos, asin, atan, cos, exp, log, pi, sin,
-                  sqrt, tan, (**)), Fractional(recip, (/)), Integer,
-                Integral(quotRem),
-                Num(abs, fromInteger, negate, signum, (*), (+), (-)),
-                RealFloat(atan2, isInfinite, isNaN),
-                RealFrac(ceiling, floor, round, truncate), ($!), (^^))
-import qualified Prelude (MonadFail(fail))
+import Prelude
 
 import Control.Applicative (many, (<|>))
 import Control.Monad

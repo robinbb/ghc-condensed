@@ -129,12 +129,7 @@ module Data.CharSet.Unicode.Block
     , specials
     ) where
 
-import Data.Maybe (Maybe)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Data.String (String)
-import Text.Show (Show)
-import qualified Prelude (map)
+import Prelude
 
 import Data.Char
 import Data.CharSet

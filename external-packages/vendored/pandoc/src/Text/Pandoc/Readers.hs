@@ -74,13 +74,7 @@ module Text.Pandoc.Readers
 
 import Data.String (fromString)
 
-import Data.List (lookup)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import Data.Semigroup (Semigroup((<>)))
+import Prelude
 
 import Control.Monad.Except (throwError)
 import Data.Aeson

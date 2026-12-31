@@ -30,29 +30,9 @@ module Hledger.Reports.MultiBalanceReport (
 )
 where
 
-import Data.Eq ((==))
-import Control.Monad ((>>=), (>>))
-import Control.Monad (fmap, guard)
+import Prelude
+import Control.Monad (guard)
 import Data.String (fromString)
-import Prelude (fromInteger, negate)
-
-import Data.List (all, any, concatMap, filter, length, map, null, reverse,
-                  take, zipWith, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Function (const, id, ($), (.))
-import Data.Functor (Functor((<$)), (<$>))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative(liftA2))
-import Data.Traversable (Traversable)
-import Data.Ord (Ord(max, (<), (<=), (>)))
-import Data.Bounded (Bounded(maxBound))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show)
-import Prelude (Fractional((/)), Num(abs, (*), (+)))
 
 import Data.Foldable (toList)
 import Data.HashSet qualified as HS

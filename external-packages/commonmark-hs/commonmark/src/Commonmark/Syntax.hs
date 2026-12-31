@@ -4,12 +4,7 @@ module Commonmark.Syntax
   )
 where
 
-import Data.List (filter)
-import Data.Function (($), (.))
-import Control.Monad (Monad)
-import Data.Eq (Eq((/=)))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mappend, mempty))
+import Prelude
 
 import Text.Parsec (ParsecT)
 import Commonmark.Tokens (Tok)

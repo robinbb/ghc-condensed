@@ -17,10 +17,7 @@
 -----------------------------------------------------------------------------
 module Data.Generics.Internal.VL.Prism where
 
-import Data.Either (Either(Left, Right), either)
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Applicative (Applicative(pure))
+import Prelude
 
 import qualified "generic-lens-core" Data.Generics.Internal.Profunctor.Prism as P
 

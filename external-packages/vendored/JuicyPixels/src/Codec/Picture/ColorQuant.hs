@@ -14,23 +14,7 @@ module Codec.Picture.ColorQuant
     , PaletteOptions( .. )
     ) where
 
-import Prelude (fromInteger)
-
-import Data.List (length, map, (!!))
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (const, id, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare, max, min, (<), (>), (>=)),
-                 Ordering(EQ, GT, LT))
-import Data.Int (Int)
-import Text.Read (read)
-import Prelude (Double, Float, Floating(logBase), Fractional((/)),
-                Integral(div, mod), Num(negate, (*), (+), (-)),
-                RealFrac(floor, round), fromIntegral, undefined, (^))
-
+import Prelude
 
 import           Data.Bits           (unsafeShiftL, unsafeShiftR, (.&.), (.|.))
 import           Data.List           (elemIndex)

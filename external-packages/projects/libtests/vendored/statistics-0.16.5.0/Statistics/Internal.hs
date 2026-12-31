@@ -22,16 +22,7 @@ module Statistics.Internal (
   , Read(..)
   ) where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe, maybe)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>=)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show, showList, showsPrec), ShowS, showChar,
-                  showParen, showString)
+import Prelude
 
 import Control.Applicative
 import Control.Monad

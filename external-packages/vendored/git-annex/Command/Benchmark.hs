@@ -9,8 +9,7 @@
 
 module Command.Benchmark where
 
-import Data.Function (($))
-import Prelude (Integer)
+import Prelude
 
 import Command
 import Types.Benchmark

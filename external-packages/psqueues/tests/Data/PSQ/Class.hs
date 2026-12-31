@@ -4,10 +4,7 @@ module Data.PSQ.Class
     ( PSQ (..)
     ) where
 
-import Data.Maybe (Maybe)
-import Data.Bool (Bool)
-import Data.Ord (Ord)
-import Data.Int (Int)
+import Prelude
 
 import           Data.Hashable (Hashable)
 import           Data.Kind     (Type)

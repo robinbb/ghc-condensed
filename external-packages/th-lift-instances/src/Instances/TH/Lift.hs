@@ -51,7 +51,7 @@ module Instances.TH.Lift
 
   ) where
 
-import Data.Function ((.))
+import Prelude
 
 import Language.Haskell.TH.Syntax (Lift(..))
 import Language.Haskell.TH.Syntax (unsafeTExpCoerce)

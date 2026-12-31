@@ -18,21 +18,7 @@ module Graphics.Vty.Platform.Unix.Input.Loop
   )
 where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Either (Either)
-import Data.Bool (Bool(False), not)
-import Data.Function (const, flip, ($), (.))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Monoid (Monoid(mappend))
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Integral(div), fromIntegral)
+import Prelude
 
 import Graphics.Vty.Input
 

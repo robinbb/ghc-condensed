@@ -1,14 +1,7 @@
 
 module Typecase2 (tests) where
 
-import Prelude (fromInteger, fromRational)
-
-import Data.List ((++))
-import Data.Bool (Bool(True))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Double, Num((*), (+)))
+import Prelude
 
 {-
 
@@ -22,7 +15,6 @@ So we only keep a single constraint: the one for class Data.
 import Test.Tasty.HUnit
 
 import Data.Generics
-import Data.Maybe
 
 -- Some datatype.
 data MyData = MyCons String deriving (Data)

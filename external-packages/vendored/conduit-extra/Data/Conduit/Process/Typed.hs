@@ -12,11 +12,7 @@ module Data.Conduit.Process.Typed
   , module System.Process.Typed
   ) where
 
-import Control.Monad ((>>=))
-
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>)))
+import Prelude
 
 import System.Process.Typed
 import qualified System.Process.Typed as P

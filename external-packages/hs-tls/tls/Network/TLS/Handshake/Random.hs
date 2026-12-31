@@ -10,11 +10,7 @@ module Network.TLS.Handshake.Random (
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False), otherwise, (||))
-import Data.Function (($))
-import System.IO (IO)
+import Prelude
 
 import qualified Data.ByteString as B
 

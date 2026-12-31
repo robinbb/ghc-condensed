@@ -41,22 +41,7 @@ module Crypto.OTP
     )
 where
 
-import Data.Eq ((==))
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.List (elem, map)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left))
-import Data.Bool (Bool, otherwise)
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((/=)))
-import Data.Ord (Ord((<=), (>)))
-import Data.Enum (Enum(fromEnum))
-import Data.String (String)
-import Text.Show (Show)
-import Prelude (Integral(div, mod), Num((+), (-)), fromIntegral)
+import Prelude
 
 import           Data.Bits (shiftL, (.&.), (.|.))
 import           Data.ByteArray.Mapping (fromW64BE)

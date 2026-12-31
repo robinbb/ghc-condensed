@@ -2,13 +2,8 @@
 
 module General.FileLock(usingLockFile) where
 
-import Control.Monad (void, (>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($))
-import Text.Show (Show(show))
+import Prelude
+import Control.Monad (void)
 
 import Control.Exception.Extra
 import System.FilePath

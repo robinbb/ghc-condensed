@@ -14,10 +14,7 @@ module Logs.Chunk.Pure
         , buildLog
         ) where
 
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord)
-import Text.Show (Show)
-import Prelude (Integer)
+import Prelude
 
 import Annex.Common
 import Logs.MapLog

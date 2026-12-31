@@ -10,15 +10,8 @@ module Data.Acquire.Internal
     , mkAcquireType
     ) where
 
-import Data.Function (const, ($))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>), (>>=)))
-import Control.Applicative (Applicative)
-import Text.Show (Show)
-import System.IO (IO)
-import Prelude (($!))
+import Prelude
 
-import Control.Applicative (Applicative (..))
 import Control.Monad.IO.Unlift (MonadIO (..), MonadUnliftIO, withRunInIO)
 import qualified Control.Exception as E
 import Control.Monad (liftM, ap)

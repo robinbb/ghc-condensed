@@ -30,15 +30,7 @@ module P2P.IO
         ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True))
-import Data.Function (const, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (error, fromIntegral, seq)
+import Prelude
 
 import Common
 import P2P.Protocol

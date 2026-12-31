@@ -12,26 +12,8 @@
 Conversion of 'Pandoc' documents to DocBook XML.
 -}
 module Text.Pandoc.Writers.DocBook ( writeDocBook4, writeDocBook5 ) where
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger, maybe, error)
-import Data.List (all, concatMap, elem, filter, length, map, null,
-                  take, zipWith)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (snd, uncurry)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Function (const, id, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>=)), mapM)
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<=), (>), (>=)))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mconcat, mempty))
-import Text.Show (Show)
-import Prelude (Integer, Num((*), (-)), RealFrac(truncate))
 import Control.Monad.Reader
 import Data.Generics (everywhere, mkT)
 import Data.List (nub, partition)

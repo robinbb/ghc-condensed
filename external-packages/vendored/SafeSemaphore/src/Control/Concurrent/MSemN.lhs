@@ -35,19 +35,13 @@
 >     ,peekAvail
 >     ) where
 > 
-> import Data.Eq ((==))
-> import Control.Monad ((>>=), (>>))
-> import Prelude (fromInteger)
+> import Prelude
 >
-> import Prelude( Integral,Eq,IO,Int,Integer,Maybe(Just,Nothing),Num((+),(-)),Bool(False,True)
->               , return,const,fmap,snd,maybe,seq
->               , (.),(<=),($),($!) )
 > import Control.Concurrent.MVar( MVar
 >                               , withMVar,modifyMVar,modifyMVar_,newMVar
 >                               , newEmptyMVar,tryPutMVar,takeMVar,tryTakeMVar )
 > import Control.Exception(bracket,bracket_,uninterruptibleMask_,onException,evaluate,mask_)
 > import Control.Monad(when)
-> import Data.Word(Word)
 > 
  
 The only MVars allocated are the three created be 'new'.  Their three roles are

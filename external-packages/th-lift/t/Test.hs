@@ -2,10 +2,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module Main (main) where
 
-import Control.Monad ((>>))
-
-import Data.Maybe (Maybe(Nothing))
-import System.IO (IO, print)
+import Prelude
 
 import Foo
 import Language.Haskell.TH.Syntax

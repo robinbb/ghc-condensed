@@ -16,11 +16,7 @@ module Generics.Deriving.Functor (
 
   ) where
 
-import Data.Maybe (Maybe)
-import Data.Either (Either)
-import Data.Function ((.))
-import Data.Functor (Functor(fmap))
-import System.IO (IO)
+import Prelude
 
 import           Control.Applicative (Const, ZipList)
 

@@ -7,8 +7,7 @@ module  Servant.Client.Generic (
     genericClientHoist,
     ) where
 
-import Data.Function (($))
-import Prelude (type (~))
+import Prelude
 
 import           Data.Proxy
                  (Proxy (..))

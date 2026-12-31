@@ -2,14 +2,7 @@
 module Tests.Writers.RST (tests) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (unlines, (++))
-import Data.Maybe (Maybe(Just))
-import Data.Either (Either(Left, Right))
-import Data.Function (($), (.))
-import Data.String (String)
-import Prelude (error)
+import Prelude
 
 import Control.Monad.Identity
 import Test.Tasty

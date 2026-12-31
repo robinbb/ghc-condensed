@@ -7,14 +7,7 @@
 
 module Assistant.Threads.TransferScanner where
 
-import Prelude (fromInteger)
-
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Function (id, ($), (.))
-import Data.Eq (Eq((==)))
-import Text.Show (Show(show))
-import Prelude (Integral(div), fromIntegral)
+import Prelude
 
 import Assistant.Common
 import Assistant.Types.ScanRemotes

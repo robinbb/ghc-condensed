@@ -6,19 +6,7 @@
 -- one FIPS 204 asks for, which is what a peer will check it against.
 module PubKey.MLDSASpec (spec) where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.List (filter, map, null, (++))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True), otherwise, (&&))
-import Data.Function (($), (.))
-import Control.Monad (mapM_)
-import Data.Ord (Ord((<=), (>=)))
-import Data.Enum (Enum(fromEnum))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Integral(div), Num((+), (-)), error, fromIntegral, seq)
+import Prelude
 
 import qualified Data.ByteArray as B
 import Data.ByteArray.Encoding (Base (Base16), convertFromBase)

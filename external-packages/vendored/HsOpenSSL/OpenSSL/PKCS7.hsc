@@ -23,18 +23,8 @@ module OpenSSL.PKCS7
     , readSmime
     )
     where
-import Prelude (fromInteger)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>), (>>=)))
-import Data.Eq (Eq((/=), (==)))
-import Data.String (String)
-import Text.Show (Show)
-import System.IO (IO)
+import Prelude
 #include "HsOpenSSL.h"
-import           Data.List
 import           Data.Traversable
 import           Foreign
 import           Foreign.C

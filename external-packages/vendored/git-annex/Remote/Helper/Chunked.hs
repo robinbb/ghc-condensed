@@ -20,17 +20,7 @@ module Remote.Helper.Chunked (
         chunkField,
 ) where
 
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), not, otherwise, (&&))
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(max, (<=), (>), (>=)))
-import Data.Enum (Enum(pred))
-import Data.String (String)
-import Text.Show (Show)
-import Prelude (Integer, Integral(div, divMod, toInteger),
-                Num(fromInteger, (+)), error, fromIntegral)
+import Prelude
 
 import Annex.Common
 import qualified Annex

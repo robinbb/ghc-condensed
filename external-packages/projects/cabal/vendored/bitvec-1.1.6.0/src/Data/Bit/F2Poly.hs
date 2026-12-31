@@ -16,17 +16,7 @@ module Data.Bit.F2PolyTS
   , gcdExt
   ) where
 
-import Data.Bool (otherwise, (||))
-import Data.Function (const, flip, id, ($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative((<*>)))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare, min, (<), (<=), (>=)))
-import Data.Enum (Enum(fromEnum, toEnum))
-import Text.Show (Show(show))
-import Prelude (Integral(divMod, mod, quotRem, rem, toInteger),
-                Num(abs, fromInteger, negate, signum, (*), (+), (-)),
-                Real(toRational), fromIntegral)
+import Prelude
 
 import Control.DeepSeq
 import Control.Exception

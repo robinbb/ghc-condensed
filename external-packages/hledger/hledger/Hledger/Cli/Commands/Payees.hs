@@ -15,12 +15,7 @@ module Hledger.Cli.Commands.Payees (
 
 import Data.String (fromString)
 
-import Data.List (filter, map, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($))
-import Control.Monad (mapM_)
-import Data.Semigroup (Semigroup((<>)))
-import System.IO (IO)
+import Prelude
 
 import Data.Text.IO qualified as T
 import System.Console.CmdArgs.Explicit

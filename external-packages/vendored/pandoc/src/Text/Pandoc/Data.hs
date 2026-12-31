@@ -18,17 +18,7 @@ module Text.Pandoc.Data ( readDefaultDataFile
                         , getDataFileNames
                         , defaultUserDataDir
                         ) where
-import Control.Monad ((>>=))
-import Data.List (foldr, lookup, map, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (fst)
-import Data.Bool (not, (&&))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return), mapM)
-import Data.Monoid (Monoid(mempty))
-import System.IO (IO)
-import Prelude (RealFrac(floor))
+import Prelude
 import Text.Pandoc.Class (PandocMonad(..), checkUserDataDir, getTimestamp,
                           getUserDataDir, getPOSIXTime)
 import Data.Time.Clock.POSIX (utcTimeToPOSIXSeconds)

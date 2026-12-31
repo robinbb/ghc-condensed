@@ -7,10 +7,7 @@
 
 module Remote.List.Util where
 
-import Data.Tuple (fst)
-import Data.Bool (Bool, not)
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=)))
+import Prelude
 
 import Annex.Common
 import qualified Annex

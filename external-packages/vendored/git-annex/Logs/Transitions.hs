@@ -18,13 +18,7 @@ module Logs.Transitions where
 
 import Data.String (fromString)
 
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord)
-import Data.String (String)
-import Text.Read (Read)
-import Text.Show (Show(show))
-import Prelude (fromIntegral)
+import Prelude
 
 import Annex.Common
 import Annex.VectorClock

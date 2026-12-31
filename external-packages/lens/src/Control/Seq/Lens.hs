@@ -13,7 +13,7 @@ module Control.Seq.Lens
   ( seqOf
   ) where
 
-import Data.Function ((.))
+import Prelude
 
 import Control.Lens
 import Control.Seq

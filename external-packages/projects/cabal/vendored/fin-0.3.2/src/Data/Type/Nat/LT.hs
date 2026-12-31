@@ -11,7 +11,7 @@ module Data.Type.Nat.LT (
     ltTrans,
     ) where
 
-import Data.Function (($))
+import Prelude
 
 import Data.Type.Nat
 import Data.Type.Nat.LE

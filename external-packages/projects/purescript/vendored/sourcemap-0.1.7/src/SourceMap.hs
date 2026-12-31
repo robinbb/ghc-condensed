@@ -7,17 +7,7 @@
 module SourceMap (generate) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Data.Eq (Eq((/=)))
-import Data.Ord (Ord((>)))
-import Data.Enum (Enum(fromEnum))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import System.IO (FilePath)
-import Prelude (Integer, Num((-)), fromIntegral)
+import Prelude
 
 import           SourceMap.Types
 import qualified VLQ

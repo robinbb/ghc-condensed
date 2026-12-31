@@ -4,8 +4,7 @@ module Graphics.Vty.CrossPlatform.Testing
   )
 where
 
-import Control.Monad (Monad((>>=)))
-import System.IO (IO)
+import Prelude
 
 import Graphics.Vty (Output)
 

@@ -2,9 +2,7 @@
 
 module Main (main) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 import Control.Applicative
 import Control.Exception (bracket)

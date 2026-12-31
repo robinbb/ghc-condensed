@@ -1,9 +1,7 @@
 -- | Basic diff type and instances.
 module Data.Algorithm.Diff.Type where
 
-import Data.Functor (Functor(fmap))
-import Data.Eq (Eq)
-import Text.Show (Show)
+import Prelude
 
 import Data.Bifunctor
 

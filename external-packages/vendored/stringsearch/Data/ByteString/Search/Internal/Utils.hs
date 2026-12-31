@@ -24,15 +24,7 @@ module Data.ByteString.Search.Internal.Utils ( kmpBorders
                                              , strictify
                                              ) where
 
-import Prelude (fromInteger, negate)
-
-import Data.Bool (otherwise, (&&), (||))
-import Data.Function ((.))
-import Control.Monad (Monad(return, (>>), (>>=)))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(compare, (<), (<=)), Ordering(EQ, GT, LT))
-import Data.Int (Int)
-import Prelude (Num((*), (+), (-)), error, fromIntegral, ($!))
+import Prelude
 
 import qualified Data.ByteString as S
 import qualified Data.ByteString.Lazy as L

@@ -3,15 +3,7 @@
 module HelloDatabase (main) where
 
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.List (null, take, unwords, (++))
-import Data.Function (($))
-import Control.Monad (Monad(return), mapM_)
-import Data.Int (Int)
-import Data.String (String)
-import System.IO (IO, putStrLn)
+import Prelude
 
 import           Data.Acid
 

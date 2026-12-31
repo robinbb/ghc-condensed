@@ -4,7 +4,7 @@ module Data.Bifunctor.Assoc (
     Assoc (..),
     ) where
 
-import Data.Either (Either(Left, Right))
+import Prelude
 
 import Control.Applicative (Const (..))
 import Data.Bifunctor      (Bifunctor (..))

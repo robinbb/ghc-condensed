@@ -15,23 +15,7 @@ module Crypto.Hash.Types
     , Digest(..)
     ) where
 
-import Data.Eq ((==))
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.List (map)
-import Data.Bool (not, otherwise)
-import Data.Function (($), (.))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Enum (Enum(toEnum))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (Read(readsPrec))
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Num((*), (+), (-)), fromIntegral, undefined)
+import Prelude
 
 import           Crypto.Internal.Imports
 import           Crypto.Internal.ByteArray (ByteArrayAccess, Bytes)

@@ -17,8 +17,7 @@ module Linear.Conjugate
   , TrivialConjugate
   ) where
 
-import Data.Function (id)
-import Prelude (Double, Float, Integer, Num(negate), RealFloat)
+import Prelude
 
 import Data.Complex hiding (conjugate)
 import Data.Int

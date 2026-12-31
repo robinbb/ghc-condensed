@@ -17,19 +17,7 @@ module Test.Type(
     BinarySentinel(..), RandomType(..),
     ) where
 
-import Prelude (fromInteger)
-
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), not, (&&))
-import Data.Function (const, flip, id, ($), (.))
-import Control.Applicative (Applicative(pure))
-import Data.Ord (Ord(min, (<), (>=)))
-import Data.Bounded (Bounded)
-import Data.Enum (Enum)
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (Read)
-import Prelude (Double, Num((*), (+)), RealFrac(ceiling), error)
+import Prelude
 
 import Development.Shake
 import Development.Shake.Classes

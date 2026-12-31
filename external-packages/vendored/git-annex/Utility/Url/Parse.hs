@@ -14,11 +14,7 @@ module Utility.Url.Parse (
         parseURIRelaxed,
 ) where
 
-import Data.List (reverse, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Bool (Bool(False))
-import Data.Function (($))
-import Data.String (String)
+import Prelude
 
 import Network.URI
 #ifdef mingw32_HOST_OS

@@ -6,19 +6,8 @@ module Test.QuickCheck.Classes.Storable
   ( storableLaws
   ) where
 
-import Prelude (fromInteger)
+import Prelude
 
-import Data.List (length, zipWith)
-import Data.Bool (otherwise, (&&))
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=)))
-import Data.Ord (Ord((<)))
-import Data.Int (Int)
-import Text.Show (Show)
-import System.IO (IO)
-import Prelude (Integral(mod), Num((*), (+)), undefined)
-
-import Control.Applicative
 import Control.Monad
 import Data.Proxy (Proxy)
 import Foreign.Marshal.Alloc

@@ -34,10 +34,7 @@ module Crypto.Hash.Blake2
     , Blake2bp(..)
     ) where
 
-import Prelude (fromInteger)
-
-import Text.Show (Show)
-import System.IO (IO)
+import Prelude
 
 import           Crypto.Hash.Types
 import           Foreign.Ptr (Ptr)

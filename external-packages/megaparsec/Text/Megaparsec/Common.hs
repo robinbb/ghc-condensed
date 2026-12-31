@@ -19,7 +19,7 @@ module Text.Megaparsec.Common
   )
 where
 
-import Data.Eq (Eq((==)))
+import Prelude
 
 import qualified Data.CaseInsensitive as CI
 import Data.Function (on)

@@ -6,17 +6,7 @@ module HIE.Bios.Cradle.ProgramVersions
   ) where
 
 
-import Data.List (
-                  reverse)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst)
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Control.Monad (Monad((>>), (>>=)))
-import Control.Applicative (Applicative(pure))
-import Data.String (String)
-import System.IO (FilePath, IO)
+import Prelude
 
 import HIE.Bios.Types
 import qualified HIE.Bios.Process as Process

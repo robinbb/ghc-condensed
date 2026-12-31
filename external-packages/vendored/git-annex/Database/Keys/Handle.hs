@@ -15,14 +15,7 @@ module Database.Keys.Handle (
         closeDbHandle,
 ) where
 
-import Control.Monad ((>>=), (>>))
-
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import Data.Monoid (Monoid(mempty))
-import System.IO (IO)
+import Prelude
 
 import qualified Database.Queue as H
 import Database.Keys.Tables

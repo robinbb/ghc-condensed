@@ -12,16 +12,7 @@ module Utility.DottedVersion (
         normalize,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.List (length, map, replicate, reverse, sum, take, (++))
-import Data.Function (($))
-import Data.Eq (Eq)
-import Data.Ord (Ord(compare))
-import Data.String (String)
-import Text.Read (reads)
-import Text.Show (Show(show))
-import Prelude (Integer, Num((*), (-)), (^))
+import Prelude
 
 import Utility.Split
 

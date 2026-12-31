@@ -17,18 +17,7 @@ module Text.Microstache.Render
 where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (foldr, reverse)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (snd, uncurry)
-import Data.Bool (Bool(False, True), (&&))
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>), (>>=)))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Prelude (Num((+), (-)), fromIntegral)
+import Prelude
 
 import Control.Monad              (forM_, unless, when)
 import Control.Monad.Trans.Class  (lift)
@@ -38,7 +27,6 @@ import Data.Foldable              (asum)
 import Data.List                  (tails)
 import Data.List.NonEmpty         (NonEmpty (..))
 import Data.Text                  (Text)
-import Data.Word                  (Word)
 
 import qualified Data.List.NonEmpty      as NE
 import qualified Data.Map                as Map

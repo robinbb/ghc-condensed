@@ -71,14 +71,13 @@ module Data.Vec.Lazy.Inline (
     VecEach (..)
     )  where
 
-import Prelude (Int, Maybe (..), Num (..), const, flip, id, ($), (.))
+import Prelude hiding (concat, concatMap, foldMap, foldr, length, map, null,
+                       product, repeat, reverse, sum, traverse, zipWith,
+                       (++))
 
-import Control.Applicative (Applicative (pure, (*>)), liftA2, (<$>))
 import Data.Fin            (Fin (..))
 import Data.List.NonEmpty  (NonEmpty (..))
-import Data.Monoid         (Monoid (..))
 import Data.Nat            (Nat (..))
-import Data.Semigroup      (Semigroup (..))
 import Data.Vec.Lazy
        (Vec (..), VecEach (..), cons, empty, head, null, reifyList, singleton,
        tail)

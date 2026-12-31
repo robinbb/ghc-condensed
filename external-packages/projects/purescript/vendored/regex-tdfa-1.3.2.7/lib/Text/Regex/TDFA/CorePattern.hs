@@ -34,26 +34,7 @@ module Text.Regex.TDFA.CorePattern(Q(..),P(..),WhichTest(..),Wanted(..)
                                   ,TestInfo,OP(..),SetTestInfo(..),NullView
                                   ,patternToQ,cleanNullView,cannotAccept,mustAccept) where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.List (any, concatMap, filter, foldl1, foldr, foldr1, length,
-                  lines, map, minimum, replicate, unlines, unzip, zip, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Function (const, flip, id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(max))
-import Data.Enum (Enum(pred, succ))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Monoid (Monoid(mappend, mempty))
-import Text.Show (Show(show))
-import Prelude (Num((+)), error, ($!))
+import Prelude
 
 import Control.Monad (liftM2, forM, replicateM)
 import Control.Monad.Fix (mfix)

@@ -1,11 +1,7 @@
 module RmSpec (rmSpec) where
 
-import Control.Monad ((>>), (>>=))
+import Prelude
 import Data.String (fromString)
-
-import Data.Bool (Bool(False, True), not)
-import Data.Function (($))
-import Control.Monad (Monad(return), (=<<))
 
 import TestInit
 import Data.Text as T

@@ -11,9 +11,7 @@ module Git.HashObject where
 
 import Data.String (fromString)
 
-import Data.Bool (Bool(True), (||))
-import Data.Function (flip, ($))
-import Data.String (String)
+import Prelude
 
 import Common
 import Git

@@ -5,17 +5,8 @@ module Commonmark.Extensions.ImplicitHeadingReferences
   ( implicitHeadingReferencesSpec
   )
 where
-import Control.Monad ((>>), (>>=))
+import Prelude
 import Data.String (fromString)
-import Data.List (elem, lookup, reverse)
-import Data.Maybe (Maybe(Nothing))
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return), mapM_)
-import Data.Traversable (Traversable(traverse))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mconcat, mempty))
 import Commonmark.Types
 import Commonmark.Tokens
 import Commonmark.Syntax

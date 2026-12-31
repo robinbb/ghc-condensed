@@ -23,12 +23,7 @@ RFC1952.
 
 module Data.Hash.CRC32.GZip where
 
-import Prelude (fromInteger)
-
-import Data.List (foldl, zip)
-import Data.Char (Char)
-import Data.Int (Int)
-import Prelude (fromIntegral)
+import Prelude
 
 import safe Data.Array ( Array, array, (!) )
 import safe Data.Bits ( Bits(xor, (.&.), shiftR) )

@@ -1,17 +1,9 @@
 module Data.Map.Static where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (snd)
-import Data.Function (($))
-import Data.Ord (Ord(compare, (>)))
-import Prelude (Num((*), (+)))
+import Prelude
 
 import Data.Static
 import Data.Array.Static
-
-import GHC.Exts
 
 data StaticMap i e = StaticMap (StaticArray Int i) (StaticArray Int e)
 

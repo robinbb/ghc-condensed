@@ -21,15 +21,7 @@ module Utility.Rsync (
         rsyncPathUnescape,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True), not, otherwise, (&&))
-import Data.Function (id, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (FilePath)
-import Prelude (Integer, Num((*), (+)), error)
+import Prelude
 
 import Common
 import Utility.Metered

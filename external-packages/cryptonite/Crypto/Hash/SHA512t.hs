@@ -13,10 +13,7 @@ module Crypto.Hash.SHA512t
     (  SHA512t_224 (..), SHA512t_256 (..)
     ) where
 
-import Prelude (fromInteger)
-
-import Text.Show (Show)
-import System.IO (IO)
+import Prelude
 
 import           Crypto.Hash.Types
 import           Foreign.Ptr (Ptr)

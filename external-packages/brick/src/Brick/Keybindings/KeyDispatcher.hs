@@ -50,20 +50,7 @@ module Brick.Keybindings.KeyDispatcher
   )
 where
 
-import Prelude (fromInteger)
-
-import Data.List (concatMap, filter, length, null)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>)))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare, (>)))
-import Text.Show (Show)
-import Prelude (error)
+import Prelude
 
 import qualified Data.Map.Strict as M
 import Data.Maybe (listToMaybe)

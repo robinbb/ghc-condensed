@@ -27,22 +27,9 @@ module Data.ASN1.Get
     , getWord8
     ) where
 
-import Prelude (fromInteger)
+import Prelude
 
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>), (>>=)), MonadFail(fail))
-import Control.Applicative (Applicative)
-import Data.Eq (Eq)
-import Data.Ord (Ord((<=), (>=)))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Num((+), (-)), error, fromIntegral, seq, ($!))
-
-import Control.Applicative (Applicative(..),Alternative(..))
+import Control.Applicative (Alternative(..))
 import Control.Monad (ap,MonadPlus(..))
 import Data.Maybe (fromMaybe)
 import Foreign

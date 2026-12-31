@@ -3,12 +3,7 @@ module Network.TLS.Record.Layer (
     newTransparentRecordLayer,
 ) where
 
-import Data.Either (Either(Right))
-import Data.Tuple (fst, snd)
-import Data.Bool (not)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import System.IO (IO)
+import Prelude
 
 import Network.TLS.Context
 import Network.TLS.Imports

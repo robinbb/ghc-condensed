@@ -20,8 +20,7 @@ module Data.Generics.Internal.Families.Collect
   , type (\\)
   ) where
 
-import Data.Maybe (Maybe(Just))
-import Data.Ord (Ordering(EQ, GT, LT))
+import Prelude
 
 import Data.Type.Bool     (If)
 import Data.Type.Equality (type (==))

@@ -56,27 +56,8 @@ module Text.Pandoc.Readers.Docx
        ( readDocx
        ) where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (all, any, break, concat, concatMap, drop, elem, filter,
-                  foldr, length, map, notElem, null, repeat, replicate,
-                  reverse, span, take, zip, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst, uncurry)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Function (flip, id, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>=)), mapM, mapM_)
-import Control.Applicative (Applicative(pure, (*>), (<*)))
-import Data.Traversable (Traversable(traverse))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<), (<=), (>)))
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show(show))
-import Prelude (Fractional((/)), Integer, Num((+), (-)), fromIntegral)
 
 import Codec.Archive.Zip
 import Control.Applicative ((<|>))

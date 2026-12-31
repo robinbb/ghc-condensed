@@ -31,10 +31,7 @@ module Data.Generics.Product.Internal.Positions
   , derived'
   ) where
 
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool(False, True))
-import Data.Function ((.))
-import Prelude (type (~))
+import Prelude
 
 import Data.Kind      (Type, Constraint)
 import Data.Type.Bool (If, Not, type (&&))

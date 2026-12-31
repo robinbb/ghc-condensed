@@ -20,16 +20,7 @@ module Logs.Remote.Pure (
         prop_parse_show_Config,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Either (Either(Right))
-import Data.Bool (Bool(True), not, otherwise, (&&), (||))
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Num((+)))
-import qualified Prelude (read)
+import Prelude
 
 import Annex.Common
 import Types.Remote

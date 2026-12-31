@@ -13,25 +13,8 @@ Output LaTeX formatted tables.
 module Text.Pandoc.Writers.LaTeX.Table
   ( tableToLaTeX
   ) where
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-import Data.List (all, concatMap, elem, length, lookup, map, null,
-                  replicate, sum, unzip, zipWith, (++))
-import Data.Maybe (Maybe(Nothing), maybe)
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), not, (&&), (||))
-import Data.Function (id, ($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return), mapM)
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((>=)))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mconcat, mempty))
-import Prelude (Double, Fractional((/)), Num((*), (+), (-)), fromIntegral)
 import Control.Monad.State.Strict ( gets, modify )
 import Control.Monad (when)
 import Data.List (intersperse)

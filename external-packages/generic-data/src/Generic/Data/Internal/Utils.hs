@@ -15,9 +15,7 @@
 
 module Generic.Data.Internal.Utils where
 
-import Data.Bool (Bool(False))
-import Data.Function ((.))
-import Data.String (String)
+import Prelude
 
 import Data.Coerce
 import GHC.Generics

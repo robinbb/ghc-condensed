@@ -3,7 +3,7 @@ module Prettyprinter.Render.String (
     renderShowS,
 ) where
 
-import Data.String (String)
+import Prelude
 
 import Prettyprinter.Internal (SimpleDocStream, renderShowS)
 

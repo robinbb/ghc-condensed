@@ -7,7 +7,7 @@
 
 module Annex.WorkTree where
 
-import Data.Function (($))
+import Prelude
 
 import Annex.Common
 import Annex.Link

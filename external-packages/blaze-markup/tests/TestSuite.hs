@@ -2,8 +2,7 @@
 --
 module Main where
 
-import Data.Function (($))
-import System.IO (IO)
+import Prelude
 
 import qualified Test.Tasty as Tasty
 

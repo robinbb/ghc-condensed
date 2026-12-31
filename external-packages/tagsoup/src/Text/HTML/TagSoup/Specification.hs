@@ -2,14 +2,7 @@
 
 module Text.HTML.TagSoup.Specification(parse) where
 
-import Data.List (elem)
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Bool (Bool(False, True), otherwise, (&&), (||))
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<=), (>=)))
-import Data.String (String)
+import Prelude
 
 import Text.HTML.TagSoup.Implementation
 import Data.Char (isAlpha, isAlphaNum, isDigit, toLower)

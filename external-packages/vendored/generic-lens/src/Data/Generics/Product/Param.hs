@@ -25,7 +25,7 @@ module Data.Generics.Product.Param
   , Param (..)
   ) where
 
-import Prelude (undefined)
+import Prelude
 
 import "generic-lens-core" Data.Generics.Internal.VL.Traversal
 import qualified "generic-lens-core" Data.Generics.Product.Internal.Param as Core

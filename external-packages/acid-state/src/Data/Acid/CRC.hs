@@ -6,10 +6,7 @@ module Data.Acid.CRC
     ) where
 
 
-import Prelude (fromInteger)
-
-import Data.Function ((.))
-import Prelude (fromIntegral, seq)
+import Prelude
 
 import Data.Word                                ( Word16 )
 import Data.Array.Unboxed                       ( UArray, listArray )

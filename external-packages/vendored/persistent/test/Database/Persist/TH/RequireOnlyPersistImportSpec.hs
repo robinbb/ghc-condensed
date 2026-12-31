@@ -7,16 +7,8 @@
 
 module Database.Persist.TH.RequireOnlyPersistImportSpec where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True))
-import Data.Function (($))
-import Data.Eq (Eq)
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show)
 
 -- This test asserts this is the only import required to define entities
 -- See: https://github.com/yesodweb/persistent/pull/1369

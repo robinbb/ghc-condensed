@@ -43,24 +43,7 @@ module Crypto.Classes
         , module Crypto.Types
         ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger, maybe)
-import Prelude (error)
-
-import Data.List (drop, foldl', iterate, length, map, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool, otherwise)
-import Data.Function (const, flip, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return), MonadFail(fail))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<), (>), (>=)))
-import Data.Int (Int)
-import Data.String (String)
-import System.IO (IO)
-import Prelude (Integral(div, rem), Num((+), (-)), fromIntegral)
+import Prelude
 
 import Data.Data
 import Data.Serialize

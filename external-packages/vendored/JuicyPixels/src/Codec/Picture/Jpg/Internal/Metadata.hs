@@ -1,15 +1,7 @@
 {-# LANGUAGE CPP #-}
 module Codec.Picture.Jpg.Internal.Metadata ( extractMetadatas, encodeMetadatas ) where
 
-import Control.Monad ((>>=))
-
-import Data.Maybe (Maybe(Nothing))
-import Data.Function (id, ($), (.))
-import Control.Applicative (Applicative(pure))
-import Data.Word (Word)
-import Data.Monoid (Monoid(mempty))
-import Prelude (fromIntegral)
-
+import Prelude
 
 import Data.Word( Word16 )
 import Data.Maybe( fromMaybe )

@@ -3,18 +3,7 @@ module Hledger.Data.JournalChecks.Ordereddates (
 )
 where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool)
-import Data.Function (const, ($))
-import Control.Monad ((=<<))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<=)))
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 import Control.Monad (forM)
 import Data.List (groupBy)

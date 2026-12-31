@@ -21,18 +21,7 @@ module Hakyll.Core.Identifier
     ) where
 
 
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function ((.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad((>>)))
-import Control.Applicative (Applicative((<*>)))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (FilePath)
-import Prelude (seq)
+import Prelude
 
 --------------------------------------------------------------------------------
 import           Control.DeepSeq     (NFData (..))

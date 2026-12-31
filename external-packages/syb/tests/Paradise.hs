@@ -1,8 +1,6 @@
 module Paradise (tests) where
 
-import Prelude (fromInteger, fromRational)
-
-import Prelude (Double, Num((*), (+)))
+import Prelude
 
 {-
 

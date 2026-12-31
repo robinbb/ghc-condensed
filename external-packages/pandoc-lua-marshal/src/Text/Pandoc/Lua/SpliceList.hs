@@ -14,13 +14,7 @@ module Text.Pandoc.Lua.SpliceList
   )
 where
 
-import Data.List (map)
-import Data.Function ((.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad, mapM)
-import Data.Foldable (Foldable)
-import Data.Traversable (Traversable)
-import Data.Monoid (Monoid(mappend, mconcat))
+import Prelude
 
 import Control.Monad ((<=<))
 import Text.Pandoc.Definition

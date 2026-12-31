@@ -31,13 +31,7 @@ module Data.Primitive.MVar
   , tryTakeMVar
   ) where
 
-import Control.Monad ((>>), (>>=))
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
+import Prelude
 
 import Control.Monad.Primitive
 import GHC.Exts

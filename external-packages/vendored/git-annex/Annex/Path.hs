@@ -14,9 +14,7 @@ module Annex.Path (
         cleanStandaloneEnvironment,
 ) where
 
-import Data.Bool (not, otherwise)
-import Data.Function (flip, ($), (.))
-import Data.String (String)
+import Prelude
 
 import Annex.Common
 import Config.Files

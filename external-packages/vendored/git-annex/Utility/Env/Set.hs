@@ -13,9 +13,7 @@ module Utility.Env.Set (
         legalInEnvVar,
 ) where
 
-import Data.Bool (Bool(True), (&&), (||))
-import Data.String (String)
-import System.IO (IO)
+import Prelude
 
 #ifdef mingw32_HOST_OS
 import qualified System.SetEnv

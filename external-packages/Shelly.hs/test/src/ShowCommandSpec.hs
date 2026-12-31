@@ -1,9 +1,7 @@
 module ShowCommandSpec (showCommandSpec) where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-
-import Data.Function (($))
 
 import TestInit
 

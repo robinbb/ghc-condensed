@@ -19,25 +19,7 @@ where
 
 import Data.String (fromString)
 import qualified Data.List.NonEmpty as NE
-import Prelude (fromInteger, error)
-
-import Data.List (all, break, drop, dropWhile, elem, filter, length,
-                  map, notElem, null, repeat, take, unlines, zip, (++),
-                  (!!))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (Bool(False, True), not, otherwise, (&&))
-import Data.Function (const, flip, id, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>), (>>=)), MonadFail(fail), (=<<))
-import Control.Applicative (Applicative(pure, (<*)))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>), (>=)))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show)
-import System.IO (FilePath, IO, appendFile, putStr, putStrLn)
-import Prelude (Num((+), (-)))
+import Prelude
 
 import Control.Exception as E
 import Control.Monad (when)

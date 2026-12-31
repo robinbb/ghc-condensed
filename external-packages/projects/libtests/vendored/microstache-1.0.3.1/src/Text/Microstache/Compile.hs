@@ -18,14 +18,7 @@ module Text.Microstache.Compile
   , compileMustacheText )
 where
 
-import Data.Either (Either, either)
-import Data.Bool (Bool, otherwise, (&&))
-import Data.Function ((.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>=)), mapM)
-import Data.Eq (Eq((==)))
-import System.IO (FilePath, IO)
-import Prelude (undefined)
+import Prelude
 
 import Control.Exception (throwIO)
 import Control.Monad     (filterM, foldM)

@@ -65,17 +65,7 @@ module Servant.API.ContentTypes
 
 import Data.String (fromString)
 
-import Data.List (map, (++))
-import Data.Maybe (Maybe)
-import Data.Either (Either(Right))
-import Data.Bool (Bool)
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Data.Eq (Eq)
-import Data.String (String)
-import Text.Read (Read)
-import Text.Show (Show(show))
-import Prelude (error)
+import Prelude
 
 import           Control.Arrow
                  (left)

@@ -9,16 +9,10 @@ module Data.Graph.Inductive.Internal.RootPath (
     getLPathNodes
 ) where
 
-import Data.List (filter, map, reverse)
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Tuple (fst)
-import Data.Bool (Bool, otherwise)
-import Data.Function ((.))
-import Data.Eq (Eq((==)))
+import Prelude
 
 import Data.Graph.Inductive.Graph
 import qualified Data.List.NonEmpty as NE
-import Prelude (error)
 
 type LRTree a = [LPath a]
 type RTree = [Path]

@@ -1,14 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE CPP #-}
 
-import Control.Monad ((>>=), (>>))
-import Data.Either (Either)
-import Data.Char (Char)
-import Control.Monad (Monad(return), (=<<))
-import Data.Int (Int)
-import Text.Show (Show)
-import System.IO (IO, putStrLn)
-import Prelude (Integer)
+import Prelude
 import Language.Haskell.TH.Datatype.TyVarBndr
 import Language.Haskell.TH.ExpandSyns
 import Language.Haskell.TH

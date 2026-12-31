@@ -13,19 +13,8 @@ module WaiAppStatic.Storage.Filesystem (
     webAppSettingsWithLookup,
 ) where
 
-import Data.Eq ((==))
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-
-import Data.List (filter, foldl', map, null)
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return))
-import System.IO (FilePath, IO)
-import Prelude (fromIntegral, error)
 
 import Control.Exception (SomeException, try)
 import Control.Monad (forM)

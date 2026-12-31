@@ -10,22 +10,8 @@ module Hledger.StockQuotes
     , reAliasCommodities
     ) where
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (concat, concatMap, elem, filter, map, notElem, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (Bool)
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return), mapM, sequence)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show(show))
-import System.IO (FilePath, IO, putStrLn)
-import Prelude (Num((*)), error)
 
 import Control.Concurrent (threadDelay)
 import Control.Exception

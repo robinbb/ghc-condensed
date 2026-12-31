@@ -12,15 +12,7 @@ module Tests.Helpers (
   , testEquality
   ) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True), otherwise, (&&))
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(max, min, (<=)))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Double, Num(abs, (*), (-)), undefined)
+import Prelude
 
 import Data.Complex
 import Data.Kind (Type)

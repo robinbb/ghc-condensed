@@ -11,12 +11,7 @@ module Network.Wai.EventSource.EventStream (
 
 import Data.String (fromString)
 
-import Data.List (map)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (id, ($), (.))
-import Data.Int (Int)
-import Data.Monoid (Monoid(mappend, mconcat))
-import Text.Show (Show(show))
+import Prelude
 
 import Data.ByteString.Builder
 import Data.Word8 (_colon, _lf)

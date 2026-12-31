@@ -8,21 +8,7 @@ module Codec.Picture.Jpg.Internal.Progressive
     , progressiveUnpack
     ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.List (length, map, zip, (!!))
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), otherwise, (&&))
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>)), mapM)
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(min, (<), (<=), (>), (>=)))
-import Data.Int (Int)
-import Prelude (Integral(div), Num((*), (+), (-)), error, fromIntegral)
-
+import Prelude
 
 import Control.Monad( when, unless, forM_ )
 import Control.Monad.ST( ST )

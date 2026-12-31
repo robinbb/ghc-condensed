@@ -19,16 +19,8 @@ module Text.Pandoc.Readers.LaTeX.Lang
   , inlineLanguageCommands
   )
 where
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True), (&&), (||))
-import Data.Function (id, ($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Eq (Eq((/=), (==)))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
 import qualified Data.Map as M
 import Data.Text (Text)
 import qualified Data.Text as T

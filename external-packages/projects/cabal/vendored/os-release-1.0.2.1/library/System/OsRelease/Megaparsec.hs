@@ -2,20 +2,8 @@
 
 module System.OsRelease.Megaparsec where
 
-import Data.Eq ((==))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (
-                  dropWhile, elem,
-                  foldr1,
-                  reverse,
-                  (++), (!!))
-import Data.Either (Either(Left, Right))
-import Data.Bool ((||))
-import Data.Function (($), (.))
-import Data.String (String)
-import Data.Monoid (Monoid(mappend, mempty))
 
 import           Control.Applicative
 import           Control.Monad

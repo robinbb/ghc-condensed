@@ -8,15 +8,7 @@ module System.Console.CmdArgs.Verbosity(
     whenNormal, whenLoud
     ) where
 
-import Data.Bool (Bool)
-import Data.Function (($))
-import Data.Eq (Eq)
-import Data.Ord (Ord((>=)))
-import Data.Bounded (Bounded)
-import Data.Enum (Enum)
-import Text.Read (Read)
-import Text.Show (Show)
-import System.IO (IO)
+import Prelude
 
 import Control.Monad
 import Data.Data

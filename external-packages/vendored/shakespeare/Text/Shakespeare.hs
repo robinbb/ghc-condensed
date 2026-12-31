@@ -30,25 +30,7 @@ module Text.Shakespeare
     , pack'
     ) where
 
-import Data.List (all, concatMap, dropWhile, filter, lines, lookup,
-                  map, reverse, unlines, unwords, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (Bool(False, True), (||))
-import Data.Char (Char)
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>), (>>=)), mapM, (=<<))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord)
-import Data.Bounded (Bounded)
-import Data.Enum (Enum)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mconcat, mempty))
-import Text.Show (Show(show))
-import System.IO (FilePath, IO)
-import Prelude (error)
+import Prelude
 
 import Data.List (intersperse)
 import Data.Char (isAlphaNum, isSpace)

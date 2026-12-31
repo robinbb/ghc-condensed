@@ -17,18 +17,7 @@ module Text.Pandoc.Writers.JATS.References
   ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (map, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Bool (Bool(False, True), not, otherwise, (||))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>=)), mapM)
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mconcat, mempty))
+import Prelude
 
 import Citeproc.Pandoc ()
 import Citeproc.Types

@@ -5,9 +5,7 @@ module Text.Email.QuasiQuotation
     ( email
     ) where
 
-import Data.List ((++))
-import Data.Either (Either(Left, Right))
-import Prelude (error)
+import Prelude
 
 import qualified Data.ByteString.Char8 as BS8
 

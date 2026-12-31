@@ -27,20 +27,7 @@ module Text.Pandoc.Writers.GridTable
   , rowArray
   ) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (length, map, sum, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($), (.))
-import Control.Monad (Monad((>>=)))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((/=)))
-import Data.Ord (Ord)
-import Data.Enum (Enum)
-import Data.Int (Int)
-import Text.Show (Show)
-import Prelude (Num((+), (-)))
+import Prelude
 
 import Control.Monad (forM_)
 import Control.Monad.ST

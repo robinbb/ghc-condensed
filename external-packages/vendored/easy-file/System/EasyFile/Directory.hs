@@ -5,12 +5,7 @@ module System.EasyFile.Directory (
     module System.Directory,
 ) where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (id, (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import Data.String (String)
-import System.IO (FilePath, IO)
+import Prelude
 
 import System.Directory (
     Permissions (..),

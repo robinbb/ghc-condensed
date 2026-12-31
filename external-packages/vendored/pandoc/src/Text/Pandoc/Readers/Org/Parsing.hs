@@ -109,17 +109,10 @@ module Text.Pandoc.Readers.Org.Parsing
   , getPosition
   ) where
 
-import Control.Monad ((>>))
+import Prelude
 import Control.Monad (guard)
 
-import Data.List (notElem)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (void, Monad(return, (>>=)))
-import Control.Applicative (Applicative((*>), (<*)))
-import Data.Eq (Eq((==)))
+import Control.Monad (void)
 
 import qualified Data.Set as Set
 import Data.Text (Text)

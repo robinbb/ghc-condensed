@@ -7,8 +7,7 @@
 
 module Command.RecvKey where
 
-import Data.Bool (Bool(False, True))
-import Data.Function (($), (.))
+import Prelude
 
 import Command
 import Annex.Content

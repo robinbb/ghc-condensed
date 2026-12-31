@@ -13,14 +13,8 @@ module Text.Pandoc.Lua.Run
   , runLuaWith
   ) where
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-
-import Data.Either (Either)
-import Data.Bool (Bool(True))
-import Data.Function (($), (.))
-import Control.Monad (Monad(return))
-import System.IO (IO)
 
 import Control.Monad.Catch (try)
 import Control.Monad.Trans (MonadIO (..))

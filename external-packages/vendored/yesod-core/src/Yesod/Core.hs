@@ -132,19 +132,7 @@ module Yesod.Core
     , renderCssUrl
     ) where
 
-import Control.Monad ((>>=))
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either)
-import Data.Bool (Bool)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Read (reads)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Integer, Integral, Num(fromInteger), fromIntegral)
+import Prelude
 
 import Yesod.Core.Content
 import Yesod.Core.Dispatch

@@ -5,12 +5,7 @@ module Barbies.Internal.Trivial
 
 where
 
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mappend, mempty))
-import Text.Read (Read)
-import Text.Show (Show(showsPrec))
+import Prelude
 
 import Barbies.Internal.ApplicativeB(ApplicativeB(..))
 import Barbies.Internal.ConstraintsB(ConstraintsB(..))

@@ -3,12 +3,7 @@
 module PubKey.ElGamalSpec (spec) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import Prelude (Integer, Num((+), (-)))
+import Prelude
 
 import Crypto.Error
 import Crypto.Hash (SHA256 (..), hashWith)

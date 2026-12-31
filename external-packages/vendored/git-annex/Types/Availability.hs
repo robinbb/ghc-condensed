@@ -7,8 +7,7 @@
 
 module Types.Availability where
 
-import Data.Eq (Eq)
-import Text.Show (Show)
+import Prelude
 
 data Availability = GloballyAvailable | LocallyAvailable | Unavailable
         deriving (Eq, Show)

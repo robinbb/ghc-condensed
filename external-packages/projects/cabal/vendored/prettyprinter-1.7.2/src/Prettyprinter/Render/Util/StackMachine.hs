@@ -31,11 +31,7 @@ module Prettyprinter.Render.Util.StackMachine (
 
 
 
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad((>>=)))
-import Control.Applicative (Applicative(liftA2, pure, (<*>)))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mappend, mempty))
+import Prelude
 
 import           Data.Text           (Text)
 import qualified Data.Text           as T
@@ -47,9 +43,6 @@ import Prettyprinter.Render.Util.Panic
 import Data.Monoid
 #endif
 
-#if !(LIFTA2_IN_PRELUDE)
-import Control.Applicative (liftA2)
-#endif
 
 
 -- $setup

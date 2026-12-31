@@ -41,14 +41,7 @@ module Logs.Location (
         parseLoggedLocationsWithoutClusters,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), not, otherwise)
-import Data.Function (const, flip, id, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<=), (>)))
-import Prelude (Num((+)), realToFrac, ($!))
+import Prelude
 
 import Annex.Common
 import qualified Annex.Branch

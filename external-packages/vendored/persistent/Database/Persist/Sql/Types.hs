@@ -18,17 +18,7 @@ module Database.Persist.Sql.Types
     , ConnectionPoolConfig (..)
     ) where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe)
-import Data.Bool (Bool)
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Text.Read (Read)
-import Text.Show (Show)
-import System.IO (IO)
-import Prelude (Integer)
+import Prelude
 
 import Control.Exception (Exception (..))
 import Control.Monad.Logger (NoLoggingT)

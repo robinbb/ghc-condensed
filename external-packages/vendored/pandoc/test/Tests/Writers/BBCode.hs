@@ -3,16 +3,8 @@
 
 module Tests.Writers.BBCode (tests) where
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Monoid (Monoid(mconcat))
 
 import Data.Maybe (isNothing)
 import Data.Text as T

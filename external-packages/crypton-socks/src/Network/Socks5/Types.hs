@@ -19,18 +19,7 @@ module Network.Socks5.Types
   , SocksFQDN
   ) where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.List (concat, map, (++))
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
-import Data.Eq (Eq)
-import Data.Ord (Ord((<)))
-import Data.Enum (Enum(fromEnum, toEnum))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Integral(quotRem), error, fromIntegral)
+import Prelude
 
 import           Control.Exception ( Exception )
 import           Data.ByteString ( ByteString )

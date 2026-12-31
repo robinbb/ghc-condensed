@@ -4,7 +4,7 @@
 -- License: BSD3
 module Data.Conduit.Codec.Uu where
 
-import Control.Monad (Monad)
+import Prelude
 
 import qualified Codec.Binary.Uu as Uu
 import qualified Data.Conduit.Codec.Util as U

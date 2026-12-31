@@ -10,8 +10,7 @@ module Assistant.Drop (
         handleDropsFrom,
 ) where
 
-import Data.Bool (Bool)
-import Data.Function (($))
+import Prelude
 
 import Assistant.Common
 import Assistant.DaemonStatus

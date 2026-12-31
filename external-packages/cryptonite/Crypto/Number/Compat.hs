@@ -27,10 +27,7 @@ module Crypto.Number.Compat
     , gmpImportIntegerLE
     ) where
 
-import Prelude (fromInteger)
-
-import Text.Show (Show)
-import Prelude (Integral(div), Num((*), (-)))
+import Prelude
 
 #ifndef MIN_VERSION_integer_gmp
 #define MIN_VERSION_integer_gmp(a,b,c) 0

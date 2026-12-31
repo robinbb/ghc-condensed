@@ -9,14 +9,7 @@
 
 module Annex.Content.LowLevel where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (const, ($), (.))
-import Data.Eq (Eq((/=)))
-import Data.Ord (Ord((<=), (>)))
-import Data.String (String)
-import Prelude (Integer, Num((+), (-)))
+import Prelude
 
 import Annex.Common
 import Annex.Hook

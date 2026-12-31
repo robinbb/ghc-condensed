@@ -4,7 +4,7 @@
 -- License: BSD3
 module Data.Conduit.Codec.Base64Url where
 
-import Control.Monad (Monad)
+import Prelude
 
 import qualified Codec.Binary.Base64Url as B64U
 import qualified Data.Conduit.Codec.Util as U

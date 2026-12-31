@@ -34,11 +34,7 @@ module Lua.Auxiliary
   , toReference
   ) where
 
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Show (Show)
-import System.IO (IO)
+import Prelude
 
 import Foreign.C (CChar, CInt (CInt), CSize (CSize), CString)
 import Lua.Types as Lua

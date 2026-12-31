@@ -33,9 +33,7 @@ module Logs.UUIDBased (
 
 import Data.String (fromString)
 
-import Data.Either (either)
-import Data.Function (const, ($), (.))
-import Data.Eq (Eq((/=)))
+import Prelude
 
 import qualified Data.Map as M
 

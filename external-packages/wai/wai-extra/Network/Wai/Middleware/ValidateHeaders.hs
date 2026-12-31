@@ -19,18 +19,7 @@ module Network.Wai.Middleware.ValidateHeaders (
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (elem, map)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False), not, otherwise, (&&), (||))
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<=), (>=)))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Prelude (Num((-)), fromIntegral)
+import Prelude
 
 import Data.CaseInsensitive (original)
 import Data.Char (chr)

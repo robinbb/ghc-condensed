@@ -7,21 +7,7 @@
 {-# OPTIONS_HADDOCK hide #-}
 module Happstack.StaticRouting.Internal where
 
-import Prelude (fromInteger)
-
-import Data.List (concatMap, filter, foldr, length, map, null, unlines,
-                  (++))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True), not, otherwise)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Num((+)), error, undefined)
+import Prelude
 
 import Control.Arrow (first)
 import Control.Monad (liftM, mplus)

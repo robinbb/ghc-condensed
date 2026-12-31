@@ -2,12 +2,8 @@
 
 module Util where
 
-import Prelude (fromInteger)
+import Prelude
 
-import Data.List (length)
-import Prelude (Num((+)))
-
-import Control.Monad
 import Control.Monad.ST
 
 import qualified Data.ByteString as B

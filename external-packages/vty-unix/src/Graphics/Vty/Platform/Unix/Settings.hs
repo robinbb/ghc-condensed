@@ -10,18 +10,7 @@ module Graphics.Vty.Platform.Unix.Settings
   )
 where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq)
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show)
-import System.IO (IO)
+import Prelude
 
 import Control.Exception (Exception(..), throwIO)
 import Control.Monad (when, void)

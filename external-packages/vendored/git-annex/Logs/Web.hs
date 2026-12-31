@@ -24,14 +24,7 @@ module Logs.Web (
         parseUrlLog,
 ) where
 
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), otherwise, (&&))
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Bounded (Bounded)
-import Data.Enum (Enum)
-import Data.String (String)
-import Text.Show (Show)
+import Prelude
 
 import qualified Data.Map as M
 import qualified Data.ByteString as S

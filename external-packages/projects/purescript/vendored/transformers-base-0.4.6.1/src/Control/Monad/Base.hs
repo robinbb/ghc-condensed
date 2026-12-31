@@ -13,13 +13,7 @@ module Control.Monad.Base
   , liftBaseDefault
   ) where
 
-import Data.Maybe (Maybe)
-import Data.Either (Either)
-import Data.Function (id, (.))
-import Control.Monad (Monad)
-import Control.Applicative (Applicative)
-import Data.Monoid (Monoid)
-import System.IO (IO)
+import Prelude
 
 import Data.Functor.Identity
 import Control.Monad.Trans.Class

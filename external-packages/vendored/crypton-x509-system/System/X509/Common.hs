@@ -3,14 +3,7 @@ module System.X509.Common (
 )
 where
 
-import Control.Monad ((>>=))
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Functor ((<$>))
-import Data.Traversable (Traversable(traverse))
-import Data.String (String)
-import Data.Monoid (Monoid(mempty))
-import System.IO (IO)
+import Prelude
 
 import Data.Foldable (asum)
 import Data.Maybe (fromMaybe)

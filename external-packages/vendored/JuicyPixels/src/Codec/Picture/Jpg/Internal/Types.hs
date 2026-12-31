@@ -43,25 +43,7 @@ module Codec.Picture.Jpg.Internal.Types( MutableMacroBlock
                               ) where
 
 
-import Prelude (fromInteger)
-
-import Data.List (map, sum, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst, snd)
-import Data.Bool (not, otherwise, (&&), (||))
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>), (>>=)), MonadFail(fail), mapM_)
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<), (<=), (>), (>=)))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show(show))
-import Prelude (Integral(mod), Num((*), (+), (-)), fromIntegral, ($!))
-
+import Prelude
 
 import Control.DeepSeq( NFData(..) )
 import Control.Monad( when, replicateM, forM, forM_, unless )

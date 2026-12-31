@@ -7,12 +7,7 @@
 
 module Command.MatchExpression where
 
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool)
-import Data.Function (($), (.))
-import Data.String (String)
+import Prelude
 
 import Command
 import Annex.FileMatcher

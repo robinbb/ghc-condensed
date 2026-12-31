@@ -24,15 +24,7 @@ module Data.Memory.Hash.FNV
     , fnv1a_64
     ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord)
-import Text.Show (Show)
-import Prelude (Num((*), (+)))
+import Prelude
 
 import           Basement.Bits
 import           Basement.IntegralConv

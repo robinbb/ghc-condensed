@@ -38,18 +38,7 @@ module Hledger.UI.UIScreens
 where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Either (either)
-import Data.Bool (Bool(True), not, (||))
-import Data.Function (const, id, ($), (.))
-import Data.Functor ((<$>))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(max, (<)))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Monoid (Monoid(mempty))
-import Prelude (Num(abs, (-)))
+import Prelude
 
 import Brick.Widgets.List (listMoveTo, listSelectedElement, list, listSelectedL, GenericList)
 import Data.List

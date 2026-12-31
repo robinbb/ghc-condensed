@@ -15,24 +15,7 @@ module Typst.Regex
 where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (drop, elem, map, take, (++))
-import Data.Maybe (Maybe, maybe)
-import Data.Either (either)
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Char (Char)
-import Data.Function (id, ($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (MonadFail(fail))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare, (>)))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show(show))
-import Prelude (Num((+), (-)), seq)
+import Prelude
 
 import qualified Data.Array as Array
 import Data.Text (Text)

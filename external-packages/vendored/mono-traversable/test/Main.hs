@@ -5,15 +5,13 @@
 
 module Main where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
+import Prelude hiding (filter, lookup, replicate, reverse)
 
 import Data.MonoTraversable
 import Data.Containers
 import Data.Sequences
 import qualified Data.Sequence as Seq
 import qualified Data.NonNull as NN
-import Data.Monoid (mempty, mconcat, (<>))
 import Data.Maybe (fromMaybe)
 import qualified Data.List as List
 
@@ -42,12 +40,7 @@ import qualified Control.Foldl as Foldl
 import Data.String (IsString, fromString)
 
 import Control.Arrow (second)
-import Control.Applicative
 import Control.Monad.Trans.Writer
-
-import Prelude (Bool (..), ($), IO, Eq (..), fromIntegral, Ord (..), String, mod, Int, Integer, show,
-                return, asTypeOf, (.), Show, (+), succ, Maybe (..), (*), mod, map, flip, otherwise, (-), div, maybe, Char)
-import qualified Prelude
 
 newtype NonEmpty' a = NonEmpty' (NE.NonEmpty a)
     deriving (Show, Eq)

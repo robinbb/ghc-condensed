@@ -10,12 +10,7 @@ module Happstack.Server.Cookie
     )
     where
 
-import Control.Monad ((>>=))
-
-import Data.Tuple (uncurry)
-import Data.Function (($))
-import Control.Monad (mapM_)
-import Data.String (String)
+import Prelude
 
 import Control.Monad.Trans              (MonadIO(..))
 import Happstack.Server.Internal.Monads (FilterMonad, composeFilter)

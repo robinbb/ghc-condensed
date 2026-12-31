@@ -59,16 +59,7 @@ module Database.Persist.Sql.Migration
 
 import Data.String (fromString)
 
-import Data.List (any, concat, filter, map, unlines, (++))
-import Data.Either (Either(Left, Right), either)
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), not)
-import Data.Function (flip, ($), (.))
-import Control.Monad (Monad(return, (>>), (>>=)), mapM, mapM_)
-import Control.Applicative (Applicative(pure))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (error)
+import Prelude
 
 import Control.Exception (throwIO)
 import Control.Monad (liftM, unless)

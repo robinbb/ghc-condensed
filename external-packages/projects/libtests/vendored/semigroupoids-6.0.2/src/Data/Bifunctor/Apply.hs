@@ -19,7 +19,7 @@ module Data.Bifunctor.Apply (
   , bilift3
   ) where
 
-import Data.Function (flip, id)
+import Prelude
 
 import Data.Functor.Bind.Class
 import Data.Biapplicative

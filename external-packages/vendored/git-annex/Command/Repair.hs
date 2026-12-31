@@ -7,8 +7,7 @@
 
 module Command.Repair where
 
-import Data.Bool (Bool, otherwise, (||))
-import Data.Function (($), (.))
+import Prelude
 
 import Command
 import qualified Annex

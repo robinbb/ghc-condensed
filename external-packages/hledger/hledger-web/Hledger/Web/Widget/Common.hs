@@ -17,23 +17,8 @@ module Hledger.Web.Widget.Common
   , replaceInacct
   ) where
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (all, any, concat, filter, lines, map, null, replicate)
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), not, (&&), (||))
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return), (=<<))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import System.IO (FilePath)
-import Prelude (Num((*), (+)), seq)
 
 import Control.Monad.Except (ExceptT, mapExceptT)
 import Data.Foldable (find, for_)

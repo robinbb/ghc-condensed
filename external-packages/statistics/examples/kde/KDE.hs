@@ -3,7 +3,6 @@
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import qualified Data.List.NonEmpty as NE
 import Data.String (fromString)
-import Control.Applicative ((<$>))
 import Statistics.Sample.KernelDensity (kde)
 import Text.Hastache (MuType(..), defaultConfig, hastacheFile)
 import Text.Hastache.Context (mkStrContext)

@@ -32,19 +32,7 @@ module System.IO.HVFS.InstanceHelpers(-- * HVFSStat objects
                                         getFullSlice)
     where
 
-import Prelude (fromInteger, maybe, error)
-
-import Data.List (lookup, map, null, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), not, otherwise, (&&))
-import Data.Function (($), (.))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Eq (Eq((/=), (==)))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (FilePath, IO)
+import Prelude
 
 import           Data.IORef            (IORef, newIORef, readIORef, writeIORef)
 import           Data.List             (genericLength)

@@ -10,15 +10,9 @@
 
 module Database.Persist.TH.OverloadedLabelSpec where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
 import GHC.OverloadedLabels (fromLabel)
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Control.Applicative (Applicative(pure))
-import Data.String (String)
-import System.IO (IO)
 
 import TemplateTestImports
 

@@ -13,8 +13,7 @@ module Yesod.Routes.Class
     , WithParentArgs (..)
     ) where
 
-import Data.Maybe (Maybe)
-import Data.Eq (Eq)
+import Prelude
 
 import Data.Text (Text)
 import Data.Set (Set)

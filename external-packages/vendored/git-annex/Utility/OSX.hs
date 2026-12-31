@@ -16,8 +16,7 @@ module Utility.OSX (
 
 import Data.String (fromString)
 
-import Data.Function (($))
-import Data.String (String)
+import Prelude
 
 import Common
 import Utility.UserInfo

@@ -2,16 +2,7 @@ module Data.OrdPSQ.Tests
     ( tests
     ) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (length)
-import Data.Bool (Bool(True), (&&))
-import Data.Char (Char)
-import Data.Function (($))
-import Data.Ord (Ord((<), (>)))
-import Data.Int (Int)
-import Data.String (String)
+import Prelude
 
 import           Data.List             (isInfixOf)
 import           Test.HUnit            (Assertion, assert)

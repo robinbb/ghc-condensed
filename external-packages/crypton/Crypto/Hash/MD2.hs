@@ -11,10 +11,7 @@
 -- MD2 cryptographic hash.
 module Crypto.Hash.MD2 (MD2 (..)) where
 
-import Prelude (fromInteger)
-
-import Text.Show (Show)
-import System.IO (IO)
+import Prelude
 
 import Crypto.Hash.Types
 import Data.Data

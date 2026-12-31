@@ -7,8 +7,7 @@
 
 module Utility.Base64 where
 
-import Data.Either (either)
-import Data.Function (const, (.))
+import Prelude
 
 import Utility.Exception
 

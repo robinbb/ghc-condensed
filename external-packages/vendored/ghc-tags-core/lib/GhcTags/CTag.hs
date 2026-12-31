@@ -3,8 +3,7 @@ module GhcTags.CTag
   , compareTags
   ) where
 
-import Data.Ord (
-                 Ordering)
+import Prelude
 
 import           Data.Function (on)
 

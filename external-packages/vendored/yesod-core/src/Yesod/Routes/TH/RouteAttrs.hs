@@ -7,15 +7,7 @@ module Yesod.Routes.TH.RouteAttrs
     , mkRouteAttrsNestedInstances
     ) where
 
-import Data.List (concat, filter, length, map, null, replicate, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True), not)
-import Data.Function (id, ($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((/=), (==)))
-import Data.String (String)
-import Data.Monoid (Monoid(mempty))
+import Prelude
 
 import Yesod.Routes.TH.Types
 import Yesod.Routes.TH.Internal (nestedInstanceExists, resolveRouteCon, instanceD, conPCompat, findNestedRoute)

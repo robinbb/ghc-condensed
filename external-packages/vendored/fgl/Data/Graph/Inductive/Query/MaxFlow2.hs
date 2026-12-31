@@ -4,18 +4,7 @@ module Data.Graph.Inductive.Query.MaxFlow2(
     ekSimple, ekFused, ekList,
 ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.List (filter, map, minimum, reverse, zip, (++))
-import Data.Tuple (fst, snd, uncurry)
-import Data.Bool (Bool, otherwise, (&&), (||))
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>)))
-import Text.Read (Read)
-import Text.Show (Show)
-import Prelude (Double, Num((+), (-)), error)
+import Prelude
 
 --   ekSimple, ekFused, ekList) where
 

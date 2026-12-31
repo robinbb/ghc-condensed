@@ -28,20 +28,7 @@ module Text.Pandoc.Translations.Types (
                          )
 where
 import Data.String (fromString)
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($), (.))
-import Control.Monad (Monad(return, (>>=)), mapM)
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Bounded (Bounded(maxBound, minBound))
-import Data.Enum (Enum)
-import Data.Semigroup (Semigroup)
-import Data.Monoid (Monoid)
-import Text.Read (Read)
-import Text.Show (Show(show))
-import qualified Prelude (MonadFail(fail))
+import Prelude
 import Data.Aeson.Types (Value(..), FromJSON(..))
 import qualified Data.Aeson.Types as Aeson
 import qualified Data.Map as M

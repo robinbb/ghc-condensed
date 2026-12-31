@@ -12,10 +12,7 @@ module Utility.CopyFile (
         CopyMetaData(..)
 ) where
 
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), not, otherwise, (&&))
-import Data.Function (const, ($))
-import Data.Eq (Eq((==)))
+import Prelude
 
 import Common
 import qualified BuildInfo

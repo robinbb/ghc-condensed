@@ -18,8 +18,7 @@ module Data.Functor.Contravariant.Adjunction
   , coindexAdjunction
   ) where
 
-import Data.Function (const, flip, id, (.))
-import Data.Functor (Functor(fmap))
+import Prelude
 
 import Data.Functor.Contravariant
 import Data.Functor.Contravariant.Rep

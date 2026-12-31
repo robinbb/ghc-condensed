@@ -14,29 +14,9 @@ module Hledger.Cli.Commands.Stats (
 )
 where
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 import qualified Data.List.NonEmpty as NE
 import Data.String (fromString)
-import Prelude (fromInteger, error)
-
-import Data.List (concatMap, drop, filter, length, map, maximum,
-                  null, replicate, sum, unlines, unzip, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Right), either)
-import Data.Tuple (snd)
-import Data.Bool (Bool(False, True), not, otherwise, (&&))
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<=), (>), (>=)))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Double, Float, Fractional((/)), Num(abs, (-)), fromIntegral,
-                realToFrac)
 
 import Control.Monad (when)
 import Data.Default (def)

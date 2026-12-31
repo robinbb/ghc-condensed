@@ -10,14 +10,7 @@ module Assistant.Threads.Cronner (
         cronnerThread
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), not, (&&))
-import Data.Function (($), (.))
-import Data.Ord (Ord((<=), (>), (>=)))
-import Text.Show (Show(show))
-import Prelude (RealFrac(truncate))
+import Prelude
 
 import Assistant.Common
 import Assistant.DaemonStatus

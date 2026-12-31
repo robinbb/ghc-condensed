@@ -507,11 +507,7 @@ module SDL.Input.Keyboard.Codes
 
        where
 
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Bounded (Bounded)
-import Text.Read (Read)
-import Text.Show (Show)
+import Prelude
 
 import GHC.Generics (Generic)
 import Data.Data (Data)

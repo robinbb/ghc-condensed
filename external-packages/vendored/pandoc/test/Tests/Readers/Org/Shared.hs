@@ -19,9 +19,7 @@ module Tests.Readers.Org.Shared
 
 import Data.String (fromString)
 
-import Data.Function (($), (.))
-import Data.String (String)
-import Data.Monoid (Monoid(mconcat))
+import Prelude
 
 import Data.List (intersperse)
 import Data.Text (Text)

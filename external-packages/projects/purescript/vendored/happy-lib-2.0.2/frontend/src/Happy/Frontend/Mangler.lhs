@@ -8,25 +8,7 @@ Mangler converts AbsSyn to Grammar
 
 > module Happy.Frontend.Mangler (mangler) where
 
-> import Control.Monad ((>>=))
-> import Prelude (fromInteger, maybe)
-> import Control.Monad (return)
-> import Data.List (concat, elem, filter, length, lookup, map, null,
->                   reverse, span, zip, zipWith, (++))
-> import Data.Maybe (Maybe(Just, Nothing))
-> import Data.Either (Either(Left, Right))
-> import Data.Tuple (fst)
-> import Data.Bool (Bool(False), otherwise, (&&))
-> import Data.Char (Char)
-> import Data.Function (flip, ($))
-> import Control.Monad (Monad((>>)), mapM)
-> import Data.Eq (Eq((==)))
-> import Data.Int (Int)
-> import Data.String (String)
-> import Text.Read (reads)
-> import Text.Show (Show(show))
-> import System.IO (FilePath)
-> import Prelude (Num((+), (-)), error)
+> import Prelude
 > import Happy.Grammar
 > import Happy.Frontend.AbsSyn
 > import Happy.Frontend.Mangler.Monad

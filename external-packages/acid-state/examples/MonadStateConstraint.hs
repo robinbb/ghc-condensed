@@ -3,15 +3,7 @@
 module MonadStateConstraint (main) where
 
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.List (null, unwords, (++))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.String (String)
-import Text.Show (Show)
-import System.IO (IO, putStrLn)
+import Prelude
 
 import           Control.Monad.Reader
 import           Control.Monad.State

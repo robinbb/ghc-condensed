@@ -5,9 +5,7 @@ module Network.Socks5.Lowlevel
     , module Network.Socks5.Command
     ) where
 
-import Control.Monad ((>>=), (>>))
-
-import System.IO (IO)
+import Prelude
 
 import Network.Socket
 import Network.Socks5.Command

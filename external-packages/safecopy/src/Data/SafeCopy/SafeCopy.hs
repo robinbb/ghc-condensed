@@ -19,21 +19,7 @@
 --
 module Data.SafeCopy.SafeCopy where
 
-import Data.Maybe (maybe)
-import Data.Either (Either(Left, Right))
-import Data.Tuple (snd)
-import Data.Bool (Bool(False, True), not, otherwise)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure, (*>), (<*>)))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<), (>=)))
-import Data.String (String)
-import Data.Monoid (Monoid(mconcat, mempty))
-import Text.Read (Read)
-import Text.Show (Show(show))
-import Prelude (Num(abs, fromInteger, negate, signum, (*), (+), (-)), error,
-                fromIntegral, undefined, type (~))
+import Prelude
 
 import Control.Monad
 import Control.Monad.Trans.Class (lift)

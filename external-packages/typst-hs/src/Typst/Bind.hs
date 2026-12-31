@@ -1,16 +1,7 @@
 
 module Typst.Bind (destructuringBind, doBind) where
 
-import Control.Monad ((>>))
-
-import Data.List (break, reverse, span, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True))
-import Data.Function (($), (.))
-import Control.Monad (Monad((>>=)), MonadFail(fail), mapM_)
-import Control.Applicative (Applicative(pure))
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show(show))
+import Prelude
 
 import Control.Monad.State
 import qualified Data.Map.Ordered as OM

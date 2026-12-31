@@ -7,11 +7,7 @@
 
 module Assistant.Pushes where
 
-import Data.Bool (not, otherwise)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<)))
-import Prelude (($!))
+import Prelude
 
 import Assistant.Common
 import Assistant.Types.Pushes

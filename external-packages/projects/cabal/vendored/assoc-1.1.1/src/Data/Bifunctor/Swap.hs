@@ -4,7 +4,7 @@ module Data.Bifunctor.Swap (
     Swap (..),
     ) where
 
-import Data.Either (Either(Left, Right))
+import Prelude
 
 import qualified Data.Tuple
 

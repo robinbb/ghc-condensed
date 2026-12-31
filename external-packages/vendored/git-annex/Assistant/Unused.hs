@@ -10,14 +10,7 @@
 module Assistant.Unused where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True), not, (||))
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<=), (>), (>=)))
-import Text.Show (Show(show))
-import Prelude (Integral(div), Num((+), (-)))
+import Prelude
 
 import qualified Data.Map as M
 

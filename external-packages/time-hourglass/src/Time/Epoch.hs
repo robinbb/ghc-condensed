@@ -22,15 +22,7 @@ module Time.Epoch
   , MJDEpoch (..)
   ) where
 
-import Data.Eq ((==))
-
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.String (String)
-import Text.Read (Read)
-import Text.Show (Show)
-import Prelude (Num(abs, fromInteger, negate, signum, (*), (+), (-)),
-                Real(toRational), fromIntegral, seq, undefined)
+import Prelude
 
 import           Control.DeepSeq ( NFData (..) )
 import           Data.Data ( Data )

@@ -23,11 +23,7 @@ module Crypto.MAC.KeyedBlake2 (
     finalize,
 ) where
 
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(min))
-import System.IO (IO)
-import Prelude (fromIntegral, undefined)
+import Prelude
 
 import qualified Crypto.Hash as H
 import Crypto.Hash.Blake2

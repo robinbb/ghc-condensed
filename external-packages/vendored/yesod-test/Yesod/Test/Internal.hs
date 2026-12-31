@@ -11,14 +11,7 @@ module Yesod.Test.Internal
   ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (any, map)
-import Data.Bool (Bool(False), (||))
-import Data.Function (($))
-import Data.Eq (Eq((/=)))
-import Data.Ord (Ord((<)))
-import Data.Semigroup (Semigroup((<>)))
+import Prelude
 
 import qualified Data.ByteString.Char8 as BS8
 import qualified Data.ByteString.Lazy as LBS

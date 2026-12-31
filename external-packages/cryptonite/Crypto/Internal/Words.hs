@@ -13,9 +13,7 @@ module Crypto.Internal.Words
     , w32to64
     ) where
 
-import Prelude (fromInteger)
-
-import Prelude (fromIntegral)
+import Prelude
 
 import Data.Word
 import Data.Bits

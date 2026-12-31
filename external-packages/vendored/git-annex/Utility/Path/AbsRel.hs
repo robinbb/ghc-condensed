@@ -16,16 +16,8 @@ module Utility.Path.AbsRel (
         relHome,
 ) where
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-
-import Data.Bool (not, otherwise, (&&))
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative((<*>)))
-import Data.Semigroup (Semigroup((<>)))
-import System.IO (IO)
 
 import qualified Data.ByteString as B
 

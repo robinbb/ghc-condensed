@@ -9,10 +9,7 @@
 
 module Annex.BranchState where
 
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<)))
+import Prelude
 
 import Annex.Common
 import Types.BranchState
@@ -24,7 +21,6 @@ import qualified Git
 import Control.Concurrent
 import qualified Data.ByteString.Lazy as L
 import qualified Data.List.NonEmpty as NE
-import Prelude (error)
 
 getState :: Annex BranchState
 getState = do

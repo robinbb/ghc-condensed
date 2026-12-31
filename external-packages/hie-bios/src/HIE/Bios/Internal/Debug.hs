@@ -1,16 +1,6 @@
 module HIE.Bios.Internal.Debug (debugInfo, rootInfo, configInfo, cradleInfo) where
 
-import Data.List (any,
-                  map,
-                  unlines, unwords,
-                  (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (FilePath, IO)
+import Prelude
 
 import Control.Monad
 import Colog.Core (LogAction (..), WithSeverity (..))

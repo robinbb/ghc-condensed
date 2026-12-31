@@ -15,10 +15,7 @@ module Crypto.Hash.Blake2s (
     Blake2s_256 (..),
 ) where
 
-import Prelude (fromInteger)
-
-import Text.Show (Show)
-import System.IO (IO)
+import Prelude
 
 import Crypto.Hash.Types
 import Data.Data

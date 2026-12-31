@@ -6,16 +6,7 @@ module System.Console.Wizard.Pure
         , PureState
         ) where
 
-import Data.List (lines, null)
-import Data.Maybe (Maybe)
-import Data.Tuple (fst)
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Data.String (String)
-import Text.Show (Show)
-import Prelude (seq, maybe)
-import Prelude (error)
+import Prelude
 
 import System.Console.Wizard
 import System.Console.Wizard.Internal 

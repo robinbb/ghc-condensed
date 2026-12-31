@@ -18,19 +18,7 @@
 
 module Generic.Random.Internal.Generic where
 
-import Data.Eq ((==))
-import Control.Monad ((>>=))
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Applicative (Applicative(liftA2, pure, (<*>)))
-import Data.Ord (Ord(max, (<)))
-import Data.Int (Int)
-import Prelude (Double, Floating(sqrt), Fractional((/)),
-                Integral(div, divMod), Num(fromInteger, (*), (+), (-)),
-                fromIntegral, type (~), ($!))
+import Prelude
 
 import Control.Applicative (Alternative(..))
 import Data.Coerce (Coercible, coerce)

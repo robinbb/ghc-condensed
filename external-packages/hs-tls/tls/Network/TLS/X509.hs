@@ -20,16 +20,7 @@ module Network.TLS.X509 (
     validateClientCertificate,
 ) where
 
-import Data.List (elem, null)
-import Data.Bool (Bool(False), otherwise)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Data.Eq (Eq)
-import Data.String (String)
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (error)
+import Prelude
 
 import Data.X509
 import Data.X509.CertificateStore

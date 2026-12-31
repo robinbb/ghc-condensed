@@ -39,10 +39,7 @@ module Data.Constraint.Nat
   , plusMinusInverse1, plusMinusInverse2, plusMinusInverse3
   ) where
 
-import Data.Function (($))
-import Data.Ord (Ord(max, min))
-import Prelude (Integral(div, mod), Num((*), (+), (-)), fromIntegral, gcd,
-                lcm, type (~), (^))
+import Prelude
 
 import Data.Constraint
 import Data.Constraint.Unsafe

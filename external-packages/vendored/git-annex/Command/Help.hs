@@ -7,8 +7,7 @@
 
 module Command.Help where
 
-import Data.Function (($), (.))
-import Data.String (String)
+import Prelude
 
 import Command
 import qualified Command.Init

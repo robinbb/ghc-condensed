@@ -69,17 +69,7 @@ module Text.URI
 where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (drop, null, reverse)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False), otherwise, (&&), (||))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad((>>=)))
-import Data.Eq (Eq((==)))
-import Data.Semigroup (Semigroup((<>)))
+import Prelude
 
 import Data.Either (isLeft)
 import Data.List.NonEmpty (NonEmpty (..))

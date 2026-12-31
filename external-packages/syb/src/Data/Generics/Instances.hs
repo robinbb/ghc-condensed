@@ -23,9 +23,7 @@
 {-# OPTIONS_GHC -Wno-orphans #-}
 module Data.Generics.Instances () where
 
-import Data.String (String)
-import System.IO (IO)
-import Prelude (error)
+import Prelude
 
 ------------------------------------------------------------------------------
 

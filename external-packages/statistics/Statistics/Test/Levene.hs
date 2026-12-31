@@ -25,20 +25,7 @@ module Statistics.Test.Levene (
     levenesTest
 ) where
 
-import Prelude (fromInteger, fromRational)
-
-import Data.List (length, sum)
-import Data.Either (Either(Left, Right))
-import Data.Bool (otherwise, (||))
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Data.Eq (Eq)
-import Data.Ord (Ord((<), (<=), (>=)))
-import Data.String (String)
-import Text.Show (Show)
-import Prelude (Double, Fractional((/)), Num(abs, (*), (-)),
-                RealFloat(isInfinite, isNaN), RealFrac(ceiling), error,
-                fromIntegral, subtract)
+import Prelude
 
 import Control.Monad
 import qualified Data.Vector           as V

@@ -14,10 +14,7 @@ module UnliftIO.Environment
   , getEnvironment
   ) where
 
-import Data.Maybe (Maybe)
-import Data.Function ((.))
-import Data.String (String)
-import System.IO (FilePath)
+import Prelude
 
 import Control.Monad.IO.Unlift
 import qualified System.Environment as E

@@ -3,23 +3,9 @@
 
 module Main (main) where
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
 import GHC.IsList (fromListN)
-import Prelude (fromInteger)
-
-import Data.List (map)
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (otherwise, (||))
-import Data.Function (id, ($), (.))
-import Data.Functor ((<$>))
-import Control.Monad ((=<<))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show(show))
-import System.IO (FilePath, IO)
-import Prelude (error)
 
 import qualified Data.ByteString as BS
 import qualified Data.ByteString.Lazy as BL

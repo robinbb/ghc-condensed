@@ -23,18 +23,7 @@ module Text.URI.Parser.Text.Utils
 where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (filter, length, null, (++))
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), (&&), (||))
-import Data.Function (flip, ($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<)))
-import Data.String (String)
-import Prelude (Num((*), (+)))
+import Prelude
 
 import Control.Monad
 import Data.Char

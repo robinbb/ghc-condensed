@@ -25,9 +25,7 @@ module Data.Text.Lazy.Encoding.Base64
 ) where
 
 
-import Data.Either (Either(Left, Right))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap, (<$)))
+import Prelude
 
 import Data.Base64.Types
 

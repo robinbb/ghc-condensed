@@ -20,24 +20,8 @@ module Crypto.Token (
     decryptToken,
 ) where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (otherwise, (&&))
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>=)))
-import Control.Applicative (Applicative((<*>)))
-import Data.Eq (Eq((/=)))
-import Data.Ord (Ord(max, min, (<), (<=)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show)
-import System.IO (IO)
-import Prelude (Integral(div, mod), Num((*), (+), (-)), fromIntegral,
-                userError)
 
 import Control.Concurrent
 import qualified Control.Exception as E

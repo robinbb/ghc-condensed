@@ -7,14 +7,7 @@
 
 module Annex.VectorClock.Utility where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return), (=<<))
-import Control.Applicative (Applicative(pure))
-import System.IO (IO)
+import Prelude
 
 import Data.Time.Clock.POSIX
 

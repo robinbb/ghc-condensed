@@ -9,9 +9,7 @@
 
 module Command.UnregisterUrl where
 
-import Data.Function (($))
-import Data.Bounded (Bounded(maxBound, minBound))
-import Data.String (String)
+import Prelude
 
 import Command
 import Logs.Web

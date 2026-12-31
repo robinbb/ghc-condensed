@@ -16,16 +16,7 @@ module Control.Lens.Internal.List
   , stripSuffix
   ) where
 
-import Prelude (fromInteger)
-
-import Data.List (foldr, zipWith)
-import Data.Maybe (Maybe(Nothing))
-import Data.Bool (otherwise, (||))
-import Data.Function (const)
-import Data.Functor (Functor((<$)))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (<=)))
-import Data.Int (Int)
+import Prelude
 
 import Control.Monad (guard)
 import Data.IntSet (IntSet)

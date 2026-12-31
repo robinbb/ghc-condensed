@@ -11,19 +11,8 @@
 
 module Database.Persist.TH.JsonEncodingSpec where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just))
-import Data.Either (Either(Left, Right))
-import Data.Function (id, ($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Eq (Eq)
-import Data.String (String)
-import Text.Show (Show)
-import System.IO (IO)
 
 import TemplateTestImports
 

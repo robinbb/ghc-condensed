@@ -7,11 +7,7 @@
 
 module Command.Unannex where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True))
-import Data.Function (const, ($), (.))
-import Data.Ord (Ord((>)))
+import Prelude
 
 import Command
 import qualified Annex

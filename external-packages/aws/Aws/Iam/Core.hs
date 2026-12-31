@@ -20,16 +20,7 @@ module Aws.Iam.Core
 
 import Data.String (fromString)
 
-import Data.List (map, (++))
-import Data.Bool (Bool(False, True))
-import Data.Function (($), (.))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mappend, mconcat, mempty))
-import Text.Show (Show)
+import Prelude
 
 import           Aws.Core
 import qualified Blaze.ByteString.Builder       as Blaze

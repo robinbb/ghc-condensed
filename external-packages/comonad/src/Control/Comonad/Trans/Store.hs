@@ -72,10 +72,7 @@ module Control.Comonad.Trans.Store
   , experiment
   ) where
 
-import Data.Function (const, ($), (.))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mappend, mempty))
+import Prelude
 
 import Control.Comonad
 import Control.Comonad.Hoist.Class

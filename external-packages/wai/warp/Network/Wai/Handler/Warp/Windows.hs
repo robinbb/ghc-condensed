@@ -4,8 +4,7 @@ module Network.Wai.Handler.Warp.Windows (
     windowsThreadBlockHack,
 ) where
 
-import Data.Function (id)
-import System.IO (IO)
+import Prelude
 
 #if WINDOWS
 import Control.Concurrent.MVar

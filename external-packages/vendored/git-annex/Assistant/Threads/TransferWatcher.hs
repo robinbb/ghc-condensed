@@ -7,13 +7,7 @@
 
 module Assistant.Threads.TransferWatcher where
 
-import Prelude (fromInteger)
-
-import Data.Either (either)
-import Data.Bool (Bool(False, True))
-import Data.Function (const, id, ($), (.))
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 import Assistant.Common
 import Assistant.DaemonStatus

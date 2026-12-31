@@ -1,11 +1,6 @@
 module Main ( main ) where
 
-import Data.List (concat, foldl, null, reverse, (++))
-import Data.Either (either)
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (flip, id, ($), (.))
-import Data.String (String)
-import Text.Read (read)
+import Prelude
 
 import Hledger.Interest
 import Hledger.Query

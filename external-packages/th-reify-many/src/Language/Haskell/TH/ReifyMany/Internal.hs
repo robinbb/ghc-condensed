@@ -1,17 +1,7 @@
 {-# LANGUAGE CPP #-}
 module Language.Haskell.TH.ReifyMany.Internal where
 
-import Control.Monad ((>>=))
-
-import Data.List (concatMap, filter, map, null, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (snd)
-import Data.Bool (Bool(False, True), not)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return), MonadFail(fail), mapM)
-import Data.Eq (Eq((==)))
-import Text.Show (Show(show))
+import Prelude
 
 import Data.Maybe (catMaybes)
 import Language.Haskell.TH

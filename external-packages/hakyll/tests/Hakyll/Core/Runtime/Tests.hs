@@ -5,22 +5,8 @@ module Hakyll.Core.Runtime.Tests
     ) where
 
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (concat, elem, length, lines, map, null, reverse, take,
-                  (++))
-import Data.Bool (not)
-import Data.Function (const, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>=)), (=<<))
-import Control.Applicative (Applicative(pure))
-import Data.Traversable (Traversable(traverse))
-import Data.String (String)
-import Data.Monoid (Monoid(mappend))
-import System.IO (readFile)
-import Prelude (error)
 
 --------------------------------------------------------------------------------
 import           Control.Monad       (void)

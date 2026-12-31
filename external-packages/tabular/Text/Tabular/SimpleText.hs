@@ -1,11 +1,6 @@
 module Text.Tabular.SimpleText where
 
-import Data.List (concatMap, map, unlines, (++))
-import Data.Either (either)
-import Data.Tuple (fst)
-import Data.Function (const, id, ($))
-import Data.Functor (Functor(fmap))
-import Data.String (String)
+import Prelude
 
 import Text.Tabular
 

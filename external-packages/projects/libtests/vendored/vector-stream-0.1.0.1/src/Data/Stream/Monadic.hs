@@ -78,18 +78,16 @@ module Data.Stream.Monadic (
   toList, fromList, fromListN
 ) where
 
-import Data.Eq ((==))
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
+import Prelude hiding (and, concatMap, drop, dropWhile, elem,
+                       enumFromThenTo, enumFromTo, filter, foldl, foldl',
+                       foldl1, foldr, foldr1, length, map, mapM, mapM_,
+                       notElem, null, or, replicate, scanl, scanl1, take,
+                       takeWhile, zip, zip3, zipWith, zipWith3, (++), (!!))
 
 import Data.Char      ( ord )
 import GHC.Base       ( unsafeChr )
 import Control.Monad  ( liftM )
 import qualified Prelude
-import Prelude
-  ( Functor, Applicative, Monad, Char, String, Int, Word, Integer, Float, Double
-  , Bool(..), Ordering(..), Maybe(..), Either(..), Eq, Ord, Enum, Num, Integral
-  , RealFrac, return, pure, otherwise, seq, error, not, id, show, const, fmap, (<), (<=), (>), (+), (-), (/), ($), (.), (=<<) )
 
 import Data.Int  ( Int8, Int16, Int32 )
 import Data.Word ( Word8, Word16, Word32, Word64 )

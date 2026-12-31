@@ -15,9 +15,7 @@ module Tests.Readers.Mdoc (tests) where
 
 import Data.String (fromString)
 
-import Data.Function (($))
-import Data.String (String)
-import Data.Monoid (Monoid(mconcat, mempty))
+import Prelude
 
 import Data.Text (Text)
 import qualified Data.Text as T

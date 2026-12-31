@@ -9,9 +9,7 @@ module ApNormalize.DList
   , Yoneda(..)
   ) where
 
-import Data.Function (id, (.))
-import Data.Functor (Functor(fmap))
-import Control.Applicative (Applicative(pure, (<*>)))
+import Prelude
 
 -- | Type of applicative difference lists.
 --

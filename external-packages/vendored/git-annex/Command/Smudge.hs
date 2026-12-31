@@ -11,10 +11,7 @@ module Command.Smudge where
 
 import Data.String (fromString)
 
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True), not)
-import Data.Function (const, ($), (.))
-import Data.Eq (Eq((==)))
+import Prelude
 
 import Command
 import Annex.Content

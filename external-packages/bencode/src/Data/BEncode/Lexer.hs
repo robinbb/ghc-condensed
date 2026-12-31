@@ -10,13 +10,7 @@
 -----------------------------------------------------------------------------
 module Data.BEncode.Lexer where
 
-import Prelude (negate)
-
-import Data.Bool (otherwise)
-import Data.Eq (Eq)
-import Text.Read (read)
-import Text.Show (Show)
-import Prelude (Integer, error, fromIntegral)
+import Prelude
 
 import Data.Char
 

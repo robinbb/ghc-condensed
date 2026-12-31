@@ -14,21 +14,8 @@ module Text.Pandoc.Parsing.Math
   )
 where
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Bool (Bool(False, True), not, (||))
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Data.Functor (Functor((<$)), (<$>))
-import Control.Monad (Monad(return, (>>)))
-import Control.Applicative (Applicative((<*)))
-import Data.Eq (Eq((/=), (==)))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Prelude (Num((+), (-)))
 
 import Control.Monad (void, when, guard)
 import Data.Text (Text)

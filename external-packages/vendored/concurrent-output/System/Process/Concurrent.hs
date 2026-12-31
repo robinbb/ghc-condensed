@@ -8,7 +8,7 @@
 
 module System.Process.Concurrent where
 
-import Data.Maybe (Maybe)
+import Prelude
 
 import System.Console.Concurrent
 import System.Process hiding (createProcess, waitForProcess)

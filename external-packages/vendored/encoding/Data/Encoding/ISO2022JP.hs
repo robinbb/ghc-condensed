@@ -3,16 +3,7 @@
  -}
 module Data.Encoding.ISO2022JP where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (otherwise, (||))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Text.Show (Show)
-
+import Prelude
 
 import Data.Encoding.Base
 import Data.Encoding.Exception

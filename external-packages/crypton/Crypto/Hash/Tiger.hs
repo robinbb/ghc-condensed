@@ -11,10 +11,7 @@
 -- Tiger cryptographic hash.
 module Crypto.Hash.Tiger (Tiger (..)) where
 
-import Prelude (fromInteger)
-
-import Text.Show (Show)
-import System.IO (IO)
+import Prelude
 
 import Crypto.Hash.Types
 import Data.Data

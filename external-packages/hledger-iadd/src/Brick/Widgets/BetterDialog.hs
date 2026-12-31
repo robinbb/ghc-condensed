@@ -2,13 +2,8 @@
 
 module Brick.Widgets.BetterDialog ( dialog )where
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Function (($), (.))
-import Data.Ord (Ord(min))
-import Prelude (Integral(div), Num((-)))
 
 import Brick
 import Brick.Widgets.Border

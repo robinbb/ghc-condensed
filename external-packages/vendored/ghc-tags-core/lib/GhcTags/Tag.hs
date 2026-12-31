@@ -50,26 +50,7 @@ module GhcTags.Tag
 
 import Data.String (fromString)
 
-import Data.List (any, concatMap,
-                  elem, filter,
-                  map,
-                  (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (either)
-import Data.Tuple (uncurry)
-import Data.Bool (Bool(False), not, otherwise, (&&))
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(compare),
-                 Ordering(EQ, GT, LT))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show)
-import Prelude (
-                seq)
+import Prelude
 
 import           Control.DeepSeq
 import           Data.Containers.ListUtils (nubOrd)

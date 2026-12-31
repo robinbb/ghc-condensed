@@ -26,19 +26,7 @@ module Text.Pandoc.XML ( escapeCharForXML,
                          rdfaAttributes ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (concatMap, elem, foldr, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Char (Char)
-import Data.Function ((.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<=), (>), (>=)))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show(show))
+import Prelude
 
 import Data.Char (isAscii, isSpace, ord, isLetter, isDigit)
 import Data.Text (Text)

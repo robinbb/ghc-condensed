@@ -13,7 +13,7 @@ simple as changing a type signature.
 -}
 module Crypto.Classes where
 
-  import Data.Maybe (Maybe)
+  import Prelude
 
   import Data.ByteString as B
   import Data.ByteString.Lazy as L

@@ -3,14 +3,7 @@ module Yesod.Core.Types.HandlerContents
     HandlerContents (..)
   ) where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Data.Monoid (Monoid(mconcat))
-import Text.Show (Show(show))
-import System.IO (FilePath)
+import Prelude
 
 import Control.Exception (Exception)
 import Data.Maybe

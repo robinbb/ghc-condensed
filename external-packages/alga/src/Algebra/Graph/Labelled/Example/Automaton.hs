@@ -18,14 +18,7 @@ module Algebra.Graph.Labelled.Example.Automaton where
 
 import GHC.IsList (fromList, fromListN)
 
-import Data.List (map)
-import Data.Bool (not)
-import Data.Function (id, ($), (.))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Bounded (Bounded)
-import Data.Enum (Enum)
-import Text.Show (Show)
+import Prelude
 
 import Control.Arrow ((&&&))
 import Data.Map    (Map)

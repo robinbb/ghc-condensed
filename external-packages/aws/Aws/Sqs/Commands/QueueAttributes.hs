@@ -1,17 +1,8 @@
 
 module Aws.Sqs.Commands.QueueAttributes where
 
-import Data.Eq ((==))
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (concat, length, zipWith, (++), (!!))
-import Data.Maybe (Maybe(Just))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Text.Show (Show(show))
-import Prelude (Integer, undefined)
 
 import           Aws.Core
 import           Aws.Sqs.Core

@@ -4,18 +4,7 @@ module DoubleToScientific (
     doubleToScientificTests,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.List (foldl', length)
-import Data.Bool (Bool(False), not, otherwise, (||))
-import Data.Function (id, ($))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare, (<), (<=), (>), (>=)), Ordering(EQ, GT, LT))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import Prelude (Double, Integer, Integral(toInteger),
-                Num(negate, (*), (+), (-)), RealFloat(isInfinite, isNaN),
-                fromIntegral)
+import Prelude
 
 -- import Debug.Trace
 -- import Data.Ratio ((%))

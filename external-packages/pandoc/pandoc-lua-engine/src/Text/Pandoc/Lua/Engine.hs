@@ -13,17 +13,8 @@ module Text.Pandoc.Lua.Engine
   , applyFilter
   ) where
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-
-import Data.Maybe (maybe)
-import Data.Either (Either(Left, Right))
-import Data.Function (($), (.))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative(pure))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (FilePath)
 
 import Control.Exception (throw)
 import Control.Monad (void, (>=>))

@@ -27,14 +27,7 @@ module OpenSSL.X509.Store
     , getStoreCtxChain
     )
     where
-import Prelude (fromInteger)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>), (>>=)))
-import Data.Eq (Eq((/=), (==)))
-import System.IO (IO)
-import Prelude (userError)
+import Prelude
 #include "HsOpenSSL.h"
 import Control.Exception (throwIO, mask_)
 import Foreign

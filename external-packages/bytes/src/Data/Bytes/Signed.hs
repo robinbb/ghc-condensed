@@ -14,7 +14,7 @@ module Data.Bytes.Signed
   , Signed, signed
   ) where
 
-import Prelude (Integer, Integral, Num, fromIntegral)
+import Prelude
 
 import Data.Kind (Type)
 import Data.Int

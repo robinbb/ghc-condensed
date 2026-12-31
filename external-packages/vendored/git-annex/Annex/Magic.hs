@@ -19,9 +19,7 @@ module Annex.Magic (
 
 import Data.String (fromString)
 
-import Data.Tuple (fst, snd)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
+import Prelude
 
 import Common
 import Types.Mime

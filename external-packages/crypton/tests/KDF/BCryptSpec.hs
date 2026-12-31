@@ -6,17 +6,7 @@ module KDF.BCryptSpec (
 where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (concatMap, map, zip3)
-import Data.Either (Either(Left))
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import Data.Eq (Eq((/=), (==)))
-import Data.Bounded (Bounded(maxBound, minBound))
-import Data.Int (Int)
-import Text.Show (Show(show))
+import Prelude
 
 import Control.Exception (evaluate)
 import Crypto.Error

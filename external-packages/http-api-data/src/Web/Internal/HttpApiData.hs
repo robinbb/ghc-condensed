@@ -9,32 +9,8 @@
 -- such as URL pieces, headers and query parameters.
 module Web.Internal.HttpApiData where
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-
-import Data.List (lookup, map, reverse)
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (Bool(False, True), otherwise, (||))
-import Data.Char (Char)
-import Data.Function (const, flip, id, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative(pure))
-import Data.Foldable (Foldable)
-import Data.Traversable (Traversable(traverse))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (>)), Ordering)
-import Data.Bounded (Bounded(maxBound, minBound))
-import Data.Enum (Enum)
-import Data.Int (Int)
-import Data.Word (Word)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Read (Read)
-import Text.Show (Show(show))
-import Prelude (Double, Float, Integer, Integral(toInteger),
-                Num(fromInteger))
 
 import           Control.Applicative          (Const(Const))
 import           Control.Arrow                (left, (&&&))

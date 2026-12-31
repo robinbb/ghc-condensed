@@ -9,11 +9,7 @@
 
 module Git.LockFile where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True))
-import Data.Function (($))
-import Text.Show (Show(show))
+import Prelude
 
 import Common
 

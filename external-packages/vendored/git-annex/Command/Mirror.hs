@@ -7,9 +7,7 @@
 
 module Command.Mirror where
 
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True))
-import Data.Function (const, flip, ($), (.))
+import Prelude
 
 import Command
 import qualified Command.Move

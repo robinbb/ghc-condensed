@@ -12,9 +12,7 @@ module Unicode.Internal.Char.CaseFolding
 (toCasefold)
 where
 
-import Prelude (fromInteger)
-
-import Data.Char (Char)
+import Prelude
 
 import Data.Int (Int64)
 

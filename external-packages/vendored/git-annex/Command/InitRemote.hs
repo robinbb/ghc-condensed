@@ -11,11 +11,7 @@ module Command.InitRemote where
 
 import Data.String (fromString)
 
-import Data.Either (either)
-import Data.Tuple (snd)
-import Data.Bool (Bool(True), not, otherwise, (||))
-import Data.Function (($), (.))
-import Data.String (String)
+import Prelude
 
 import Command
 import Annex.SpecialRemote

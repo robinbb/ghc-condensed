@@ -6,10 +6,7 @@ module Test.QuickCheck.Monoids
   , Some (..)
   ) where
 
-import Data.Bool (Bool(False, True))
-import Data.Function ((.))
-import Data.Semigroup (Semigroup)
-import Data.Monoid (Monoid(mappend, mconcat, mempty))
+import Prelude
 
 import Data.List.NonEmpty as NonEmpty
 import Data.Semigroup (Semigroup (..))

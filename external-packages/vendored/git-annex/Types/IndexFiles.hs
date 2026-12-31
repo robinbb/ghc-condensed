@@ -7,8 +7,7 @@
 
 module Types.IndexFiles where
 
-import Data.Eq (Eq)
-import Text.Show (Show)
+import Prelude
 
 data AltIndexFile = AnnexIndexFile | ViewIndexFile
         deriving (Eq, Show)

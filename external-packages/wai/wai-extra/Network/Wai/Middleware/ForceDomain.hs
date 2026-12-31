@@ -7,13 +7,7 @@ module Network.Wai.Middleware.ForceDomain where
 
 import Data.String (fromString)
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Control.Monad (Monad((>>=)))
-import Data.Eq (Eq((==)))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
+import Prelude
 
 import Data.ByteString (ByteString)
 import Network.HTTP.Types (hLocation, methodGet, status301, status307)

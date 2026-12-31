@@ -7,11 +7,7 @@ module Hakyll.Core.Identifier.Tests
 
 import Data.String (fromString)
 
-import Data.List (concat)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import Data.Semigroup (Semigroup((<>)))
+import Prelude
 
 --------------------------------------------------------------------------------
 import qualified Test.QuickCheck                as Q

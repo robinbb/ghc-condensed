@@ -3,13 +3,7 @@
 module StreamCipher.ChaChaPoly1305Spec where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (snd)
-import Data.Bool (Bool(False, True))
-import Data.Function (($), (.))
-import Text.Show (Show(show))
+import Prelude
 
 import qualified Crypto.Cipher.ChaCha.Poly1305 as One
 import qualified Crypto.Cipher.ChaChaPoly1305 as CP

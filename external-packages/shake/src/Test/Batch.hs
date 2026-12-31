@@ -1,15 +1,7 @@
 
 module Test.Batch(main) where
 
-import Prelude (fromInteger)
-
-import Data.Bool ((||))
-import Data.Function (($))
-import Control.Applicative (Applicative(pure))
-import Data.Ord (Ord((<), (<=)))
-import Data.Bounded (Bounded(maxBound))
-import Text.Show (Show(show))
-import System.IO (appendFile, readFile, writeFile)
+import Prelude
 
 import Development.Shake
 import Development.Shake.FilePath

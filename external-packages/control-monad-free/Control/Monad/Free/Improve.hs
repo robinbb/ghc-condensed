@@ -13,7 +13,7 @@ module Control.Monad.Free.Improve (
    C(..), rep, improve
   ) where
 
-import Data.Function ((.))
+import Prelude
 
 import Control.Applicative
 import Control.Monad

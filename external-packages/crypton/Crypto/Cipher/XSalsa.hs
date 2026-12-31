@@ -18,17 +18,7 @@ module Crypto.Cipher.XSalsa (
     State,
 ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.List (notElem)
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((/=)))
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (error)
+import Prelude
 
 import Crypto.Cipher.Salsa hiding (initialize)
 import Crypto.Internal.ByteArray (ByteArrayAccess)

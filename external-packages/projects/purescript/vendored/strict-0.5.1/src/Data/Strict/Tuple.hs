@@ -26,16 +26,7 @@ module Data.Strict.Tuple (
 ) where
 
 -- import parts explicitly, helps with compatibility
-import Control.Monad (fail, (>>=))
-import Prelude (fromInteger)
-
-import           Prelude (Functor (..), Eq (..), Ord (..), Show (..), Read (..), (.), Bounded, map, ($)
-                         , (&&), showParen, showString, readParen, lex, return)
-import           Control.Applicative ((<$>), (<*>))
-import           Data.Monoid (Monoid (..))
-import           Data.Semigroup (Semigroup (..))
-import           Data.Foldable (Foldable (..))
-import           Data.Traversable (Traversable (..))
+import Prelude hiding (curry, fst, snd, uncurry, unzip, zip)
 
 -- Lazy variants
 import qualified Prelude             as L

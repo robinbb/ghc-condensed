@@ -95,22 +95,7 @@ module Hledger.Cli (
 )
 where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (either)
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Function (id, ($), (.))
-import Control.Monad (Monad(return, (>>), (>>=)))
-import Control.Applicative (Applicative((<*)))
-import Data.Eq (Eq((/=), (==)))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
-import Prelude (seq)
+import Prelude
 
 import Control.Exception.Backtrace (setBacktraceMechanismState, BacktraceMechanism(..))
 import Control.Monad (when, unless)

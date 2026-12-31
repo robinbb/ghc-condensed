@@ -10,23 +10,7 @@ module Skylighting.Tokenizer (
   ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (map, null, span, takeWhile, zip, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Char (Char)
-import Data.Function (id, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<=), (>), (>=)))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mconcat, mempty))
-import Text.Show (Show(show))
-import Prelude (Num((+), (-)), ($!))
+import Prelude
 
 import Control.Applicative
 import Control.Monad

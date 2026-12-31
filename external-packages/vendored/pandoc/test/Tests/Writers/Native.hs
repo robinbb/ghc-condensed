@@ -1,14 +1,6 @@
 module Tests.Writers.Native (tests) where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool)
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>)))
-import Data.Monoid (Monoid(mempty))
-import Text.Read (read)
+import Prelude
 
 import Data.Text (unpack)
 import Test.Tasty

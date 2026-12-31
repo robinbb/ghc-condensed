@@ -2,9 +2,7 @@
 {-# OPTIONS_GHC -Wno-orphans #-}
 module Test.QuickCheck.IO where
 
-import Data.Maybe (Maybe(Just))
-import Data.Function (($))
-import Control.Monad (Monad(return, (>>)))
+import Prelude
 
 import qualified Control.Exception as E
 import           Test.HUnit.Lang

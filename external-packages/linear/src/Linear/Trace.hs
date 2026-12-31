@@ -18,10 +18,7 @@ module Linear.Trace
   , frobenius
   ) where
 
-import Data.Function (($), (.))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Prelude (Num((+)))
+import Prelude
 
 import Control.Monad as Monad
 import Linear.V0

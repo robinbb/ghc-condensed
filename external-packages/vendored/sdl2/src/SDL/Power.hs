@@ -9,17 +9,7 @@ module SDL.Power
   , Charge(..)
   ) where
 
-import Control.Monad ((>>=))
-
-import Data.Maybe (Maybe)
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Bounded (Bounded)
-import Data.Enum (Enum)
-import Text.Read (Read)
-import Text.Show (Show)
+import Prelude
 
 import Control.Applicative
 import Control.Monad.IO.Class (MonadIO, liftIO)

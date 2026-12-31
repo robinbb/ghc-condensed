@@ -15,8 +15,7 @@ module Logs.Cluster.Basic (
 
 import Data.String (fromString)
 
-import Data.Function (const, ($), (.))
-import Data.Eq (Eq((/=)))
+import Prelude
 
 import qualified Annex
 import Annex.Common

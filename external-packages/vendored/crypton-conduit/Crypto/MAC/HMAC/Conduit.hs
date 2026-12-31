@@ -13,11 +13,7 @@ module Crypto.MAC.HMAC.Conduit
       sinkHMAC
     ) where
 
-import Control.Monad ((>>=))
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Control.Monad (Monad(return))
-import Prelude (($!))
+import Prelude
 
 import Crypto.Hash
 import Crypto.MAC.HMAC

@@ -48,32 +48,7 @@ module Data.Decimal (
 ) where
 
 
-import Control.Monad ((>>=), (>>))
-
-import Data.List (concat, foldl, iterate, length, map, replicate, scanl,
-                  splitAt, sum, takeWhile, zipWith, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst)
-import Data.Bool (otherwise, (&&))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare, max, min, (<), (<=), (>)),
-                 Ordering(EQ, GT, LT))
-import Data.Bounded (Bounded(maxBound, minBound))
-import Data.Enum (Enum(enumFrom, enumFromThen, enumFromThenTo, enumFromTo,
-                    fromEnum, pred, succ, toEnum))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (Read(readsPrec))
-import Text.Show (Show(show, showsPrec))
-import Prelude (Fractional(fromRational, (/)), Integer,
-                Integral(div, divMod, quotRem),
-                Num(abs, fromInteger, negate, signum, (*), (+), (-)),
-                Real(toRational), RealFrac(properFraction, round), error,
-                fromIntegral, odd, subtract, (^))
+import Prelude
 
 import Control.DeepSeq
 import Data.Char

@@ -10,11 +10,7 @@
 
 module Messages.Concurrent where
 
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (($), (.))
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 import Types
 import Types.Messages

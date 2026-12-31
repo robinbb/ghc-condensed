@@ -8,13 +8,7 @@ module Test.QuickCheck.Classes.Show
   ( showLaws
   ) where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Show (Show(show, showList, showsPrec))
+import Prelude
 
 import Data.Proxy (Proxy)
 import Test.QuickCheck (Arbitrary, Property, property)

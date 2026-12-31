@@ -1,12 +1,7 @@
 module RemoteClient (main) where
 
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Function (($))
-import Text.Show (Show(show))
-import Prelude (Num((-)))
+import Prelude
 
 import           Control.Monad
 import           Data.Acid

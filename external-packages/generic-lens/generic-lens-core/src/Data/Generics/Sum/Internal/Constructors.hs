@@ -30,9 +30,7 @@ module Data.Generics.Sum.Internal.Constructors
   , derived0
   ) where
 
-import Data.Bool (Bool(False, True))
-import Data.Function ((.))
-import Prelude (type (~))
+import Prelude
 
 import Data.Generics.Internal.Families
 import Data.Generics.Internal.Errors

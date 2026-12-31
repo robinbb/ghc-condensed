@@ -1,7 +1,6 @@
 module Lib (someFunc) where
 
-import System.IO (IO,
-                  putStrLn)
+import Prelude
 
 someFunc :: IO ()
 someFunc = putStrLn "someFunc"

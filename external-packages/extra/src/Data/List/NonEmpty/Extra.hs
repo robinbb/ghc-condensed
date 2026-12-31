@@ -12,17 +12,7 @@ module Data.List.NonEmpty.Extra(
     foldl1', repeatedly,
     ) where
 
-import Prelude (fromInteger)
-
-import Data.List (foldr, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool, otherwise)
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare, (>)), Ordering)
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Prelude (Num((-)))
+import Prelude
 
 import           Data.Function
 import qualified Data.List.Extra as List

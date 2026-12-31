@@ -28,10 +28,7 @@ module Data.Functor.Adjunction
   , splitL, unsplitL
   ) where
 
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst, snd)
-import Data.Function (const, flip, id, ($), (.))
-import Control.Monad (Monad(return))
+import Prelude
 
 import Control.Arrow ((&&&), (|||))
 import Control.Monad.Free

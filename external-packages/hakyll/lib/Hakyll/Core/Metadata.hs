@@ -14,16 +14,7 @@ module Hakyll.Core.Metadata
     ) where
 
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.List (map, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>), (>>=)), MonadFail(fail), mapM)
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 --------------------------------------------------------------------------------
 import           Control.Monad                  (forM)

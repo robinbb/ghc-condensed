@@ -25,22 +25,8 @@ module Statistics.Distribution.NegativeBinomial (
     , nbdProbability
 ) where
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (dropWhile, foldl', sum, takeWhile, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Bool (otherwise, (&&))
-import Data.Function (id, ($), (.))
-import Control.Monad (Monad(return, (>>)), MonadFail(fail))
-import Data.Eq (Eq)
-import Data.Ord (Ord((<), (<=), (>), (>=)))
-import Data.Int (Int)
-import Data.String (String)
-import Prelude (Double, Floating(exp, log, (**)), Fractional((/)), Integer,
-                Num(negate, (*), (+), (-)), RealFloat(isInfinite, isNaN),
-                RealFrac(floor), error, fromIntegral)
 
 import Control.Applicative
 import Data.Aeson                       (FromJSON(..), ToJSON, Value(..), (.:))

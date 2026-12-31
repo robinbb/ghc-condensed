@@ -13,24 +13,8 @@ module Database.Persist.Sql.Orphan.PersistQuery
     , decorateSQLWithLimitOffset
     ) where
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger, maybe)
-
-import Data.List (concat, elem, filter, length, map, null, replicate, 
-                  unzip, zip, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), not, (&&))
-import Data.Function (const, id, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((/=), (==)))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show(show))
-import Prelude (RealFrac(truncate), error, fromIntegral, type (~))
 
 import Control.Exception (throwIO)
 import Control.Monad.IO.Class

@@ -116,26 +116,7 @@ module Language.Haskell.TH.Datatype
   , datatypeType
   ) where
 
-import Prelude (fromInteger)
-
-import Data.List (any, concat, concatMap, elem, filter, foldl, foldl',
-                  foldr, length, map, null, reverse, splitAt, unzip, zip,
-                  zipWith, (++))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True), otherwise, (&&))
-import Data.Function (const, flip, id, ($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Foldable (Foldable(foldMap))
-import Data.Traversable (Traversable(traverse))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(compare, (>), (>=)), Ordering(EQ, GT, LT))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Monoid (Monoid(mappend, mempty))
-import Text.Read (Read)
-import Text.Show (Show(show, showsPrec), showString)
-import Prelude (error)
+import Prelude
 
 import           Control.Monad
 import           Data.Data (Data)

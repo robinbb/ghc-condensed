@@ -14,22 +14,8 @@ module Hledger.Data.Json (
   ,readJsonFile
 ) where
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (map, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Bool (Bool(True))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative((<*>)))
-import Data.Ord (Ord(compare, (<=)))
-import Data.Monoid (Monoid(mconcat))
-import Text.Show (Show(show))
-import System.IO (FilePath, IO)
-import Prelude (Double, Integer, Integral, realToFrac)
 
 import           Data.Aeson
 import           Data.Aeson.Encode.Pretty (Config(..), Indent(..), NumberFormat(..),

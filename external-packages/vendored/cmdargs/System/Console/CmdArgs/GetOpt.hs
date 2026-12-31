@@ -8,16 +8,7 @@ module System.Console.CmdArgs.GetOpt(
     ArgOrder(..), OptDescr(..), ArgDescr(..)
     ) where
 
-import Prelude (fromInteger)
-
-import Data.List (drop, lines, map, null, unlines, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return))
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 import System.Console.CmdArgs.Explicit
 import System.Console.GetOpt(OptDescr(..), ArgDescr(..))

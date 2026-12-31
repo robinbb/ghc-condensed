@@ -26,9 +26,7 @@ module Data.Primitive.Types
   , Ptr(..)
   ) where
 
-import Data.Function (($))
-import System.IO (IO)
-import Prelude (Num, errorWithoutStackTrace, fromIntegral, undefined)
+import Prelude
 
 import Control.Monad.Primitive
 import Data.Primitive.MachDeps

@@ -8,12 +8,7 @@
 
 module Remote.Hook (remote) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True))
-import Data.Function (const, ($), (.))
-import Data.String (String)
-import System.IO (FilePath)
+import Prelude
 
 import Annex.Common
 import Types.Remote

@@ -7,11 +7,7 @@
 
 module Types.Transferrer where
 
-import Data.Bool (Bool(False, True), (||))
-import Data.Function (($), (.))
-import Data.Eq (Eq)
-import Text.Show (Show)
-import Prelude (fromIntegral)
+import Prelude
 
 import Annex.Common
 import Types.Messages

@@ -21,16 +21,7 @@
 -- @since 0.1.0.0
 module LiftType where
 
-import Prelude (fromInteger)
-
-import Data.List (drop, zipWith)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (otherwise)
-import Data.Function (const, ($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq)
-import Text.Show (Show)
+import Prelude
 
 import Data.Foldable (asum)
 import qualified Data.Kind as Kind

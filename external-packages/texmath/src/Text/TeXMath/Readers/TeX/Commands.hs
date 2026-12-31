@@ -31,11 +31,7 @@ module Text.TeXMath.Readers.TeX.Commands
 where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Function ((.))
-import Data.Semigroup (Semigroup((<>)))
-import Prelude (Fractional((/)))
+import Prelude
 
 import qualified Data.Map as M
 import Text.TeXMath.Types

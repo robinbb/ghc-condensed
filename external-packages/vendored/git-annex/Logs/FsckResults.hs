@@ -11,9 +11,7 @@ module Logs.FsckResults (
         clearFsckResults,
 ) where
 
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (($), (.))
-import Data.String (String)
+import Prelude
 
 import Annex.Common
 import Git.Fsck

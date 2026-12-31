@@ -5,12 +5,7 @@ module Aws.Ses.Commands.SetIdentityFeedbackForwardingEnabled
 
 import Data.String (fromString)
 
-import Data.Bool (Bool)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Text.Show (Show)
+import Prelude
 
 import Data.Text (Text)
 import Data.Text.Encoding as T (encodeUtf8)

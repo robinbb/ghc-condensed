@@ -18,23 +18,7 @@ module Math.NumberTheory.TestUtils
   , testSmallAndQuick
   ) where
 
-import Prelude (fromInteger)
-
-import Data.List (filter, foldl1)
-import Data.Bool (Bool)
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Eq (Eq)
-import Data.Ord (Ord((>)))
-import Data.Bounded (Bounded)
-import Data.Enum (Enum)
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (Read)
-import Text.Show (Show)
-import System.IO (IO)
-import Prelude (Integral, Num((*), (+)), Real, (^))
+import Prelude
 
 import Test.Tasty
 import Test.Tasty.SmallCheck as SC

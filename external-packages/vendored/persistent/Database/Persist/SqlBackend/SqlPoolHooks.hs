@@ -14,9 +14,7 @@ module Database.Persist.SqlBackend.SqlPoolHooks
     , modifyRunOnException, setRunOnException)
 where
 
-import Data.Maybe (Maybe)
-import Data.Function (($))
-import Control.Applicative (Applicative(pure))
+import Prelude
 
 import Control.Exception
 import Control.Monad.IO.Class

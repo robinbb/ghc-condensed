@@ -7,15 +7,7 @@
 
 module Config.Cost where
 
-import Prelude (fromInteger)
-
-import Data.List (length, notElem, splitAt, (++), (!!))
-import Data.Bool (Bool(False), otherwise)
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (>)))
-import Data.Int (Int)
-import Prelude (Float, Fractional((/)), Num((+), (-)), RealFrac(floor),
-                error, fromIntegral)
+import Prelude
 
 {- We use a float for a cost to ensure that there is a cost in
  - between any two other costs. -}

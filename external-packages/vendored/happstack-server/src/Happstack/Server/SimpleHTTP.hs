@@ -61,16 +61,7 @@ module Happstack.Server.SimpleHTTP
 
     ) where
 
-import Prelude (fromInteger)
-
-import Data.List (foldr, (++))
-import Data.Maybe (Maybe(Nothing), maybe)
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (Bool(False, True))
-import Data.Function (id, ($), (.))
-import Data.Int (Int)
-import Data.String (String)
-import System.IO (IO)
+import Prelude
 
 -- re-exports
 

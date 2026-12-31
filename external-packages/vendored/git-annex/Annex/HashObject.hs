@@ -13,9 +13,7 @@ module Annex.HashObject (
         withHashObjectHandle,
 ) where
 
-import Data.Bool (Bool(True))
-import Data.Function (($))
-import Data.Int (Int)
+import Prelude
 
 import Annex.Common
 import qualified Git.HashObject

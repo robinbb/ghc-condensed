@@ -14,15 +14,7 @@ module HsLua.Core.Trace
   , dostringTrace
   ) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just))
-import Data.Function (($))
-import Control.Monad (Monad(return, (>>=)))
-import Control.Applicative (Applicative(pure))
-import System.IO (FilePath, IO)
-import Prelude (Num((-)), fromIntegral)
+import Prelude
 
 import Data.ByteString (ByteString)
 import Foreign.C.Types

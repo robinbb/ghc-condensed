@@ -1,9 +1,6 @@
 module Bench.Vector.Algo.Leaffix where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Prelude (Num((*), (+), (-)))
+import Prelude
 
 import Data.Vector.Unboxed as V
 

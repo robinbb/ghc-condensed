@@ -4,21 +4,7 @@ module Development.Shake.Internal.Resource(
     Resource, newResourceIO, newThrottleIO, withResource
     ) where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Right))
-import Data.Bool (otherwise)
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare, (<), (<=), (>), (>=)))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Double, Num(negate, (+), (-)))
+import Prelude
 
 import Data.Function
 import System.IO.Unsafe

@@ -3,14 +3,8 @@
 
 module Main where
 
-import Control.Monad ((>>=))
+import Prelude
 import GHC.IsList (fromListN)
-import Prelude (fromInteger)
-
-import Data.Bool ((||))
-import Control.Monad (Monad(return))
-import Data.Ord (Ord((>)))
-import System.IO (IO)
 
 import qualified BaseDir.Integration
 import qualified CSVImport.Integration

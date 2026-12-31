@@ -28,25 +28,7 @@ module Codec.Picture.Png( -- * High level functions
                         , writeDynamicPng
                         ) where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.List (concat)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst)
-import Data.Bool (otherwise, (&&), (||))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(min, (<), (<=), (>), (>=)))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Prelude (Integral(div, divMod, quotRem), Num(abs, (*), (+), (-)),
-                error, fromIntegral, (^))
-
+import Prelude
 
 import Control.Arrow( first )
 import Control.Monad( forM_, foldM_, when, void )

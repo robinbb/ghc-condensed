@@ -3,7 +3,7 @@ module Graphics.Vty.Error
   )
 where
 
-import Data.String (String)
+import Prelude
 
 -- | The type of exceptions specific to vty.
 --

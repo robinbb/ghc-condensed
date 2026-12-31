@@ -46,27 +46,7 @@ module Commonmark.Blocks
 where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (any, concat, drop, dropWhile, filter, foldr, length,
-                  lookup, map, null, reverse, takeWhile, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right), either)
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Char (Char)
-import Data.Function (const, id, ($), (.))
-import Data.Functor (Functor(fmap, (<$)), (<$>))
-import Control.Monad (Monad(return, (>>), (>>=)), MonadFail(fail), mapM,
-                      mapM_, sequence)
-import Control.Applicative (Applicative((*>), (<*), (<*>)))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<), (<=), (>), (>=)))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mconcat, mempty))
-import Text.Show (Show(show))
-import Prelude (Num((+), (-)), error, seq, undefined, ($!))
+import Prelude
 
 import           Commonmark.Tag
 import           Commonmark.TokParsers

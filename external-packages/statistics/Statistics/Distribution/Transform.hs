@@ -17,18 +17,7 @@ module Statistics.Distribution.Transform
     , scaleAround
     ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>)))
-import Control.Applicative (Applicative((<*>)))
-import Data.Eq (Eq)
-import Text.Read (Read)
-import Text.Show (Show)
-import Prelude (Double, Floating(log), Fractional((/)), Num((*), (+), (-)),
-                ($!))
+import Prelude
 
 import Data.Aeson (FromJSON, ToJSON)
 import Data.Binary (Binary)

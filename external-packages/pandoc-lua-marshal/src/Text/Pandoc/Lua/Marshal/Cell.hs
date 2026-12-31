@@ -15,17 +15,7 @@ module Text.Pandoc.Lua.Marshal.Cell
   ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Maybe (maybe)
-import Data.Bool (Bool(False))
-import Data.Function (flip, ($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>=)), (=<<))
-import Control.Applicative (Applicative((<*>)))
-import Data.Eq (Eq((==)))
-import Text.Show (Show(show))
-import Prelude (($!))
+import Prelude
 
 import Control.Applicative (optional)
 import Control.Monad ((<$!>))

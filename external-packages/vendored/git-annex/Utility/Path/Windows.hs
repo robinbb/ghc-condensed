@@ -11,14 +11,8 @@ module Utility.Path.Windows (
         convertToWindowsNativeNamespace
 ) where
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Semigroup (Semigroup((<>)))
-import System.IO (IO)
 
 import Utility.Path
 import Utility.OsPath

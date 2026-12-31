@@ -11,8 +11,7 @@ module Utility.Android (
         osAndroid
 ) where
 
-import Data.Bool (Bool(False))
-import Data.Function (($))
+import Prelude
 
 #ifdef linux_HOST_OS
 import Common

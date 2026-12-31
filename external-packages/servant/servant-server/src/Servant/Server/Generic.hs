@@ -11,8 +11,7 @@ module Servant.Server.Generic (
     genericServerT
   ) where
 
-import Data.Function (($), (.))
-import Prelude (type (~))
+import Prelude
 
 import           Data.Kind
                  (Type)

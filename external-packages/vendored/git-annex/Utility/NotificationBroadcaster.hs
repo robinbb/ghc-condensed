@@ -24,13 +24,7 @@ module Utility.NotificationBroadcaster (
         checkNotification,
 ) where
 
-import Data.Bool (Bool(False, True))
-import Data.Function (const, ($))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Text.Read (Read)
-import Text.Show (Show)
+import Prelude
 
 import Common
 

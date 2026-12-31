@@ -8,16 +8,7 @@ module Yesod.Core.Class.Dispatch where
 
 import Data.String (fromString)
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Data.Monoid (Monoid(mappend))
-import System.IO (IO)
-import Prelude (type (~))
+import Prelude
 
 import Data.ByteString.Builder (toLazyByteString, byteString)
 import Data.Proxy (Proxy(..))

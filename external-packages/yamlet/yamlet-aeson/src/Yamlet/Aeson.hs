@@ -160,19 +160,7 @@ module Yamlet.Aeson
 import Data.String (fromString)
 import GHC.Records (getField)
 
-import Data.List (drop, elem, map, reverse, (++))
-import Data.Maybe (Maybe(Just))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), otherwise, (||))
-import Data.Function (($), (.))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (>), (>=)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Num(fromInteger, (*)), errorWithoutStackTrace, ($!), (^))
+import Prelude
 
 import Control.Monad
 import Data.Aeson qualified as A

@@ -5,16 +5,7 @@ module Data.Encoding.UTF32
     (UTF32(..))
     where
 
-import Data.Eq ((==))
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True))
-import Data.Function (($))
-import Control.Monad (Monad(return), mapM_)
-import Data.Eq (Eq)
-import Text.Show (Show)
-import Prelude (fromIntegral)
+import Prelude
 
 import Data.Encoding.Base
 import Data.Encoding.ByteSink

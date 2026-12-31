@@ -2,14 +2,7 @@ module Database.Persist.Quasi.PersistSettings.Internal where
 
 import Data.String (fromString)
 
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool(True), otherwise)
-import Data.Function (id, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<=)))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show)
+import Prelude
 
 import Data.Char (isUpper, toLower)
 import Data.List.NonEmpty (NonEmpty (..))

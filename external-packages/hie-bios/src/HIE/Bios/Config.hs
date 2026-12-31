@@ -22,19 +22,7 @@ module HIE.Bios.Config(
 
 import Data.String (fromString)
 
-import Data.List (concat,
-                  (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (either)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad((>>=), return))
-import Data.Eq (Eq)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show(show))
-import System.IO (FilePath, IO)
+import Prelude
 
 import Control.Exception
 import           Data.Maybe (mapMaybe, fromMaybe)

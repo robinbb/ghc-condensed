@@ -108,15 +108,7 @@ module Text.Pandoc.Walk
   , walkPandocM
   )
 where
-import Data.List (map)
-import Data.Function (const, ($), (.))
-import Data.Functor (Functor, (<$>))
-import Control.Monad (Monad(return, (>>=)), mapM)
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Foldable (Foldable)
-import Data.Traversable (Traversable)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mappend, mconcat, mempty))
+import Prelude
 import Control.Monad ((>=>))
 import Data.Functor.Identity (Identity (runIdentity))
 import qualified Data.Map as M

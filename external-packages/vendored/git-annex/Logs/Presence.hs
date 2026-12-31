@@ -23,9 +23,7 @@ module Logs.Presence (
         parseLogInfo,
 ) where
 
-import Data.Bool (Bool)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
+import Prelude
 
 import Logs.Presence.Pure as X
 import Annex.Common

@@ -17,9 +17,7 @@ module Text.Pandoc.Writers.JATS.Types
   )
 where
 
-import Data.Bool (Bool)
-import Data.Eq (Eq)
-import Data.Int (Int)
+import Prelude
 
 import Citeproc.Types (Reference)
 import Control.Monad.Reader (ReaderT)

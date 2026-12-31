@@ -20,16 +20,8 @@ module Text.Pandoc.Readers.BibTeX
   )
 where
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (map)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (Bool(True))
-import Data.Function (const, id, ($), (.))
-import Control.Monad (Monad(return))
 
 import Text.Pandoc.Options
 import Text.Pandoc.Definition

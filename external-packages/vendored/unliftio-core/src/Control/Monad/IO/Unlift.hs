@@ -12,9 +12,7 @@ module Control.Monad.IO.Unlift
   , MonadIO (..)
   ) where
 
-import Data.Function (flip, id, ($), (.))
-import Control.Monad (Monad(return, (>>=)))
-import System.IO (IO)
+import Prelude
 
 import Control.Monad.IO.Class
 import Control.Monad.Trans.Reader (ReaderT (..))

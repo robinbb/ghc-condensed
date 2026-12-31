@@ -7,14 +7,9 @@ module Test.QuickCheck.Classes.Monoid
   , semigroupMonoidLaws
   ) where
 
-import Data.List (foldr, (++))
-import Data.Bool (Bool(False, True))
-import Data.Function (const)
-import Data.Eq (Eq)
-import Text.Show (Show(show))
+import Prelude
 
 import Data.Semigroup
-import Data.Monoid
 import Data.Proxy (Proxy)
 import Test.QuickCheck hiding ((.&.))
 

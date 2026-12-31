@@ -11,14 +11,7 @@ module Data.X509.Validation.Internal (
     safeCharacterToString,
 ) where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (otherwise)
-import Data.Function (const, flip, ($), (.))
-import Control.Monad (Monad(return, (>>=)))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (seq)
+import Prelude
 
 import Control.Exception (
     SomeAsyncException,

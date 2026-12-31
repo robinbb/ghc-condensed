@@ -21,13 +21,7 @@ module Text.XML.Light.Output
   , tagEnd, xml_header
   ) where
 
-import Data.List (foldr, map, null, unlines, unwords, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True), not, otherwise, (||))
-import Data.Function (const, id, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.String (String)
-import Text.Show (ShowS, showChar, showString, shows)
+import Prelude
 
 import Text.XML.Light.Types
 import Data.Char

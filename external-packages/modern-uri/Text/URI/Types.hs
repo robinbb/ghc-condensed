@@ -45,19 +45,7 @@ module Text.URI.Types
 where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (Maybe)
-import Data.Either (Either)
-import Data.Bool (Bool(False, True), not, (&&), (||))
-import Data.Function (const, id, ($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord)
-import Data.Word (Word)
-import Text.Show (Show(show))
+import Prelude
 
 import Control.DeepSeq
 import Control.Monad

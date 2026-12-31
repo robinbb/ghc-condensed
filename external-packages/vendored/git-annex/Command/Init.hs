@@ -11,11 +11,7 @@ module Command.Init where
 
 import Data.String (fromString)
 
-import Data.Bool (Bool(True), otherwise, (||))
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=)))
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 import Command
 import Annex.Init

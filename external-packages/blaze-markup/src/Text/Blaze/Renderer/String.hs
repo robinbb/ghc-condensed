@@ -10,9 +10,7 @@ module Text.Blaze.Renderer.String
 
 import Data.String (fromString)
 
-import Data.List ((++))
-import Data.Function (flip, id, ($), (.))
-import Data.String (String)
+import Prelude
 
 import Data.List (isInfixOf)
 

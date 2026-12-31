@@ -17,9 +17,7 @@ module Prettyprinter.Render.Tutorials.TreeRenderingTutorial where
 
 import Data.String (fromString)
 
-import Data.Function ((.))
-import Data.Foldable (Foldable(foldMap))
-import Data.Monoid (Monoid(mempty))
+import Prelude
 
 import qualified Data.Text.Lazy         as TL
 import qualified Data.Text.Lazy.Builder as TLB
@@ -28,9 +26,6 @@ import Prettyprinter
 import Prettyprinter.Internal
 import Prettyprinter.Render.Util.SimpleDocTree
 
-#if !(FOLDABLE_TRAVERSABLE_IN_PRELUDE)
-import Data.Foldable (foldMap)
-#endif
 #if !(SEMIGROUP_MONOID_SUPERCLASS)
 import Data.Semigroup
 #endif

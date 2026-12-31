@@ -2,16 +2,7 @@ module System.X509.MacOS (
     getSystemCertificateStore,
 ) where
 
-import Control.Monad (fail, (>>=))
-
-import Data.List (filter, map)
-import Data.Maybe (Maybe(Just))
-import Data.Function (id, ($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import System.IO (FilePath, IO)
-import Prelude (error, seq)
+import Prelude
 
 import qualified Data.ByteString.Lazy as LBS
 import Data.Either

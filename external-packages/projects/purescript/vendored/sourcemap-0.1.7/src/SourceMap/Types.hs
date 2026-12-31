@@ -4,12 +4,7 @@
 
 module SourceMap.Types where
 
-import Data.Maybe (Maybe)
-import Data.Eq (Eq)
-import Data.Ord (Ord(compare))
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show)
-import System.IO (FilePath)
+import Prelude
 
 import Data.Int
 import Data.Text

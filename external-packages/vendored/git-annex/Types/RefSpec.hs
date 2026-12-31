@@ -7,9 +7,7 @@
 
 module Types.RefSpec where
 
-import Data.Bool (Bool(False), not, otherwise)
-import Data.Function (($), (.))
-import Data.String (String)
+import Prelude
 
 import Common
 import Utility.Glob

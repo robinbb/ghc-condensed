@@ -20,19 +20,7 @@ module Test.QuickCheck.All(
   polyVerboseCheck,
   monomorphic) where
 
-import Prelude (fromInteger)
-
-import Data.List (and, concat, dropWhile, elem, filter, lines, map,
-                  takeWhile, zip, (++))
-import Data.Tuple (snd)
-import Data.Bool (Bool(False, True), not, (||))
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
-import Prelude (Integer, error)
+import Prelude
 
 import Language.Haskell.TH
 import Test.QuickCheck.Property hiding (Result)

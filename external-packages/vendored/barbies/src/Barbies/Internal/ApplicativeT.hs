@@ -16,9 +16,7 @@ module Barbies.Internal.ApplicativeT
 
 where
 
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure, (<*>)))
+import Prelude
 
 import Barbies.Generics.Applicative(GApplicative(..))
 import Barbies.Internal.FunctorT (FunctorT (..))

@@ -56,26 +56,10 @@ module Data.Text.Zipper
     )
 where
 
-import Prelude (fromInteger, maybe, error)
-
-import Data.List (all, and, concat, drop, foldl', length,
-                  lines, null, take, zip, (++), (!!))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (snd)
-import Data.Bool (Bool, not, otherwise, (&&), (||))
-import Data.Char (Char)
-import Data.Function (flip, id, ($), (.))
-import Data.Functor ((<$>))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(max, min, (<), (>), (>=)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Num((+), (-)))
+import Prelude
 
 import Control.DeepSeq
 import Data.Char (isPrint)
-import Data.Monoid
 import qualified Data.Text as T
 import qualified Data.Vector as V
 import qualified Data.Text.Zipper.Vector as V

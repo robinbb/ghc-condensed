@@ -9,9 +9,7 @@
 
 module Assistant.Install.AutoStart where
 
-import Data.Bool (Bool(False))
-import Data.String (String)
-import System.IO (FilePath)
+import Prelude
 
 import Common
 import Utility.FreeDesktop

@@ -35,14 +35,7 @@ module Barbies.Bi
   ) where
 
 
-import Data.Function (const, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad)
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Monoid (Monoid)
-import Text.Read (Read)
-import Text.Show (Show)
+import Prelude
 
 import Barbies.Internal.Trivial (Unit(..))
 import Barbies.Internal.Writer (execWr, tell)

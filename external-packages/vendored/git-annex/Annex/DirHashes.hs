@@ -19,13 +19,7 @@ module Annex.DirHashes (
         display_32bits_as_dir
 ) where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
-import Data.Int (Int)
-import Prelude (fromIntegral)
+import Prelude
 
 import Data.Default
 import Data.Bits

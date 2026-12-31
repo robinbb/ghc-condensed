@@ -1,8 +1,6 @@
 module Network.HTTP.Client.ConnectionSpec where
 
-import Control.Monad ((>>))
-
-import Data.Function (($))
+import Prelude
 
 import Network.HTTP.Client (strippedHostName)
 import Test.Hspec

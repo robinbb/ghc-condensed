@@ -15,8 +15,7 @@ module Data.Generics.Uniplate.DataOnly(
     transformBis, Transformer, transformer
     ) where
 
-import Data.Function (($))
-import Prelude (undefined)
+import Prelude
 
 import Data.Generics.Uniplate.Internal.DataOnlyOperations
 

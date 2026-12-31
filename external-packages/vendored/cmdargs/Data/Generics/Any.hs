@@ -1,17 +1,7 @@
 
 module Data.Generics.Any where
 
-import Control.Monad ((>>))
-
-import Data.Either (Either, either)
-import Data.Bool (Bool(False), otherwise, (&&))
-import Data.Function (const, ($), (.))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (asTypeOf, error)
+import Prelude
 
 import Control.Exception
 import Control.Monad.Trans.State

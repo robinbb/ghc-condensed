@@ -11,10 +11,7 @@
 {-# LANGUAGE ForeignFunctionInterface #-}
 module Crypto.Hash.SHA256 ( SHA256 (..) ) where
 
-import Prelude (fromInteger)
-
-import Text.Show (Show)
-import System.IO (IO)
+import Prelude
 
 import           Crypto.Hash.Types
 import           Foreign.Ptr (Ptr)

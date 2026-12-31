@@ -16,13 +16,7 @@ module Data.PEM.Writer
 
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (concatMap, map, null, (++))
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
-import Data.Ord (Ord((>)))
-import Data.String (String)
+import Prelude
 
 import           Data.Base64.Types ( extractBase64 )
 import           Data.ByteString ( ByteString )

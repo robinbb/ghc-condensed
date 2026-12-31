@@ -13,15 +13,7 @@ module Yesod.Form.Input
     , iopt
     ) where
 
-import Control.Monad ((>>=))
-
-import Data.List (map, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right), either)
-import Data.Function (const, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative(pure, (<*>)))
+import Prelude
 
 import Yesod.Form.Types
 import Data.Text (Text)

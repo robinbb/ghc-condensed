@@ -44,7 +44,7 @@ module Data.ByteString.Search ( -- * Overview
                               , splitKeepFront
                               ) where
 
-import Data.Int (Int)
+import Prelude
 
 import qualified Data.ByteString.Search.Internal.BoyerMoore as BM
 import Data.ByteString.Search.Substitution

@@ -3,13 +3,7 @@
 module RemoteCommon where
 
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 import           Control.Monad.Reader
 import           Control.Monad.State

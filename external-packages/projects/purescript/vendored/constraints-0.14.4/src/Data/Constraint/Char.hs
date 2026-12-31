@@ -13,9 +13,7 @@ module Data.Constraint.Char
   , natToChar
   ) where
 
-import Data.Function (($))
-import Data.Int (Int)
-import Prelude (fromIntegral)
+import Prelude
 
 import Data.Char
 import Data.Constraint

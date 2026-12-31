@@ -11,11 +11,7 @@
 module Assistant.Threads.Glacier where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Tuple (fst)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
+import Prelude
 
 import Assistant.Common
 import Utility.ThreadScheduler

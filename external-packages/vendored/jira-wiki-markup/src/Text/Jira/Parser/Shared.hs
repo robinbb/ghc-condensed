@@ -15,17 +15,8 @@ module Text.Jira.Parser.Shared
   , colorName
   ) where
 
-import Data.Eq ((==))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (elem, (++))
-import Data.Bool ((||))
-import Data.Function (($))
-import Data.Functor (Functor((<$)), (<$>))
-import Control.Monad (Monad((>>=)), MonadFail(fail))
-import Control.Applicative (Applicative(pure, (*>), (<*), (<*>)))
-import Data.String (String)
 
 import Data.Char (isLetter)
 import Data.Text (Text)

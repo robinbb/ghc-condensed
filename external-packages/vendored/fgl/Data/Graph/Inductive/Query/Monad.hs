@@ -22,14 +22,7 @@ module Data.Graph.Inductive.Query.Monad(
 ) where
 
 
-import Data.List (map, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (snd)
-import Data.Bool (Bool(False), (||))
-import Data.Function ((.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>=)))
-import Control.Applicative (Applicative(pure, (<*>)))
+import Prelude
 
 -- Why all this?
 --

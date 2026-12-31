@@ -23,19 +23,7 @@ module AbsSyn (
   StrType(..)
   ) where
 
-import Prelude (fromInteger)
-
-import Data.List (any, foldr, map, unzip, zip, zipWith, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (snd)
-import Data.Bool (Bool(False, True), otherwise, (&&), (||))
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor)
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show, showsPrec), ShowS, showString, shows)
+import Prelude
 
 import CharSet     ( CharSet, Encoding )
 import Data.Maybe  ( fromJust )

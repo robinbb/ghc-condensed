@@ -4,11 +4,7 @@ module Happstack.Server.Internal.LogFormat
   , formatRequestCombined
   ) where
 
-import Data.List (unwords, (++))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Integer)
+import Prelude
 
 import Data.Time.Format (FormatTime, formatTime, defaultTimeLocale)
 

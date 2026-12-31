@@ -31,21 +31,8 @@ module Messages.JSON (
         module Utility.Aeson,
 ) where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (map)
-import Data.Bool (Bool(False, True))
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return), (=<<))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show(show))
-import Prelude (Integer)
 
 import qualified Data.Map as M
 import qualified Data.Vector as V

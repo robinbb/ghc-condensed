@@ -10,13 +10,7 @@ module Annex.Concurrent (
         module Annex.Concurrent.Utility
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Tuple (uncurry)
-import Data.Bool (otherwise)
-import Data.Function (id, ($))
-import Data.Eq (Eq((==)))
-import Prelude (Num((+)))
+import Prelude
 
 import Annex
 import Annex.Common

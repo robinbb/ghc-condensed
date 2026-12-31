@@ -33,18 +33,7 @@ module Toml.Semantics.Ordered (
     debugTableOrder,
     ) where
 
-import Prelude (fromInteger)
-
-import Data.List (foldl', foldr, map, replicate, unlines, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (snd)
-import Data.Function ((.))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Data.String (String)
-import Prelude (Num((*), (+)))
+import Prelude
 
 import Data.Foldable (toList)
 import Data.List (sortOn)

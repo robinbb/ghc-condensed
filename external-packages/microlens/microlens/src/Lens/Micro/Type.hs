@@ -21,8 +21,7 @@ module Lens.Micro.Type
 where
 
 
-import Data.Functor (Functor)
-import Data.Monoid (Monoid)
+import Prelude
 
 import Control.Applicative
 import Data.Functor.Identity

@@ -32,23 +32,7 @@ module Test.Tasty.Core
   , testFailed
   ) where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger, fromRational)
-
-import Data.List (filter, map, unzip, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), otherwise, (||))
-import Data.Function (const, ($), (.))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq)
-import Data.String (String)
-import Data.Monoid (Monoid(mconcat, mempty))
-import Text.Read (Read)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Double, Float, Integer, error)
-import qualified Prelude (concat)
+import Prelude
 
 import Control.Exception
 import Control.Monad.Trans.Cont (ContT(..))

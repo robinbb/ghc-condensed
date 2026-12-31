@@ -45,19 +45,7 @@ module Codec.Crypto.RSA.Pure(
  where
 
 
-import Prelude (fromInteger, negate)
-
-import Data.List (any, elem)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True), otherwise, (||))
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<), (<=), (>), (>=)))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Integer, Integral(div, divMod, mod), Num((*), (+), (-)),
-                error, even, fromIntegral, (^))
+import Prelude
 
 import Control.Exception
 import Control.Monad

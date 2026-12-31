@@ -10,18 +10,7 @@
 
 module Test where
 
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right), either)
-import Data.Tuple (fst, snd, uncurry)
-import Data.Bool (Bool(False, True), not, otherwise, (&&))
-import Data.Function (const, id, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (FilePath)
-import Prelude (Integral(div), Num((*)))
+import Prelude
 
 import Types.Test
 import Types.RepoVersion

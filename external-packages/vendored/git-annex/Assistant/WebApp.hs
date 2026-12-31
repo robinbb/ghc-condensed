@@ -11,11 +11,7 @@
 module Assistant.WebApp where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True))
-import Data.Function (($), (.))
-import Data.String (String)
+import Prelude
 
 import Assistant.WebApp.Types
 import Assistant.Common

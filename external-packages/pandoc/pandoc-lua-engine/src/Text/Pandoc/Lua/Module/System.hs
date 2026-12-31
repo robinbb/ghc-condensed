@@ -15,7 +15,7 @@ module Text.Pandoc.Lua.Module.System
   ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
+import Prelude
 
 import Data.Version (makeVersion)
 import HsLua

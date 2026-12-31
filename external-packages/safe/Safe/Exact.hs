@@ -32,18 +32,7 @@ module Safe.Exact(
     zipWith3ExactMay, zipWith3ExactNote, zipWith3ExactDef,
     ) where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.List (null, (++))
-import Data.Bool (otherwise)
-import Data.Function (const, id, ($))
-import Data.Functor (Functor(fmap))
-import Data.Ord (Ord((<)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Num((-)), error)
+import Prelude
 
 import Control.Arrow
 import Data.Maybe

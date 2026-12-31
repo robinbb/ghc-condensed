@@ -7,10 +7,7 @@
 
 module Command.Version where
 
-import Data.Bool (Bool, otherwise)
-import Data.Function (($), (.))
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 import Command
 import Annex.Version

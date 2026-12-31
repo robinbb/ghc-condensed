@@ -25,17 +25,7 @@ module Crypto.PubKey.ECC.Types
     , getCurveByName
     ) where
 
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Bounded (Bounded)
-import Data.Enum (Enum)
-import Data.Int (Int)
-import Text.Read (Read)
-import Text.Show (Show)
-import Prelude (Integer, Num((-)), seq)
+import Prelude
 
 import           Data.Data
 import           Crypto.Internal.Imports

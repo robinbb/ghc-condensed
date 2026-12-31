@@ -15,8 +15,7 @@
 --
 module Data.SOP.Dict where
 
-import Data.Function (id, (.))
-import Text.Show (Show)
+import Prelude
 
 import Data.Proxy
 import Data.SOP.Classes

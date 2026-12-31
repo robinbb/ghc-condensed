@@ -1,12 +1,7 @@
 
 module Test.Unicode(main) where
 
-import Data.Either (Either(Right))
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=)))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn, writeFile)
+import Prelude
 
 import Development.Shake
 import Development.Shake.FilePath
@@ -15,7 +10,6 @@ import Data.List.Extra
 import General.GetOpt
 import Control.Monad
 import GHC.IO.Encoding
-import Prelude (error)
 
 
 -- | Decode a dull ASCII string to certain unicode points, necessary because

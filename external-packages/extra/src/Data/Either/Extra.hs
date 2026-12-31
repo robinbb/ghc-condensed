@@ -14,10 +14,7 @@ module Data.Either.Extra(
     mapLeft, mapRight,
     ) where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (const, id, (.))
-import Data.Functor (Functor(fmap))
-import Prelude (error)
+import Prelude
 
 import Data.Either
 import Partial

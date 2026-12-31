@@ -7,8 +7,7 @@
 
 module Benchmark where
 
-import Data.Bool (Bool(False))
-import Data.Function (($), (.))
+import Prelude
 
 import Common
 import Types.Benchmark

@@ -23,10 +23,7 @@ module System.Entropy
           closeHandle
         ) where
 
-import Data.Maybe (Maybe)
-import Data.Function (flip, (.))
-import Data.Int (Int)
-import System.IO (IO)
+import Prelude
 
 #ifdef ghcjs_HOST_OS
 import System.EntropyGhcjs

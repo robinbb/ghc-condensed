@@ -17,8 +17,7 @@
 
 module Control.Concurrent.STM.SSemInternals(SSem(SSem)) where
 
-import Data.Eq (Eq)
-import Data.Int (Int)
+import Prelude
 
 import Control.Concurrent.STM.TVar(TVar)
 

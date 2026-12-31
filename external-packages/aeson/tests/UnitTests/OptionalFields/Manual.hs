@@ -8,9 +8,7 @@ module UnitTests.OptionalFields.Manual (omitManual) where
 
 import Data.String (fromString)
 
-import Data.Function (($))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Semigroup (Semigroup((<>)))
+import Prelude
 
 
 import UnitTests.OptionalFields.Common

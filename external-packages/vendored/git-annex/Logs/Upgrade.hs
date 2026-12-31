@@ -15,10 +15,7 @@ module Logs.Upgrade (
         timeOfUpgrade,
 ) where
 
-import Data.Tuple (snd)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Text.Show (Show(show))
+import Prelude
 
 import Annex.Common
 import Utility.TimeStamp

@@ -7,8 +7,7 @@
 
 module Remote.List where
 
-import Data.Bool (Bool(False), otherwise, (||))
-import Data.Function (id, ($))
+import Prelude
 
 import qualified Data.Map as M
 

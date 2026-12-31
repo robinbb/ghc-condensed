@@ -18,27 +18,9 @@ module Text.Hamlet.Parse
     )
     where
 
-import Prelude (fromInteger)
-
-import Data.List (any, concat, concatMap, elem, filter, foldr, 
-                  lookup, map, null, span, sum, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst, snd, uncurry)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Function (flip, ($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative)
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (Read)
-import Text.Show (Show(show))
-import Prelude (error)
+import Prelude
 
 import Text.Shakespeare.Base
-import Control.Applicative (Applicative (..))
 import Control.Monad
 import Control.Arrow
 import Data.Char (GeneralCategory(..), generalCategory, isUpper)

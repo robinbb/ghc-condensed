@@ -15,26 +15,7 @@ We target version 1.5 of the RTF spec.
 module Text.Pandoc.Readers.RTF (readRTF) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (all, any, drop, dropWhile, elem, filter, foldr, length,
-                  map, null, reverse, zip, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst, snd, uncurry)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Char (Char)
-import Data.Function (const, id, ($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure, (*>), (<*), (<*>)))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(max, (<), (<=), (>), (>=)))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mconcat, mempty))
-import Text.Show (Show(show))
-import Prelude (Double, Fractional((/)), Num((*), (+), (-)), fromIntegral,
-                ($!))
+import Prelude
 
 import qualified Data.IntMap as IntMap
 import qualified Data.Sequence as Seq

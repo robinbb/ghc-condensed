@@ -25,9 +25,7 @@ module Creds (
 
 import Data.String (fromString)
 
-import Data.Bool (Bool, otherwise)
-import Data.Function (($), (.))
-import Data.String (String)
+import Prelude
 
 import Annex.Common
 import qualified Annex

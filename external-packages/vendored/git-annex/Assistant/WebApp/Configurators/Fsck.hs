@@ -10,13 +10,7 @@
 module Assistant.WebApp.Configurators.Fsck where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True), not, otherwise, (||))
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Text.Show (Show(show))
-import Prelude (Integral(quot), Num((*)))
+import Prelude
 
 import qualified Data.Map as M
 import qualified Data.Set as S

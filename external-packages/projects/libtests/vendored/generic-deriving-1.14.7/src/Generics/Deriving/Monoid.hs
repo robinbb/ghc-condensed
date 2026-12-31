@@ -3,7 +3,7 @@
 
 module Generics.Deriving.Monoid (module Generics.Deriving.Monoid.Internal) where
 
-import Data.Maybe (Maybe(Nothing))
+import Prelude
 
 import Data.Semigroup (WrappedMonoid)
 

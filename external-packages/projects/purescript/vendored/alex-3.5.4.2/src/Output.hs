@@ -10,23 +10,7 @@
 
 module Output (outputDFA) where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger, negate)
-
-import Data.List (concat, filter, length, map, null, take, zip, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (snd)
-import Data.Bool (Bool(False, True), otherwise, (||))
-import Data.Char (Char)
-import Data.Function (id, (.))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(compare, (<), (<=), (>)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show), ShowS, shows)
-import Prelude (Integral(div, mod), Num((*), (+), (-)), error, fromIntegral,
-                seq)
+import Prelude
 
 import AbsSyn
 import CharSet

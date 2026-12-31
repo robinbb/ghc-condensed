@@ -1,12 +1,6 @@
 module Happy.Frontend where
 
-import Prelude (fromInteger)
-
-import Data.List (reverse)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function ((.))
-import Data.String (String)
-import Prelude (error)
+import Prelude
 
 import Happy.Frontend.AbsSyn
 import Happy.Frontend.Parser

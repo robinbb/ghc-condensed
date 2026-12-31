@@ -27,15 +27,7 @@ module Yamlet.Internal.Parser.Scan
   ) where
 
 import GHC.Records (getField)
-import Prelude (fromInteger)
-
-import Data.List (all, length)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (<=), (>), (>=)))
-import Data.Int (Int)
-import Prelude (Num((*), (+), (-)))
+import Prelude
 
 import Yamlet.Internal.Chars
 import Yamlet.Internal.Parser.Monad

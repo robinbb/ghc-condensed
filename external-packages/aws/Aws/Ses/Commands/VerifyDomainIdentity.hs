@@ -3,14 +3,8 @@ module Aws.Ses.Commands.VerifyDomainIdentity
     , VerifyDomainIdentityResponse(..)
     ) where
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Text.Show (Show)
 
 import Data.Text (Text)
 import Data.Text.Encoding as T (encodeUtf8)

@@ -5,11 +5,7 @@ module Test.Tasty.Golden.Advanced
   )
 where
 
-import Data.Maybe (Maybe)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.String (String)
-import System.IO (IO)
+import Prelude
 
 import Test.Tasty.Providers
 import Test.Tasty.Golden.Internal

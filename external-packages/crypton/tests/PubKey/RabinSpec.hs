@@ -3,16 +3,7 @@
 module PubKey.RabinSpec (spec) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (filter, zipWith)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), not)
-import Data.Function (($), (.))
-import Text.Show (Show(show))
-import Prelude (Integer, Num(negate, (+)), error)
+import Prelude
 
 import qualified Data.ByteString as B
 

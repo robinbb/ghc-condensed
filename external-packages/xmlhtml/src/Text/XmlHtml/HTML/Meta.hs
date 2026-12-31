@@ -15,10 +15,7 @@ module Text.XmlHtml.HTML.Meta
 
 import Data.String (fromString)
 
-import Data.List (concat, concatMap, elem, map, notElem)
-import Data.Bool (Bool)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
+import Prelude
 
 import           Data.HashMap.Strict (HashMap)
 import qualified Data.HashMap.Strict as M
@@ -28,7 +25,6 @@ import           Data.Map (Map)
 import qualified Data.Map as Map
 import           Data.Text (Text)
 import qualified Data.List.NonEmpty as NE
-import Prelude (maybe, error)
 
 ------------------------------------------------------------------------------
 -- Metadata used for HTML5 quirks mode.                                     --

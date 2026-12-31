@@ -17,10 +17,7 @@ module Data.Generics.Uniplate
     {- DEPRECATED "Use Data.Generics.Uniplate.Operations instead" -}
     where
 
-import Data.List (map)
-import Data.Maybe (Maybe, maybe)
-import Data.Tuple (fst, uncurry)
-import Data.Function (id, ($), (.))
+import Prelude
 
 import Control.Monad
 import Data.Generics.Uniplate.Internal.Utils

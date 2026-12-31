@@ -12,15 +12,7 @@ module Data.Conduit.Zlib (
     WindowBits (..), defaultWindowBits
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>), (>>=)))
-import Data.Int (Int)
-import System.IO (IO)
+import Prelude
 
 import Data.Streaming.Zlib
 import Data.Conduit

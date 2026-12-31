@@ -38,16 +38,7 @@ module Colog.Core.Severity
        , mapSeverity
        ) where
 
-import Data.Functor (Functor)
-import Control.Applicative (Applicative)
-import Data.Foldable (Foldable)
-import Data.Traversable (Traversable)
-import Data.Eq (Eq)
-import Data.Ord (Ord((>=)))
-import Data.Bounded (Bounded)
-import Data.Enum (Enum)
-import Text.Read (Read)
-import Text.Show (Show)
+import Prelude
 
 import Data.Ix (Ix)
 

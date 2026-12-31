@@ -17,16 +17,7 @@ module HsLua.Class.Peekable
   ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative((<*>)))
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Prelude (Double, Float, Integer)
+import Prelude
 
 import Data.Map (Map)
 import Data.Set (Set)

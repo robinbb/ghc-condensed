@@ -19,15 +19,10 @@ module Data.Generics.UniplateOn
     module Data.Generics.UniplateOn
     ) where
 
-import Data.List (concatMap, length, map, splitAt, (++))
-import Data.Maybe (Maybe)
-import Data.Tuple (fst, uncurry)
-import Data.Function (($), (.))
-import Control.Monad (Monad, mapM)
+import Prelude
 
 import Data.Generics.Uniplate
 import Control.Monad(liftM)
-import Prelude (error)
 
 -- * Types
 

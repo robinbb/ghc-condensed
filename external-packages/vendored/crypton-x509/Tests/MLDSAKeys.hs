@@ -15,12 +15,7 @@ module MLDSAKeys (
     opensslMLDSA87,
 ) where
 
-import Data.List (concat, map)
-import Data.Either (Either(Left, Right))
-import Data.Function (($), (.))
-import Data.Enum (Enum(fromEnum))
-import Data.String (String)
-import Prelude (error, fromIntegral)
+import Prelude
 
 import qualified Data.ByteString as BS
 

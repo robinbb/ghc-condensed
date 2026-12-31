@@ -11,9 +11,7 @@ module Command.SendKey where
 
 import Data.String (fromString)
 
-import Data.Bool (Bool, otherwise)
-import Data.Function (const, id, ($), (.))
-import Data.Eq (Eq((==)))
+import Prelude
 
 import Command
 import Annex.Content

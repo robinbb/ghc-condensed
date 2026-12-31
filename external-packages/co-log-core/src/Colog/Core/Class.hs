@@ -18,8 +18,7 @@ module Colog.Core.Class
        , Lens'
        ) where
 
-import Data.Function (const, flip, id, ($), (.))
-import Data.Functor (Functor((<$)), (<$>))
+import Prelude
 
 import Colog.Core.Action  (LogAction)
 import Data.Functor.Const (Const (..))

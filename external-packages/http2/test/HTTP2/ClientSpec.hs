@@ -3,20 +3,7 @@
 module HTTP2.ClientSpec (spec) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (drop, take, (++))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True))
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Num((+)))
+import Prelude
 
 import Control.Concurrent
 import qualified Control.Exception as E

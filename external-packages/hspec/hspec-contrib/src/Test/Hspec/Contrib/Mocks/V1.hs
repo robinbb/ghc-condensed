@@ -5,14 +5,7 @@ module Test.Hspec.Contrib.Mocks.V1 (
 , withSpy
 ) where
 
-import Control.Monad ((>>))
-
-import Data.List (reverse)
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>=)))
-import System.IO (IO)
+import Prelude
 
 import           Test.HUnit
 import           Data.CallStack (HasCallStack)

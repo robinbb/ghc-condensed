@@ -2,18 +2,7 @@
 
 module Development.Ninja.Parse(parse) where
 
-import Prelude (fromInteger)
-
-import Data.List (length, lookup, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import System.IO (FilePath, IO)
-import Prelude (error)
+import Prelude
 
 import qualified Data.ByteString.Char8 as BS
 import Development.Ninja.Env

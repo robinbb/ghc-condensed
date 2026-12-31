@@ -45,19 +45,8 @@ module Yesod.EmbeddedStatic (
   , module Yesod.EmbeddedStatic.Generators
 ) where
 
-import Data.Eq ((==))
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-
-import Data.List (concat, map, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either)
-import Data.Bool (Bool)
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return), mapM, sequence)
-import Data.String (String)
-import Prelude (($!))
 
 import Data.IORef
 import Data.Maybe (catMaybes)

@@ -2,8 +2,7 @@
 {-# LANGUAGE Safe #-}
 module Data.Universe.Generic where
 
-import Data.List (map, (++))
-import Data.Function (($))
+import Prelude
 
 import GHC.Generics
 

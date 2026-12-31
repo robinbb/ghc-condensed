@@ -26,10 +26,7 @@ module Servant.API.UVerb
   )
 where
 
-import Data.Function (const)
-import Data.Functor ((<$>))
-import Data.Eq (Eq)
-import Text.Show (Show)
+import Prelude
 
 import Data.Kind (Type)
 import Data.Proxy (Proxy (Proxy))

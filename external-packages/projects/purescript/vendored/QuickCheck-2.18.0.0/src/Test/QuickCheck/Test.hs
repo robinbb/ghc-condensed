@@ -4,29 +4,11 @@
 {-# LANGUAGE Trustworthy #-}
 module Test.QuickCheck.Test where
 
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.List (and, concat, dropWhile, filter, foldr, lines, map, or,
-                  reverse, sum, zip, (++))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(max, min, (<), (<=), (>), (>=)))
-import Data.Bounded (Bounded(maxBound))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (Read)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Double, Floating(log, sqrt), Fractional((/)), Integer,
-                Integral(div, mod), Num((*), (+), (-)), error, fromIntegral)
+import Prelude hiding (break)
 
 --------------------------------------------------------------------------
 -- imports
 
-import Control.Applicative
 import Test.QuickCheck.Gen
 import Test.QuickCheck.Property hiding ( Result( reason, theException, labels, classes, tables ), (.&.) )
 import qualified Test.QuickCheck.Property as P

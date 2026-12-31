@@ -20,22 +20,8 @@ module Text.Pandoc.Parsing.Lists
   )
 where
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (concat, length)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True))
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Data.Functor (Functor((<$)), (<$>))
-import Control.Monad (Monad(return, (>>)))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Prelude (Num((*), (+), (-)))
-import qualified Prelude (MonadFail(fail))
 
 import Data.Char
   ( isAsciiUpper

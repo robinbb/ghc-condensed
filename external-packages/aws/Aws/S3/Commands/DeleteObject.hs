@@ -1,10 +1,7 @@
 module Aws.S3.Commands.DeleteObject
 where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Text.Show (Show)
+import Prelude
 
 import           Aws.Core
 import           Aws.S3.Core

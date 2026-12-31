@@ -15,16 +15,12 @@ module Data.Generics.Uniplate.Zipper(
     hole, replaceHole
     ) where
 
-import Data.List ((++))
-import Data.Bool (Bool(False, True), not, (&&))
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
+import Prelude
 
 import Data.Generics.Uniplate.Operations
 import Data.Generics.Str
 import Control.Monad
 import Data.Maybe
-import Prelude (error)
 
 
 -- | Create a zipper, focused on the top-left value.

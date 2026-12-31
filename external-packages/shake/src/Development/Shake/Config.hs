@@ -25,15 +25,9 @@ module Development.Shake.Config(
     getConfig, getConfigKeys
     ) where
 
-import Control.Monad ((>>), (>>=))
+import Prelude
 
-import Data.Maybe (Maybe)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (void, mapM_)
-import Control.Applicative (Applicative(pure))
-import Data.String (String)
-import System.IO (FilePath, IO)
+import Control.Monad (void)
 
 import Development.Shake
 import Development.Shake.Classes

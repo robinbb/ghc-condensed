@@ -12,10 +12,7 @@ module Assistant.Install where
 
 import Data.String (fromString)
 
-import Data.Bool (Bool(True))
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=)))
-import Data.String (String)
+import Prelude
 
 import Assistant.Common
 import Assistant.Install.AutoStart

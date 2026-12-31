@@ -25,11 +25,7 @@ module Database.Fsck (
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True), not, otherwise)
-import Data.Function (($), (.))
-import Data.Ord (Ord((>)))
+import Prelude
 
 import Database.Types
 import qualified Database.Queue as H

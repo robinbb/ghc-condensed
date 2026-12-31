@@ -25,8 +25,7 @@ module Assistant.Monad (
         debug,
 ) where
 
-import Data.Function (id, ($), (.))
-import Data.String (String)
+import Prelude
 
 import "mtl" Control.Monad.Reader
 import qualified Control.Monad.Fail as Fail

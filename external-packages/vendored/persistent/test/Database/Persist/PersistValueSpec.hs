@@ -1,11 +1,7 @@
 module Database.Persist.PersistValueSpec where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Function (($))
 
 import Data.Aeson
 import qualified Data.ByteString.Char8 as BS8

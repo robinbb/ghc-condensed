@@ -41,20 +41,7 @@ module Hakyll.Web.Feed
 
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right))
-import Data.Bool (otherwise)
-import Data.Char (Char)
-import Data.Function (const, flip, id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>=)), MonadFail(fail), mapM, (=<<))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<)))
-import Data.String (String)
-import Data.Monoid (Monoid(mconcat))
-import Text.Show (Show, ShowS, showChar, showString)
+import Prelude
 
 --------------------------------------------------------------------------------
 import           Hakyll.Core.Compiler

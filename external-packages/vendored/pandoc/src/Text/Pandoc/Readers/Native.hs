@@ -15,12 +15,7 @@ module Text.Pandoc.Readers.Native ( readNative ) where
 
 import Data.String (fromString)
 
-import Data.Maybe (maybe)
-import Data.Either (Either(Left, Right))
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import Data.Semigroup (Semigroup((<>)))
+import Prelude
 
 import Text.Pandoc.Definition
 import Text.Pandoc.Options (ReaderOptions)

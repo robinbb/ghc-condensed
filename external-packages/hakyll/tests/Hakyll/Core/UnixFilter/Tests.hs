@@ -6,12 +6,8 @@ module Hakyll.Core.UnixFilter.Tests
     ) where
 
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-
-import Data.List (lines, map, reverse, (++))
-import Data.Function (($), (.))
-import Control.Monad (Monad((>>=)))
 
 --------------------------------------------------------------------------------
 import           Test.Tasty             (TestTree, testGroup)

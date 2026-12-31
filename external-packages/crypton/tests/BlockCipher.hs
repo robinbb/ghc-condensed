@@ -14,17 +14,7 @@ module BlockCipher (
     CipherInfo,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.List (null, zip, (++))
-import Data.Bool (Bool(True), otherwise, (&&))
-import Data.Function (const, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Num((*), (+), (-)), error, undefined)
-import qualified Prelude (replicate)
+import Prelude
 
 import Crypto.Cipher.Types
 import Crypto.Error

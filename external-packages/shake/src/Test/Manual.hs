@@ -1,9 +1,7 @@
 
 module Test.Manual(main) where
 
-import Control.Monad ((>>), (>>=))
-
-import Data.Function (($))
+import Prelude
 
 import Development.Shake
 import Development.Shake.FilePath

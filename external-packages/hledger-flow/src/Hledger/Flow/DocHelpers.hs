@@ -4,7 +4,7 @@ module Hledger.Flow.DocHelpers where
 
 import Data.String (fromString)
 
-import Data.Semigroup (Semigroup((<>)))
+import Prelude
 
 import Data.Text (Text)
 

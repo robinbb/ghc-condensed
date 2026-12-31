@@ -9,8 +9,7 @@ module Graphics.Vty.Platform.Unix.Input.Classify.Types
   )
 where
 
-import Data.Eq (Eq)
-import Text.Show (Show)
+import Prelude
 
 import Graphics.Vty.Input.Events
 

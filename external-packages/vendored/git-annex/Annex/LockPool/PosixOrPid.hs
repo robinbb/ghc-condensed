@@ -20,8 +20,7 @@ module Annex.LockPool.PosixOrPid (
         checkSaneLock,
 ) where
 
-import Data.Bool (Bool)
-import Data.Function (const, flip, ($), (.))
+import Prelude
 
 import Common
 import Types

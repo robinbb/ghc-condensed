@@ -9,8 +9,7 @@
 
 module Build.BundledPrograms where
 
-import Data.List ((++))
-import System.IO (FilePath)
+import Prelude
 
 import Data.Maybe
 

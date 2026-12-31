@@ -2,7 +2,7 @@
 
 module Lens.Micro.FieldN where
 
-import Data.Functor ((<$>))
+import Prelude
 
 import Lens.Micro.Type
 

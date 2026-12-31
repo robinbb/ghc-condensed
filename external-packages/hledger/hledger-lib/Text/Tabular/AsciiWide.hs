@@ -25,22 +25,7 @@ module Text.Tabular.AsciiWide
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (concatMap, length, map, replicate, unzip, zip, zipWith,
-                  (++))
-import Data.Either (either)
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Char (Char)
-import Data.Function (const, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Data.Foldable (Foldable(foldMap))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mconcat, mempty))
-import Text.Show (Show)
-import Prelude (Num((-)))
+import Prelude
 
 import Data.Bifunctor (bimap)
 import Data.Maybe (fromMaybe)

@@ -13,15 +13,7 @@ module Utility.SafeOutput (
         safeOutputChar,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.List (filter)
-import Data.Bool (Bool(False, True), not, otherwise)
-import Data.Function ((.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>)))
-import Data.String (String)
-import Prelude (fromIntegral)
+import Prelude
 
 import Data.Char
 import qualified Data.ByteString as S

@@ -17,18 +17,7 @@ module Utility.WebApp (
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right), either)
-import Data.Tuple (fst)
-import Data.Bool (Bool, not, otherwise)
-import Data.Function (const, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.Enum (Enum(pred))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Num((*)))
+import Prelude
 
 import Common
 import Utility.Tmp

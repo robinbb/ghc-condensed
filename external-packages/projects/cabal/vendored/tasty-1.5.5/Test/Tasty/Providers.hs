@@ -14,9 +14,7 @@ module Test.Tasty.Providers
   )
   where
 
-import Prelude (fromInteger)
-
-import Data.String (String)
+import Prelude
 
 import Test.Tasty.Core
 import Test.Tasty.Providers.ConsoleFormat (ResultDetailsPrinter, noResultDetails)

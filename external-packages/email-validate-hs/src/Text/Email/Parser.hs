@@ -10,20 +10,7 @@ module Text.Email.Parser
     )
 where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst)
-import Data.Bool (Bool, (&&), (||))
-import Data.Char (Char)
-import Data.Function (flip, ($), (.))
-import Control.Monad (Monad(return, (>>)), MonadFail(fail))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<=), (>)))
-import Text.Read (Read)
-import Text.Show (Show(show))
-import Prelude (Num((+)))
+import Prelude
 
 import           Control.Applicative
 import           Control.Monad (guard, void, when)

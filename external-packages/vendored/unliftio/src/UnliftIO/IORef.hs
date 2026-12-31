@@ -14,7 +14,7 @@ module UnliftIO.IORef
   , mkWeakIORef
   ) where
 
-import Data.Function (($), (.))
+import Prelude
 
 import Data.IORef (IORef)
 import qualified Data.IORef as I

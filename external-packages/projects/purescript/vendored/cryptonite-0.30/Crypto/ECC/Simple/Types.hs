@@ -56,14 +56,7 @@ module Crypto.ECC.Simple.Types
     , SEC_t571r1(..)
     ) where
 
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Data.Eq (Eq)
-import Data.Int (Int)
-import Text.Read (Read)
-import Text.Show (Show)
-import Prelude (Integer, Integral(div), Num((+), (-)), seq)
+import Prelude
 
 import           Data.Data
 import           Crypto.Internal.Imports

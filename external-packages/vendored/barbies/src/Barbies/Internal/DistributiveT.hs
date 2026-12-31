@@ -13,8 +13,7 @@ module Barbies.Internal.DistributiveT
 
 where
 
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
+import Prelude
 
 import Barbies.Generics.Distributive (GDistributive(..))
 import Barbies.Internal.FunctorT (FunctorT (..))

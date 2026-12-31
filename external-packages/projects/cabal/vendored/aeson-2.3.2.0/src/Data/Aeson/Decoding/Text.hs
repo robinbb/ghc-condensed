@@ -8,18 +8,7 @@ module Data.Aeson.Decoding.Text (
     textToTokens,
 ) where
 
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (otherwise, (||))
-import Data.Function (id, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (<=)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Integer, Num(fromInteger, negate, (*), (+), (-)),
-                fromIntegral, (^))
+import Prelude
 
 import           Data.Char                            (chr)
 import           Data.Integer.Conversion              (textToInteger)

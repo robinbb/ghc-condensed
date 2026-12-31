@@ -8,20 +8,11 @@ module Data.Functor.These (
     These1 (..),
     ) where
 
-import Control.Monad ((>>=))
-import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Foldable        (Foldable)
-import Data.Functor.Classes (Eq1 (..), Ord1 (..), Read1 (..), Show1 (..))
-import Data.Monoid          (Monoid (..))
-import Data.Semigroup       (Semigroup (..))
-import Data.Traversable     (Traversable)
-import GHC.Generics         (Generic)
 import Prelude
-       (Bool (..), Eq (..), Functor, Ord (..), Ordering (..), Read (..),
-       Show (..), lex, readParen, return, seq, showChar, showParen, showString,
-       ($), (&&), (.))
+import Data.String (fromString)
+
+import Data.Functor.Classes (Eq1 (..), Ord1 (..), Read1 (..), Show1 (..))
+import GHC.Generics         (Generic)
 
 import qualified Data.Foldable  as F
 import qualified Data.Foldable1 as F1

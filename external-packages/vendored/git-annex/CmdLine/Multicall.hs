@@ -7,7 +7,7 @@
 
 module CmdLine.Multicall where
 
-import Data.String (String)
+import Prelude
 
 import qualified Data.Map as M
 

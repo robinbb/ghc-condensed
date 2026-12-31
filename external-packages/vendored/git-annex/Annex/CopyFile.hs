@@ -9,13 +9,7 @@
 
 module Annex.CopyFile where
 
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True), (||))
-import Data.Function (const, flip, ($), (.))
-import Data.Eq (Eq((==)))
-import Prelude (Num((*), (-)), fromIntegral)
+import Prelude
 
 import Annex.Common
 import qualified Annex

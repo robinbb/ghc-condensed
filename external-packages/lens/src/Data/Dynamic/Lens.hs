@@ -15,8 +15,7 @@ module Data.Dynamic.Lens
   , data Data.Dynamic.Lens.Dynamic
   ) where
 
-import Data.Maybe (Maybe(Just))
-import Data.Function ((.))
+import Prelude
 
 import Control.Exception
 import Control.Exception.Lens

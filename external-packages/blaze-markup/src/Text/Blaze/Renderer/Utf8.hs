@@ -10,9 +10,7 @@ module Text.Blaze.Renderer.Utf8
 
 import Data.String (fromString)
 
-import Data.Function (($), (.))
-import Data.Monoid (Monoid(mappend, mempty))
-import System.IO (IO)
+import Prelude
 
 import Data.List (isInfixOf)
 

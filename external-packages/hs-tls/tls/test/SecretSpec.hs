@@ -2,16 +2,8 @@
 
 module SecretSpec where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (concat, replicate)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import Text.Show (Show(show))
-import Prelude (error)
 
 import Crypto.Debug (debugShow)
 import qualified Data.ByteArray as BA

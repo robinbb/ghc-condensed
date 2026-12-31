@@ -91,17 +91,7 @@ module Network.TLS.Context.Internal (
     setTLS13HPKE,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (const, id, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Data.Monoid (Monoid)
-import Text.Show (Show)
-import System.IO (IO)
-import Prelude (Num((+), (-)), seq, undefined)
+import Prelude
 
 import Control.Concurrent.MVar
 import qualified Control.Exception as E

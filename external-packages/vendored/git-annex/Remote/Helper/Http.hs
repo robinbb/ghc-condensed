@@ -9,13 +9,7 @@
 
 module Remote.Helper.Http where
 
-import Data.Bool (otherwise)
-import Data.Function (flip, ($))
-import Data.Eq (Eq((/=)))
-import Data.Ord (Ord((>=)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import Prelude (Integer, Num(fromInteger, (*)), fromIntegral)
+import Prelude
 
 import Annex.Common
 import Types.StoreRetrieve

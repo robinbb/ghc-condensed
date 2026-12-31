@@ -9,11 +9,7 @@
 
 module Annex.PidLock where
 
-import Data.Tuple (fst)
-import Data.Bool (otherwise)
-import Data.Function (const, ($), (.))
-import Data.Eq (Eq((==)))
-import System.IO (FilePath)
+import Prelude
 
 import Annex.Common
 import Git

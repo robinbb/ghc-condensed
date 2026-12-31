@@ -11,11 +11,7 @@ module Utility.Hash (module X, props_hashes_stable) where
 
 import Data.String (fromString)
 
-import Data.List (map, (++))
-import Data.Bool (Bool)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.String (String)
+import Prelude
 
 import Utility.Hash.Types as X
 import Utility.Hash.Incremental as X

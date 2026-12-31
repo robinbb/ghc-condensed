@@ -16,20 +16,8 @@ module Assistant.WebApp.Types (
         Route
 ) where
 
-import Data.Eq ((==))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True))
-import Data.Function (flip, ($), (.))
-import Data.Eq (Eq((/=)))
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (Read)
-import Text.Show (Show(show))
-import System.IO (FilePath)
-import Prelude (Integer, error)
 
 import Assistant.Common
 import Assistant.Ssh

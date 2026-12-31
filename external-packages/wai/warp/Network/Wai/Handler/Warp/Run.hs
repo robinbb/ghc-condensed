@@ -8,18 +8,7 @@
 module Network.Wai.Handler.Warp.Run where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (Bool(False, True), otherwise, (&&))
-import Data.Function (const, flip, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.String (String)
-import Text.Read (reads)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Num((*), (+), (-)), fromIntegral)
+import Prelude
 
 import Control.Arrow (first)
 import Control.Concurrent.STM (

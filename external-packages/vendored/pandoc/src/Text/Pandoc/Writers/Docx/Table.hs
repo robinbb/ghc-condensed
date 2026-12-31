@@ -15,25 +15,7 @@ module Text.Pandoc.Writers.Docx.Table
   , RowType (..)
   ) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger, fromRational)
-
-import Data.List (all, any, length, lookup, map, null, replicate, reverse,
-                  sum, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Tuple (fst, snd, uncurry)
-import Data.Bool (Bool(False, True), not, otherwise)
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>=)), mapM)
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mconcat, mempty))
-import Text.Show (Show(show))
-import Prelude (Fractional((/)), Num((*), (+)), RealFrac(floor, round),
-                error, fromIntegral)
+import Prelude
 
 import Control.Monad.State.Strict ( modify, gets )
 import Control.Monad ( unless , zipWithM )

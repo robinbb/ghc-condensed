@@ -20,17 +20,7 @@ module Text.Pandoc.Writers.Roff (
     , escapeString
     , withFontFeature
     ) where
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True), not, otherwise, (||))
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show)
+import Prelude
 import Data.Char (ord, isAscii)
 import Control.Monad.State.Strict
 import qualified Data.Map as Map

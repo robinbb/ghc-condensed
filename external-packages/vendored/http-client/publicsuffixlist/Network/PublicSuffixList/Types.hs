@@ -5,9 +5,7 @@ Every one else should consider everything in this file to be opaque.
 
 module Network.PublicSuffixList.Types where
 
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Text.Show (Show)
+import Prelude
 
 import qualified Data.Map             as M
 import qualified Data.Text            as T

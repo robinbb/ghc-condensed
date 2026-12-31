@@ -7,17 +7,7 @@ module Barbies.Internal.Containers
 
 where
 
-import Data.Either (Either, either)
-import Data.Function (const, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Foldable (Foldable(foldMap))
-import Data.Traversable (Traversable(traverse))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Monoid (Monoid(mempty))
-import Text.Read (Read)
-import Text.Show (Show)
+import Prelude
 
 import Data.Functor.Barbie
 import Data.Bifunctor (first)

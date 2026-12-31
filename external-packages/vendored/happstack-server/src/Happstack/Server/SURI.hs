@@ -19,20 +19,7 @@ module Happstack.Server.SURI
     )
     where
 
-import Prelude (fromInteger)
-
-import Data.List (filter, map, null)
-import Data.Maybe (Maybe(Nothing), maybe)
-import Data.Tuple (fst)
-import Data.Bool (Bool, not, (&&))
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare))
-import Data.String (String)
-import Text.Read (Read(readsPrec))
-import Text.Show (Show(show, showsPrec))
-import Prelude (Num((*), (+)))
+import Prelude
 
 import Control.Arrow (first)
 import Data.Char     (chr, digitToInt, isHexDigit)

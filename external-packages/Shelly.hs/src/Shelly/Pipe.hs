@@ -91,16 +91,7 @@ module Shelly.Pipe
          , followSymlink
          ) where
 
-import Data.List (and, concat, (++))
-import Data.Maybe (Maybe)
-import Data.Bool (Bool)
-import Data.Function (flip, ($), (.))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show)
-import System.IO (FilePath, IO)
-import Prelude (Double, type (~))
-import qualified Prelude (concatMap)
+import Prelude
 
 import qualified Shelly as S
 

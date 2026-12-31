@@ -14,16 +14,7 @@ module Database.Types (
         FileSize,
 ) where
 
-import Data.List ((++))
-import Data.Maybe (maybe)
-import Data.Either (Either(Left, Right), either)
-import Data.Tuple (fst)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad((>>=)))
-import Data.Eq (Eq)
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 import Database.Persist.Class hiding (Key)
 import Database.Persist.Sql hiding (Key)

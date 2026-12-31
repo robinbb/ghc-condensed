@@ -16,10 +16,7 @@ module Utility.Directory.Stream (
         isDirectoryPopulated,
 ) where
 
-import Data.List (elem)
-import Data.Bool (Bool(False, True), not, otherwise)
-import Data.Function (const, ($))
-import System.IO (IO)
+import Prelude
 
 import Control.Monad
 import Control.Concurrent

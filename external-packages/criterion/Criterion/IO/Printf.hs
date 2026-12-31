@@ -19,16 +19,7 @@ module Criterion.IO.Printf
     , writeCsv
     ) where
 
-import Control.Monad ((>>=))
-
-import Data.Bool (Bool(True))
-import Data.Function (const, ($), (.))
-import Control.Monad (Monad(return, (>>)))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>)))
-import Data.String (String)
-import System.IO (IO)
-import Prelude (undefined)
+import Prelude
 
 import Control.Monad (when)
 import Control.Monad.Reader (ask, asks)

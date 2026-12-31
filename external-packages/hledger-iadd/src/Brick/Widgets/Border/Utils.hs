@@ -1,12 +1,7 @@
 -- | Extensions to "Brick.Widgets.Border"
 module Brick.Widgets.Border.Utils (borderLeft) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Function (($), (.))
-import Control.Monad (Monad(return))
-import Prelude (Num((+), (-)))
+import Prelude
 
 import Brick
 import Brick.Widgets.Border

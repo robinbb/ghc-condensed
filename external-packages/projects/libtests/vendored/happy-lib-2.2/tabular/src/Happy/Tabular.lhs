@@ -3,12 +3,7 @@
 >     genTables
 >   ) where
 
-> import Prelude (fromInteger)
-> import Data.List (concat, filter, length, map, notElem, (++))
-> import Data.Bool (Bool(False, True))
-> import Data.Int (Int)
-> import Data.String (String)
-> import Prelude (Num((-)))
+> import Prelude
 > import Happy.Grammar
 > import Happy.Tabular.First
 > import Happy.Tabular.LALR

@@ -24,13 +24,7 @@ module Logs.View (
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True), not, otherwise, (||))
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Text.Show (Show(show))
-import Prelude (Num((+)), fromIntegral)
+import Prelude
 
 import Annex.Common
 import Types.View

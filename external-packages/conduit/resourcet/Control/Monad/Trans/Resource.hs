@@ -50,18 +50,7 @@ module Control.Monad.Trans.Resource
     , MonadThrow (..)
     ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Tuple (fst)
-import Data.Function (const, id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>)))
-import Data.Bounded (Bounded(maxBound, minBound))
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (Num((+)))
+import Prelude
 
 import qualified Data.IntMap as IntMap
 import qualified Data.IORef as I

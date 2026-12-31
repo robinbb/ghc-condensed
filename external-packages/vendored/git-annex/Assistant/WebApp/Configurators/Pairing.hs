@@ -10,12 +10,7 @@
 module Assistant.WebApp.Configurators.Pairing where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right))
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
+import Prelude
 
 import Assistant.WebApp.Common
 import Utility.Tor

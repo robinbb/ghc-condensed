@@ -16,20 +16,7 @@ where
 
 import Data.String (fromString)
 import qualified Data.List.NonEmpty as NE
-import Prelude (fromInteger, error)
-
-import Data.Either (Either(Left, Right))
-import Data.Tuple (curry, snd)
-import Data.Bool (Bool(False, True), not, otherwise, (&&))
-import Data.Function (id, ($), (.))
-import Data.Functor ((<$>))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(max, min))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show(show))
-import Prelude (Integer, Integral(div), Num((*), (+), (-)), RealFrac(round),
-                fromIntegral)
+import Prelude
 
 import Control.Monad
 import Control.Monad.IO.Class (liftIO)

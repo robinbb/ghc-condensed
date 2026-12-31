@@ -2,16 +2,9 @@
 
 module Test.Version(main) where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
+import Prelude
 
-import Data.Function (($), (.))
-import Data.Functor (void, Functor(fmap))
-import Control.Applicative (Applicative(pure))
-import Data.Int (Int)
-import System.IO (IO, appendFile, writeFile)
-import Prelude (Integral(mod))
-import Data.String (String)
+import Data.Functor (void)
 
 import Development.Shake
 import Development.Shake.Classes

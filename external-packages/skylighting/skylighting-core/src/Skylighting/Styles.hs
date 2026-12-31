@@ -9,13 +9,7 @@ module Skylighting.Styles (
   , monochrome
   , zenburn) where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either)
-import Data.Bool (Bool(False, True))
-import Data.Int (Int)
-import Data.String (String)
+import Prelude
 
 import Data.Aeson (eitherDecode)
 import Data.ByteString.Lazy (ByteString)

@@ -18,13 +18,7 @@ module Utility.LockPool.LockHandle (
         tryMakeLockHandle,
 ) where
 
-import Control.Monad ((>>=), (>>))
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import System.IO (IO)
+import Prelude
 
 import qualified Utility.LockPool.STM as P
 import Utility.LockPool.STM (LockFile)

@@ -46,13 +46,11 @@ module Control.Monad.Logic (
     embedLogicT
   ) where
 
-import Prelude (fromInteger)
+import Prelude
 
-import Prelude (error, (-))
-
-import Control.Applicative (Alternative(..), Applicative, liftA2, pure, (<*>), (*>))
+import Control.Applicative (Alternative(..))
 import Control.Exception (Exception, evaluate, throw)
-import Control.Monad (join, MonadPlus(..), Monad(..), fail)
+import Control.Monad (join, MonadPlus(..))
 import Control.Monad.Catch (MonadThrow, MonadCatch, throwM, catch)
 import Control.Monad.Error.Class (MonadError(..))
 import qualified Control.Monad.Fail as Fail
@@ -63,21 +61,14 @@ import Control.Monad.State.Class (MonadState(..))
 import Control.Monad.Trans (MonadTrans(..))
 import Control.Monad.Zip (MonadZip (..))
 
-import Data.Bool (Bool (..), otherwise)
-import Data.Eq (Eq, (==))
 import qualified Data.Foldable as F
-import Data.Function (($), (.), const, on)
-import Data.Functor (Functor(..), (<$>))
-import Data.Int
+import Data.Function (on)
 import qualified Data.List as L
-import Data.Maybe (Maybe(..), maybe)
-import Data.Monoid (Monoid (..))
-import Data.Ord (Ord, (<=), (>), compare)
 import Data.Semigroup (Semigroup (..))
 import qualified Data.Traversable as T
 import System.IO.Unsafe (unsafePerformIO)
-import Text.Show (Show, showsPrec, showParen, showString, shows)
-import Text.Read (Read, readPrec, Lexeme (Ident), parens, lexP, prec, readListPrec, readListPrecDefault)
+import Text.Read (readPrec, Lexeme (Ident), parens, lexP, prec,
+                  readListPrec, readListPrecDefault)
 
 import GHC.IsList (IsList(..))
 

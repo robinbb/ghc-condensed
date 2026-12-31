@@ -14,8 +14,7 @@ module Annex.Difference (
 
 import Data.String (fromString)
 
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=), (==)))
+import Prelude
 
 import Annex.Common
 import Types.Difference

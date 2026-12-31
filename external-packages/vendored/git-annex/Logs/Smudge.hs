@@ -11,8 +11,7 @@ module Logs.Smudge where
 
 import Data.String (fromString)
 
-import Data.Function (($))
-import Data.Eq (Eq((==)))
+import Prelude
 
 import Annex.Common
 import Git.FilePath

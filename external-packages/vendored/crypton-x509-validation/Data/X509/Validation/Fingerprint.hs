@@ -11,9 +11,7 @@ module Data.X509.Validation.Fingerprint (
     getFingerprint,
 ) where
 
-import Data.Function (($), (.))
-import Data.Eq (Eq)
-import Text.Show (Show)
+import Prelude
 
 import Crypto.Hash
 import Data.ASN1.Types

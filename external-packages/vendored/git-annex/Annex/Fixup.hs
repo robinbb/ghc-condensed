@@ -11,10 +11,7 @@ module Annex.Fixup where
 
 import Data.String (fromString)
 
-import Data.Bool (Bool(False), otherwise)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Text.Show (Show(show))
+import Prelude
 
 import Common
 import Git.Types

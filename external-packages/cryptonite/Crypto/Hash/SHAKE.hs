@@ -15,15 +15,7 @@ module Crypto.Hash.SHAKE
     (  SHAKE128 (..), SHAKE256 (..), HashSHAKE (..)
     ) where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import Text.Show (Show)
-import System.IO (IO)
-import Prelude (Integral(divMod), Num((-)))
+import Prelude
 
 import           Control.Monad (when)
 import           Crypto.Hash.Types

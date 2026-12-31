@@ -12,9 +12,7 @@ module Crypto.Internal.Nat
     , type Mod8
     ) where
 
-import Data.Bool (Bool(False, True))
-import Data.Function ((.))
-import Prelude (Integral(div), Num(fromInteger, (+)), type (~))
+import Prelude
 
 import           GHC.TypeLits
 

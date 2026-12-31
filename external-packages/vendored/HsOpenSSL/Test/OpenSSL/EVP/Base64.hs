@@ -2,9 +2,8 @@
 {-# LANGUAGE OverloadedStrings #-}
 -- | Unittest for Base64 [en|de]coding.
 module Main (main) where
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import System.IO (IO)
 import qualified Data.ByteString as BS
 import qualified Data.ByteString.Lazy as BSL
 import OpenSSL.EVP.Base64

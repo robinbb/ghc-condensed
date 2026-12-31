@@ -12,28 +12,8 @@
 Conversion of 'Pandoc' format into ConTeXt.
 -}
 module Text.Pandoc.Writers.ConTeXt ( writeConTeXt ) where
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-import Data.List (all, concat, cycle, elem, filter, lookup, map, null,
-                  replicate, reverse, sum, take, zipWith, (++), (!!))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), not, otherwise, (||))
-import Data.Char (Char)
-import Data.Function (flip, id, ($), (.))
-import Data.Functor (Functor(fmap, (<$)), (<$>))
-import Control.Monad (Monad(return), mapM)
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((>=)))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mconcat, mempty))
-import Text.Show (Show(show))
-import Prelude (Fractional((/)), Num((+), (-)))
 import Control.Monad (liftM, unless)
 import Control.Monad.State.Strict
     ( StateT, MonadState(put, get), gets, modify, evalStateT )

@@ -23,16 +23,7 @@ module Assistant.TransferQueue (
         dequeueTransfers,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), not, otherwise, (||))
-import Data.Function (const, id, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (<=)))
-import Data.Enum (Enum(pred, succ))
-import Data.Int (Int)
-import Data.String (String)
+import Prelude
 
 import Assistant.Common
 import Assistant.DaemonStatus

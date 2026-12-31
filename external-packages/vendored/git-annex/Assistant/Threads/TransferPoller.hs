@@ -7,11 +7,7 @@
 
 module Assistant.Threads.TransferPoller where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True), otherwise, (&&))
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=), (==)))
+import Prelude
 
 import Assistant.Common
 import Assistant.DaemonStatus

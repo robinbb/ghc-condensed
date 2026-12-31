@@ -7,12 +7,7 @@ module Network.TLS.Measurement (
     incrementNbHandshakes,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Eq (Eq)
-import Data.Int (Int)
-import Text.Show (Show)
-import Prelude (Num((+)), fromIntegral)
+import Prelude
 
 import Network.TLS.Imports
 

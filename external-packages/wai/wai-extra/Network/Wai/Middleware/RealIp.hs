@@ -7,14 +7,8 @@ module Network.Wai.Middleware.RealIp (
     ipInRange,
 ) where
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-
-import Data.List (any, concatMap, filter, reverse)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False), not)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
 
 import qualified Data.ByteString.Char8 as B8 (split, unpack)
 import qualified Data.IP as IP

@@ -14,10 +14,7 @@ module Test.QuickCheck.Classes.Contravariant
 #endif
   ) where
 
-import Data.Function (id, ($), (.))
-import Data.Eq (Eq)
-import Text.Show (Show)
-import Prelude (Integer)
+import Prelude
 
 import Data.Functor.Contravariant
 import Test.QuickCheck hiding ((.&.))

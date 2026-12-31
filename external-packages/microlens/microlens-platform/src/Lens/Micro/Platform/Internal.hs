@@ -14,9 +14,7 @@ module Lens.Micro.Platform.Internal
 where
 
 
-import Data.Function (id)
-import Data.Functor ((<$>))
-import Data.String (String)
+import Prelude
 
 import Lens.Micro
 

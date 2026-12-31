@@ -5,14 +5,7 @@ module Development.Ninja.Env(
     Env, newEnv, scopeEnv, addEnv, askEnv, fromEnv
     ) where
 
-import Control.Monad ((>>=))
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq)
-import Text.Show (Show(show))
-import System.IO (IO)
+import Prelude
 
 import qualified Data.HashMap.Strict as Map
 import Data.Hashable

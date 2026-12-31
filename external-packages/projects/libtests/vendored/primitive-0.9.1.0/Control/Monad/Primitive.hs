@@ -25,11 +25,7 @@ module Control.Monad.Primitive (
   evalPrim, unsafeInterleave, unsafeDupableInterleave, noDuplicate
 ) where
 
-import Data.Function (($), (.))
-import Control.Monad (Monad((>>)))
-import Data.Monoid (Monoid)
-import System.IO (IO)
-import Prelude (type (~))
+import Prelude
 
 import Data.Kind (Type)
 

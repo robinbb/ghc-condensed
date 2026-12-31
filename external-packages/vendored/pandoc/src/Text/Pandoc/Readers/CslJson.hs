@@ -21,12 +21,7 @@ module Text.Pandoc.Readers.CslJson
 where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (map)
-import Data.Either (Either(Left, Right))
-import Data.Function (($), (.))
-import Control.Monad (Monad(return))
+import Prelude
 
 import Text.Pandoc.Options
 import Text.Pandoc.Definition

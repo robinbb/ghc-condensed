@@ -18,17 +18,7 @@ module Data.Graph.Inductive.Monad(
 ) where
 
 
-import Prelude (fromInteger)
-
-import Data.List (length, map, maximum, minimum, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (fst)
-import Data.Bool (Bool)
-import Data.Function (id, (.))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import Prelude (Num((+), (-)), error)
+import Prelude
 
 import Data.Graph.Inductive.Graph
 

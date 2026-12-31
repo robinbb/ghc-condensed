@@ -34,12 +34,7 @@ module Data.ByteString.Lazy.Base64.URL
 
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Either (Either)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap, (<$)))
-import Control.Applicative (Applicative(pure))
+import Prelude
 
 import Data.Base64.Types
 import qualified Data.ByteString as BS

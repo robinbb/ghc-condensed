@@ -7,7 +7,7 @@
 
 module Types.BranchState where
 
-import Data.Bool (Bool(False))
+import Prelude
 
 import Common
 import qualified Git

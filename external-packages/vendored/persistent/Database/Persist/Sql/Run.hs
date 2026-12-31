@@ -2,18 +2,8 @@
 
 module Database.Persist.Sql.Run where
 
-import Control.Monad ((>>), (>>=))
+import Prelude
 import Data.String (fromString)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($), (.))
-import Data.Functor (Functor((<$)))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative(pure))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (IO)
 
 import Control.Monad (void)
 import Control.Monad.IO.Unlift

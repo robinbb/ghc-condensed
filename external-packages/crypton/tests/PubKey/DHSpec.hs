@@ -3,14 +3,7 @@
 module PubKey.DHSpec (spec) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True))
-import Data.Function (const, ($))
-import Data.Int (Int)
-import Data.String (String)
-import System.IO (IO)
-import Prelude (Num((+), (-)))
+import Prelude
 
 import Control.Exception (evaluate)
 import Crypto.Error

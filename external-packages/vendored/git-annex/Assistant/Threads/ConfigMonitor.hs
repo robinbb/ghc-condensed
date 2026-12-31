@@ -7,12 +7,7 @@
 
 module Assistant.Threads.ConfigMonitor where
 
-import Prelude (fromInteger)
-
-import Data.Tuple (fst)
-import Data.Bool (Bool(False))
-import Data.Function (flip, ($), (.))
-import Data.Eq (Eq((/=)))
+import Prelude
 
 import Assistant.Common
 import Assistant.BranchChange

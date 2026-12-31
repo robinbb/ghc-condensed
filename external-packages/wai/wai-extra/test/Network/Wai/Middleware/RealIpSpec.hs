@@ -4,16 +4,8 @@ module Network.Wai.Middleware.RealIpSpec (
     spec,
 ) where
 
-import Control.Monad ((>>), (>>=))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (any)
-import Data.Maybe (maybe)
-import Data.Tuple (fst)
-import Data.Function (flip, ($), (.))
-import Text.Show (Show(show))
-import System.IO (IO)
 
 import qualified Data.ByteString.Lazy.Char8 as B8
 import qualified Data.IP as IP

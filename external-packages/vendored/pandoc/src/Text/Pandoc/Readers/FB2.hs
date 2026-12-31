@@ -22,20 +22,8 @@ TODO:
 -}
 
 module Text.Pandoc.Readers.FB2 ( readFB2 ) where
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-import Data.List (map, null, reverse, (++))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool, (&&))
-import Data.Function (id, ($), (.))
-import Control.Monad (Monad((>>=)), mapM, mapM_)
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Data.Monoid (Monoid(mconcat, mempty))
-import Text.Show (Show)
-import Prelude (Num((+)))
 import Control.Monad.Except (throwError)
 import Control.Monad.State.Strict
 import Data.ByteString.Base64.Lazy

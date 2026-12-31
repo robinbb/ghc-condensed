@@ -1,19 +1,7 @@
 -- | Get options from the environment
 module Test.Tasty.Options.Env (getEnvOptions, suiteEnvOptions) where
 
-import Control.Monad ((>>=))
-
-import Data.List (map, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either, either)
-import Data.Function (const, flip, ($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import Data.Foldable (Foldable(foldMap))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO)
+import Prelude
 
 import Test.Tasty.Options
 import Test.Tasty.Core

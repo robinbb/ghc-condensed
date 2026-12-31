@@ -9,16 +9,7 @@ Tests for Lua bindings.
 -}
 module Lua.ErsatzTests (tests) where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq)
-import Data.String (String)
-import Text.Show (Show)
-import System.IO (IO)
-import Prelude (Num((-)), fromIntegral)
+import Prelude
 
 import Control.Monad (void)
 import Foreign.C.String (withCString, withCStringLen)

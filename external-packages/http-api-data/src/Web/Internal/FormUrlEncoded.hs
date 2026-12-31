@@ -7,31 +7,8 @@
 {-# LANGUAGE UndecidableInstances       #-}
 module Web.Internal.FormUrlEncoded where
 
-import Data.Eq ((==))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (concatMap, map)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst)
-import Data.Bool (Bool(True))
-import Data.Char (Char)
-import Data.Function (flip, id, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>=)))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Traversable (Traversable(traverse))
-import Data.Eq (Eq)
-import Data.Ord (Ord((>)), Ordering)
-import Data.Int (Int)
-import Data.Word (Word)
-import Data.String (String)
-import Data.Semigroup (Semigroup)
-import Data.Monoid (Monoid(mconcat, mempty))
-import Text.Read (Read)
-import Text.Show (Show(show, showsPrec), showParen, showString, shows)
-import Prelude (Double, Float, Integer, error)
 
 import Data.Kind (Type)
 import           Control.Applicative        (Const(Const))
@@ -53,7 +30,6 @@ import           Data.Monoid                (All (..), Any (..), Dual (..),
                                              Product (..), Sum (..))
 import           Data.Ord                   (comparing)
 import           Data.Proxy                 (Proxy (..))
-import           Data.Semigroup             (Semigroup (..))
 import qualified Data.Semigroup             as Semi
 import           Data.Tagged                (Tagged (..))
 import           Data.Text                  (Text)

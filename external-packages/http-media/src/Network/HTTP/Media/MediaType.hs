@@ -17,17 +17,7 @@ module Network.HTTP.Media.MediaType
 where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (notElem, (++))
-import Data.Maybe (Maybe, maybe)
-import Data.Bool (Bool, otherwise, (&&), (||))
-import Data.Char (Char)
-import Data.Function (const, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>)))
-import Text.Show (Show(show))
-import Prelude (error)
+import Prelude
 
 import Data.ByteString (ByteString)
 import qualified Data.ByteString.Char8 as BS

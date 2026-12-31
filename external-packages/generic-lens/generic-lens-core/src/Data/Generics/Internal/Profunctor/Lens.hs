@@ -17,10 +17,7 @@
 -----------------------------------------------------------------------------
 module Data.Generics.Internal.Profunctor.Lens where
 
-import Data.Either (Either(Left, Right))
-import Data.Tuple (snd)
-import Data.Function (const, id, ($), (.))
-import Data.Functor (Functor(fmap))
+import Prelude
 
 import Data.Profunctor.Indexed        (Profunctor(..), Strong(..))
 import Data.Bifunctor

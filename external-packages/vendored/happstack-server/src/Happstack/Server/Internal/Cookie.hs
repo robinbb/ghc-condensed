@@ -17,23 +17,7 @@ module Happstack.Server.Internal.Cookie
     )
     where
 
-import Prelude (fromInteger, error)
-
-import Data.List (concat, elem, filter, map, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right), either)
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False), otherwise)
-import Data.Char (Char)
-import Data.Function (const, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(max))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (Read)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (RealFrac(round), fromIntegral)
+import Prelude
 
 import Control.Monad
 import qualified Data.ByteString.Char8 as C

@@ -48,20 +48,7 @@ module Statistics.Quantile
     -- $references
     ) where
 
-import Prelude (fromInteger, fromRational)
-
-import Data.List (null, (++))
-import Data.Bool (Bool, otherwise, (||))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap, (<$)))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(max, min, (<), (<=), (>), (>=)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show)
-import Prelude (Double, Fractional((/)), Num(abs, (*), (+), (-)),
-                RealFloat(isNaN), RealFrac(floor, properFraction), error,
-                fromIntegral, subtract)
+import Prelude
 
 import           Data.Binary            (Binary)
 import           Data.Aeson             (ToJSON,FromJSON)

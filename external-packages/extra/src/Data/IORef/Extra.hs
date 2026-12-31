@@ -7,10 +7,8 @@ module Data.IORef.Extra(
     atomicModifyIORef_, atomicModifyIORef'_
     ) where
 
-import Control.Monad ((>>), void)
-
-import Data.Function (($))
-import System.IO (IO)
+import Prelude
+import Control.Monad (void)
 
 import Data.IORef
 import Control.Exception

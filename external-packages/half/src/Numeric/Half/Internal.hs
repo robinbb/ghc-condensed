@@ -41,25 +41,7 @@ module Numeric.Half.Internal
   , pure_halfToFloat
   ) where
 
-import Data.List (foldl)
-import Data.Tuple (snd)
-import Data.Bool (Bool, (&&))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(compare, (<), (<=), (>), (>=)))
-import Text.Read (Read)
-import Text.Show (Show(showsPrec))
-import Prelude (Float, Floating(acos, acosh, asin, asinh, atan, atanh, cos,
-                  cosh, exp, log, logBase, pi, sin, sinh, sqrt, tan, tanh,
-                  (**)), Fractional(fromRational, recip, (/)), Integer,
-                Num(abs, fromInteger, negate, signum, (*), (+), (-)),
-                Real(toRational), RealFloat(atan2, decodeFloat, encodeFloat,
-                  exponent, floatDigits, floatRadix, floatRange,
-                  isDenormalized, isIEEE, isInfinite, isNaN, isNegativeZero,
-                  scaleFloat, significand),
-                RealFrac(ceiling, floor, properFraction, round, truncate),
-                fromIntegral, undefined, (^))
+import Prelude
 
 import Control.DeepSeq (NFData (..))
 import Data.Bits

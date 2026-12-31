@@ -35,12 +35,7 @@ module Types.Remote
         )
         where
 
-import Data.Either (Either)
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function ((.))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 import Data.Ord
 

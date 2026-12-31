@@ -13,19 +13,8 @@ module Utility.Tmp.Dir (
         withTmpDirIn,
 ) where
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Bool (Bool(True))
-import Data.Function (const, ($))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show(show))
-import Prelude (Num((+)))
 
 import Control.Monad.IfElse
 import Control.Monad.IO.Class

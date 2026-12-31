@@ -2,16 +2,8 @@
 
 module PubKey.MGF1Spec (spec) where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Control.Monad (mapM_)
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import Prelude (Integral(div), Num((+), (-)), fromIntegral)
 
 import Control.Monad (zipWithM_)
 import Test.Hspec

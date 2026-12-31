@@ -4,16 +4,7 @@ module Development.Shake.Internal.History.Cloud(
     Cloud, newCloud, addCloud, lookupCloud
     ) where
 
-import Prelude (fromInteger, maybe, error)
-
-import Data.List (lookup, null, reverse, zip)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (flip, ($), (.))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Data.Monoid (Monoid(mempty))
-import System.IO (FilePath, IO)
+import Prelude
 
 import Development.Shake.Internal.Value
 import Development.Shake.Internal.Core.Database

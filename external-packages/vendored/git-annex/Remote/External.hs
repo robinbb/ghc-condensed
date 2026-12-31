@@ -12,15 +12,7 @@ module Remote.External where
 
 import Data.String (fromString)
 
-import Data.Either (Either(Left, Right), either)
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (const, flip, id, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.Enum (Enum(succ))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (error)
+import Prelude
 
 import Remote.External.Types
 import Remote.External.AsyncExtension

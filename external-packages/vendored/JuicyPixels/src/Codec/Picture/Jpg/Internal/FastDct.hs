@@ -1,18 +1,7 @@
 {-# LANGUAGE CPP #-}
 module Codec.Picture.Jpg.Internal.FastDct( referenceDct, fastDctLibJpeg ) where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger, negate)
-
-import Data.List (sum)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Prelude (Float, Floating(cos, pi, sqrt), Fractional((/)),
-                Num((*), (+), (-)), RealFrac(truncate), fromIntegral)
-
+import Prelude
 
 import Data.Int( Int16, Int32 )
 import Data.Bits( unsafeShiftR, unsafeShiftL )

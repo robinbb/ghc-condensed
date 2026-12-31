@@ -11,9 +11,7 @@ module Config.Smudge where
 
 import Data.String (fromString)
 
-import Data.Bool (not, (&&))
-import Data.Function (($), (.))
-import Data.String (String)
+import Prelude
 
 import Annex.Common
 import qualified Annex

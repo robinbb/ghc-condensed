@@ -11,19 +11,7 @@ module Types.Transfer (
         module Types.Direction
 ) where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True))
-import Data.Function (const, id, (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.String (String)
-import Text.Read (Read)
-import Text.Show (Show)
-import Prelude (Integer)
+import Prelude
 
 import Types
 import Types.Remote (Verification(..))

@@ -2,15 +2,7 @@
 
 module Network.Sendfile.Types where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Nothing))
-import Data.Bool ((||))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Ord (Ord((<)))
-import System.IO (FilePath, IO)
-import Prelude (Integer, ioError)
+import Prelude
 
 import GHC.IO.Exception (IOErrorType(InvalidArgument), IOException(..))
 

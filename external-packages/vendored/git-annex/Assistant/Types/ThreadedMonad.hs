@@ -7,7 +7,7 @@
 
 module Assistant.Types.ThreadedMonad where
 
-import Data.Function (const, id, ($))
+import Prelude
 
 import Annex.Common
 import qualified Annex

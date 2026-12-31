@@ -7,10 +7,7 @@
 
 module Command.P2PStdIO where
 
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (Bool(False, True))
-import Data.Function (const, id, ($))
-import Data.Ord (Ord(min))
+import Prelude
 
 import Command
 import P2P.IO

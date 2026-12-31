@@ -21,9 +21,7 @@ module Annex.MetaData.StandardFields (
 
 import Data.String (fromString)
 
-import Data.Bool (Bool(False, True), otherwise, (&&))
-import Data.Eq (Eq((/=), (==)))
-import Data.Semigroup (Semigroup((<>)))
+import Prelude
 
 import Types.MetaData
 

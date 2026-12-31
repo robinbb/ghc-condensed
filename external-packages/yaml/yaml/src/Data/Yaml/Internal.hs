@@ -24,26 +24,8 @@ module Data.Yaml.Internal
     , objToEvents
     ) where
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-
-import Data.List (any, concat, elem, foldr, reverse, unlines, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (Bool(False, True), otherwise, (&&), (||))
-import Data.Function (const, id, ($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return), mapM, mapM_)
-import Control.Applicative (Applicative((*>), (<*)))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<=), (>=)))
-import Data.Enum (Enum(succ))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show(show))
-import System.IO (FilePath, IO)
-import Prelude (Num(fromInteger, (-)), fromIntegral)
 
 import Control.Applicative ((<|>))
 import Control.Exception

@@ -19,13 +19,7 @@ module Test.HUnit.Lang (
   formatFailureReason
 ) where
 
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Bool (otherwise)
-import Data.Function (id, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO)
+import Prelude
 
 import           Control.DeepSeq
 import           Control.Exception as E

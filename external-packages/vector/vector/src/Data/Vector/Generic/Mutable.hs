@@ -73,9 +73,8 @@ module Data.Vector.Generic.Mutable (
   PrimMonad, PrimState, RealWorld
 ) where
 
-import Data.Eq ((==))
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
+import Prelude hiding (drop, foldl, foldl', foldr, length, mapM_, null,
+                       read, replicate, reverse, splitAt, take)
 
 import           Data.Vector.Generic.Mutable.Base
 import qualified Data.Vector.Generic.Base as V
@@ -91,9 +90,6 @@ import           Data.Vector.Internal.Check
 
 import Control.Monad.Primitive ( PrimMonad(..), RealWorld, stToPrim )
 
-import Prelude
-  ( Ord, Monad, Bool(..), Int, Maybe(..), Either(..), Ordering(..)
-  , return, otherwise, flip, const, seq, min, max, not, pure, (+), (-), (<), (<=), (>), (>=), (/=), (.), ($), (=<<), (<$>) )
 import Data.Bits ( Bits(shiftR) )
 
 #include "vector.h"

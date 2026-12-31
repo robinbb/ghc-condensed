@@ -23,8 +23,7 @@ module Data.Functor.Contravariant.Generic
   , Deciding1(..)
   ) where
 
-import Data.Either (Either(Left, Right))
-import Data.Function (($), (.))
+import Prelude
 
 import Data.Kind (Type)
 import Data.Functor.Contravariant

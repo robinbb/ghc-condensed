@@ -28,14 +28,7 @@ module Utility.SimpleProtocol (
         getProtocolLine,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Function (id, ($))
-import Data.Eq (Eq((/=), (==)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Integer, Num((-)))
+import Prelude
 
 import Data.Char
 import GHC.IO.Handle

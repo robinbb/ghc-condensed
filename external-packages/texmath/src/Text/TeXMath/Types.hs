@@ -30,15 +30,7 @@ where
 
 import Data.String (fromString)
 
-import Data.Either (Either)
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Data.Ratio (Rational)
-import Text.Read (Read)
-import Text.Show (Show)
+import Prelude
 
 import Data.Generics
 import qualified Data.Text as T

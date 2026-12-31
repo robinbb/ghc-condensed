@@ -43,22 +43,7 @@ module ConfigParser
        ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (map, (++))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (snd)
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Read (Read, read)
-import Text.Show (Show(show))
-import System.IO (FilePath, IO)
-import Prelude (Integer)
+import Prelude
 
 import           Control.Applicative hiding (many, some)
 import           Control.Applicative.Free

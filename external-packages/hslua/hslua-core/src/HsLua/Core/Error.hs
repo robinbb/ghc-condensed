@@ -27,20 +27,8 @@ module HsLua.Core.Error
   , pushTypeMismatchError
   ) where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Either (Either)
-import Data.Function (($), (.))
-import Control.Monad (Monad(return, (>>=)), MonadFail(fail))
-import Control.Applicative (Applicative((<*)))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (fromIntegral, ($!))
 
 import Control.Applicative (Alternative (..))
 import Control.Monad ((<$!>), void)

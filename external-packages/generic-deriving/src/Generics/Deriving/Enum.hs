@@ -24,18 +24,7 @@ module Generics.Deriving.Enum (
 
   ) where
 
-import Prelude (fromInteger)
-
-import Data.List (concat, drop, foldr, length, map, take, zip, (++), (!!))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either)
-import Data.Bool (Bool(False, True), (&&))
-import Data.Function (const, (.))
-import Data.Ord (Ord((<=), (>)), Ordering)
-import Data.Bounded (Bounded(maxBound, minBound))
-import Data.Enum (Enum)
-import Prelude (Double, Float, Integer, Integral, Num((+), (-)), error,
-                fromIntegral)
+import Prelude
 
 import           Control.Applicative (Const, ZipList)
 

@@ -2,7 +2,7 @@ module Tests.UnliftIO.Retry
     ( tests
     ) where
 
-import Data.Function (($))
+import Prelude
 
 -------------------------------------------------------------------------------
 import           Test.Tasty

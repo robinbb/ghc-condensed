@@ -7,14 +7,7 @@ module Data.Text.Builder.Linear.Hex (
   (&<|),
 ) where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True))
-import Control.Monad (Monad((>>)))
-import Control.Applicative (Applicative(pure))
-import Data.Int (Int)
-import Prelude (Integral, Num((*), (+), (-)), fromIntegral)
+import Prelude
 
 import Data.Bits (Bits (..), FiniteBits (..))
 import Data.Text.Array qualified as A

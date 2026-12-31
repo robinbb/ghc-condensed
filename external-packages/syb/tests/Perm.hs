@@ -1,15 +1,7 @@
 
 module Perm (tests) where
 
-import Data.List (null)
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Bool (not)
-import Data.Function (const, ($))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Eq (Eq)
-import Data.String (String)
-import Text.Show (Show)
-import Prelude (undefined)
+import Prelude
 
 {-
 

@@ -24,10 +24,7 @@ module Text.Pandoc.Readers.Docx.Util (
                                       , extractChildren
                                       ) where
 
-import Data.List (map, null)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool, otherwise)
-import Data.Function (($))
+import Prelude
 
 import Data.List (partition)
 import Text.Pandoc.XML.Light

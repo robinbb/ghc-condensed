@@ -7,16 +7,7 @@ module Network.TLS.Handshake.Server.ClientHello13 (
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger, error)
-
-import Data.Either (Either(Left))
-import Data.Bool (Bool(False, True), otherwise, (&&))
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Int (Int)
-import Text.Show (Show)
-import System.IO (IO)
-import Prelude (Num((+)), fromIntegral)
+import Prelude
 
 import qualified Data.ByteString as B
 

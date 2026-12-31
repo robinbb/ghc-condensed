@@ -75,7 +75,7 @@ module Test.Hspec (
 , hspec
 ) where
 
-import Data.Function (id)
+import Prelude
 
 import           Test.Hspec.Core.Spec
 import           Test.Hspec.Core.Hooks

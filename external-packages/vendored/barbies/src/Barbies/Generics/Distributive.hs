@@ -4,8 +4,7 @@ module Barbies.Generics.Distributive
 
 where
 
-import Data.Function (const, id, (.))
-import Data.Functor (Functor(fmap), (<$>))
+import Prelude
 
 import Data.Generics.GenericN
 import Data.Proxy (Proxy (..))

@@ -14,9 +14,7 @@ undecidable instances.
 
 -}
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-import Prelude (error)
+import Prelude
 
 import Data.Generics
 

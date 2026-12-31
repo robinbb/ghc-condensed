@@ -13,7 +13,7 @@ mangler too.
 >   , addErr
 >   ) where
 
-> import Data.String (String)
+> import Prelude
 > import Control.Monad.Writer ( Writer, MonadWriter(..) )
 
 > type ErrMsg = String

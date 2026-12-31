@@ -21,20 +21,8 @@ module Text.Pandoc.Lua.Marshal.Pandoc
   , applyFully
   ) where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (length, map)
-import Data.Bool (Bool(False))
-import Data.Function (flip, id, ($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>=)))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Eq (Eq((==)))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mconcat))
-import Text.Show (Show(show))
 
 import Control.Applicative (optional)
 import Control.Monad ((<$!>))

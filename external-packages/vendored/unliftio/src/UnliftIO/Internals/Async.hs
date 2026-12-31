@@ -5,24 +5,7 @@
 {-# LANGUAGE StandaloneDeriving  #-}
 module UnliftIO.Internals.Async where
 
-import Prelude (fromInteger)
-
-import Data.List (foldr, length, replicate, unzip)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right), either)
-import Data.Function (flip, id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>), (>>=)))
-import Data.Foldable (Foldable)
-import Data.Traversable (Traversable(traverse))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare, (<), (>)), Ordering(EQ, GT, LT))
-import Data.Bounded (Bounded(maxBound))
-import Data.Int (Int)
-import Data.Monoid (Monoid(mappend, mempty))
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Num((+)), error)
+import Prelude
 
 import           Control.Applicative
 import           Control.Concurrent       (threadDelay, getNumCapabilities)
@@ -44,7 +27,6 @@ import qualified UnliftIO.Exception       as UE
 import qualified Control.Exception        as E
 import           GHC.Generics             (Generic)
 
-import           Data.Semigroup
 import           Data.Foldable            (toList)
 import           Data.Traversable         (for)
 

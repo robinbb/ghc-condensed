@@ -1,7 +1,7 @@
 
 module Database.Persist.SqlBackend.Internal.Statement where
 
-import System.IO (IO)
+import Prelude
 
 import Conduit
 import Data.Int

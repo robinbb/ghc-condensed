@@ -5,9 +5,7 @@ module CastFloat (
     castFloatTests,
 ) where
 
-import Prelude (fromInteger, fromRational)
-
-import Data.Function (($))
+import Prelude
 
 import Test.Tasty (TestTree, testGroup)
 import Test.Tasty.HUnit (testCase, (@?=))

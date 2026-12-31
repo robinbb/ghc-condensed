@@ -11,10 +11,7 @@ module Command.FindComputed where
 
 import Data.String (fromString)
 
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (Bool(False, True))
-import Data.Function (const, ($), (.))
-import Data.Eq (Eq((==)))
+import Prelude
 
 import Command
 import Git.FilePath

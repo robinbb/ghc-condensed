@@ -17,21 +17,8 @@ module Data.X509.DistinguishedName
     , getDnElement
     ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
+import Prelude
 
-import Data.List (concat, concatMap, lookup, (++))
-import Data.Maybe (Maybe)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show(show))
-
-import Control.Applicative
-import           Data.Semigroup
 import Data.ASN1.Types
 import Data.X509.Internal
 

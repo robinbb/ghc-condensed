@@ -2,11 +2,8 @@
 
 module Main where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-
-import Data.Function (($))
-import System.IO (IO)
 
 import           Test.Hspec
 import           Text.XmlHtml.CursorTests

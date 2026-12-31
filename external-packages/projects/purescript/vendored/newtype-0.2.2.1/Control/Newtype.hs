@@ -34,11 +34,7 @@ module Control.Newtype
     , overF
     ) where
 
-import Data.Maybe (Maybe)
-import Data.Bool (Bool)
-import Data.Function (id, (.))
-import Data.Functor (Functor(fmap))
-import Prelude (Integer)
+import Prelude
 
 import           Control.Applicative
 import           Control.Arrow

@@ -2,14 +2,8 @@ module Options.Applicative.Help.Levenshtein (
     editDistance
   ) where
 
-import Prelude (fromInteger, maybe, error)
+import Prelude
 
-import Data.List (length, (!!))
-import Data.Bool ((&&))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(min, (<), (>)))
-import Data.Int (Int)
-import Prelude (Num((+), (-)))
 import qualified Data.List.NonEmpty as NE
 
 -- | Calculate the Damerau-Levenshtein edit distance

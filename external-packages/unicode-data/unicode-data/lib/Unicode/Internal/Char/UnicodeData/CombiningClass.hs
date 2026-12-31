@@ -11,13 +11,7 @@ module Unicode.Internal.Char.UnicodeData.CombiningClass
 (combiningClass, isCombining)
 where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool, (&&))
-import Data.Char (Char)
-import Data.Ord (Ord((<=), (>=)))
-import Data.Int (Int)
-import Prelude (Num((+), (-)))
+import Prelude
 
 import Data.Bits (Bits(..))
 import Data.Char (ord)

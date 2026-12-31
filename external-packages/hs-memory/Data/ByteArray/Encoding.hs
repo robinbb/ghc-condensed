@@ -13,19 +13,7 @@ module Data.ByteArray.Encoding
     , Base(..)
     ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False), otherwise)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Integral(div, divMod), Num((*), (+)), odd)
+import Prelude
 
 import           Data.ByteArray.Types
 import qualified Data.ByteArray.Types        as B

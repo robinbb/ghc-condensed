@@ -14,21 +14,7 @@ module Crypto.System.CPU
     , processorOptions
     ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.List (map, (++))
-import Data.Maybe (Maybe)
-import Data.Bool (Bool)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return))
-import Data.Traversable (Traversable(traverse))
-import Data.Eq (Eq)
-import Data.Ord (Ord((>)))
-import Data.Enum (Enum(fromEnum, toEnum))
-import Text.Show (Show)
-import System.IO (IO)
+import Prelude
 
 import Data.Data
 import Data.List (findIndices)

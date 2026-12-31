@@ -17,8 +17,7 @@
 --
 module Crypto.Hash.MD5.FFI where
 
-import Data.Eq (Eq)
-import System.IO (IO)
+import Prelude
 
 import           Data.ByteString (ByteString)
 import           Data.Word

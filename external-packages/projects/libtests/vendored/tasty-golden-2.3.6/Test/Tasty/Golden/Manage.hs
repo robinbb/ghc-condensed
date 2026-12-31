@@ -17,9 +17,7 @@ module Test.Tasty.Golden.Manage
   )
   where
 
-import Data.Maybe (Maybe(Nothing))
-import Data.Function (($))
-import System.IO (IO)
+import Prelude
 
 import Test.Tasty hiding (defaultMain)
 import Test.Tasty.Runners

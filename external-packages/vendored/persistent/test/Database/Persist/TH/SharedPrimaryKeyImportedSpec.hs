@@ -10,14 +10,8 @@
 
 module Database.Persist.TH.SharedPrimaryKeyImportedSpec where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.Maybe (Maybe(Just))
-import Data.Function (($))
-import Data.String (String)
 
 import TemplateTestImports
 

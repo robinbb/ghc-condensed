@@ -10,12 +10,7 @@
 module Assistant.WebApp.DashBoard where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True), not, otherwise, (||))
-import Data.Function (($), (.))
-import Data.Int (Int)
-import Text.Show (Show(show))
+import Prelude
 
 import Assistant.WebApp.Common
 import Assistant.WebApp.RepoList

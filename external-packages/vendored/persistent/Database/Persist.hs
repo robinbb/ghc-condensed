@@ -118,11 +118,7 @@ module Database.Persist
     , limitOffsetOrder
     ) where
 
-import Prelude (fromInteger)
-
-import Data.List (foldr)
-import Data.Function ((.))
-import Data.Int (Int)
+import Prelude
 
 import Data.Aeson (ToJSON, toJSON)
 import Data.Aeson.Text (encodeToTextBuilder)

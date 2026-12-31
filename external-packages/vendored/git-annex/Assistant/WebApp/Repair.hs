@@ -10,11 +10,7 @@
 module Assistant.WebApp.Repair where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True))
-import Data.Function (($))
-import Data.Eq (Eq((==)))
+import Prelude
 
 import Assistant.WebApp.Common
 import Assistant.WebApp.RepoList

@@ -10,11 +10,7 @@ module Data.Aeson.Internal.ByteString (
 #endif
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Data.Int (Int)
-import Prelude (fromIntegral)
+import Prelude
 
 import Data.ByteString.Internal (ByteString (..))
 import Data.Word (Word8)

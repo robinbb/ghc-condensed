@@ -13,9 +13,7 @@ module System.Log.FastLogger.Date (
 
 import Data.String (fromString)
 
-import Data.Function ((.))
-import Control.Monad (Monad((>>=)))
-import System.IO (IO)
+import Prelude
 
 import Control.AutoUpdate (defaultUpdateSettings, mkAutoUpdate, updateAction, updateThreadName)
 import Data.UnixTime (formatUnixTime, fromEpochTime)

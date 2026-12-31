@@ -3,9 +3,7 @@
 module BlockCipher.AES.CCM where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 import qualified Data.ByteString as B
 

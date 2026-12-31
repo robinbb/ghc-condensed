@@ -7,8 +7,7 @@
 
 module Assistant.Threads.DaemonStatus where
 
-import Data.Bool (Bool(False))
-import Data.Function (($), (.))
+import Prelude
 
 import Assistant.Common
 import Assistant.DaemonStatus

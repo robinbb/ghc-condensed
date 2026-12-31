@@ -25,18 +25,7 @@ module Crypto.Cipher.ChaCha.Poly1305 (
     decryptWithTag,
 ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool, not, otherwise, (||))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<), (<=)))
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (Num((+), (-)), fromIntegral, seq)
+import Prelude
 
 import Crypto.Cipher.Types (AuthTag (..))
 import Crypto.Error

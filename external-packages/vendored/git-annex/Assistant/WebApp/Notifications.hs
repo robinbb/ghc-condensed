@@ -11,9 +11,7 @@ module Assistant.WebApp.Notifications where
 
 import Data.String (fromString)
 
-import Data.Function (($), (.))
-import Data.Int (Int)
-import Text.Show (Show(show))
+import Prelude
 
 import Assistant.Common
 import Assistant.WebApp

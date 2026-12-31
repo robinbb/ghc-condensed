@@ -3,12 +3,9 @@
 {-# LANGUAGE CPP #-}
 module Data.Conduit.StreamSpec where
 
-import Data.Eq ((==))
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-import Prelude (error)
+import Prelude hiding (concat, concatMap, enumFromTo, filter, foldMap,
+                       iterate, map, mapM, mapM_, replicate, take)
 
-import           Control.Applicative
 import qualified Control.Monad
 import           Control.Monad (MonadPlus(..), liftM)
 import           Control.Monad.Identity (Identity, runIdentity)
@@ -21,11 +18,6 @@ import qualified Data.Foldable as F
 import           Data.Function (on)
 import qualified Data.List
 import qualified Data.Maybe
-import           Data.Monoid (Monoid(..))
-import           Data.Semigroup (Semigroup(..))
-import           Prelude
-    ((.), ($), (=<<), return, Int, id, Maybe(..), Monad,
-     Eq, Show, String, Functor, fst, snd)
 import qualified Prelude
 import qualified Safe
 import           Test.Hspec

@@ -29,16 +29,7 @@ module System.Console.CmdArgs.Annotate(
     capture_, many_, (+=), atom, record, Annotate((:=),(:=+))
     ) where
 
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right))
-import Data.Bool (not, otherwise)
-import Data.Function (flip, id, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (asTypeOf, error, seq)
+import Prelude
 
 import Control.Monad
 import Control.Monad.Trans.State

@@ -1,7 +1,7 @@
 
 module LocalQuantors () where
 
-import Prelude (error)
+import Prelude
 
 -- A datatype with a locally quantified component
 -- Seems to be too polymorphic to descend into structure!

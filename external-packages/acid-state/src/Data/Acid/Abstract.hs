@@ -12,13 +12,7 @@ module Data.Acid.Abstract
     ) where
 
 
-import Data.List ((++))
-import Data.Maybe (Maybe(Just))
-import Data.Function (($))
-import Control.Monad (Monad(return, (>>)), (=<<))
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (error, type (~))
+import Prelude
 
 import Data.Acid.Common
 import Data.Acid.Core

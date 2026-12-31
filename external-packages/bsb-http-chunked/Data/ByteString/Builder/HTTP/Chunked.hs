@@ -7,18 +7,8 @@ module Data.ByteString.Builder.HTTP.Chunked (
   , chunkedTransferTerminator
   ) where
 
-import Control.Monad ((>>), (>>=))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger, negate)
-
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (>=)))
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (Num((+), (-)), fromIntegral, ($!))
 
 import           Control.Monad                         (void, when)
 import           Foreign                               (Ptr, Word8, Word32, (.&.))

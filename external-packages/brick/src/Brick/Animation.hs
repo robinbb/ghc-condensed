@@ -82,23 +82,7 @@ module Brick.Animation
   )
 where
 
-import Control.Monad ((>>))
-
-import Data.List (null)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True), not, otherwise)
-import Data.Function (const, ($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>=)), sequence_, (=<<))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (<=), (>=)))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Integer, Integral(div, toInteger),
-                Num(fromInteger, (*), (+), (-)), error)
+import Prelude
 
 import Control.Concurrent (threadDelay, forkIO, ThreadId, killThread, myThreadId)
 import qualified Control.Concurrent.STM as STM

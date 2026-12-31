@@ -19,17 +19,11 @@
 -}
 module ShellCheck.Formatter.Format where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True), not, (&&))
-import Data.Function ((.))
-import Data.String (String)
+import Prelude
 
 import ShellCheck.Interface
 import ShellCheck.Fixer
 
-import Control.Monad
 import Data.Array
 import Data.List
 import System.IO

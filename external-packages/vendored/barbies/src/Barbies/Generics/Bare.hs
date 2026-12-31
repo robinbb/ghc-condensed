@@ -4,8 +4,7 @@ module Barbies.Generics.Bare
 
 where
 
-import Data.Function (id, (.))
-import Prelude (undefined, type (~))
+import Prelude
 
 import Data.Functor.Identity (Identity(..))
 

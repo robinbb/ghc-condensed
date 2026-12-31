@@ -13,17 +13,7 @@ module Git.Version (
         GitVersion,
 ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.List (drop, lines, unwords, words)
-import Data.Bool (Bool)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import Data.Ord (Ord((<)))
-import Data.String (String)
-import System.IO (IO)
+import Prelude
 
 import Utility.Process
 import Utility.DottedVersion

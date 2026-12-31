@@ -13,12 +13,7 @@
 
 module Text.XML.Light.Types where
 
-import Data.Maybe (Maybe(Nothing))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare), Ordering(EQ))
-import Data.String (String)
-import Text.Show (Show)
-import Prelude (Integer)
+import Prelude
 
 import Data.Data(Data)
 

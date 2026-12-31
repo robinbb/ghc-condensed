@@ -5,17 +5,7 @@ module Network.HTTP.Media.Encoding.Internal
   )
 where
 
-import Control.Monad ((>>))
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool(False, True))
-import Data.Function (flip, ($), (.))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord)
-import Text.Show (Show(show))
-import Prelude (error)
+import Prelude
 
 import Control.Monad (guard)
 import Data.ByteString (ByteString)

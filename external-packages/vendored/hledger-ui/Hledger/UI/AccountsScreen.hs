@@ -20,20 +20,7 @@ module Hledger.UI.AccountsScreen
 where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Tuple (snd)
-import Data.Bool (Bool(False, True), not, otherwise, (&&))
-import Data.Function (id, ($), (.))
-import Data.Functor ((<$>))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(max, min, (<), (<=), (>=)))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show(show))
-import Prelude (Num((*), (+), (-)), RealFrac(round), fromIntegral)
+import Prelude
 
 import Brick
 import Brick.Widgets.List

@@ -11,17 +11,7 @@ module Hakyll.Core.Rules.Internal
     ) where
 
 
-import Control.Monad ((>>=))
-
-import Data.Maybe (Maybe(Nothing))
-import Data.Function (const, flip, ($))
-import Data.Functor (Functor, (<$>))
-import Control.Monad (Monad(return), MonadFail)
-import Control.Applicative (Applicative)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mappend, mempty))
-import System.IO (IO)
+import Prelude
 
 --------------------------------------------------------------------------------
 import           Control.Monad.Reader           (ask)

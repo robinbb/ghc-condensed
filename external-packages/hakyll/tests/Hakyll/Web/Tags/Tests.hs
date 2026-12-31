@@ -4,12 +4,8 @@ module Hakyll.Web.Tags.Tests
     ( tests
     ) where
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-
-import Data.Function (($))
-import Data.String (String)
-import System.IO (IO)
 
 --------------------------------------------------------------------------------
 import           Test.Tasty                  (TestTree, testGroup)

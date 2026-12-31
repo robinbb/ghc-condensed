@@ -3,16 +3,7 @@
 module BlockCipher.ModesSpec (spec) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (iterate, map, replicate, reverse, zipWith)
-import Data.Maybe (maybe)
-import Data.Bool (otherwise)
-import Data.Function (id, ($))
-import Data.Eq (Eq((/=), (==)))
-import Data.Int (Int)
-import Data.String (String)
-import Prelude (Num((*), (+)), error, fromIntegral)
+import Prelude
 
 import Crypto.Cipher.Camellia (Camellia128)
 import Crypto.Cipher.DES (DES)

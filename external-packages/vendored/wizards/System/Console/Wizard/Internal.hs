@@ -16,11 +16,7 @@ module System.Console.Wizard.Internal ( Wizard (..)
                                       , ArbitraryIO (..)
                                       -- $backend
                                       ) where
-import Data.Maybe (Maybe)
-import Data.Char (Char)
-import Data.Function (id, (.))
-import Data.String (String)
-import System.IO (IO)
+import Prelude
 import Control.Monad.Free
 import Control.Monad.Trans.Maybe
 import Control.Applicative

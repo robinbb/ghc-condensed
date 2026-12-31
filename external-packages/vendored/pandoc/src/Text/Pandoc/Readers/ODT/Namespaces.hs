@@ -14,16 +14,8 @@ Namespaces used in odt files.
 module Text.Pandoc.Readers.ODT.Namespaces ( Namespace (..)
                                           ) where
 
-import Data.Eq ((==))
+import Prelude
 import Data.String (fromString)
-
-import Data.List (foldr)
-import Data.Maybe (Maybe(Just))
-import Data.Tuple (uncurry)
-import Data.Function (flip, ($))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Text.Show (Show)
 
 import qualified Data.Map as M (empty, insert)
 import Data.Maybe (fromMaybe, listToMaybe)

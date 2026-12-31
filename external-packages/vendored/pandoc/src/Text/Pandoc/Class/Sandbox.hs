@@ -17,16 +17,7 @@ module Text.Pandoc.Class.Sandbox
   )
 where
 
-import Control.Monad ((>>=), (>>))
-
-import Data.List (filter, length, reverse, take)
-import Data.Either (Either(Left, Right))
-import Data.Function (($), (.))
-import Control.Monad (Monad(return), mapM_)
-import Data.Ord (Ord((<=)))
-import Data.Monoid (Monoid(mempty))
-import System.IO (FilePath)
-import Prelude (Num((-)))
+import Prelude
 
 import Control.Monad (foldM)
 import Control.Monad.Except (throwError)

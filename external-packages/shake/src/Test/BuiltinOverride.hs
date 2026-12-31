@@ -2,14 +2,8 @@
 
 module Test.BuiltinOverride (main) where
 
-import Control.Monad (void, (>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Control.Applicative (Applicative(pure))
-import Data.Int (Int)
-import Data.Monoid (Monoid(mempty))
-import Prelude (Num((+)))
+import Prelude
+import Control.Monad (void)
 
 import Control.Concurrent
 import Development.Shake

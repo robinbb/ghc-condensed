@@ -9,17 +9,7 @@ module Hledger.Interest
   )
   where
 
-import Data.List ((++))
-import Data.Tuple (fst)
-import Data.Bool (not, (&&))
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(min, (<), (>=)))
-import Data.Enum (Enum(succ))
-import Data.String (String)
-import Text.Show (Show(show), shows)
-import Prelude (Fractional((/)), Integer,
-                Num(fromInteger, negate, (*), (+)))
+import Prelude
 
 import Hledger.Data
 import Hledger.Interest.DayCountConvention

@@ -23,15 +23,7 @@ module Generics.Deriving.TH.Post4_9 (
     , reifySelStrictInfo
   ) where
 
-import Control.Monad ((>>=))
-
-import Data.List (map, zipWith3)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.String (String)
-import Prelude (Integral(toInteger), error)
+import Prelude
 
 import Data.Maybe (fromMaybe)
 

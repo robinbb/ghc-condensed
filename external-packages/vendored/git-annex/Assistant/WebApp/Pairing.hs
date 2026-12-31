@@ -7,16 +7,7 @@
 
 module Assistant.WebApp.Pairing where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool)
-import Data.Function (($))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Text.Read (Read)
-import Text.Show (Show)
-import Prelude (error)
+import Prelude
 
 import Assistant.Common
 import qualified Utility.MagicWormhole as Wormhole

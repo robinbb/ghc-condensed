@@ -29,8 +29,7 @@ module Control.Applicative.Free.Final
   -- $examples
   ) where
 
-import Data.Function (id, (.))
-import Data.Monoid (Monoid)
+import Prelude
 
 import Control.Applicative
 import Data.Functor.Apply

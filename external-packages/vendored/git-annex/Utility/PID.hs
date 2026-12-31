@@ -9,7 +9,7 @@
 
 module Utility.PID (PID, getPID) where
 
-import System.IO (IO)
+import Prelude
 
 #ifndef mingw32_HOST_OS
 import System.Posix.Types (ProcessID)

@@ -45,11 +45,7 @@ module System.Log.FastLogger (
     module System.Log.FastLogger.Types,
 ) where
 
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool, not, otherwise)
-import Data.Function (const, ($), (.))
-import System.IO (FilePath, IO)
-import Prelude (Integral(div), Num(fromInteger, (-)), fromIntegral)
+import Prelude
 
 import Control.Concurrent (MVar, newMVar, putMVar, tryTakeMVar)
 import Control.Exception (bracket)

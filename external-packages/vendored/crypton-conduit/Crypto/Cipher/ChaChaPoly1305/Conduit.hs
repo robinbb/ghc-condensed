@@ -6,18 +6,7 @@ module Crypto.Cipher.ChaChaPoly1305.Conduit
   , ChaChaException (..)
   ) where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Function (id, ($))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>)))
-import Text.Show (Show)
-import Prelude (Num((-)))
+import Prelude
 
 import           Control.Exception            (assert)
 import           Control.Monad.Catch          (Exception, MonadThrow, throwM)

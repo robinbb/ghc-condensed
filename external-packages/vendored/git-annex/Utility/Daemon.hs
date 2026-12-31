@@ -18,13 +18,7 @@ module Utility.Daemon (
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (const, ($))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 import Common
 import Utility.PID

@@ -21,12 +21,7 @@ module Numeric.Natural.Lens
   , data Naturals
   ) where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right))
-import Data.Tuple (uncurry)
-import Prelude (Integral(quotRem), Num((*), (+), (-)), error)
+import Prelude
 
 import Control.Lens
 import Numeric.Natural

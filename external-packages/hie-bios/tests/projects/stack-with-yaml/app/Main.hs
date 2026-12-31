@@ -1,5 +1,5 @@
 
-import Control.Monad (Monad(return))
+import Prelude
 import System.Directory ()
 
 main = return ()

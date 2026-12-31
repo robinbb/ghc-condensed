@@ -6,8 +6,7 @@ module Data.EqP (
     EqP (..),
 ) where
 
-import Data.Bool (Bool(False, True), (&&))
-import Data.Eq (Eq((==)))
+import Prelude
 
 import Control.Applicative   (Const (..))
 import Data.Kind             (Constraint, Type)

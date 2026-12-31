@@ -6,16 +6,7 @@ module Citeproc.Locale
   )
 where
 import Data.String (fromString)
-import Data.List (foldr)
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right))
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Control.Monad (Monad((>>=)))
-import Data.Eq (Eq((==)))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show(show))
+import Prelude
 import Citeproc.Types
 import Citeproc.Element (runElementParser, pLocale)
 import Citeproc.Data (localeFiles)

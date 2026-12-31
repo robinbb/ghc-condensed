@@ -13,14 +13,7 @@ Tests for the Markdown reader.
 module Tests.Readers.Markdown (tests) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (drop, foldr, map, zip, zipWith)
-import Data.Function (($), (.))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Data.Monoid (Monoid(mconcat, mempty))
+import Prelude
 
 import Data.Text (Text, unpack)
 import qualified Data.Text as T

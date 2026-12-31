@@ -14,13 +14,8 @@ module Network.Wai.EventSource (
     eventStreamAppRaw,
 ) where
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($))
-import Control.Monad (Monad(return, (>>)))
-import System.IO (IO)
 
 import Control.Concurrent.Chan (Chan, dupChan, readChan)
 import Control.Monad.IO.Class (liftIO)

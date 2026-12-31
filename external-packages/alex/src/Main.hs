@@ -9,22 +9,7 @@
 
 module Main (main) where
 
-import Prelude (fromInteger, maybe, snd)
-
-import Data.List (concat, elem, length, map, null, reverse, take,
-                  unlines, unwords, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (not, otherwise, (||))
-import Data.Function (id, ($), (.))
-import Control.Monad (Monad(return, (>>), (>>=)), mapM_, (=<<))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (reads)
-import Text.Show (Show(show), ShowS)
-import System.IO (FilePath, IO, putStr)
-import Prelude (Num((-)), error)
+import Prelude
 
 import AbsSyn
 import CharSet

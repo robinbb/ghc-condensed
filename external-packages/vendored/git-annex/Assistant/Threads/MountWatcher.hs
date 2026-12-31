@@ -11,13 +11,7 @@
 module Assistant.Threads.MountWatcher where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Either (either)
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True))
-import Data.Function (const, ($), (.))
-import Text.Show (Show(show))
+import Prelude
 
 import Assistant.Common
 import Assistant.DaemonStatus

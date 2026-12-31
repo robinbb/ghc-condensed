@@ -7,7 +7,7 @@
 
 module Types.Mime where
 
-import Data.String (String)
+import Prelude
 
 type MimeType = String
 

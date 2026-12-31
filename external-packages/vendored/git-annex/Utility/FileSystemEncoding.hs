@@ -20,16 +20,7 @@ module Utility.FileSystemEncoding (
         truncateFilePath,
 ) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
-import Control.Monad (Monad((>>=)), (=<<))
-import Data.Ord (Ord((<=)))
-import Data.Int (Int)
-import Prelude (Num((-)))
+import Prelude
 
 import qualified GHC.IO.Encoding as Encoding
 import System.IO

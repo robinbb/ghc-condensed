@@ -8,17 +8,8 @@ module Crypto.HPKE.KeySchedule (
     keySchedule,
 ) where
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Function (($))
-import Data.Eq (Eq)
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show)
 
 import Crypto.KDF.HKDF (toPRK)
 import qualified Data.ByteString as BS

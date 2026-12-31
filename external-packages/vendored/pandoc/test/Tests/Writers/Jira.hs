@@ -3,9 +3,7 @@ module Tests.Writers.Jira (tests) where
 
 import Data.String (fromString)
 
-import Data.Function ((.))
-import Data.String (String)
-import Data.Monoid (Monoid(mempty))
+import Prelude
 
 import Data.Text (unpack)
 import Test.Tasty

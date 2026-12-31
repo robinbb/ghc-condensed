@@ -13,16 +13,7 @@ Tests for functions used in many parts of the library.
 module Tests.Shared (tests) where
 
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational)
-
-import Data.List (map, replicate, (++))
-import Data.Maybe (Maybe(Nothing))
-import Data.Bool (Bool(False))
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Monoid (Monoid(mempty))
+import Prelude
 
 import System.FilePath.Posix (joinPath)
 import Test.Tasty

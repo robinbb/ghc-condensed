@@ -15,18 +15,7 @@ module Data.X509.CRL
     , RevokedCertificate(..)
     ) where
 
-import Prelude (fromInteger)
-
-import Data.List (concatMap, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Function (id, ($))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Eq (Eq)
-import Text.Show (Show(show))
-import Prelude (Integer, fromIntegral)
-
-import Control.Applicative
+import Prelude
 
 import Data.Hourglass (DateTime, TimezoneOffset(..))
 import Data.ASN1.Types

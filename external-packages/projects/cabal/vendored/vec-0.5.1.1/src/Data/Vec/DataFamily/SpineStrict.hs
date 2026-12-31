@@ -111,19 +111,15 @@ module Data.Vec.DataFamily.SpineStrict (
     ensureSpine,
     ) where
 
-import Prelude
-       (Bool (..), Eq (..), Functor (..), Int, Maybe (..), Monad (..), Num (..),
-       Ord (..), Ordering (EQ), Show (..), ShowS, const, flip, id, seq,
-       showParen, showString, uncurry, ($), (&&), (.))
+import Prelude hiding (concat, concatMap, foldMap, foldr, length, map, null,
+                       product, repeat, reverse, sum, traverse, zipWith,
+                       (++))
 
-import Control.Applicative (Applicative (..), liftA2, (<$>))
 import Control.DeepSeq     (NFData (..))
 import Data.Fin            (Fin (..))
 import Data.List.NonEmpty  (NonEmpty (..))
 import Data.Hashable       (Hashable (..))
-import Data.Monoid         (Monoid (..))
 import Data.Nat            (Nat (..))
-import Data.Semigroup      (Semigroup (..))
 
 --- Instances
 import qualified Data.Foldable    as I (Foldable (..))

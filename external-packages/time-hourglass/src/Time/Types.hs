@@ -40,26 +40,7 @@ module Time.Types
   , TimeInterval (..)
   ) where
 
-import Data.Eq ((==))
-
-import Data.List (concat)
-import Data.Tuple (uncurry)
-import Data.Bool ((||))
-import Data.Function (id, ($), (.))
-import Control.Monad (Monad((>>=)))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq)
-import Data.Ord (Ord((<), (>)))
-import Data.Bounded (Bounded)
-import Data.Enum (Enum)
-import Data.Int (Int)
-import Data.Ratio (Rational)
-import Text.Read (Read)
-import Text.Show (Show(show), shows)
-import Prelude (Integral(div, divMod),
-                Num(abs, fromInteger, negate, signum, (*), (+), (-)),
-                Real(toRational), RealFrac(properFraction, truncate),
-                fromIntegral, seq)
+import Prelude
 
 import           Control.DeepSeq ( NFData (..) )
 import           Data.Char ( digitToInt, isDigit )

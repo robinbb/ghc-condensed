@@ -20,7 +20,7 @@ module Data.Generics.Product.HList
   ( IsList (..)
   ) where
 
-import Data.Function ((.))
+import Prelude
 
 import "this" Data.Generics.Internal.VL.Iso (Iso, iso2isovl)
 

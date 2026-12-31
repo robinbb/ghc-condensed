@@ -14,7 +14,7 @@ module Data.Array.Lens
     ixmapped
   ) where
 
-import Data.Function (($))
+import Prelude
 
 import Control.Lens
 import Data.Array.IArray hiding (index)

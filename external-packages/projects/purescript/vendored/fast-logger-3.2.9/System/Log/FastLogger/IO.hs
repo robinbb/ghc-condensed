@@ -4,12 +4,7 @@
 
 module System.Log.FastLogger.IO where
 
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Data.Function (($))
-import System.IO (IO)
-import Prelude (error)
+import Prelude
 
 import Data.ByteString.Builder.Extra (Next (..))
 import qualified Data.ByteString.Builder.Extra as BBE

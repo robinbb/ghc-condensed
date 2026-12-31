@@ -8,20 +8,7 @@ module Network.Info (
     MAC (..),
 ) where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.List (concat, concatMap, map)
-import Data.Function (flip, ($), (.))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Bounded (Bounded)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Num((+)), fromIntegral)
+import Prelude
 
 import Data.Bits (shiftR, shiftL)
 import Data.List (intersperse)

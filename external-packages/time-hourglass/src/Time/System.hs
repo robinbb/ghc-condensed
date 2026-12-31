@@ -21,10 +21,7 @@ module Time.System
   , timezoneCurrent
   ) where
 
-import Data.Function ((.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative((<*>)))
-import System.IO (IO)
+import Prelude
 
 import           Time.Internal
                    ( systemGetElapsed, systemGetElapsedP, systemGetTimezone )

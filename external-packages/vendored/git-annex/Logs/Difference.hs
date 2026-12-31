@@ -12,7 +12,7 @@ module Logs.Difference (
         module Logs.Difference.Pure
 ) where
 
-import Data.Function (($), (.))
+import Prelude
 
 import qualified Data.Map as M
 import qualified Data.Attoparsec.ByteString as A

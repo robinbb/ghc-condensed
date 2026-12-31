@@ -12,11 +12,7 @@ module Unicode.Internal.Char.DerivedNumericValues
 (numericValue)
 where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Char (Char)
-import Data.Ratio (Rational)
+import Prelude
 
 import Data.Ratio ((%))
 

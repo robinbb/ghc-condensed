@@ -62,28 +62,7 @@ module Text.Pandoc.Parsing.General
 where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (any, drop, elem, filter, foldr, length, lookup, map, null,
-                  take, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either)
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Char (Char)
-import Data.Function (flip, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>), (>>=)))
-import Control.Applicative (Applicative(pure, (*>), (<*), (<*>)))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<), (<=), (>=)))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mappend, mconcat, mempty))
-import Text.Show (Show(show))
-import System.IO (FilePath, IO)
-import Prelude (Integral(mod), Num((+), (-)))
-import qualified Prelude (MonadFail(fail))
+import Prelude
 
 import Control.Monad
   ( join

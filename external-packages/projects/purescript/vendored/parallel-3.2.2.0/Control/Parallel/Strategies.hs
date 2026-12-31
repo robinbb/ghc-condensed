@@ -144,20 +144,7 @@ module Control.Parallel.Strategies (
     NFData
   ) where
 
-import Data.Eq ((==))
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (concat, map, splitAt, (++))
-import Data.Bool (otherwise)
-import Data.Function (flip, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>=)))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Traversable (Traversable(traverse))
-import Data.Ord (Ord((<=)))
-import System.IO (IO)
-import Prelude (Num((-)), seq)
+import Prelude
 
 import Control.Parallel
 import Control.DeepSeq (NFData(rnf))

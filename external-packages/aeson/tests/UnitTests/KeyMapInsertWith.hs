@@ -1,13 +1,8 @@
 {-# LANGUAGE OverloadedStrings #-}
 module UnitTests.KeyMapInsertWith (keyMapInsertWithTests) where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Function (flip, ($))
-import Data.Int (Int)
-import Prelude (Num((-)))
 
 import Test.Tasty (TestTree)
 import Test.Tasty.HUnit (testCase, (@?=))

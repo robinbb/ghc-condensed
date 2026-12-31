@@ -23,13 +23,7 @@ module Data.Bit.Utils
   , toPrimVector
   ) where
 
-import Prelude (fromInteger, negate)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (otherwise)
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (>=)))
-import Prelude (Num((+), (-)), error, ($!))
+import Prelude
 
 import Data.Bits
 import qualified Data.Vector.Primitive as P

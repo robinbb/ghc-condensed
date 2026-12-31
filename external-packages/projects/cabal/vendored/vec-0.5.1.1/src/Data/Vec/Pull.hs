@@ -55,18 +55,14 @@ module Data.Vec.Pull (
     universe,
     ) where
 
-import Prelude
-       (Bool (..), Eq (..), Functor (..), Int, Maybe (..), Monad (..), Num (..),
-       all, const, id, maxBound, maybe, ($), (.))
+import Prelude hiding (foldMap, foldl', foldr, length, map, null, product,
+                       repeat, reverse, sum, zipWith)
 
-import Control.Applicative (Applicative (..), (<$>))
 import Data.Boring         (Boring (..))
 import Data.Fin            (Fin (..))
 import Data.List.NonEmpty  (NonEmpty (..))
-import Data.Monoid         (Monoid (..))
 import Data.Nat            (Nat (..))
 import Data.Proxy          (Proxy (..))
-import Data.Semigroup      (Semigroup (..))
 
 --- Instances
 import qualified Data.Foldable as I (Foldable (..))

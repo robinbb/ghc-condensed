@@ -9,15 +9,8 @@ module Web.Internal.TestInstances
 
 import Data.String (fromString)
 
-import Data.List (cycle, zipWith, (++))
-import Data.Bool (Bool, (&&))
-import Data.Function ((.))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Text.Read (Read)
-import Text.Show (Show(show))
+import Prelude
 
-import           Control.Applicative  -- for ghc < 9.6
 import           Data.Char
 import qualified Data.Map.Strict      as Map
 import qualified Data.Text            as T

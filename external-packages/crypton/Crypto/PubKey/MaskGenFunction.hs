@@ -10,14 +10,7 @@ module Crypto.PubKey.MaskGenFunction (
     mgf1,
 ) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Data.Ord (Ord(min, (<=)))
-import Data.Int (Int)
-import Prelude (Integral(div), Num((*), (+), (-)), fromIntegral)
+import Prelude
 
 import Control.Monad (forM_)
 import Crypto.Hash (Context, Digest)

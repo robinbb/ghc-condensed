@@ -18,12 +18,7 @@ module Text.Parser.Token.Highlight
   ( Highlight(..)
   ) where
 
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Bounded (Bounded)
-import Data.Enum (Enum)
-import Text.Read (Read)
-import Text.Show (Show)
+import Prelude
 
 -- | Tags used by the 'Text.Parser.Token.TokenParsing' 'Text.Parser.Token.highlight' combinator.
 data Highlight

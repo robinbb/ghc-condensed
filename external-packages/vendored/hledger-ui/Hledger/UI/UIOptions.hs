@@ -3,19 +3,7 @@
 
 module Hledger.UI.UIOptions where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Nothing))
-import Data.Either (Either(Right), either)
-import Data.Bool (Bool(False))
-import Data.Function (id, ($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Show (Show)
-import System.IO (IO)
+import Prelude
 
 import Data.Default (def)
 import Data.Either (fromRight)

@@ -3,7 +3,7 @@
 
 module UnitTests.OptionalFields.Generics (omitGenerics) where
 
-import Data.Function (($))
+import Prelude
 
 import UnitTests.OptionalFields.Common
 

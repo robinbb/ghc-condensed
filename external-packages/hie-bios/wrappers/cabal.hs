@@ -1,9 +1,6 @@
 module Main (main) where
 
-import Data.Functor ((<$>))
-import Control.Monad (Monad((>>), (>>=)),
-                      mapM_)
-import System.IO (IO)
+import Prelude
 
 import Data.Maybe (fromMaybe)
 import System.Directory (getCurrentDirectory)

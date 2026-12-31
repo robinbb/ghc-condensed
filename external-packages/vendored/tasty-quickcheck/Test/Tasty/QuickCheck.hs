@@ -21,25 +21,7 @@ module Test.Tasty.QuickCheck
   , optionSetToArgs
   ) where
 
-import Control.Monad (fail, (>>=))
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (uncurry)
-import Data.Bool (Bool(False, True), not, (||))
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<=), (>)))
-import Data.Bounded (Bounded(maxBound))
-import Data.Enum (Enum)
-import Data.Int (Int)
-import Data.String (String)
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Fractional((/)), Integral(toInteger), Num(fromInteger),
-                Real, fromIntegral)
+import Prelude
 
 import Test.Tasty ( testGroup, Timeout(..) )
 import Test.Tasty.Providers

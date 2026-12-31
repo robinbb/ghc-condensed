@@ -15,13 +15,7 @@
 -- | QuickCheck utilities for testing.
 module QuickCheckUtil where
 
-import Data.List (map)
-import Data.Tuple (uncurry)
-import Data.Bool (Bool)
-import Data.Function ((.))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import System.IO (IO)
+import Prelude
 
 --------------------------------------------------------------------------------
 

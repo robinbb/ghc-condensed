@@ -39,15 +39,7 @@ module OpenSSL.BN
     )
     where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True))
-import Data.Function (const, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Text.Read (read)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Integer, fromIntegral)
+import Prelude
 
 import           Control.Exception hiding (try)
 import qualified Data.ByteString as BS

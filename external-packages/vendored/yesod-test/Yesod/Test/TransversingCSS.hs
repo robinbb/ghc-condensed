@@ -42,13 +42,7 @@ where
 
 import Data.String (fromString)
 
-import Data.List (all, concatMap, elem, map, null)
-import Data.Maybe (Maybe(Nothing))
-import Data.Either (Either)
-import Data.Bool (Bool(False), not, otherwise)
-import Data.Function (flip, ($), (.))
-import Data.Functor ((<$>))
-import Data.String (String)
+import Prelude
 
 import Yesod.Test.CssQuery
 import qualified Data.Text as T

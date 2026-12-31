@@ -4,14 +4,7 @@
 module StreamCipher.RC4Spec where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (zipWith)
-import Data.Tuple (snd)
-import Data.Function (($))
-import Control.Monad (sequence_)
-import Data.Int (Int)
-import Text.Show (Show(show))
+import Prelude
 
 import Test.Hspec
 

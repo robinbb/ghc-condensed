@@ -35,20 +35,7 @@ module Data.Bit.ImmutableTS
   , listBits
   ) where
 
-import Prelude (fromInteger, negate)
-
-import Data.List (filter, map, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (Bool(False, True), otherwise, (||))
-import Data.Function (const, flip, id, ($), (.))
-import Data.Functor ((<$>))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(compare, min, (<), (<=), (>), (>=)),
-                 Ordering(EQ, GT, LT))
-import Data.Int (Int)
-import Data.String (String)
-import Prelude (Integral(mod), Num((+), (-)), error)
+import Prelude
 
 #include "MachDeps.h"
 

@@ -24,20 +24,7 @@ module Utility.LockFile.PidLock (
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True), not, otherwise, (&&))
-import Data.Function (const, ($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative((<*>)))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>)))
-import Data.Enum (Enum(pred))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Read (Read)
-import Text.Show (Show(show))
+import Prelude
 
 import Utility.PartialPrelude
 import Utility.Exception

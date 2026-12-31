@@ -9,12 +9,7 @@
 
 module Git.Command where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool, not, otherwise)
-import Data.Function (id, ($), (.))
-import Text.Show (Show(show))
-import Prelude (error)
+import Prelude
 
 import Common
 import Git

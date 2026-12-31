@@ -3,8 +3,7 @@
 -- | Codes and interpretations
 module Generics.SOP.Universe where
 
-import Data.Function (const, (.))
-import Prelude (type (~))
+import Prelude
 
 import Data.Kind (Type)
 import Data.Coerce (Coercible, coerce)

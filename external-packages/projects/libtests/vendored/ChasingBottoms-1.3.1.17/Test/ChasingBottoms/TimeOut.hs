@@ -24,16 +24,7 @@ module Test.ChasingBottoms.TimeOut
   , timeOutMicro'
   ) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($), (.))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Int (Int)
-import Text.Show (Show)
-import System.IO (IO)
-import Prelude (Num((*)), (^))
+import Prelude
 
 import Control.Concurrent
 import qualified Control.Exception as E

@@ -7,14 +7,7 @@
 
 module Annex.Concurrent.Utility where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import Data.Ord (Ord(min))
-import Data.Int (Int)
-import System.IO (IO)
+import Prelude
 
 import Annex
 import Types.Concurrency

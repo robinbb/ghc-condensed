@@ -40,20 +40,8 @@ module Data.Conduit.Internal.Pipe
     , generalizeUpstream
     ) where
 
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (otherwise)
-import Data.Function (flip, id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>), (>>=)))
-import Control.Applicative (Applicative)
-import Data.Eq (Eq((==)))
-import Data.Enum (Enum(succ))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mappend, mempty))
-import System.IO (IO)
+import Prelude
 
-import Control.Applicative (Applicative (..))
 import Control.Monad ((>=>), liftM, ap)
 import Control.Monad.Error.Class(MonadError(..))
 import Control.Monad.Reader.Class(MonadReader(..))

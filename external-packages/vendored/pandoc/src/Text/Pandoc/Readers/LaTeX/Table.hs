@@ -4,22 +4,8 @@ module Text.Pandoc.Readers.LaTeX.Table
   ( tableEnvironments )
 where
 
-import Data.Eq ((==))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (break, map, repeat, replicate, unzip3, zip, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap, (<$)), (<$>))
-import Control.Monad (Monad(return, (>>), (>>=)), mapM)
-import Control.Applicative (Applicative((*>), (<*)))
-import Data.Ord (Ord(max, (<), (>)))
-import Data.Monoid (Monoid(mconcat))
-import Prelude (Num((+), (-)))
-import qualified Prelude (MonadFail(fail))
 
 import Data.Functor (($>))
 import Text.Pandoc.Class

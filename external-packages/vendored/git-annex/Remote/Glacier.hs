@@ -8,15 +8,7 @@
 
 module Remote.Glacier (remote, jobList, checkSaneGlacierCommand) where
 
-import Prelude (fromInteger)
-
-import Data.Either (either)
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (const, flip, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.String (String)
-import System.IO (FilePath)
-import Prelude (error)
+import Prelude
 
 import qualified Data.Map as M
 import qualified Data.Text as T

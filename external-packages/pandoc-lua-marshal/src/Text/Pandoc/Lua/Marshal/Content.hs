@@ -17,8 +17,7 @@ module Text.Pandoc.Lua.Marshal.Content
 
 import Data.String (fromString)
 
-import Data.Function (($))
-import Data.String (String)
+import Prelude
 
 import Control.Applicative ((<|>))
 import Control.Monad ((<$!>))

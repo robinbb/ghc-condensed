@@ -4,21 +4,7 @@
 
 module System.FilePath.Glob.Match (match, matchWith) where
 
-import Prelude (fromInteger, maybe)
-
-import Data.List (all, any, dropWhile, map, null, span, splitAt, 
-                  take, takeWhile, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (either)
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), not, (&&), (||))
-import Data.Function (id, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare), Ordering(EQ, GT, LT))
-import Data.String (String)
-import Data.Monoid (Monoid(mappend))
-import System.IO (FilePath)
-import Prelude (error)
+import Prelude
 
 import Control.Exception (assert)
 import Data.Char         (isDigit, toLower, toUpper)

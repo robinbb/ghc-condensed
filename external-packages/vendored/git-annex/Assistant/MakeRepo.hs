@@ -11,9 +11,7 @@ module Assistant.MakeRepo where
 
 import Data.String (fromString)
 
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (($), (.))
-import Data.String (String)
+import Prelude
 
 import Assistant.WebApp.Common
 import Annex.Init

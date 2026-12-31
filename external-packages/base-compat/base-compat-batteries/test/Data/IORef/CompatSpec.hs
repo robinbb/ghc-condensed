@@ -1,11 +1,6 @@
 module Data.IORef.CompatSpec (main, spec) where
 
-import Prelude (fromInteger)
-
-import Data.Function (($), (.))
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (Num((+)))
+import Prelude
 
 import           Test.Hspec
 

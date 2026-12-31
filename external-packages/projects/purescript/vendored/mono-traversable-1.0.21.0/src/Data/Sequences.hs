@@ -6,17 +6,16 @@
 -- | Abstractions over sequential data structures, like lists and vectors.
 module Data.Sequences where
 
-import Prelude (fromInteger)
+import Prelude hiding (break, drop, dropWhile, filter, id, reverse, seq,
+                       splitAt, take, (.))
 
 import Data.Maybe (fromJust, fromMaybe, isJust)
-import Data.Monoid (Monoid, mconcat, mempty, (<>))
 import Data.MonoTraversable
-import Data.Int (Int64, Int)
+import Data.Int (Int64)
 import qualified Data.List as List
 import qualified Data.List.Split as List
 import qualified Control.Monad (filterM, replicateM)
-import Prelude (Bool (..), Monad (..), Maybe (..), Ordering (..), Ord (..), Eq (..), Functor (..), fromIntegral, otherwise, (-), fst, snd, Integral, ($), flip, maybe, error, (||))
-import Data.Char (Char, isSpace)
+import Data.Char (isSpace)
 import qualified Data.ByteString as S
 import qualified Data.ByteString.Lazy as L
 import qualified Data.Text as T

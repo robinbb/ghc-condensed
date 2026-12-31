@@ -11,13 +11,7 @@
 module Assistant.Repair where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), not, otherwise, (||))
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Text.Show (Show(show))
+import Prelude
 
 import Assistant.Common
 import Command.Repair (repairAnnexBranch, trackingOrSyncBranch)

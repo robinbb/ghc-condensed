@@ -45,7 +45,7 @@ module Data.Generics.PlateDirect
     ) where
 
 import Data.Generics.Biplate
-import Prelude (error)
+import Prelude
 
 
 type Type from to = (Str to, Str to -> from)

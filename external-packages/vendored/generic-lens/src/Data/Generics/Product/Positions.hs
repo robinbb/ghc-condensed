@@ -33,7 +33,7 @@ module Data.Generics.Product.Positions
   , setPosition
   ) where
 
-import Prelude (undefined)
+import Prelude
 
 import "this" Data.Generics.Internal.VL.Lens as VL
 

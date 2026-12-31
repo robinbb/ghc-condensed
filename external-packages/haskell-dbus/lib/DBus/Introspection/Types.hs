@@ -1,9 +1,6 @@
 module DBus.Introspection.Types where
 
-import Data.Bool (Bool)
-import Data.Eq (Eq)
-import Data.String (String)
-import Text.Show (Show)
+import Prelude
 
 import qualified DBus as T
 

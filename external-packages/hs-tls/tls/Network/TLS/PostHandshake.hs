@@ -7,10 +7,7 @@ module Network.TLS.PostHandshake (
     postHandshakeAuthClientWith,
 ) where
 
-import Data.Bool (Bool)
-import Data.Function (($))
-import Control.Monad (Monad((>>)))
-import System.IO (IO)
+import Prelude
 
 import Network.TLS.Context.Internal
 import Network.TLS.Handshake.Client

@@ -22,7 +22,7 @@ module Annex.LockFile (
         LockHandle,
 ) where
 
-import Data.Function (const, ($), (.))
+import Prelude
 
 import Annex.Common
 import Annex

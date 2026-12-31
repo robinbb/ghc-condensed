@@ -15,22 +15,10 @@ module Hledger.UI.ErrorScreen
  )
 where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
 
-import Data.List (elem, null)
-import Data.Maybe (Maybe(Just))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True), not, otherwise)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (void, Monad(return, (>>=)))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Read (read)
-import System.IO (IO)
+import Control.Monad (void)
 
 import Brick hiding (char) -- brick 3.0 added a char widget; this module uses megaparsec's
 -- import Brick.Widgets.Border ("border")

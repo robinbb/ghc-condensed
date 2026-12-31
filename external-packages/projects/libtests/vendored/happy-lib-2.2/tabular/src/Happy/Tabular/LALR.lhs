@@ -12,23 +12,7 @@ Generation of LALR parsing tables.
 >        ActionTable, GotoTable, Goto(..))
 >       where
 
-> import Control.Monad ((>>=), (>>))
-> import Prelude (fromInteger)
-> import Control.Monad (return)
-> import Data.List (concat, drop, filter, foldr, length, lookup,
->                   map, null, repeat, reverse, unzip, zip, zipWith, (++),
->                   (!!))
-> import Data.Maybe (Maybe(Just, Nothing), maybe)
-> import Data.Tuple (fst, snd)
-> import Data.Bool (Bool, not, otherwise, (&&), (||))
-> import Data.Function (id, ($), (.))
-> import Control.Monad (mapM_)
-> import Data.Eq (Eq((==)))
-> import Data.Ord (Ord(compare, (<), (<=), (>), (>=)), Ordering(EQ, GT, LT))
-> import Data.Int (Int)
-> import Data.String (String)
-> import Text.Show (Show)
-> import Prelude (Num((+), (-)), error, seq)
+> import Prelude
 > import Happy.Tabular.First ( mkClosure )
 > import Happy.Tabular.NameSet ( NameSet )
 > import qualified Happy.Tabular.NameSet as NameSet
@@ -42,7 +26,7 @@ Generation of LALR parsing tables.
 > import Control.Monad.ST
 > import Data.Array.ST
 > import Data.Array as Array
-> import Data.List (nub,foldl',groupBy,sortBy)
+> import Data.List (nub, groupBy, sortBy)
 > import Data.Function (on)
 > import Data.Maybe (listToMaybe, maybeToList)
 > import qualified Data.List.NonEmpty as NE

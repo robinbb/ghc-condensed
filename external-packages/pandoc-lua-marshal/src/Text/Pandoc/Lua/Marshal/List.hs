@@ -11,11 +11,8 @@ module Text.Pandoc.Lua.Marshal.List
   , pushPandocList
   ) where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Control.Monad (Monad((>>=)))
 
 import HsLua
 import HsLua.List

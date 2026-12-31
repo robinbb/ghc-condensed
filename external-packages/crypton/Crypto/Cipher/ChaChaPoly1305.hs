@@ -60,16 +60,7 @@ module Crypto.Cipher.ChaChaPoly1305 (
     finalize,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Either (either)
-import Data.Bool (otherwise)
-import Data.Function (id, ($), (.))
-import Control.Monad (Monad(return, (>>), (>>=)))
-import Data.Eq (Eq((/=), (==)))
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (Integral(mod), Num((+), (-)), error, fromIntegral)
+import Prelude
 
 import Control.Monad (when)
 import qualified Crypto.Cipher.ChaCha as ChaCha

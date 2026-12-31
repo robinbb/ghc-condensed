@@ -91,17 +91,7 @@ module UnliftIO.Exception
   , EUnsafe.asyncExceptionFromException
   ) where
 
-import Data.List (concat, foldr, map)
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (Bool, not, otherwise)
-import Data.Function (const, flip, ($), (.))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (($!))
+import Prelude
 
 import Control.Concurrent (ThreadId)
 import Control.Monad (liftM)

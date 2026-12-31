@@ -1,18 +1,7 @@
 {-# LANGUAGE CPP #-}
 module Test.Tasty.ExpectedFailure (expectFail, expectFailBecause, ignoreTest, ignoreTestBecause, wrapTest) where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.List (foldr, map, (++))
-import Data.Either (Either(Left, Right))
-import Data.Bool (otherwise)
-import Data.Function (const, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>=)))
-import Data.String (String)
-import System.IO (IO)
-import Prelude (fromIntegral, seq)
+import Prelude
 
 import Test.Tasty.Options
 import Test.Tasty.Runners
@@ -21,7 +10,6 @@ import Test.Tasty.Providers.ConsoleFormat ( ResultDetailsPrinter(..) )
 import Test.Tasty ( Timeout(..), askOption, localOption )
 import Data.Tagged
 import Data.Maybe
-import Data.Monoid
 import Control.Exception ( displayException, evaluate, try, SomeException )
 import Control.Concurrent.Timeout ( timeout )
 

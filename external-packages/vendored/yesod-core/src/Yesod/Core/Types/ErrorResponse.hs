@@ -2,8 +2,7 @@
 
 module Yesod.Core.Types.ErrorResponse where
 
-import Data.Eq (Eq)
-import Text.Show (Show)
+import Prelude
 
 import GHC.Generics (Generic)
 import Data.Text

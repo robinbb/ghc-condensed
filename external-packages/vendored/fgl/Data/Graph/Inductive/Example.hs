@@ -20,15 +20,7 @@ module Data.Graph.Inductive.Example(
     clr479', clr489', clr486', clr508', clr528', kin248', vor'
 )where
 
-import Prelude (fromInteger)
-
-import Data.List (map, repeat, take, zip)
-import Data.Char (Char)
-import Data.Enum (Enum)
-import Data.Int (Int)
-import Data.String (String)
-import System.IO (IO)
-import Prelude (Integral(mod), Num((+)))
+import Prelude
 
 import Data.Graph.Inductive.Graph
 import Data.Graph.Inductive.PatriciaTree

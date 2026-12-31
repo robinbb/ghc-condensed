@@ -7,9 +7,7 @@
 
 module Command.VFilter where
 
-import Data.Function (($), (.))
-import Data.Ord (Ord((>)))
-import Data.String (String)
+import Prelude
 
 import Command
 import qualified Annex

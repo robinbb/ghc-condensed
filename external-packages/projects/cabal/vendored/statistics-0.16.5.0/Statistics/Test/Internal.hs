@@ -4,17 +4,7 @@ module Statistics.Test.Internal (
   , splitByTags  
   ) where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger, fromRational)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool, otherwise)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Prelude (Double, Num((*), (+), (-)), fromIntegral)
+import Prelude
 
 import Data.Ord
 import           Data.Vector.Generic           ((!))

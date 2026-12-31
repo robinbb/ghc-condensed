@@ -7,9 +7,7 @@
 
 module Types.Test where
 
-import Data.Maybe (Maybe)
-import Data.Bool (Bool)
-import System.IO (IO)
+import Prelude
 
 import Test.Tasty.Options
 

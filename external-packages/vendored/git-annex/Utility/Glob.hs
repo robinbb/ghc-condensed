@@ -16,12 +16,7 @@ module Utility.Glob (
         matchGlob
 ) where
 
-import Data.List (concat, (++))
-import Data.Maybe (Maybe(Just))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True), otherwise, (||))
-import Data.Function (($), (.))
-import Data.String (String)
+import Prelude
 
 import Utility.Exception
 

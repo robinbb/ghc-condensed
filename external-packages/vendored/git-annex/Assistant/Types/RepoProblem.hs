@@ -7,9 +7,7 @@
 
 module Assistant.Types.RepoProblem where
 
-import Data.Bool (Bool)
-import Data.Eq (Eq((==)))
-import System.IO (IO)
+import Prelude
 
 import Types
 import Utility.TList

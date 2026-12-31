@@ -16,8 +16,7 @@ module Data.Profunctor.Sieve
   , Cosieve(..)
   ) where
 
-import Data.Function ((.))
-import Control.Monad (Monad)
+import Prelude
 
 import Control.Applicative
 import Control.Arrow

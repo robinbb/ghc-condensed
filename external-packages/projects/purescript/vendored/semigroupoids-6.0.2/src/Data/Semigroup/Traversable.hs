@@ -21,9 +21,7 @@ module Data.Semigroup.Traversable
   , foldMap1Default
   ) where
 
-import Data.Function ((.))
-import Data.Functor (Functor(fmap))
-import Data.Semigroup (Semigroup)
+import Prelude
 
 import Control.Applicative
 import Data.Semigroup.Traversable.Class

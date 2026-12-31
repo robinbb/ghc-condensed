@@ -19,15 +19,7 @@ module P2P.Http.Server (
         module P2P.Http.State,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (Bool(False, True), not)
-import Data.Function (const, id, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(compare, (>)), Ordering(EQ, GT, LT))
-import Text.Show (Show(show))
-import Prelude (Num((+), (-)), fromIntegral)
+import Prelude
 
 import Annex.Common
 import P2P.Http

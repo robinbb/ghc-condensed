@@ -12,12 +12,7 @@ module Text.Pandoc.Lua.Module.Text
   ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Maybe (maybe)
-import Data.Function ((.))
-import Control.Applicative (Applicative(pure))
-import Data.Traversable (Traversable(traverse))
+import Prelude
 
 import Data.Version (makeVersion)
 import HsLua

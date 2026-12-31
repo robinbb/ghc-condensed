@@ -12,8 +12,7 @@ module Data.SOP.Constraint
   , Constraint
   ) where
 
-import Data.Function (const)
-import Prelude (type (~))
+import Prelude
 
 import Data.Coerce
 import Data.Kind (Type, Constraint)

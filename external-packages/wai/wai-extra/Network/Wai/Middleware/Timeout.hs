@@ -6,14 +6,7 @@ module Network.Wai.Middleware.Timeout (
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Maybe (maybe)
-import Data.Function (($))
-import Control.Monad ((=<<))
-import Control.Applicative (Applicative(pure))
-import Data.Int (Int)
-import Prelude (Num((*)))
+import Prelude
 
 import Network.HTTP.Types (Status, status503)
 import Network.Wai

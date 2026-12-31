@@ -1,10 +1,7 @@
 
 module GShow2 (tests) where
 
-import Control.Monad ((>>))
-import Data.List (concat, (++))
-import Data.Function ((.))
-import Data.String (String)
+import Prelude
 
 {-
 

@@ -15,17 +15,7 @@ module Assistant.Threads.SanityChecker (
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Either (either)
-import Data.Bool (Bool(False, True), not, otherwise)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(max, (<), (>)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import Prelude (Integer, Num((*), (+), (-)), RealFrac(truncate),
-                fromIntegral, realToFrac)
+import Prelude
 
 import Assistant.Common
 import Assistant.DaemonStatus

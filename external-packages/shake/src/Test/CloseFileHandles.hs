@@ -1,13 +1,7 @@
 {-# LANGUAGE CPP #-}
 module Test.CloseFileHandles(main) where
 
-import Data.List (unlines)
-import Data.Function (($))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((/=), (==)))
-import Data.Bool (Bool(False))
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 import Test.Type
 

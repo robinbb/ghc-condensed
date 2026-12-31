@@ -9,17 +9,7 @@
 
 module Utility.Path.Max (fileNameLengthLimit) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.List (minimum)
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import Data.Ord (Ord((<=)))
-import Data.Int (Int)
-import System.IO (FilePath, IO)
-import Prelude (fromIntegral)
+import Prelude
 
 #ifndef mingw32_HOST_OS
 import Utility.Exception

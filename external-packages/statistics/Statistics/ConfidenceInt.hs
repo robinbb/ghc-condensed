@@ -9,15 +9,7 @@ module Statistics.ConfidenceInt (
     -- $references
   ) where
 
-import Prelude (fromInteger, fromRational)
-
-import Data.Bool (otherwise, (||))
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (<=), (>)))
-import Data.Int (Int)
-import Prelude (Double, Floating(sqrt), Fractional((/)), Num((*), (+), (-)),
-                error, fromIntegral)
+import Prelude
 
 import Statistics.Distribution
 import Statistics.Distribution.ChiSquared

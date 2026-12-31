@@ -21,16 +21,9 @@ module Control.Monad.Free (
    trans, trans', untrans,liftFree
   ) where
 
-import Prelude (fromInteger)
+import Prelude
 
-import Data.List ((++))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True), not)
-import Data.Function (($), (.))
 import Control.Monad (MonadFail(fail))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare, (>)), Ordering(GT, LT))
-import Text.Show (Show(showList, showsPrec), showParen)
 
 import Control.Applicative
 import Control.Monad hiding (fail)

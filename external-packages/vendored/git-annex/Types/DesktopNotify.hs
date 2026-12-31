@@ -7,10 +7,7 @@
 
 module Types.DesktopNotify where
 
-import Data.Bool (Bool(False, True), (||))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show)
+import Prelude
 
 data DesktopNotify = DesktopNotify
         { notifyStart :: Bool

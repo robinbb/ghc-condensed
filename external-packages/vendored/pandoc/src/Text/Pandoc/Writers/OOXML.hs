@@ -25,18 +25,7 @@ module Text.Pandoc.Writers.OOXML ( mknode
 
 import Data.String (fromString)
 
-import Data.List (lookup, map, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool, otherwise, (&&))
-import Data.Function (($), (.))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>)))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Prelude (Double, Fractional((/)), Integer, Num((*)), RealFrac(floor),
-                fromIntegral)
+import Prelude
 
 import Codec.Archive.Zip
 import Control.Monad (mplus)

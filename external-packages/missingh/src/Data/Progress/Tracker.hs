@@ -47,17 +47,7 @@ module Data.Progress.Tracker (
                                )
 
 where
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Data.Function (($), (.))
-import Control.Monad (Monad(return, (>>=)), mapM_)
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>)))
-import Data.String (String)
-import Data.Ratio (Rational)
-import System.IO (IO)
-import Prelude (Fractional(fromRational, (/)), Integer, Num((+), (-)),
-                Real(toRational), RealFrac(round))
+import Prelude
 import safe Control.Concurrent.MVar
     ( modifyMVar_, withMVar, newMVar, MVar )
 import safe System.Time ( getClockTime )

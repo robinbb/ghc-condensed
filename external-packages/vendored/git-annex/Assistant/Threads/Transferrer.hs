@@ -7,8 +7,7 @@
 
 module Assistant.Threads.Transferrer where
 
-import Data.Tuple (uncurry)
-import Data.Function (($), (.))
+import Prelude
 
 import Assistant.Common
 import Assistant.TransferQueue

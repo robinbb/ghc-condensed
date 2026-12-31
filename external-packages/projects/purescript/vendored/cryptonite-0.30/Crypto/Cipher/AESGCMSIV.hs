@@ -26,20 +26,7 @@ module Crypto.Cipher.AESGCMSIV
     , decrypt
     ) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (map)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False), otherwise)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad((>>=)))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>), (>=)))
-import Text.Show (Show)
-import System.IO (IO)
-import Prelude (Integral(div, mod), Num((*), (+)), error, fromIntegral)
+import Prelude
 
 import Data.Bits
 import Data.Word

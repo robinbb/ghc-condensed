@@ -12,14 +12,7 @@ module Network.TLS.Handshake.Client.Common (
     clientSessions,
 ) where
 
-import Data.Either (Either(Left, Right), either)
-import Data.Tuple (fst)
-import Data.Bool (Bool(True), not, otherwise, (&&))
-import Data.Function (const, flip, id, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO)
+import Prelude
 
 import qualified Control.Exception as E
 import Control.Monad.State.Strict

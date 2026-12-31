@@ -5,16 +5,8 @@ module Hakyll.Core.Store.Tests
     ) where
 
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Data.String (String)
-import System.IO (IO)
-import Prelude (undefined)
 
 --------------------------------------------------------------------------------
 import           Data.Typeable           (typeOf)

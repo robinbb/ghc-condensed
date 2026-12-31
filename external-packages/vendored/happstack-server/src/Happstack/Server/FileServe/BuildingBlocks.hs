@@ -54,23 +54,7 @@ module Happstack.Server.FileServe.BuildingBlocks
      isDot
     ) where
 
-import Control.Monad ((>>=), (>>))
-
-import Data.List (all, cycle, drop, filter, map, reverse, unlines,
-                  zip, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Bool (Bool(False, True), not, otherwise, (&&))
-import Data.Function (const, id, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return), mapM, mapM_)
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((>)))
-import Data.Enum (Enum)
-import Data.String (String)
-import Text.Read (Read)
-import Text.Show (Show(show))
-import System.IO (FilePath, IO)
-import Prelude (Integer, Integral(div), Num(fromInteger), error)
+import Prelude
 
 import Control.Exception            as E (IOException, bracket, catch)
 import Control.Monad                (MonadPlus(mzero), msum)

@@ -58,8 +58,7 @@ module Generics.Deriving.Default
     -- $other-kinds
   ) where
 
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
+import Prelude
 
 import Control.Monad (liftM)
 

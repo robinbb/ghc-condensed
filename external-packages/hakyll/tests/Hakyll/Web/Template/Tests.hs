@@ -6,17 +6,8 @@ module Hakyll.Web.Template.Tests
     ) where
 
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (concat, map, reverse, unwords, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Right))
-import Data.Function (($))
-import Control.Monad (Monad(return, (>>=)))
-import Data.String (String)
-import Data.Monoid (Monoid(mconcat))
 
 --------------------------------------------------------------------------------
 import           Test.Tasty                   (TestTree, testGroup)

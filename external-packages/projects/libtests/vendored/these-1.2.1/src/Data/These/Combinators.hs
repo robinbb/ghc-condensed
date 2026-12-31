@@ -79,12 +79,11 @@ module Data.These.Combinators (
     mapThese,
     ) where
 
-import Control.Applicative (Applicative (..))
+import Prelude
 import Data.Bifunctor      (bimap, first, second)
 import Data.Bitraversable  (bitraverse)
 import Data.Maybe          (isJust, mapMaybe)
 import Data.These
-import Prelude             (Bool (..), Maybe (..), curry, uncurry, (.))
 
 import Data.Bifunctor.Assoc (assoc, unassoc)
 import Data.Bifunctor.Swap  (swap)

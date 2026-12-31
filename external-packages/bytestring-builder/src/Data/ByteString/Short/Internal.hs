@@ -33,15 +33,11 @@ module Data.ByteString.Short.Internal (
     createFromPtr, copyToPtr
   ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 import Data.ByteString.Internal (ByteString(..), inlinePerformIO)
 
 import Data.Data        (Data(..), mkNoRepType)
-import Data.Semigroup   (Semigroup((<>)))
-import Data.Monoid      (Monoid(..))
 import Data.String      (IsString(..))
 import Control.DeepSeq  (NFData(..))
 import qualified Data.List as List (length)
@@ -66,12 +62,6 @@ import GHC.IO
 import GHC.ForeignPtr (ForeignPtr(ForeignPtr), ForeignPtrContents(PlainPtr))
 import GHC.ST         (ST(ST), runST)
 import GHC.Word
-
-import Prelude ( Eq(..), Ord(..), Ordering(..), Read(..), Show(..)
-               , ($), error, (++)
-               , Bool(..), (&&), otherwise
-               , (+), (-), fromIntegral
-               , return )
 
 
 -- | A compact representation of a 'Word8' vector.

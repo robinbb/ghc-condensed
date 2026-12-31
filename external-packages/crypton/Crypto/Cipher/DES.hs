@@ -11,11 +11,7 @@ module Crypto.Cipher.DES (
     DES,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Data.Eq (Eq((==)))
+import Prelude
 
 import Crypto.Cipher.DES.Primitive
 import Crypto.Cipher.Types

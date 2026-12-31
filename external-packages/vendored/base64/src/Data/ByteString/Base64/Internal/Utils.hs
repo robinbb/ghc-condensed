@@ -29,16 +29,7 @@ module Data.ByteString.Base64.Internal.Utils
 ) where
 
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.List (concat)
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>)))
-import Data.Eq (Eq((==)))
-import System.IO (IO)
-import Prelude (Integral(divMod), Num((*), (-)), fromIntegral)
+import Prelude
 
 import Data.Bits
 import Data.ByteString (ByteString)

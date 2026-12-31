@@ -1,15 +1,7 @@
 {-# LANGUAGE CPP #-}
 module Data.Encoding.ByteSink where
 
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>), (>>=)))
-import Data.Ord (Ord((<)))
-import Data.Int (Int)
-import Prelude (Num((+)), fromIntegral)
+import Prelude hiding (max)
 
 import Data.Encoding.Exception
 
@@ -20,7 +12,6 @@ import Data.Sequence
 import Data.Word
 import Control.Throws
 import Control.Exception
-import Control.Applicative
 import Control.Monad (ap, liftM)
 import Control.Monad.IO.Class (liftIO)
 import Control.Monad.State (StateT, modify)

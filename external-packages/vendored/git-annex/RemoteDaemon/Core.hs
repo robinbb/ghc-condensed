@@ -7,12 +7,7 @@
 
 module RemoteDaemon.Core (runInteractive, runNonInteractive) where
 
-import Prelude (fromInteger)
-
-import Data.Tuple (snd)
-import Data.Bool (Bool(False, True))
-import Data.Function (const, ($), (.))
-import Prelude (Num((*)))
+import Prelude
 
 import qualified Annex
 import Common

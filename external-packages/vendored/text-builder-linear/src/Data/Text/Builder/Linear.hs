@@ -22,14 +22,7 @@ module Data.Text.Builder.Linear (
   fromDouble,
 ) where
 
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare, (<), (<=), (>), (>=)))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show(show))
-import Prelude (Double, Integral)
+import Prelude
 
 import Data.Bits (FiniteBits)
 import Data.ByteString.Internal (ByteString (..))

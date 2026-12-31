@@ -19,14 +19,7 @@ where
 
 import Data.String (fromString)
 
-import Data.List (null, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True), not, (&&))
-import Data.Function (flip, ($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative((*>), (<*)))
-import Data.String (String)
+import Prelude
 
 import Control.Monad
 import Control.Monad.Catch (MonadThrow (..))

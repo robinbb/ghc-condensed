@@ -52,21 +52,8 @@ module Lens.Micro.Internal
 where
 
 
-import Prelude (fromInteger, maybe, error)
+import Prelude
 import qualified Data.List.NonEmpty as NE
-
-import Data.List ((++))
-import Data.Maybe (Maybe)
-import Data.Either (Either(Left, Right))
-import Data.Tuple (uncurry)
-import Data.Bool (otherwise)
-import Data.Function (flip, (.))
-import Data.Functor (Functor(fmap))
-import Data.Traversable (Traversable(traverse))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<)))
-import Data.Int (Int)
-import Prelude (Num((-)), type (~), ($!))
 
 import Lens.Micro.Type
 

@@ -60,27 +60,8 @@ module Hledger.Data.AccountName (
 )
 where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger, error)
-
-import Data.List (drop, elem, filter, foldr, length, map, take,
-                  zip, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Right))
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Char (Char)
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad((>>=)))
-import Data.Foldable (Foldable(foldMap))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(max, (<=), (>), (>=)))
-import Data.Bounded (Bounded(maxBound))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Prelude (Integral(div), Num((*), (+), (-)))
 
 import Control.Applicative ((<|>))
 import Control.Monad (foldM)

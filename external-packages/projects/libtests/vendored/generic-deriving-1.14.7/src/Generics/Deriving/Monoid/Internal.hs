@@ -56,9 +56,7 @@ module Generics.Deriving.Monoid.Internal (
 
   ) where
 
-import Data.List (foldr)
-import Data.Ord (Ordering)
-import Prelude (Num)
+import Prelude
 
 --------------------------------------------------------------------------------
 

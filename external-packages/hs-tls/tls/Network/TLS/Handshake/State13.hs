@@ -23,11 +23,7 @@ module Network.TLS.Handshake.State13 (
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import System.IO (IO)
-import Prelude (Num((+)))
+import Prelude
 
 import Control.Concurrent.MVar
 import Data.IORef

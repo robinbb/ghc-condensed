@@ -346,6 +346,8 @@ def rewrite_imports(dirs, skips, rs_skips, opts)
   # module's own imports
   puts run!('ruby', tool, 'collect', '--layout', 'cabal', '--homes', table, '--missing', 'keep', '--skip', rs_skip_file,
             '--dumps', Dist.dir(ROOT, opts[:build_root]), *paths).lines.first.to_s
+  # The lists become `import Prelude`; a clash is left to whole.rb hide.
+  puts run!('ruby', File.join(REPO, 'prelude-imports', 'whole.rb'), 'convert', *paths.map { |d| d.delete_prefix("#{REPO}/") }).lines.last.to_s
 end
 
 # Returns a manifest entry for the package, obtaining its source first.

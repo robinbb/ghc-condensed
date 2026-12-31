@@ -11,11 +11,7 @@ module Logs.Trust.Pure where
 
 import Data.String (fromString)
 
-import Data.Either (Either(Right))
-import Data.Bool (Bool)
-import Data.Function (const, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.Bounded (Bounded(maxBound, minBound))
+import Prelude
 
 import Annex.Common
 import Types.TrustLevel

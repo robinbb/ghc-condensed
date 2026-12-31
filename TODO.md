@@ -2,30 +2,9 @@
 
 ## First
 
-- Import the Prelude whole, `import Prelude`, in place of listed imports of
-  names that it exports too (asked for 2026-12-31, to shorten the sources;
-  under discussion, not started). A text scan that day found about 15,500
-  files with such lists, most of them written by the ImplicitPrelude
-  removal, and about 67,000 lines to save, 1.5 percent of the Haskell
-  source: 42,000 in the corpus, 16,000 in the testsuite, 6,000 in the
-  libraries.
-
-  - Safe from silent shadowing: a local binding named like a Prelude name is
-    an error (GHC-63397), and a top-level one, or another module's, is
-    ambiguous where it is used (GHC-87543), under `-w` too.
-  - Not safe by itself: some modules export another entity under the same
-    name (`GHC.List.length` is the one for lists). The table in
-    `prelude-imports/homes.txt` says which modules export the Prelude's;
-    only those imports may go.
-  - Each file changes in one step, since a listed import of a Prelude name
-    beside the whole one is redundant, an error. `imports.rb` does the
-    reverse and is the place to start.
-  - Not measured: the local variables to rename (`lines`, `span`, `id`), and
-    the expected outputs whose line numbers move.
-  - Open: whether the corpus is included; whether a clash is renamed or
-    hidden (`import Prelude hiding (lines)`); the stage 0 modules, whose
-    bootstrap Prelude still has `head`, `tail`, `init` and `last` and lacks
-    `ifThenElse`.
+- "Inferred safe" (asked for 2026-12-31; the user will give the details).
+  Where it arose: `Control.Concurrent.Chan.Strict` in base went from Safety
+  None to Safe-Inferred when it stopped importing `GHC.Base`.
 
 ## Failing tests (2026-12-16)
 
@@ -145,6 +124,15 @@ Extensions, deleted the same way (`DELETED-EXTENSIONS.md`), listed
 
 ## Done
 
+- Modules import the Prelude whole (2026-12-31), `import Prelude` in place
+  of listed imports of names that it exports too: 8,250 files of the tree,
+  about 30,700 lines shorter, and 6,352 of the corpus, about 49,600 lines
+  shorter. A clash is hidden on the import. "The whole Prelude" in
+  `prelude-imports/README.md` has the method. Left with their lists: the
+  tree's 13 alex and happy grammars and the corpus's, 1,203 corpus modules
+  whose authors had turned the Prelude off, modules with a prelude of their
+  own, and tests about imports. The Windows-only modules are converted, but
+  nothing here compiles them.
 - A library that reaches `base` only through another package compiles
   (2026-12-31): the lookup of `GHC.Essentials` takes the hidden `base` that
   a visible package or a home unit depends on ((Essentials3) in Note

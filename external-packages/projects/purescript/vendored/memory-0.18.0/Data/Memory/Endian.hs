@@ -16,9 +16,7 @@ module Data.Memory.Endian
     , ByteSwap
     ) where
 
-import Data.Function ((.))
-import Data.Eq (Eq)
-import Text.Show (Show)
+import Prelude
 
 import Data.Word (Word16, Word32, Word64)
 import Foreign.Storable

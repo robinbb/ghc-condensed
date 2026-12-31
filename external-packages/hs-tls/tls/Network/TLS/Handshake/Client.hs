@@ -9,11 +9,7 @@ module Network.TLS.Handshake.Client (
 
 import Data.String (fromString)
 
-import Data.Bool (Bool(False, True), not, otherwise, (&&))
-import Data.Function (($))
-import Data.Eq (Eq((/=)))
-import System.IO (IO)
-import Prelude (error)
+import Prelude
 
 import Network.TLS.Context.Internal
 import Network.TLS.Crypto

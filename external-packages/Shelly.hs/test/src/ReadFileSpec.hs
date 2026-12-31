@@ -2,12 +2,8 @@
 
 module ReadFileSpec (readFileSpec) where
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Data.Ord (Ord((>)))
 
 import TestInit
 import qualified Data.ByteString as BS

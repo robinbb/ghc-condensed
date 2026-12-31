@@ -13,16 +13,7 @@ module Network.Sendfile.Linux (
   , sendfileFdWithHeader
   ) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True), otherwise)
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import System.IO (FilePath, IO)
-import Prelude (Num((-)), fromIntegral, (^))
+import Prelude
 
 import Control.Exception
 import Control.Monad

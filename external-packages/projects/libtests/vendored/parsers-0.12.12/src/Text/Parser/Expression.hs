@@ -20,15 +20,7 @@ module Text.Parser.Expression
     , buildExpressionParser
     ) where
 
-import Data.List (foldl, foldr, (++))
-import Data.Function (flip, id, ($), (.))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Bounded (Bounded)
-import Data.Enum (Enum)
-import Data.String (String)
-import Text.Read (Read)
-import Text.Show (Show)
+import Prelude
 
 import Control.Applicative
 import Text.Parser.Combinators

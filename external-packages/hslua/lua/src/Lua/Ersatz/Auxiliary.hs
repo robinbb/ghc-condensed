@@ -17,7 +17,7 @@ module Lua.Ersatz.Auxiliary
   , hsluaL_tolstring
   ) where
 
-import System.IO (IO)
+import Prelude
 
 import Foreign.C (CChar, CInt (CInt), CSize)
 import Lua.Types (CFunction, StackIndex, StatusCode)

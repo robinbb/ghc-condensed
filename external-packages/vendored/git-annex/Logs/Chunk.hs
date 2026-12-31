@@ -24,11 +24,7 @@ module Logs.Chunk (
         getCurrentChunks,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Function ((.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>)))
+import Prelude
 
 import Annex.Common
 import Logs

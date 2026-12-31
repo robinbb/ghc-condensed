@@ -10,8 +10,7 @@ module Utility.Applicative (
         (<$$>),
 ) where
 
-import Data.Function ((.))
-import Data.Functor (Functor(fmap))
+import Prelude
 
 {- Like <$> , but supports one level of currying.
  - 

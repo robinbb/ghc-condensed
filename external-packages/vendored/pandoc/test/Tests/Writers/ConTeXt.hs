@@ -2,14 +2,7 @@
 module Tests.Writers.ConTeXt (tests) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (elem, map, notElem, null, unlines)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False), (||))
-import Data.Function (($), (.))
-import Control.Monad (Monad((>>=)))
-import Data.String (String)
+import Prelude
 
 import Data.Text (unpack, pack)
 import Test.Tasty

@@ -7,18 +7,13 @@ For license and copyright information, see the file LICENSE
 -}
 
 module GZiptest(tests) where
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (fst, snd)
-import Data.Function (($), (.))
+import Prelude hiding (exp)
 import Test.HUnit
 import System.FileArchive.GZip
 import System.FilePath
 import Data.Compression.Inflate
 import System.IO.Binary
 import Data.Either.Utils
-import Data.List
 
 mf fn exp conf = TestLabel fn $ TestCase $
                      do c <- readBinaryFile $

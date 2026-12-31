@@ -7,7 +7,7 @@
 
 module Assistant.Types.CredPairCache where
 
-import System.IO (IO)
+import Prelude
 
 import Types.Creds
 

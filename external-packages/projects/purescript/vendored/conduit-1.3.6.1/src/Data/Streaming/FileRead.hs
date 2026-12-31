@@ -13,8 +13,7 @@ module Data.Streaming.FileRead
     , readChunk
     ) where
 
-import Data.Functor (Functor(fmap))
-import System.IO (FilePath, IO)
+import Prelude
 
 #if WINDOWS
 

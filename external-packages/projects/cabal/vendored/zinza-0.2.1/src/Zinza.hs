@@ -205,15 +205,7 @@ module Zinza (
     Var, Selector,
     ) where
 
-import Control.Monad ((>>=))
-
-import Data.List ((++))
-import Data.Either (Either(Left, Right), either)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (FilePath, IO, readFile)
+import Prelude
 
 import Control.Exception (throwIO)
 import Data.Kind         (Type)

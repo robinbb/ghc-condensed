@@ -7,13 +7,7 @@
 
 module Types.ScheduledActivity where
 
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.String (String)
-import Text.Read (Read)
-import Text.Show (Show)
+import Prelude
 
 import Common
 import Utility.Scheduled

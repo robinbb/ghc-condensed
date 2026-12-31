@@ -6,19 +6,7 @@ module Hakyll.Core.Identifier.Pattern.Internal
     ) where
 
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe)
-import Data.Functor ((<$>))
-import Control.Monad (Monad((>>), (>>=)))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Eq (Eq)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mappend, mempty))
-import Text.Show (Show)
-import Prelude (error)
+import Prelude
 
 --------------------------------------------------------------------------------
 import           Data.Binary            (Binary (..), getWord8, putWord8)

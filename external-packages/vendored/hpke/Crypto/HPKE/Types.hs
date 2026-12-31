@@ -34,13 +34,7 @@ module Crypto.HPKE.Types (
     lookupE,
 ) where
 
-import Data.List (lookup)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Function (($), (.))
-import Data.Eq (Eq)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show(show))
+import Prelude
 
 import Control.Exception (Exception)
 import Crypto.Debug (DebugShow (..))

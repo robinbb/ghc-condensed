@@ -11,9 +11,7 @@ module Git.Index where
 
 import Data.String (fromString)
 
-import Data.Bool (Bool(True))
-import Data.Function (($))
-import Data.String (String)
+import Prelude
 
 import Common
 import Git

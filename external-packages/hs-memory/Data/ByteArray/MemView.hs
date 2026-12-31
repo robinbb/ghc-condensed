@@ -10,10 +10,7 @@ module Data.ByteArray.MemView
     , memViewPlus
     ) where
 
-import Data.Eq (Eq)
-import Data.Int (Int)
-import Text.Show (Show)
-import Prelude (Num((-)))
+import Prelude
 
 import           Foreign.Ptr
 import           Data.ByteArray.Types

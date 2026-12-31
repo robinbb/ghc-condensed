@@ -7,9 +7,7 @@
 
 module Command.Inprogress where
 
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (const, ($), (.))
+import Prelude
 
 import Command
 import Annex.Transfer

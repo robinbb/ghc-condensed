@@ -6,9 +6,7 @@
 -- DuplicateRecordFields. This test consequently only works on GHC >= 9.2.
 module T1024 where
 
-import Data.Bool (Bool)
-import Data.Int (Int)
-import Data.String (String)
+import Prelude
 
 import Control.Lens
 

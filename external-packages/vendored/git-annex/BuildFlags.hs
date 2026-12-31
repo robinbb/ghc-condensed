@@ -9,10 +9,7 @@
 
 module BuildFlags where
 
-import Data.Tuple (fst)
-import Data.Bool (not)
-import Data.Function (($), (.))
-import Data.String (String)
+import Prelude
 
 import Data.List
 import Data.Ord

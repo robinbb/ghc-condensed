@@ -22,20 +22,7 @@ module Utility.LockPool.STM (
         registerPostReleaseLock,
 ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Bool (Bool(False, True), otherwise, (&&))
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>)), (=<<))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>)))
-import Data.Enum (Enum(pred, succ))
-import System.IO (IO)
-import Prelude (Integer)
+import Prelude
 
 import Utility.Monad
 import Utility.OsPath

@@ -11,13 +11,7 @@ module Data.Conduit.Codec.Util
     , encodeII
     ) where
 
-import Control.Monad ((>>), (>>=))
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Text.Show (Show)
+import Prelude
 
 import Control.Exception (Exception)
 import Data.ByteString as BS (ByteString, append, null)

@@ -1,8 +1,7 @@
 -- | Test for correct output of unreachable classes and instances
 module Spec.InstanceTypeclass.InstanceTypeclass where
 
-import Data.Char (Char)
-import Data.Function (id)
+import Prelude
 
 class Foo a where
   foo :: a -> Char

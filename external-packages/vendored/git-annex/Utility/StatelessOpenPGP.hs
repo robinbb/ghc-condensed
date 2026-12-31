@@ -22,15 +22,7 @@ module Utility.StatelessOpenPGP (
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True))
-import Data.Function (const, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(max))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (error)
+import Prelude
 
 import Common
 #ifndef mingw32_HOST_OS

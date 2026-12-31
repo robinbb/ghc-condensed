@@ -2,20 +2,7 @@
 
 module Test.Errors(main) where
 
-import Prelude (fromInteger, fromRational, maybe)
-
-import Data.Bool (not, (&&))
-import Data.Function (flip, ($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure))
-import Data.Ord (Ord((<)))
-import Data.Bounded (Bounded)
-import Data.Enum (Enum)
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (read)
-import System.IO (appendFile, print, putStrLn, readFile, writeFile)
-import Prelude (Num((+), (-)), error)
+import Prelude
 
 import Development.Shake
 import Development.Shake.Classes

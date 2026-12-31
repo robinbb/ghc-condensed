@@ -11,11 +11,7 @@ module CmdLine.Option where
 
 import Data.String (fromString)
 
-import Data.List ((++))
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mconcat))
+import Prelude
 
 import Options.Applicative
 

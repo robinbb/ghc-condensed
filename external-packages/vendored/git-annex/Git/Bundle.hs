@@ -11,12 +11,7 @@ module Git.Bundle where
 
 import Data.String (fromString)
 
-import Data.Bool (Bool, not)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Text.Show (Show)
-import System.IO (FilePath)
-import Prelude (fromIntegral)
+import Prelude
 
 import Common
 import Git

@@ -10,13 +10,7 @@ module Git.UnionMerge (
         mergeIndex
 ) where
 
-import Data.Either (Either(Left, Right), either)
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(True))
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 import qualified Data.ByteString as S
 import qualified Data.ByteString.Lazy as L

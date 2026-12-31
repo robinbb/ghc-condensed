@@ -10,15 +10,7 @@
 
 module Command.P2PHttp where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True), not, otherwise, (||))
-import Data.Function (const, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Bounded (Bounded(maxBound))
-import Data.Int (Int)
-import System.IO (FilePath)
-import Prelude (Integer, fromIntegral)
+import Prelude
 
 import Command hiding (jobsOption, cpusOption)
 import P2P.Http.Server

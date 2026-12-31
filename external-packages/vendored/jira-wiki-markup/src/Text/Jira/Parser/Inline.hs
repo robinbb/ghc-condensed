@@ -33,25 +33,8 @@ module Text.Jira.Parser.Inline
   , specialChars
   ) where
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (elem, filter, map, notElem, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True), not, (&&), (||))
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Data.Functor (Functor((<$)), (<$>))
-import Control.Monad (Monad(return), MonadFail(fail), (=<<))
-import Control.Applicative (Applicative(pure, (*>), (<*), (<*>)))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<=), (>)))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mconcat, mempty))
-import Text.Show (Show)
-import Prelude (error)
 
 import Control.Monad (guard, void)
 import Data.Char (isAlphaNum, isAscii, isPunctuation, isSpace, ord)

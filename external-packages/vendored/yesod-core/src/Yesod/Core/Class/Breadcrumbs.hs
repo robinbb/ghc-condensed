@@ -2,18 +2,8 @@
 
 module Yesod.Core.Class.Breadcrumbs where
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-
-import Data.List (elem, map, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (fst)
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq)
-import Text.Show (Show(show))
-import Prelude (error)
 
 import Yesod.Core.Handler
 import Yesod.Routes.Class

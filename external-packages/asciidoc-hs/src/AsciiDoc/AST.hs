@@ -42,17 +42,7 @@ module AsciiDoc.AST
 
 import Data.String (fromString)
 
-import Data.List (null, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool, otherwise, (&&))
-import Data.Function (id, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mappend, mempty))
-import Text.Show (Show(show))
-import System.IO (FilePath)
+import Prelude
 
 import Control.Monad
 import Data.Text (Text)

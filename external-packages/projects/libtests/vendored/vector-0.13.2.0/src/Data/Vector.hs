@@ -170,10 +170,14 @@ module Data.Vector (
   freeze, thaw, copy, unsafeFreeze, unsafeThaw, unsafeCopy
 ) where
 
-import Data.Eq ((==))
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-import Control.Monad (fail)
+import Prelude hiding (all, and, any, break, concat, concatMap, drop,
+                       dropWhile, elem, enumFromThenTo, enumFromTo, filter,
+                       foldMap, foldl, foldl', foldl1, foldr, foldr1,
+                       length, map, mapM, mapM_, maximum, minimum, notElem,
+                       null, or, product, replicate, reverse, scanl, scanl1,
+                       scanr, scanr1, sequence, sequence_, span, splitAt,
+                       sum, take, takeWhile, unzip, unzip3, zip, zip3,
+                       zipWith, zipWith3, (++))
 
 import Data.Vector.Mutable  ( MVector(..) )
 import Data.Primitive.Array
@@ -191,10 +195,6 @@ import qualified Control.Monad.Fail as Fail
 import Control.Monad.Fix ( MonadFix (mfix) )
 import Control.Monad.Zip
 import Data.Function ( fix )
-
-import Prelude
-  ( Eq, Ord, Num, Enum, Monoid, Functor, Monad, Show, Bool, Ordering(..), Int, Maybe, Either
-  , compare, mempty, mappend, mconcat, return, showsPrec, fmap, otherwise, id, flip, const, (+), (-), (<), (<=), (>), (>=), (/=), (&&), (.), ($) )
 
 import Data.Functor.Classes (Eq1 (..), Ord1 (..), Read1 (..), Show1 (..))
 import Data.Data      ( Data(..) )

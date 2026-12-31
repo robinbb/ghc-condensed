@@ -10,15 +10,7 @@ module Data.Streaming.Network.Internal
     , AppDataUnix (..)
     ) where
 
-import Data.Maybe (Maybe)
-import Data.Bool (Bool)
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (Read)
-import Text.Show (Show)
-import System.IO (FilePath, IO)
+import Prelude
 
 import Data.String (IsString (..))
 import Data.ByteString (ByteString)

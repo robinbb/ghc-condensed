@@ -37,19 +37,7 @@ module Data.Aeson.Encoding.Builder
     , ascii5
     ) where
 
-import Prelude (fromInteger, negate)
-
-import Data.List (foldr)
-import Data.Tuple (fst)
-import Data.Bool (Bool, otherwise, (||))
-import Data.Char (Char)
-import Data.Function (const, id, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (>), (>=)))
-import Data.Int (Int)
-import Data.String (String)
-import Prelude (Integer, Integral(quotRem), Num(abs, (*), (+), (-)),
-                fromIntegral, (^))
+import Prelude
 
 import Data.Aeson.Internal.Prelude
 

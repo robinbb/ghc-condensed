@@ -2,14 +2,7 @@
 
 module GenUpTo (tests) where
 
-import Data.Eq ((==))
-import Prelude (fromInteger, maybe, error)
-
-import Data.List (concat, map)
-import Data.Eq (Eq)
-import Data.Int (Int)
-import Text.Show (Show)
-import Prelude (Num((-)))
+import Prelude
 
 {-
 

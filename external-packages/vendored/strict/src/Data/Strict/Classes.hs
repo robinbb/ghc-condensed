@@ -5,7 +5,7 @@ module Data.Strict.Classes (
     Strict (..),
 ) where
 
-import Prelude ((.))
+import Prelude hiding (Either, Just, Left, Maybe, Nothing, Right)
 import qualified Prelude as L
 import qualified Data.These as L
 

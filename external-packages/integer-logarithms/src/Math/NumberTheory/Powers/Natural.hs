@@ -16,9 +16,7 @@ module Math.NumberTheory.Powers.Natural
     , naturalWordPower
     ) where
 
-import Data.Int (Int)
-import Data.Word (Word)
-import Prelude ((^))
+import Prelude
 
 import Numeric.Natural (Natural)
 

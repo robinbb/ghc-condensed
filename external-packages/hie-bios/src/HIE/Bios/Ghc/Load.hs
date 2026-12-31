@@ -6,16 +6,7 @@ module HIE.Bios.Ghc.Load  where
 
 import Data.String (fromString)
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False), otherwise)
-import Data.Function (($), (.))
-import Control.Monad (Monad((>>), (>>=), return),
-                      (=<<))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import System.IO (FilePath, IO)
+import Prelude
 
 import Colog.Core (LogAction (..), WithSeverity (..), Severity (..), (<&))
 import Control.Monad (forM, void)

@@ -14,19 +14,7 @@ module Hledger.Read.InputOptions (
 , forecastPeriod
 ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True))
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq)
-import Data.Ord (Ord(max))
-import Data.String (String)
-import Text.Show (Show)
-import System.IO (FilePath)
+import Prelude
 
 import Control.Applicative ((<|>))
 import Data.Time (Day, addDays)

@@ -15,14 +15,7 @@ module HsLua.Class.Pushable
   , pushList
   ) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Function (const)
-import Data.Int (Int)
-import Prelude (Double, Float, Integer)
+import Prelude
 
 import Data.ByteString (ByteString)
 import Data.Map (Map)

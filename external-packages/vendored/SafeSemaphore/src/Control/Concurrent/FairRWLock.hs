@@ -42,26 +42,7 @@ module Control.Concurrent.FairRWLock
   , peekLock, checkLock
   ) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (foldr, map, replicate, unzip, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right), either)
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), not, otherwise)
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>=)), (=<<))
-import Control.Applicative (Applicative(liftA2))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord)
-import Data.Enum (Enum(pred, succ))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (error)
+import Prelude
 
 import Control.Concurrent
 import Control.Exception(Exception,bracket_,onException,evaluate,uninterruptibleMask_,mask_,throw)

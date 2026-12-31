@@ -1,7 +1,6 @@
 module Network.Socket.BufferPool.Types where
 
-import Data.Int (Int)
-import System.IO (IO)
+import Prelude
 
 import Data.ByteString (ByteString)
 import Data.IORef

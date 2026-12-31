@@ -4,16 +4,7 @@ module Zinza.Type (
     displayTy,
     ) where
 
-import Prelude (fromInteger)
-
-import Data.List (foldl)
-import Data.Maybe (Maybe)
-import Data.Function (($), (.))
-import Data.Eq (Eq)
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show, ShowS, showChar, showParen, showString)
+import Prelude
 
 import qualified Data.Map as Map
 

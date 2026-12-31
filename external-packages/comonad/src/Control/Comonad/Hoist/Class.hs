@@ -13,7 +13,7 @@ module Control.Comonad.Hoist.Class
   ( ComonadHoist(cohoist)
   ) where
 
-import Data.Function ((.))
+import Prelude
 
 import Control.Comonad
 import Control.Monad.Trans.Identity

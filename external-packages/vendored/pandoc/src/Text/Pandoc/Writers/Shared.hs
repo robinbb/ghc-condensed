@@ -56,27 +56,7 @@ module Text.Pandoc.Writers.Shared (
                      )
 where
 import Data.String (fromString)
-import Prelude (fromInteger)
-import Data.List (all, any, break, concatMap, drop, dropWhile, elem, filter,
-                  length, map, null, replicate, reverse, span, sum, take,
-                  unzip, zipWith, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Char (Char)
-import Data.Function (const, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>), (>>=)), mapM)
-import Control.Applicative (Applicative(pure))
-import Data.Traversable (Traversable(traverse))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(max, (<), (<=), (>), (>=)))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mconcat, mempty))
-import Text.Show (Show(show))
-import Prelude (Double, Integral(div, rem), Num((*), (+), (-)),
-                RealFrac(floor), fromIntegral)
+import Prelude
 import Safe (lastMay, maximumMay)
 import qualified Data.ByteString.Lazy as BL
 import Control.Monad (MonadPlus, mzero)

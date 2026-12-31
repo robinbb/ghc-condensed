@@ -2,20 +2,8 @@
 {-# LANGUAGE OverloadedStrings #-}
 module Data.Streaming.ZlibSpec (spec) where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (concat, map, replicate, zip, (++))
-import Data.Bool (Bool(True))
-import Data.Function (flip, id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Eq (Eq((/=), (==)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Num((*), (+)), error, fromIntegral)
 
 import Test.Hspec
 import Test.Hspec.QuickCheck (prop)

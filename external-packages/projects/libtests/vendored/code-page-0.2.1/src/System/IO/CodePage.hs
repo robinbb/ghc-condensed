@@ -46,18 +46,7 @@ module System.IO.CodePage (
     , defaultFallbackCodePageEncoding
     ) where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.List (concat, unwords, (++))
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (id, ($))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((/=), (==)))
-import Text.Show (Show(show))
-import System.IO (IO)
+import Prelude
 
 import Control.Exception (bracket_)
 import Control.Monad (when)

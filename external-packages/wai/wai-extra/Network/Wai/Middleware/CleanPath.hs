@@ -4,10 +4,7 @@ module Network.Wai.Middleware.CleanPath (
     cleanPath,
 ) where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Function (($))
-import Data.Monoid (Monoid(mconcat))
+import Prelude
 
 import qualified Data.ByteString.Char8 as B
 import qualified Data.ByteString.Lazy as L

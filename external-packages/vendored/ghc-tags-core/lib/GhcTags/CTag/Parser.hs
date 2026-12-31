@@ -17,29 +17,7 @@ module GhcTags.CTag.Parser
 
 import Data.String (fromString)
 
-import Data.List (
-                  length,
-                  reverse,
-                  take,
-                  (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either)
-import Data.Tuple (curry)
-import Data.Bool (Bool(False, True), otherwise, (&&))
-import Data.Char (Char)
-import Data.Function (flip, id, ($), (.))
-import Data.Functor (Functor((<$), fmap), (<$>))
-import Control.Monad (Monad((>>), (>>=)), MonadFail(fail),
-                      (=<<))
-import Control.Applicative (Applicative((*>), (<*), (<*>), pure))
-import Data.Eq (Eq((/=), (==)))
-import Data.String (String)
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show)
-import System.IO (IO)
-import Prelude (
-                Num((-), fromInteger),
-                error)
+import Prelude
 
 import           Control.Arrow ((***))
 import           Control.Applicative (many, (<|>))

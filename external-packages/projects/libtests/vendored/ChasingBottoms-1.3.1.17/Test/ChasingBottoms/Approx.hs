@@ -14,12 +14,7 @@ module Test.ChasingBottoms.Approx
   ( Approx(..)
   ) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Data.Eq (Eq((==)))
-import Data.Enum (Enum(pred))
-import Prelude (error)
+import Prelude
 
 import Test.ChasingBottoms.Nat
 import Data.Generics

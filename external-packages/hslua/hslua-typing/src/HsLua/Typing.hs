@@ -36,22 +36,7 @@ module HsLua.Typing
   , peekTypeSpec
   ) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (drop, foldr, map, notElem, null, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(True))
-import Data.Char (Char)
-import Data.Function (const, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>=)), MonadFail(fail))
-import Control.Applicative (Applicative(pure, (*>), (<*)))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord)
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 import Control.Monad (when)
 import Data.Char (toLower, toUpper)

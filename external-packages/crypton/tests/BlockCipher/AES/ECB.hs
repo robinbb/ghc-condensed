@@ -1,6 +1,6 @@
 module BlockCipher.AES.ECB where
 
-import Prelude (fromInteger)
+import Prelude
 
 import qualified Data.ByteString as B
 

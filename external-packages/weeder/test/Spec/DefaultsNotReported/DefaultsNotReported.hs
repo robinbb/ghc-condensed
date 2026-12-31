@@ -6,8 +6,7 @@ module Spec.DefaultsNotReported.DefaultsNotReported where
 -- (`IsString`, `IsList`) -- none of which match anything here -- are NOT
 -- reported, because they were never configured explicitly. The output is empty.
 
-import Data.Int (Int)
-import Prelude (Num(fromInteger))
+import Prelude
 
 value :: Int
 value = 5

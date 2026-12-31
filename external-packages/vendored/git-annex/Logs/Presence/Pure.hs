@@ -7,14 +7,7 @@
 
 module Logs.Presence.Pure where
 
-import Data.Bool (Bool(True), not, otherwise, (&&))
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<=)))
-import Data.Bounded (Bounded(maxBound, minBound))
-import Data.Enum (Enum)
-import Data.String (String)
-import Text.Show (Show)
+import Prelude
 
 import Annex.Common
 import Annex.VectorClock

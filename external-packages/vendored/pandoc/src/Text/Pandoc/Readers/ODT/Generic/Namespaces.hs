@@ -17,9 +17,7 @@ module Text.Pandoc.Readers.ODT.Generic.Namespaces
   , NameSpaceID(..)
   ) where
 
-import Data.Maybe (Maybe)
-import Data.Eq (Eq)
-import Data.Ord (Ord)
+import Prelude
 
 import qualified Data.Map as M
 import Data.Text (Text)

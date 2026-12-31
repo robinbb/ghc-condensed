@@ -11,8 +11,7 @@ module Command.ResolveMerge where
 
 import Data.String (fromString)
 
-import Data.Bool (Bool(False, True))
-import Data.Function (($), (.))
+import Prelude
 
 import Command
 import qualified Git

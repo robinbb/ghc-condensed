@@ -13,25 +13,9 @@ module Hledger.Cli.CompoundBalanceCommand (
  ,compoundBalanceCommand
 ) where
 
-import Data.Eq ((==))
-import Control.Monad ((>>))
-import Control.Monad (fmap, guard)
+import Prelude
+import Control.Monad (guard)
 import Data.String (fromString)
-import Prelude (fromInteger, error)
-
-import Data.List (concatMap, length, map, replicate, unlines, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Right))
-import Data.Tuple (fst, snd, uncurry)
-import Data.Bool (Bool(False, True), not, otherwise, (||))
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=)))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Num((-)))
 
 import Data.Bifunctor (second)
 import Data.Foldable (traverse_)

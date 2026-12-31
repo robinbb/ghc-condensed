@@ -11,12 +11,7 @@ module Command.FromKey where
 
 import Data.String (fromString)
 
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (Bool(False, True), not, otherwise, (&&))
-import Data.Function (id, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import System.IO (FilePath)
+import Prelude
 
 import Command
 import qualified Annex

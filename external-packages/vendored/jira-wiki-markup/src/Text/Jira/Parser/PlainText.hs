@@ -16,9 +16,7 @@ module Text.Jira.Parser.PlainText
 
 import Data.String (fromString)
 
-import Data.Either (Either)
-import Data.Function ((.))
-import Data.Functor (Functor((<$)), (<$>))
+import Prelude
 
 import Data.Text (Text, append, pack)
 import Text.Jira.Markup

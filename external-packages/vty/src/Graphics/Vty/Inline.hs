@@ -32,15 +32,7 @@ module Graphics.Vty.Inline
   )
 where
 
-import Control.Monad ((>>), (>>=))
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False))
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative)
-import Prelude (error)
+import Prelude
 
 import Graphics.Vty
 import Graphics.Vty.DisplayAttributes

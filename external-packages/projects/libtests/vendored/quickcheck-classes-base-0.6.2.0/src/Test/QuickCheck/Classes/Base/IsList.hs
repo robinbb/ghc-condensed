@@ -37,24 +37,8 @@ module Test.QuickCheck.Classes.Base.IsList
   , mapMaybeMProp
   ) where
 
-import Prelude (fromInteger)
+import Prelude
 
-import Data.List (filter, length, map, replicate, zip, (++))
-import Data.Maybe (Maybe)
-import Data.Tuple (uncurry)
-import Data.Bool (Bool(False, True))
-import Data.Function (const, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return), mapM)
-import Data.Traversable (Traversable(traverse))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<)))
-import Data.Enum (Enum(enumFrom))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import Prelude (Integer, Num((+)), type (~))
-
-import Control.Applicative
 import Control.Monad.ST (ST,runST)
 import Control.Monad (filterM,replicateM)
 import GHC.Exts (IsList,Item,toList,fromList,fromListN)

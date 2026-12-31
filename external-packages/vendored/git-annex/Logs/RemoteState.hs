@@ -10,8 +10,7 @@ module Logs.RemoteState (
         setRemoteState,
 ) where
 
-import Data.Function ((.))
-import Data.String (String)
+import Prelude
 
 import Annex.Common
 import Types.RemoteState

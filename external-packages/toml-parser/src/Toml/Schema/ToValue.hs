@@ -28,14 +28,7 @@ module Toml.Schema.ToValue (
     (.=),
     ) where
 
-import Data.List (map)
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Function (id, (.))
-import Data.Int (Int)
-import Data.Word (Word)
-import Prelude (Double, Float, Integer, Integral, fromIntegral, realToFrac,
-                type (~))
+import Prelude
 
 import Data.Foldable (toList)
 import Data.Int (Int8, Int16, Int32, Int64)

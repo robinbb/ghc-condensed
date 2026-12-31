@@ -5,20 +5,7 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 module Text.Internal.CssCommon where
 
-import Data.List ((++))
-import Data.Bool (otherwise, (&&))
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare, (<)))
-import Data.Enum (Enum(fromEnum, toEnum))
-import Data.String (String)
-import Data.Ratio (Rational)
-import Text.Read (reads)
-import Text.Show (Show(show))
-import Prelude (Double, Fractional(fromRational, (/)),
-                Num(abs, fromInteger, signum, (*), (+), (-)),
-                Real(toRational), error, fromIntegral)
+import Prelude
 
 import Text.Internal.Css
 import Text.MkSizeType

@@ -10,12 +10,7 @@
 module Assistant.WebApp.Gpg where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False))
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.String (String)
+import Prelude
 
 import Assistant.WebApp.Common
 import Assistant.Gpg

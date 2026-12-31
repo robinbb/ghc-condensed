@@ -11,17 +11,7 @@
 module Remote.BitTorrent (remote) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((>=)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import Prelude (Integer, Integral(div), Num((*), (-)))
+import Prelude
 
 import Annex.Common
 import Types.Remote

@@ -5,14 +5,7 @@ module GHC.InfoProv.Compat
   ( InfoProv(..)
   , whereFrom
   ) where
-import Control.Monad ((>>=))
-import Data.Maybe (Maybe(Just))
-import Data.Function (($))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq)
-import Data.String (String)
-import Text.Show (Show)
-import System.IO (IO)
+import Prelude
 import GHC.Exts.Heap.ClosureTypes
 import qualified GHC.InfoProv as IP
 

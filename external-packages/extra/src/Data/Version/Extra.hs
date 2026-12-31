@@ -7,9 +7,7 @@ module Data.Version.Extra(
     readVersion
     ) where
 
-import Data.Function (($))
-import Data.String (String)
-import Prelude (error)
+import Prelude
 
 import Partial
 import Data.Version

@@ -10,8 +10,7 @@ where
 
 import Data.String (fromString)
 
-import Data.List (map)
-import Data.Function (id, (.))
+import Prelude
 
 import Data.ByteString (ByteString, intercalate)
 

@@ -12,10 +12,7 @@ module Data.Zip (
     Zippy (..),
     ) where
 
-import Control.Applicative (Applicative (..))
-import Data.Monoid         (Monoid (..))
-import Data.Semigroup      (Semigroup (..))
-import Prelude             (Eq, Functor (..), Ord, Read, Show, ($), (.))
+import Prelude hiding (repeat, zipWith)
 
 import Data.Semialign.Internal
 

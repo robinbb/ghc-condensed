@@ -2,12 +2,7 @@
 module Tests.Writers.JATS (tests) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (unlines)
-import Data.Function (($), (.))
-import Data.String (String)
-import Data.Monoid (Monoid(mempty))
+import Prelude
 
 import Data.Text (Text)
 import Test.Tasty

@@ -6,13 +6,7 @@ module Text.Collate.Tailorings
 where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (foldr, zip)
-import Data.Bool (Bool(False))
-import Data.Function (($))
-import Data.Int (Int)
-import Prelude (($!))
+import Prelude
 
 import Text.Collate.Lang
 import Text.Collate.TH

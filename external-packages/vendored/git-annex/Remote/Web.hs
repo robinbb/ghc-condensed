@@ -7,13 +7,7 @@
 
 module Remote.Web (remote, getWebUrls) where
 
-import Data.Either (Either(Right), either)
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), not, otherwise, (&&))
-import Data.Function (const, flip, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 import Annex.Common
 import Types.Remote

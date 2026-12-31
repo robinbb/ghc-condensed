@@ -1,20 +1,7 @@
 
 module Main where
 
-import Data.List (concat,
-                  unlines,
-                  (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False))
-import Control.Monad (Monad((>>), (>>=), return))
-import Data.Traversable (Traversable(traverse))
-import Data.Ord (Ord((>=)))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (FilePath, IO,
-                  putStr)
-import Prelude (
-                error)
+import Prelude
 
 import Control.Monad ( forM )
 import qualified Colog.Core as L

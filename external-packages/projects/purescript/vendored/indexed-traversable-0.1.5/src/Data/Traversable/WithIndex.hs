@@ -15,9 +15,9 @@ module Data.Traversable.WithIndex (
     ifoldMapDefault,
 ) where
 
-import Prelude (Monad (..), flip)
+import Prelude
 
-import Control.Applicative           (Applicative (..), WrappedMonad (..))
+import Control.Applicative (WrappedMonad (..))
 import Control.Applicative.Backwards (Backwards (..))
 import Data.Tuple                    (swap)
 

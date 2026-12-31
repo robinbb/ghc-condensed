@@ -18,20 +18,7 @@ module Text.HTML.TagSoup.Type(
     ) where
 
 
-import Prelude (fromInteger)
-
-import Data.List (foldl', lookup, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True))
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Integral(mod), Num((+), (-)), error)
+import Prelude
 
 import Data.Maybe (fromMaybe, mapMaybe)
 import Text.StringLike

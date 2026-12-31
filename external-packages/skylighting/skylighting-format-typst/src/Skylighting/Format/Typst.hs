@@ -8,14 +8,7 @@ module Skylighting.Format.Typst (
 
 import Data.String (fromString)
 
-import Data.List (map)
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Function (($), (.))
-import Data.Enum (Enum(enumFromTo))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mconcat))
-import Text.Show (Show(show))
+import Prelude
 
 import Control.Monad (mplus)
 import Data.List (sort)

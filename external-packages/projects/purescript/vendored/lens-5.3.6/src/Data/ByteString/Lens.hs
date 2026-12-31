@@ -19,10 +19,7 @@ module Data.ByteString.Lens
   , data Chars
   ) where
 
-import Data.Char (Char)
-import Data.Function ((.))
-import Data.Int (Int)
-import Data.String (String)
+import Prelude
 
 import           Control.Lens
 import           Data.Word (Word8)

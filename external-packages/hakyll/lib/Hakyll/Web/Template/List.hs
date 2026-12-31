@@ -19,14 +19,7 @@ module Hakyll.Web.Template.List
     ) where
 
 
-import Control.Monad ((>>=))
-
-import Data.List (concat, map, reverse)
-import Data.Tuple (fst, snd)
-import Data.Function (($), (.))
-import Control.Monad (Monad(return), MonadFail, mapM)
-import Data.Ord (Ord)
-import Data.String (String)
+import Prelude
 
 --------------------------------------------------------------------------------
 import           Control.Monad               (liftM)

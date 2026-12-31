@@ -15,16 +15,8 @@ module Text.Pandoc.Lua.Marshal.WriterOptions
   , pushWriterOptions
   ) where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Maybe (maybe)
-import Data.Bool (Bool(False, True))
-import Data.Function (($), (.))
-import Control.Monad (Monad(return, (>>=)), (=<<))
-import Control.Applicative (Applicative((*>)))
-import Text.Show (Show(show))
 
 import Control.Applicative (optional)
 import Data.Default (def)

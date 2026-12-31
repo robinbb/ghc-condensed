@@ -4,10 +4,7 @@ module Development.Shake.Internal.Rules.Rerun(
     defaultRuleRerun, alwaysRerun
     ) where
 
-import Control.Monad ((>>))
-
-import Data.Function (($))
-import Control.Applicative (Applicative(pure))
+import Prelude
 
 import Development.Shake.Internal.Core.Rules
 import Development.Shake.Internal.Core.Types

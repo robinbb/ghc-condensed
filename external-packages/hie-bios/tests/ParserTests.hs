@@ -4,20 +4,7 @@ module Main where
 
 import Data.String (fromString)
 
-import Data.List (
-                  unlines,
-                  (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True))
-import Data.Function (($), (.))
-import Control.Monad (Monad((>>=), return), MonadFail(fail))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (
-                error)
+import Prelude
 
 import Test.Tasty
 import Test.Tasty.HUnit

@@ -5,15 +5,8 @@ module Network.Wai.Middleware.RoutedSpec (
     spec,
 ) where
 
-import Control.Monad ((>>), (>>=))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool(False))
-import Data.Function (flip, ($))
-import Data.Eq (Eq((==)))
-import System.IO (IO)
 
 import Data.ByteString (ByteString)
 import Data.String (IsString)

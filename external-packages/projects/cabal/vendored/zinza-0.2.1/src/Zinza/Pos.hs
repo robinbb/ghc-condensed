@@ -3,17 +3,7 @@
 {-# LANGUAGE DeriveTraversable #-}
 module Zinza.Pos where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Functor (Functor)
-import Control.Applicative (Applicative)
-import Data.Foldable (Foldable)
-import Data.Traversable (Traversable)
-import Data.Eq (Eq)
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 -- | Location, line and column.
 data Loc = Loc !Int !Int

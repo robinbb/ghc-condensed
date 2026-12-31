@@ -9,8 +9,7 @@
 
 module RemoteDaemon.Transport.Tor (server, transport, torSocketFile) where
 
-import Data.Bool (Bool(False, True), not)
-import Data.Function (($))
+import Prelude
 
 import Annex.Common
 import RemoteDaemon.Types

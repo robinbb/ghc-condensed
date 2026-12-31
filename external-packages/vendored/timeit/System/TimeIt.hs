@@ -1,12 +1,5 @@
 module System.TimeIt(timeIt, timeItShow, timeItNamed, timeItT) where
-import Control.Monad ((>>=), (>>))
-import Prelude (fromRational)
-import Data.List ((++))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Double, Num((*), (-)), fromIntegral)
+import Prelude
 import System.CPUTime
 import Text.Printf
 import Control.Monad.IO.Class (MonadIO(liftIO))

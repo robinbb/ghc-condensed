@@ -23,8 +23,7 @@ module Hledger.Write.Html.Attribute (
 
 import Data.String (fromString)
 
-import Data.Function (($))
-import Data.Semigroup (Semigroup((<>)))
+import Prelude
 
 import Data.Text qualified as Text
 import Data.Text (Text)

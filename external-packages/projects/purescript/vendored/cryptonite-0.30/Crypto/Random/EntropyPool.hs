@@ -12,18 +12,7 @@ module Crypto.Random.EntropyPool
     , getEntropyFrom
     ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>)), sequence)
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(min))
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (Num((+), (-)))
+import Prelude
 
 import           Control.Concurrent.MVar
 import           Crypto.Random.Entropy.Unsafe

@@ -11,12 +11,7 @@ module Skylighting.Core (
   , module Skylighting.Styles
   , module Skylighting.Loader
   ) where
-import Data.List (any, (++))
-import Data.Maybe (Maybe)
-import Data.Bool (Bool(False, True), otherwise, (&&))
-import Data.Function (flip)
-import Data.Eq (Eq((==)))
-import Data.String (String)
+import Prelude
 import Control.Monad
 import Data.List (tails)
 import qualified Data.Map as Map

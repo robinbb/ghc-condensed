@@ -28,7 +28,7 @@ module Data.Generics.Sum.Constructors
   , AsConstructor0 (..)
   ) where
 
-import Prelude (undefined)
+import Prelude
 
 import "this" Data.Generics.Internal.VL.Prism
 

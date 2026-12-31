@@ -1,13 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module Main ( main ) where
 
-import Prelude (fromInteger)
-
-import Data.List (map, (++))
-import Data.Char (Char)
-import Data.Function (($))
-import Data.String (String)
-import System.IO (IO)
+import Prelude
 
 import           Data.ByteString                    ( ByteString )
 import           Data.ByteString.Short              ( toShort )

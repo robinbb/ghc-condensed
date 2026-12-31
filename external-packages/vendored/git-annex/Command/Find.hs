@@ -7,10 +7,7 @@
 
 module Command.Find where
 
-import Data.Bool (Bool(False, True))
-import Data.Function (const, id, ($), (.))
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 import Data.Default
 import qualified Data.Map as M

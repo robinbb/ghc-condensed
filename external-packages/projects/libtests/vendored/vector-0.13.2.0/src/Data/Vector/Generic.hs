@@ -173,9 +173,14 @@ module Data.Vector.Generic (
   gfoldl, gunfold, dataCast, mkVecType, mkVecConstr, mkType
 ) where
 
-import Data.Eq ((==))
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
+import Prelude hiding (all, and, any, break, concat, concatMap, drop,
+                       dropWhile, elem, enumFromThenTo, enumFromTo, filter,
+                       foldMap, foldl, foldl', foldl1, foldr, foldr1,
+                       length, map, mapM, mapM_, maximum, minimum, notElem,
+                       null, or, product, replicate, reverse, scanl, scanl1,
+                       scanr, scanr1, sequence, sequence_, showsPrec, span,
+                       splitAt, sum, take, takeWhile, unzip, unzip3, zip,
+                       zip3, zipWith, zipWith3, (++))
 
 import           Data.Vector.Generic.Base
 
@@ -195,9 +200,6 @@ import           Data.Vector.Internal.Check
 
 import Control.Monad.ST ( ST, runST )
 import Control.Monad.Primitive
-import Prelude
-  ( Eq, Ord, Num, Enum, Monoid, Monad, Read, Show, Bool, Ordering(..), Int, Maybe(..), Either, IO, ShowS, ReadS, String
-  , compare, mempty, mappend, return, fmap, otherwise, id, flip, seq, error, undefined, uncurry, shows, fst, snd, min, max, not, (+), (-), (*), (<), (.), ($), (=<<), (<$>) )
 
 import qualified Text.Read as Read
 import qualified Data.List.NonEmpty as NonEmpty

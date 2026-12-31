@@ -4,14 +4,7 @@ module Text.Pandoc.Citeproc.Data
   (biblatexStringMap)
 where
 import Data.String (fromString)
-import Prelude (fromInteger)
-import Data.List (foldr, length, map)
-import Data.Either (Either(Right))
-import Data.Function (id, ($))
-import Data.Eq (Eq((/=)))
-import Data.Ord (Ord((>)))
-import Data.Monoid (Monoid(mempty))
-import System.IO (FilePath)
+import Prelude
 import Data.FileEmbed
 import Data.ByteString (ByteString)
 import qualified Data.Map as M

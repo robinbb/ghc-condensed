@@ -23,14 +23,7 @@ module Data.Biapplicative (
   , module Data.Bifunctor
   ) where
 
-import Data.List (foldr)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Function (const, flip, id)
-import Data.Functor (Functor(fmap))
-import Data.Traversable (Traversable(traverse))
-import Data.Monoid (Monoid(mappend, mempty))
-import Prelude (error)
+import Prelude
 
 import Control.Applicative
 import Data.Bifunctor

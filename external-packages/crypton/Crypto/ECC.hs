@@ -41,19 +41,7 @@ module Crypto.ECC (
     SharedSecret (..),
 ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (otherwise, (&&), (||))
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((>)), Ordering(EQ))
-import Data.Int (Int)
-import Text.Show (Show)
-import Prelude (Integer, Integral(div, mod), Num((*), (+)), error)
+import Prelude
 
 import qualified Crypto.ECC.Edwards25519 as Edwards25519
 import qualified Crypto.ECC.Simple.Prim as Simple

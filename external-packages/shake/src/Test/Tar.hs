@@ -1,11 +1,7 @@
 
 module Test.Tar(main) where
 
-import Control.Monad ((>>), (>>=))
-
-import Data.List (map)
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
+import Prelude
 
 import Development.Shake
 import System.FilePath

@@ -5,8 +5,7 @@ module Main
     ) where
 
 
-import Data.Function (($))
-import System.IO (IO)
+import Prelude
 
 --------------------------------------------------------------------------------
 import           Test.Tasty                           (defaultMain, testGroup)

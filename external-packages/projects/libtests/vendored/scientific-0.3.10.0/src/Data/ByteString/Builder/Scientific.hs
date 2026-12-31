@@ -6,19 +6,8 @@ module Data.ByteString.Builder.Scientific
     , FPFormat(..)
     ) where
 
-import Data.Eq ((==))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger, negate, maybe)
-
-import Data.List (map, null, replicate, reverse, splitAt, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (otherwise, (||))
-import Data.Function (($))
-import Data.Ord (Ord(max, (<), (<=), (>), (>=)))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Prelude (Num((+), (-)), error)
 
 import           Data.Scientific   (Scientific)
 import qualified Data.Scientific as Scientific

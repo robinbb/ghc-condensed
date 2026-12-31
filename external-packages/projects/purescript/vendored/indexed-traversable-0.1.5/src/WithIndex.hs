@@ -8,16 +8,12 @@
 module WithIndex where
 
 import Prelude
-       (Either (..), Functor (..), Int, Maybe (..), Monad (..), Num (..), error,
-       flip, id, seq, snd, ($!), ($), (.))
 
-import Control.Applicative
-       (Applicative (..), Const (..), ZipList (..), liftA2, (<$>))
+import Control.Applicative (Const (..), ZipList (..))
 import Control.Applicative.Backwards (Backwards (..))
 import Control.Monad.Trans.Identity  (IdentityT (..))
 import Control.Monad.Trans.Reader    (ReaderT (..))
 import Data.Array                    (Array)
-import Data.Foldable                 (Foldable (..))
 import Data.Foldable1                (Foldable1 (..))
 import Data.Functor.Compose          (Compose (..))
 import Data.Functor.Constant         (Constant (..))
@@ -29,11 +25,9 @@ import Data.IntMap                   (IntMap)
 import Data.Ix                       (Ix (..))
 import Data.List.NonEmpty            (NonEmpty (..))
 import Data.Map                      (Map)
-import Data.Monoid                   (Dual (..), Endo (..), Monoid (..))
+import Data.Monoid (Dual (..), Endo (..))
 import Data.Proxy                    (Proxy (..))
-import Data.Semigroup                (Semigroup (..))
 import Data.Sequence                 (Seq)
-import Data.Traversable              (Traversable (..))
 import Data.Tree                     (Tree (..))
 import Data.Void                     (Void)
 

@@ -10,16 +10,7 @@ module Crypto.Random.Entropy.Unix
     , DevURandom
     ) where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>), (>>=)))
-import Data.Int (Int)
-import Data.String (String)
-import Prelude (error)
+import Prelude
 
 import Foreign.Ptr
 import Data.Word (Word8)

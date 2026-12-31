@@ -23,22 +23,7 @@ module Data.Graph.Inductive.PatriciaTree
     )
     where
 
-import Control.Monad (fail, (>>=))
-import Prelude (fromInteger)
-
-import Data.List (concatMap, foldl', map, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (fst)
-import Data.Function (flip, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative(liftA2))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (>)))
-import Data.Int (Int)
-import Text.Read (Read(readsPrec), lex, readParen, reads)
-import Text.Show (Show(showsPrec), showParen, showString, shows)
-import Prelude (Num((+)), error, seq)
+import Prelude
 
 import Data.Graph.Inductive.Graph
 

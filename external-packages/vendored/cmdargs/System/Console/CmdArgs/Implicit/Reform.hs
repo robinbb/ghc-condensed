@@ -2,13 +2,7 @@
 
 module System.Console.CmdArgs.Implicit.Reform(reform) where
 
-import Prelude (fromInteger)
-
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(True))
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.String (String)
+import Prelude
 
 import System.Console.CmdArgs.Implicit.Local
 import System.Console.CmdArgs.Implicit.Type

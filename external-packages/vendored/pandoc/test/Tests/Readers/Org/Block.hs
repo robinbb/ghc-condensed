@@ -14,8 +14,7 @@ module Tests.Readers.Org.Block (tests) where
 
 import Data.String (fromString)
 
-import Data.Function (($))
-import Data.Monoid (Monoid(mconcat, mempty))
+import Prelude
 
 import Test.Tasty (TestTree, testGroup)
 import Tests.Helpers ((=?>))

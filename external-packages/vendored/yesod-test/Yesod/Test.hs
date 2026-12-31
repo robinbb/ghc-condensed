@@ -224,26 +224,7 @@ module Yesod.Test
     ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (concat, elem, filter, length, lookup, map, null, reverse,
-                  (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right), either)
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), not, otherwise)
-import Data.Function (const, flip, id, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>), (>>=)), (=<<))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<)))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show(show))
-import Prelude (error)
+import Prelude
 
 import qualified Test.Hspec.Core.Spec as Hspec
 import qualified Data.List as DL

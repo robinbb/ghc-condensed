@@ -38,21 +38,7 @@ module ShellCheck.CFG (
     )
   where
 
-import Prelude (fromInteger)
-
-import Data.List (
-                  map)
-import Data.Tuple (fst, uncurry)
-import Data.Bool (Bool(False, True), not, (&&), (||))
-import Data.Function (flip, ($), (.))
-import Data.Functor ((<$>))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<)))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Monoid (Monoid(mconcat))
-import Text.Show (Show(show))
-import Prelude (Num((+)), error)
+import Prelude hiding (exp, id, read)
 
 import GHC.Generics (Generic)
 import ShellCheck.AST

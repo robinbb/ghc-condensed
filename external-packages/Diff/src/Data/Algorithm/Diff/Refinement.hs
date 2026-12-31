@@ -4,9 +4,7 @@
 -- which can be suppressed with @-Wno-unused-imports@.
 module Data.Algorithm.Diff.Refinement where
 
-import Data.List (length)
-import Data.Bool (Bool(False, True), not, (&&))
-import Data.Eq (Eq((==)))
+import Prelude
 
 import Data.Algorithm.Diff.Type
 

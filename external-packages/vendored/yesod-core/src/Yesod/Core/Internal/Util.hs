@@ -7,17 +7,7 @@ module Yesod.Core.Internal.Util
     , getCurrentMaxExpiresRFC1123
     ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromRational)
-
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return))
-import Data.Ord (Ord(min))
-import Data.Enum (Enum(fromEnum))
-import System.IO (IO)
-import Prelude (Fractional((/)), Integral(divMod),
-                Num(fromInteger, (*), (+)), fromIntegral, seq, ($!))
+import Prelude
 
 import           Data.Int       (Int64)
 import           Data.Serialize (Get, Put, Serialize (..))

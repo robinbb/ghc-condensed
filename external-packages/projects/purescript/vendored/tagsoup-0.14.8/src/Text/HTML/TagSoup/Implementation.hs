@@ -2,19 +2,7 @@
 
 module Text.HTML.TagSoup.Implementation where
 
-import Data.List (concatMap, drop, filter, null, reverse, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), not, otherwise, (||))
-import Data.Char (Char)
-import Data.Function (id, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.Bounded (Bounded(maxBound, minBound))
-import Data.String (String)
-import Text.Read (read)
-import Text.Show (Show(show))
-import Prelude (Integral(toInteger), Num(fromInteger), seq, maybe)
-import Prelude (error)
+import Prelude
 
 import Text.HTML.TagSoup.Type
 import Text.HTML.TagSoup.Options

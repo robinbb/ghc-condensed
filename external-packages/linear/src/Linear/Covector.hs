@@ -13,8 +13,7 @@ module Linear.Covector
   , ($*)
   ) where
 
-import Data.Function (const, ($), (.))
-import Prelude (Num(abs, fromInteger, negate, signum, (*), (+), (-)), error)
+import Prelude
 
 import Control.Applicative
 import Control.Monad

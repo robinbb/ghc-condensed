@@ -5,10 +5,7 @@ module Development.Shake.Internal.History.Network(
     Conn, connect, post
     ) where
 
-import Data.Maybe (Maybe(Nothing))
-import Control.Monad (MonadFail(fail))
-import Data.String (String)
-import System.IO (IO)
+import Prelude
 
 #ifdef NETWORK
 import Network.HTTP

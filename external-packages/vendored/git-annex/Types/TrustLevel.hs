@@ -14,15 +14,7 @@ module Types.TrustLevel (
         prop_read_show_TrustLevel
 ) where
 
-import Data.List (all)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool)
-import Data.Eq (Eq((==)))
-import Data.Bounded (Bounded(maxBound, minBound))
-import Data.Enum (Enum)
-import Data.String (String)
-import Text.Read (Read)
-import Text.Show (Show)
+import Prelude
 
 import qualified Data.Map as M
 import Data.Default

@@ -11,21 +11,7 @@ module System.Time.Extra(
     offsetTime, offsetTimeIncrease, duration
     ) where
 
-import Prelude (fromInteger, fromRational)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (otherwise)
-import Data.Function (const, ($))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (<=), (>), (>=)))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Double, Fractional((/)), Integral(divMod), Num((*), (-)),
-                RealFrac(ceiling, round), fromIntegral)
+import Prelude
 
 import Control.Concurrent
 import System.Clock

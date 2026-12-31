@@ -22,8 +22,7 @@ module GHC.Records.Compat (
 > uncurry ($) (hasField @x r) == r
 -}
 
-import Data.Tuple (fst, snd)
-import Data.Function ((.))
+import Prelude
 
 class HasField x r a | x r -> a where
     -- | Function to get and set a field in a record.

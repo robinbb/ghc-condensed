@@ -10,17 +10,7 @@ module Data.X509.Memory (
     pemToKey,
 ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.List (foldl, (++))
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (otherwise)
-import Data.Function (const, ($), (.))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((/=), (==)))
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 import Crypto.Number.Basic (numBytes)
 import Crypto.Number.Serialize (os2ip)

@@ -5,13 +5,8 @@ module Hakyll.Core.Routes.Tests
     ) where
 
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-
-import Data.List (reverse)
-import Data.Maybe (Maybe(Just))
-import Data.Function (const, ($), (.))
-import System.IO (FilePath)
 
 --------------------------------------------------------------------------------
 import           Data.Maybe             (fromMaybe)

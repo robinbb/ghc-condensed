@@ -20,12 +20,7 @@ module Text.Pandoc.Class.PandocIO
   , extractMedia
  ) where
 
-import Data.Either (Either)
-import Data.Function (flip, ($), (.))
-import Data.Functor (Functor)
-import Control.Monad (Monad((>>=)))
-import Control.Applicative (Applicative)
-import System.IO (FilePath, IO)
+import Prelude
 
 import Control.Monad.Except (ExceptT, MonadError, runExceptT)
 import Control.Monad.IO.Class (MonadIO)

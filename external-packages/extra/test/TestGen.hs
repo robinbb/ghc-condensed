@@ -3,19 +3,7 @@
 
 {-# LANGUAGE ExtendedDefaultRules, TypeApplications, ViewPatterns #-}
 module TestGen(tests) where
-import Prelude (fromInteger, fromRational, error)
-import Data.Bool (Bool(False, True), not, (&&))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(compare, max, min, (<), (<=), (>=)),
-                 Ordering(EQ, GT, LT))
-import Data.Enum (Enum(pred, succ))
-import Data.Int (Int)
-import Text.Read (read)
-import Text.Show (Show(show))
-import Prelude (Double, Integral(mod), Num(abs, (*), (+), (-)),
-                RealFrac(round), even, odd, seq, undefined)
+import Prelude
 import TestUtil
 import qualified Data.Ord
 import Test.QuickCheck.Instances.Semigroup ()

@@ -39,19 +39,7 @@ module Utility.Matcher (
         prop_matcher_sane
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst, uncurry)
-import Data.Bool (Bool(False, True), not, otherwise, (&&))
-import Data.Function (($), (.))
-import Data.Foldable (Foldable)
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show)
-import Prelude (Num((+), (-)))
+import Prelude
 
 import Common
 

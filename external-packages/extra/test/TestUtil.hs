@@ -9,15 +9,7 @@ module TestUtil
     ,module X
     ) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True), otherwise)
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Num((+)), error)
+import Prelude
 
 import Test.QuickCheck
 import System.IO.Unsafe

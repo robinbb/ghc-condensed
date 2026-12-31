@@ -8,13 +8,7 @@
 
 module Build.Mans where
 
-import Data.Bool (Bool(False), not, otherwise, (||))
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>)))
-import System.IO (IO)
-import Prelude (error)
+import Prelude
 
 import Utility.Process
 import System.Directory

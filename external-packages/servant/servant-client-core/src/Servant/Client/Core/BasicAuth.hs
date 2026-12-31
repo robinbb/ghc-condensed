@@ -7,7 +7,7 @@ module Servant.Client.Core.BasicAuth (
 
 import Data.String (fromString)
 
-import Data.Semigroup (Semigroup((<>)))
+import Prelude
 
 import           Data.ByteString.Base64
                  (encode)

@@ -10,12 +10,7 @@ module Safe.Util(
     withFrozenCallStack
     ) where
 
-import Data.List (null, (++))
-import Data.Either (Either, either)
-import Data.Bool (Bool)
-import Data.Function (const, id, ($), (.))
-import Data.String (String)
-import Prelude (error)
+import Prelude
 
 import Data.Maybe
 import Safe.Partial

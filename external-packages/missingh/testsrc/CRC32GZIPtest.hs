@@ -8,8 +8,7 @@ For license and copyright information, see the file LICENSE
 
 
 module CRC32GZIPtest(tests) where
-import Prelude (fromInteger)
-import Data.Function (($))
+import Prelude hiding (exp)
 import Test.HUnit
 import Data.Hash.CRC32.GZip
 

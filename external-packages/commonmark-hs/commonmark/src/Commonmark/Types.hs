@@ -22,26 +22,13 @@ module Commonmark.Types
   )
 where
 import Data.String (fromString)
-import Data.List (null, (++))
-import Data.Char (Char)
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Control.Applicative (Applicative(pure))
-import Data.Traversable (Traversable(sequenceA))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mappend, mempty))
-import Text.Show (Show(show))
+import Prelude
 import           Data.Data            (Data)
 import           Data.Text            (Text)
 import qualified Data.Text            as T
 import           Text.Parsec.Pos      (SourcePos, sourceColumn, sourceLine,
                                        sourceName)
 import qualified Data.List.NonEmpty as NE
-import Prelude (maybe, error)
 
 newtype Format = Format Text
   deriving (Show, Data)

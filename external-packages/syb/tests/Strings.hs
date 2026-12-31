@@ -1,6 +1,6 @@
 module Strings (tests) where
 
-import Data.Bool (Bool(False, True))
+import Prelude
 
 {-
 

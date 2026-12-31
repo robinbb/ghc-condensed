@@ -3,22 +3,8 @@
 
 module ECHSpec (spec) where
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (any, length)
-import Data.Tuple (fst)
-import Data.Bool (Bool(True))
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show)
-import System.IO (IO)
-import Prelude (Integral(div), fromIntegral)
 
 import Data.ByteString (ByteString)
 import qualified Data.ByteString as B

@@ -34,20 +34,7 @@ module Crypto.Cipher.Types.Block (
     -- * CFB 8 bits
 ) where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.List (iterate, (!!))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (>=)))
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (Integral(div, divMod), Num((*), (+), (-)), asTypeOf,
-                fromIntegral, undefined)
+import Prelude
 
 -- , cfb8Encrypt
 -- , cfb8Decrypt

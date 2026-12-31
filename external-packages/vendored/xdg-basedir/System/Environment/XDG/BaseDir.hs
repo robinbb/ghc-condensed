@@ -17,13 +17,7 @@ module System.Environment.XDG.BaseDir
     , getAllConfigFiles
     ) where
 
-import Data.List (lookup, map)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>=)))
-import Data.String (String)
-import System.IO (FilePath, IO)
+import Prelude
 
 import System.FilePath    ( (</>), splitSearchPath )
 import System.Environment ( getEnvironment )

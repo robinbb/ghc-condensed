@@ -1,8 +1,6 @@
 module HIE.Bios.Cradle.ProjectConfig where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Eq (Eq)
-import Text.Show (Show)
+import Prelude
 
 import System.FilePath
 

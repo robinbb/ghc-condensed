@@ -15,12 +15,7 @@ module Hledger.Reports.EntriesReport (
 where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (length, map)
-import Data.Maybe (Maybe(Just))
-import Data.Bool (not)
-import Data.Function (id, ($), (.))
+import Prelude
 
 import Data.List (sortBy)
 import Data.Ord (comparing)

@@ -21,8 +21,7 @@ module Utility.Monad (
         noop,
 ) where
 
-import Data.Bool (Bool(False, True))
-import Data.Function (const, flip, ($), (.))
+import Prelude
 
 import Data.Maybe
 import Control.Monad

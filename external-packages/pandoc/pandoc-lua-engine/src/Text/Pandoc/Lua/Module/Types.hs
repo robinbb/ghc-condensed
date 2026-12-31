@@ -14,12 +14,7 @@ module Text.Pandoc.Lua.Module.Types
   ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative(pure))
-import Data.Int (Int)
-import Data.Monoid (Monoid(mconcat))
+import Prelude
 
 import Data.Version (Version, makeVersion)
 import HsLua ( DocumentedFunction, Module (..)

@@ -13,9 +13,7 @@ module System.Console.Terminal.Size
   , hSize
   ) where
 
-import Data.Maybe (Maybe)
-import System.IO (IO)
-import Prelude (Integral)
+import Prelude
 
 import System.Console.Terminal.Common
 #if defined(mingw32_HOST_OS)

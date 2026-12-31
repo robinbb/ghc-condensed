@@ -6,8 +6,7 @@ module Test.Hspec.Contrib.HUnit (
 , specListFromHUnitTest
 ) where
 
-import Data.List (map)
-import Data.Function ((.))
+import Prelude
 
 import           Test.Hspec.Core.Spec
 import           Test.HUnit (Test (..))

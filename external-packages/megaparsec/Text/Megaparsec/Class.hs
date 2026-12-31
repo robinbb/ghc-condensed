@@ -23,15 +23,7 @@ module Text.Megaparsec.Class
   )
 where
 
-import Data.Maybe (Maybe)
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst)
-import Data.Bool (Bool)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Monoid (Monoid(mempty))
+import Prelude
 
 import Control.Monad
 import Control.Monad.Identity

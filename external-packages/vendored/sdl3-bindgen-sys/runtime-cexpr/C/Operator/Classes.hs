@@ -37,7 +37,7 @@ module C.Operator.Classes (
 import Data.Kind (Constraint, Type)
 import Foreign (Ptr, nullPtr)
 import Foreign.C
-import Prelude (Bool (..), Eq (..), Num (..))
+import Prelude
 
 --------------------------------------------------------------------------------
 

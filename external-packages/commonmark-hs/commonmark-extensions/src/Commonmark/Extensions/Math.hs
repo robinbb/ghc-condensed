@@ -3,22 +3,8 @@ module Commonmark.Extensions.Math
   ( HasMath(..)
   , mathSpec )
 where
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-import Data.Maybe (Maybe(Just), maybe)
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), not, otherwise, (||))
-import Data.Function (($), (.))
-import Data.Functor (Functor((<$)), (<$>))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<=), (>)))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Prelude (Num((+), (-)))
 import Control.Monad (guard, mzero)
 import Commonmark.Types
 import Commonmark.Tokens

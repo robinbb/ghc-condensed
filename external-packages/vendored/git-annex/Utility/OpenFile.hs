@@ -9,12 +9,7 @@
 
 module Utility.OpenFile where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True))
-import Prelude (fromIntegral)
+import Prelude
 
 #ifndef mingw32_HOST_OS
 

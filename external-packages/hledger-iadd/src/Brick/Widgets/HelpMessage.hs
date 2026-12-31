@@ -11,15 +11,7 @@ module Brick.Widgets.HelpMessage
        ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Tuple (uncurry)
-import Data.Function (flip, ($), (.))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Ord (Ord(min))
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show)
-import Prelude (Integral(div), Num((-)))
+import Prelude
 
 import Brick
 import Brick.Widgets.Border

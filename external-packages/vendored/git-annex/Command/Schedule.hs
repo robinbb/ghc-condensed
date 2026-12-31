@@ -7,10 +7,7 @@
 
 module Command.Schedule where
 
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(True))
-import Data.Function (($), (.))
-import Data.String (String)
+import Prelude
 
 import Command
 import qualified Remote

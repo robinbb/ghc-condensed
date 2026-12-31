@@ -8,20 +8,7 @@
 module Data.Acid.KeyValueStateMachine (tests) where
 
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger, error)
-
-import Data.List (reverse)
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Bool (Bool)
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Eq (Eq)
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show)
-import System.IO (IO)
+import Prelude
 
 import           Control.DeepSeq
 import           Control.Exception

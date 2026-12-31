@@ -9,33 +9,9 @@ module Typst.Methods
   )
 where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
 import GHC.IsList (fromList, fromListN, toList)
-import Prelude (fromInteger, error)
-
-import Data.List (any, concatMap, cycle, drop, foldr, length,
-                  lookup, map, takeWhile, (++), (!!))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), not, otherwise, (||))
-import Data.Function (const, id, ($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad((>>=)), MonadFail(fail), mapM)
-import Control.Applicative (Applicative(pure, (<*)))
-import Data.Foldable (Foldable(foldMap))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<), (>=)))
-import Data.Enum (Enum(fromEnum))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Ratio (Rational)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show(show))
-import Prelude (Double, Integer, Integral(div, mod), Num((*), (+), (-)),
-                RealFrac(floor), fromIntegral, realToFrac)
 
 import Control.Monad (MonadPlus (mplus), filterM, foldM, void)
 import Control.Monad.Reader (MonadReader (ask), MonadTrans (lift))

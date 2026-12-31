@@ -1,8 +1,6 @@
 module Yesod.Core.Types.Content where
 
-import Data.Maybe (Maybe)
-import Data.Int (Int)
-import System.IO (FilePath, IO)
+import Prelude
 
 import qualified Data.ByteString.Builder as BB
 import Control.Monad.Trans.Resource (ResourceT)

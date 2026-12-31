@@ -13,16 +13,8 @@ module Text.Pandoc.Parsing.Citations
   )
 where
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-
-import Data.Bool (Bool(False, True), not, (||))
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Data.Functor (Functor((<$)), (<$>))
-import Control.Monad (Monad(return), (=<<))
-import Control.Applicative (Applicative((<*)))
-import Data.Eq (Eq((==)))
 
 import Control.Monad (void, guard, MonadPlus(mzero))
 import Data.Char (isAlphaNum , isSpace)

@@ -20,9 +20,7 @@ module Upgrade.V5.Direct (
 
 import Data.String (fromString)
 
-import Data.Bool (Bool(False), otherwise)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
+import Prelude
 
 import Annex.Common
 import qualified Git

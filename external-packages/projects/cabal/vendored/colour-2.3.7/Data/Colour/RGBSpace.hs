@@ -46,18 +46,7 @@ module Data.Colour.RGBSpace
  )
 where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.List (map)
-import Data.Bool (Bool, (&&))
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Data.Ord (Ord((<=)))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Prelude (Floating((**)), Fractional(recip), Num((*)), Real,
-                realToFrac)
+import Prelude
 
 import Data.Colour.Matrix
 import Data.Colour.RGB

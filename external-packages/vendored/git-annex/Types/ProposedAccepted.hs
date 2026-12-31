@@ -7,10 +7,7 @@
 
 module Types.ProposedAccepted where
 
-import Data.Functor ((<$>))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare))
-import Text.Show (Show)
+import Prelude
 
 import Test.QuickCheck
 

@@ -13,16 +13,7 @@ module Data.X509.ExtensionRaw (
     Extensions (..),
 ) where
 
-import Data.List (concatMap, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (Bool(False, True))
-import Data.Function (id, ($))
-import Data.Functor ((<$>))
-import Data.Eq (Eq)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (error)
+import Prelude
 
 import Data.ASN1.BinaryEncoding
 import Data.ASN1.Encoding

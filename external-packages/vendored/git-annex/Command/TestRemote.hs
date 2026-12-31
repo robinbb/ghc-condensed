@@ -12,15 +12,7 @@ module Command.TestRemote where
 
 import Data.String (fromString)
 
-import Data.Bool (Bool(False, True), not, otherwise, (&&))
-import Data.Function (id, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<=), (>)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (FilePath)
-import Prelude (Integral(div), Num(fromInteger, (*), (+), (-)), error)
+import Prelude
 
 import Command
 import qualified Annex

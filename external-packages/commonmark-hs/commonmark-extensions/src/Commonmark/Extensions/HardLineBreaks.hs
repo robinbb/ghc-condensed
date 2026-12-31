@@ -2,9 +2,7 @@
 module Commonmark.Extensions.HardLineBreaks
   ( hardLineBreaksSpec )
 where
-import Data.Functor (Functor((<$)))
-import Control.Monad (Monad)
-import Data.Monoid (Monoid(mempty))
+import Prelude
 import Commonmark.Types
 import Commonmark.Syntax
 import Commonmark.Inlines

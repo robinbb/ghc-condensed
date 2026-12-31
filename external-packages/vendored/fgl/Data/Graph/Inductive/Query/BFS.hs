@@ -21,14 +21,7 @@ module Data.Graph.Inductive.Query.BFS(
 ) where
 
 
-import Prelude (fromInteger)
-
-import Data.List (map, repeat, zip, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (otherwise, (||))
-import Data.Function ((.))
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 import Data.Graph.Inductive.Graph
 import Data.Graph.Inductive.Internal.Queue

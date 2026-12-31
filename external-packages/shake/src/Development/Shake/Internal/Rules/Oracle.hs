@@ -6,15 +6,7 @@ module Development.Shake.Internal.Rules.Oracle(
     askOracle, askOracles
     ) where
 
-import Prelude (fromInteger)
-
-import Data.List (map)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool ((&&), (||))
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure))
-import Prelude (type (~))
+import Prelude
 
 import Development.Shake.Internal.Core.Types
 import Development.Shake.Internal.Core.Rules

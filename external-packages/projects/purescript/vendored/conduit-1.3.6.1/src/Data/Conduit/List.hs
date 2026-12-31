@@ -75,27 +75,11 @@ module Data.Conduit.List
     , sequence
     ) where
 
-import Data.Eq ((==))
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
+import Prelude hiding (concat, concatMap, drop, enumFromTo, filter, foldMap,
+                       iterate, map, mapM, mapM_, replicate, scanl,
+                       sequence, take)
 
 import qualified Prelude
-import Prelude
-    ( ($), return, (-), Int
-    , (.), id, Maybe (..), Monad
-    , Either (..)
-    , Bool (..)
-    , seq
-    , otherwise
-    , Enum, Eq
-    , maybe
-    , (<=)
-    , (>)
-    , error
-    , (++)
-    , show
-    )
-import Data.Monoid (Monoid, mempty, mappend)
 import qualified Data.Foldable as F
 import Data.List.NonEmpty (NonEmpty ((:|)))
 import Data.Conduit

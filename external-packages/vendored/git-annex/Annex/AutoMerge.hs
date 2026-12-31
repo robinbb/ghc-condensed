@@ -15,12 +15,7 @@ module Annex.AutoMerge
         ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Function (const, flip, id, ($), (.))
-import Data.Eq (Eq((/=), (==)))
+import Prelude
 
 import Annex.Common
 import qualified Annex

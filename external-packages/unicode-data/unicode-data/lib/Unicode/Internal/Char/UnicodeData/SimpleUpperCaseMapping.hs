@@ -12,7 +12,7 @@ module Unicode.Internal.Char.UnicodeData.SimpleUpperCaseMapping
 (toSimpleUpperCase)
 where
 
-import Data.Char (Char)
+import Prelude
 
 {-# NOINLINE toSimpleUpperCase #-}
 toSimpleUpperCase :: Char -> Char

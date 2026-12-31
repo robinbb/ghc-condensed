@@ -2,13 +2,7 @@ module Network.Socket.SendFile.Util
     ( wrapSendFile'
     ) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise, (&&))
-import Data.Eq (Eq((/=)))
-import Data.Ord (Ord((<), (<=)))
-import System.IO (IO)
-import Prelude (Integer, Integral, error, fromIntegral)
+import Prelude
 
 -- | wraps sendFile' to check arguments
 wrapSendFile' :: Integral i => (a -> b -> i -> i -> i -> IO c) -> a -> b -> Integer -> Integer -> Integer -> IO c

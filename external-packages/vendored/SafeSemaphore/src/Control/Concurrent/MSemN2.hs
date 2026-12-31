@@ -34,20 +34,14 @@ module Control.Concurrent.MSemN2
     ,peekAvail
     ) where
 
-import Data.Eq ((==))
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
+import Prelude
 
-import Prelude( Integral,Eq,IO,Int,Integer,Maybe(Just,Nothing),Num((+),(-)),Bool(False,True)
-              , return,const,fmap,snd,seq
-              , (.),(<=),($),($!) )
 import Control.Concurrent.MVar( MVar
                               , withMVar,modifyMVar,newMVar
                               , newEmptyMVar,tryPutMVar,takeMVar,tryTakeMVar )
 import Control.Exception(bracket,bracket_,uninterruptibleMask_,evaluate,mask_)
 import Control.Monad(when,void)
 import Data.Maybe(fromMaybe)
-import Data.Word(Word)
 
 {- 
 

@@ -11,13 +11,7 @@ module HsLua.Core.Debug
   , setupvalue
   ) where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($), (.))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (fromIntegral)
+import Prelude
 
 import Control.Monad ((<$!>))
 import Foreign.C (CString)

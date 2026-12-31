@@ -7,11 +7,7 @@
 
 module Command.SetPresentKey where
 
-import Data.Either (Either(Left, Right), either)
-import Data.Tuple (uncurry)
-import Data.Bool (Bool(False, True))
-import Data.Function (($), (.))
-import Data.String (String)
+import Prelude
 
 import Command
 import Logs.Location

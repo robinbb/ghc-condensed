@@ -7,16 +7,7 @@
 
 module Types.Messages where
 
-import Control.Monad ((>>=))
-
-import Data.Maybe (Maybe(Nothing))
-import Data.Bool (Bool(False), (||))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq)
-import Data.String (String)
-import Text.Show (Show)
-import System.IO (IO)
+import Prelude
 
 import qualified Utility.Aeson as Aeson
 import Utility.Metered

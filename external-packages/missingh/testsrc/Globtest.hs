@@ -11,11 +11,7 @@ For license and copyright information, see the file LICENSE
 
 
 module Globtest(tests) where
-import Control.Monad ((>>))
-import Data.Function (($))
-import Control.Monad (Monad((>>=)), mapM_)
-import Data.Eq (Eq((==)))
-import System.IO (writeFile)
+import Prelude hiding (exp)
 import Test.HUnit
 import System.Path.Glob
 import System.Path

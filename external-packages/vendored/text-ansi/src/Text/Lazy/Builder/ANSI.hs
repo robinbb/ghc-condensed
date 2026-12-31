@@ -52,11 +52,7 @@ module Text.Lazy.Builder.ANSI
   )
 where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool, otherwise)
-import Data.Eq (Eq((==)))
-import Data.Semigroup (Semigroup((<>)))
+import Prelude
 
 import Data.Text.Lazy.Builder (Builder)
 import qualified Data.Text.Lazy.Builder as Builder

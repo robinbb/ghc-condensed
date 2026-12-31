@@ -12,10 +12,7 @@
 
 module Utility.SshHost (SshHost, mkSshHost, fromSshHost) where
 
-import Data.List ((++))
-import Data.Either (Either(Left, Right))
-import Data.Function (($))
-import Data.String (String)
+import Prelude
 
 newtype SshHost = SshHost String
 

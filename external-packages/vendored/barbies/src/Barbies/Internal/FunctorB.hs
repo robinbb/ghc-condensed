@@ -7,8 +7,7 @@ module Barbies.Internal.FunctorB
 
 where
 
-import Data.Function ((.))
-import Data.Functor (Functor(fmap), (<$>))
+import Prelude
 
 import Barbies.Generics.Functor (GFunctor(..))
 

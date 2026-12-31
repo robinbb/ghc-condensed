@@ -2,12 +2,8 @@
 {-# LANGUAGE TemplateHaskell #-}
 module DBus.TH where
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-
-import Data.Maybe (Maybe(Just))
-import Data.Function (($))
-import Prelude (undefined)
 
 import           DBus.Client
 import           DBus.Generation

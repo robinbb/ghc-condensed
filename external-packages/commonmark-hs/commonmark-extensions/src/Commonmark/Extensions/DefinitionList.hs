@@ -7,21 +7,8 @@ module Commonmark.Extensions.DefinitionList
   , HasDefinitionList(..)
   )
 where
-import Control.Monad (fail, (>>=))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-import Data.List (elem, map, unzip, zip)
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (const, ($), (.))
-import Data.Functor (Functor(fmap, (<$)), (<$>))
-import Control.Monad (Monad(return, (>>)), mapM, sequence)
-import Control.Applicative (Applicative((<*)))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mconcat, mempty))
-import Prelude (Num((-)), ($!))
 import Commonmark.Types
 import Commonmark.Syntax
 import Commonmark.Blocks

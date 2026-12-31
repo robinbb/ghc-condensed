@@ -7,22 +7,7 @@ module Regex.KDE.Match
  , extractCapturingGroups
  ) where
 
-import Prelude (fromInteger)
-
-import Data.List (map, null, reverse)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (snd)
-import Data.Bool (Bool(True), not, otherwise, (&&))
-import Data.Function (id, ($), (.))
-import Data.Functor ((<$>))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(compare, max, (<), (<=), (>), (>=)), Ordering(EQ))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mconcat, mempty))
-import Text.Show (Show(show))
-import Prelude (Integer, Num((+), (-)), fromIntegral)
+import Prelude
 
 import qualified Data.ByteString as B
 import Data.ByteString (ByteString)

@@ -21,26 +21,12 @@
 
 module Control.Concurrent.Async.Internal where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
+import Prelude
 
 import Control.Concurrent.STM.TMVar
 import Control.Exception
 import Control.Concurrent
 import qualified Data.Foldable as F
-import Data.List (foldr, map, replicate)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (not, otherwise)
-import Data.Function (flip, id, ($), (.))
-import Data.Traversable (Traversable(traverse))
-import Data.Eq (Eq)
-import Data.Ord (Ord(compare, (>), (>=)))
-import Data.Bounded (Bounded(maxBound))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mappend, mempty))
-import Text.Show (Show(showsPrec), showParen, showString)
-import Prelude (Num((+)), subtract)
 import Control.Monad
 import Control.Applicative
 import Data.Bifunctor

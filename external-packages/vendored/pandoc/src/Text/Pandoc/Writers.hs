@@ -90,11 +90,7 @@ module Text.Pandoc.Writers
 
 import Data.String (fromString)
 
-import Data.List (lookup)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
+import Prelude
 
 import Control.Monad.Except (throwError)
 import Data.Aeson

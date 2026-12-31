@@ -31,23 +31,8 @@ module HsLua.Marshalling.Peek
   , cleanup
   ) where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-
-import Data.List (map, reverse)
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True))
-import Data.Function (const, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>=)), MonadFail(fail))
-import Control.Applicative (Applicative(pure, (*>), (<*), (<*>)))
-import Data.Foldable (Foldable)
-import Data.Traversable (Traversable)
-import Data.Eq (Eq)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show(show))
-import Prelude (($!))
 
 import Control.Applicative (Alternative (..))
 import Control.Monad ((<$!>), (<=<), MonadPlus)

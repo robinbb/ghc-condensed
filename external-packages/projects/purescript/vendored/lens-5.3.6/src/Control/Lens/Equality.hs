@@ -39,8 +39,7 @@ module Control.Lens.Equality
   , Identical(..)
   ) where
 
-import Data.Function (id)
-import Prelude (type (~))
+import Prelude
 
 import Control.Lens.Type
 import Data.Proxy (Proxy)

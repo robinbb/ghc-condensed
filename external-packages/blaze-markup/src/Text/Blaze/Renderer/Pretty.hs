@@ -5,13 +5,7 @@ module Text.Blaze.Renderer.Pretty
     , renderHtml
     ) where
 
-import Prelude (fromInteger)
-
-import Data.List (replicate, (++))
-import Data.Function (flip, id, ($), (.))
-import Data.Int (Int)
-import Data.String (String)
-import Prelude (Num((+)))
+import Prelude
 
 import Text.Blaze.Internal
 import Text.Blaze.Renderer.String (fromChoiceString)

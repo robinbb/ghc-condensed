@@ -2,14 +2,7 @@
 module Polymatch (kids, Kid(..), fromConstrL, IDL(..), unIDL, f, just, deep_rebuild, shallow_rebuild, a2b, t1, t2) where
 
 
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right))
-import Data.Function (id, ($), (.))
-import Data.Eq (Eq)
-import Data.String (String)
-import Text.Read (Read, read)
-import Text.Show (Show(show))
-import Prelude (error, undefined)
+import Prelude
 
 import Data.Typeable
 import Data.Generics

@@ -28,23 +28,9 @@ module Text.Megaparsec.Stream
   )
 where
 
-import Prelude (fromInteger)
+import Prelude
 
-import Data.List (concatMap, foldl', length, null, span, splitAt, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool, otherwise, (&&), (||))
-import Data.Char (Char)
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(max, (<), (<=), (>=)))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (ShowS)
-import Prelude (Integral(rem), Num((+), (-)), fromIntegral)
+import Data.List (foldl')
 
 import Data.Bifunctor (second)
 import qualified Data.ByteString as B

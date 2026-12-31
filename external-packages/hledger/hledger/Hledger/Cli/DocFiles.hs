@@ -18,14 +18,7 @@ module Hledger.Cli.DocFiles (
 
   ) where
 
-import Control.Monad ((>>=), (>>))
-
-import Data.List (lookup, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Bool (Bool(True))
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Data.Semigroup (Semigroup((<>)))
+import Prelude
 
 import Control.Exception
 import Data.ByteString (ByteString)

@@ -18,10 +18,7 @@ module Text.Pandoc.Class.CommonState
   )
 where
 
-import Data.Maybe (Maybe(Nothing))
-import Data.Bool (Bool(False))
-import Data.Monoid (Monoid(mempty))
-import System.IO (FilePath)
+import Prelude
 
 import Data.Default (Default (def))
 import Data.Text (Text)

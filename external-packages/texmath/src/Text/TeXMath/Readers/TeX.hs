@@ -26,29 +26,7 @@ module Text.TeXMath.Readers.TeX (readTeX)
 where
 
 import Data.String (fromString)
-import Prelude (fromInteger, error)
-
-import Data.List (concat, cycle, drop, elem, filter, foldl', foldr, 
-                  length, map, maximum, null, repeat, replicate,
-                  reverse, take, (++), (!!))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right), either)
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure, (*>), (<*), (<*>)))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(max, (>), (>=)))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mconcat, mempty))
-import Text.Read (reads)
-import Text.Show (Show(show))
-import Prelude (Fractional((/)), Integer, Num((*), (+), (-)), fromIntegral,
-                (^))
+import Prelude
 
 import Data.List (intercalate, intersperse)
 import Control.Monad

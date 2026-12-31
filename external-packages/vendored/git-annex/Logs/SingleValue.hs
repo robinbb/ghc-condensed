@@ -19,9 +19,7 @@ module Logs.SingleValue (
         setLog,
 ) where
 
-import Data.Function (($))
-import Data.Ord (Ord)
-import Prelude (asTypeOf)
+import Prelude
 
 import Annex.Common
 import qualified Annex.Branch

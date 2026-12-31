@@ -23,12 +23,7 @@ module Language.JavaScript.Parser.Token
     -- TokenClass (..),
     ) where
 
-import Data.List (takeWhile)
-import Data.Function ((.))
-import Data.Eq (Eq((/=)))
-import Data.String (String)
-import Text.Read (Read)
-import Text.Show (Show(show))
+import Prelude
 
 import Data.Data
 import Language.JavaScript.Parser.SrcLocation

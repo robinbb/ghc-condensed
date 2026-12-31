@@ -25,9 +25,7 @@ module Control.Concurrent.Thread.Utils(-- * I\/O utilities
                        )
 where
 
-import Data.Function (($))
-import Control.Monad (Monad(return, (>>), (>>=)))
-import System.IO (IO)
+import Prelude
 
 import safe Control.Concurrent ( forkIO, ThreadId )
 

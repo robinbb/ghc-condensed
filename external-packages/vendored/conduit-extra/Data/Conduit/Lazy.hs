@@ -11,11 +11,7 @@ module Data.Conduit.Lazy
     , MonadActive (..)
     ) where
 
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Monoid (Monoid)
-import System.IO (IO)
+import Prelude
 
 import Data.Conduit
 import Data.Conduit.Internal (Pipe (..), ConduitT (..))

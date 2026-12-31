@@ -10,13 +10,7 @@
 
 module Types.Import where
 
-import Data.List (all)
-import Data.Maybe (Maybe)
-import Data.Function (($), (.))
-import Data.Functor (Functor, (<$>))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Text.Show (Show)
+import Prelude
 
 import qualified Data.ByteString as S
 import Data.Char

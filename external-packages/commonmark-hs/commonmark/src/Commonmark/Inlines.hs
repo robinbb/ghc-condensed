@@ -33,26 +33,7 @@ module Commonmark.Inlines
 where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (break, concatMap, dropWhile, foldl', foldr, length, map,
-                  null, reverse, splitAt, takeWhile, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Char (Char)
-import Data.Function (const, id, ($), (.))
-import Data.Functor (Functor((<$)), (<$>))
-import Control.Monad (Monad(return, (>>), (>>=)), MonadFail(fail))
-import Control.Applicative (Applicative((*>), (<*)))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(min, (<), (<=), (>), (>=)))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mappend, mconcat, mempty))
-import Text.Show (Show(show))
-import Prelude (Integral(mod), Num((+), (-)), ($!))
+import Prelude
 
 import           Commonmark.Tag             (htmlTag, Enders, defaultEnders)
 import           Commonmark.Tokens

@@ -7,9 +7,7 @@
 
 module Assistant.Types.NamedThread where
 
-import Data.Bool (Bool(False, True))
-import Data.Function ((.))
-import Data.String (String)
+import Prelude
 
 import Assistant.Monad
 import Assistant.Types.ThreadName

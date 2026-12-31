@@ -1,11 +1,7 @@
 {-# OPTIONS_GHC -Wno-missing-signatures #-}
 module Spec.RangeEnum.RangeEnum where
 
-import Data.List (map)
-import Data.Bounded (Bounded(maxBound, minBound))
-import Data.Enum (Enum)
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 data Planet = Mercury | Venus | Earth
   deriving (Enum, Bounded)

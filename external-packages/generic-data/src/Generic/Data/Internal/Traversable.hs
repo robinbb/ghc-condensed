@@ -24,11 +24,7 @@
 
 module Generic.Data.Internal.Traversable where
 
-import Data.Function ((.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Applicative (Applicative(liftA2, pure))
-import Data.Foldable (Foldable(foldMap))
-import Data.Traversable (Traversable(sequenceA, traverse))
+import Prelude
 
 import Data.Kind (Type)
 import Data.Monoid

@@ -11,7 +11,7 @@ module Data.X509.Validation.Types (
     HostName,
 ) where
 
-import Data.String (String)
+import Prelude
 
 import Data.ByteString (ByteString)
 

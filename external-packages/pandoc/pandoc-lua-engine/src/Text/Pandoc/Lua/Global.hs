@@ -14,16 +14,10 @@ module Text.Pandoc.Lua.Global
   , setGlobals
   ) where
 
-import Data.Eq ((==))
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
 
-import Data.Maybe (maybe)
-import Data.Function (($), (.))
-import Control.Monad (void, Monad(return, (>>=)), mapM_, (=<<))
-import Text.Show (Show(show))
-import System.IO (FilePath)
+import Control.Monad (void)
 
 import HsLua as Lua
 import HsLua.Module.Version (pushVersion)

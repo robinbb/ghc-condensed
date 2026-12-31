@@ -9,9 +9,7 @@
 
 module Utility.OpenFd where
 
-import Data.Maybe (Maybe)
-import Data.Bool (Bool)
-import System.IO (IO)
+import Prelude
 
 #ifndef mingw32_HOST_OS
 

@@ -1,7 +1,7 @@
 -- | Ingredient for registering user-defined options
 module Test.Tasty.Ingredients.IncludingOptions where
 
-import Data.Maybe (Maybe(Nothing))
+import Prelude
 
 import Test.Tasty.Ingredients
 import Test.Tasty.Options

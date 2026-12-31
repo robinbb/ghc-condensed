@@ -34,13 +34,7 @@ module Text.Pandoc.XML.Light.Proc
   , findAttrBy
   ) where
 
-import Data.List (concatMap, filter, map)
-import Data.Maybe (Maybe)
-import Data.Bool (Bool, otherwise)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Data.Eq (Eq((==)))
-import Data.Monoid (Monoid(mconcat))
+import Prelude
 
 import Data.Text (Text)
 import Data.Maybe (listToMaybe)

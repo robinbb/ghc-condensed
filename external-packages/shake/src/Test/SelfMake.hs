@@ -2,15 +2,9 @@
 
 module Test.SelfMake(main) where
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 
-import Data.Tuple (snd)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (void, (=<<))
-import Control.Applicative (Applicative(pure))
-import Data.String (String)
-import System.IO (readFile)
+import Control.Monad (void)
 
 import Development.Shake
 import Development.Shake.Classes

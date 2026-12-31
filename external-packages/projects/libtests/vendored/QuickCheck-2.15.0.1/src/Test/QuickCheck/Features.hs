@@ -3,15 +3,7 @@
 {-# OPTIONS_HADDOCK hide #-}
 module Test.QuickCheck.Features where
 
-import Control.Monad ((>>=))
-
-import Data.List (concat, filter, map, (++))
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), not)
-import Data.Function (($))
-import Control.Monad (Monad(return, (>>)), mapM_)
-import Data.String (String)
-import System.IO (IO, putStr, putStrLn)
+import Prelude
 
 import Test.QuickCheck.Property hiding (Result, reason)
 import qualified Test.QuickCheck.Property as P
@@ -21,7 +13,6 @@ import Test.QuickCheck.Text
 import qualified Data.Set as Set
 import Data.Set(Set)
 import Data.List (intersperse)
-import Data.Maybe
 
 features :: [String] -> Set String -> Set String
 features labels' classes' =

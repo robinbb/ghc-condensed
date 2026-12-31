@@ -27,17 +27,7 @@ module Data.Ranged.RangedSet (
    rSetFull,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.List (all, and, drop, filter, null, zipWith)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False), not, otherwise, (&&), (||))
-import Data.Function (($), (.))
-import Data.Eq (Eq)
-import Data.Ord (Ord(max, (<), (<=), (>=)))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mappend, mempty))
-import Text.Show (Show)
+import Prelude
 
 import Data.Ranged.Boundaries
 import Data.Ranged.Ranges

@@ -8,8 +8,7 @@
 
 module Utility.Mounts (getMounts, Mntent(..)) where
 
-import Data.Function (const)
-import System.IO (IO)
+import Prelude
 
 import qualified System.MountPoints
 import System.MountPoints (Mntent(..))

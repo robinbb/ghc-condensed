@@ -11,8 +11,7 @@ module Logs.MaxSize (
         recordMaxSize,
 ) where
 
-import Data.Function (($), (.))
-import Text.Show (Show(show))
+import Prelude
 
 import qualified Annex
 import Annex.Common

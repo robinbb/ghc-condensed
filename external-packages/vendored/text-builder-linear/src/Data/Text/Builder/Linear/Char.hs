@@ -17,17 +17,7 @@ module Data.Text.Builder.Linear.Char (
   center,
 ) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Data.Char (Char)
-import Control.Applicative (Applicative(pure, (*>)))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<=)))
-import Data.Int (Int)
-import Data.Word (Word)
-import Prelude (Integral(quot), Num((*), (-)), fromIntegral)
+import Prelude
 
 import Data.Char (isAscii)
 import Data.Text.Array qualified as A

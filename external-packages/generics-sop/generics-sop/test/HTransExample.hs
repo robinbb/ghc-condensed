@@ -2,8 +2,7 @@
 {-# LANGUAGE FunctionalDependencies #-}
 module HTransExample where
 
-import Data.Function ((.))
-import Prelude (type (~))
+import Prelude
 
 import Generics.SOP
 

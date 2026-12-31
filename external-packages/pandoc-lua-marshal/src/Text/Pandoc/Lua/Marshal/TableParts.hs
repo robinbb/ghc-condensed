@@ -29,8 +29,7 @@ module Text.Pandoc.Lua.Marshal.TableParts
 
 import Data.String (fromString)
 
-import Data.Maybe (maybe)
-import Data.Function ((.))
+import Prelude
 
 import Control.Applicative (optional)
 import Control.Monad ((<$!>))

@@ -21,17 +21,7 @@ module Text.GridTable.ArrayTable
   , mapCells
   ) where
 
-import Control.Monad ((>>=))
-
-import Data.Maybe (Maybe)
-import Data.Function (($))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Enum (Enum)
-import Data.Int (Int)
-import Text.Read (Read)
-import Text.Show (Show)
-import Prelude (Num)
+import Prelude
 
 import Data.Array (Array, Ix)
 import Data.Array.MArray (mapArray, thaw)

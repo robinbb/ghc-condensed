@@ -10,12 +10,7 @@
 module Logs.ContentIdentifier.Pure where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Either (Either(Right))
-import Data.Bool (Bool, otherwise, (||))
-import Data.Function (($))
-import Data.Eq (Eq((/=), (==)))
+import Prelude
 
 import Annex.Common
 import Logs.UUIDBased

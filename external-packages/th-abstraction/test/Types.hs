@@ -21,19 +21,7 @@ on various versions of GHC.
 -}
 module Types where
 
-import Prelude (fromInteger)
-import Prelude (error, ($))
-
-import Data.List (map)
-import Data.Maybe (Maybe(Just))
-import Data.Either (Either)
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Function ((.))
-import Data.Int (Int)
-import Text.Read (Read)
-import Text.Show (Show)
-import Prelude (Double, type (~))
+import Prelude
 
 import Data.Kind
 

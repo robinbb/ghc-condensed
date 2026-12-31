@@ -10,12 +10,7 @@
 module Database.Persist.TH.DiscoverEntitiesSpec where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Function (id, ($))
-import Control.Applicative (Applicative(pure))
-import Data.String (String)
-import System.IO (IO)
+import Prelude
 
 import TemplateTestImports
 

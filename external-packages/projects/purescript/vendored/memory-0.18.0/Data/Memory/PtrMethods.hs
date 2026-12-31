@@ -23,17 +23,7 @@ module Data.Memory.PtrMethods
     , memCompare
     ) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (($), (.))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare, (>)), Ordering(EQ))
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (Num((+), (-)), fromIntegral, ($!))
+import Prelude
 
 import           Data.Memory.Internal.Imports
 import           Foreign.Ptr              (Ptr, plusPtr)

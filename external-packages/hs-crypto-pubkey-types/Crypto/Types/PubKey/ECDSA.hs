@@ -20,10 +20,7 @@ module Crypto.Types.PubKey.ECDSA
     , toPrivateKey
     ) where
 
-import Data.Eq (Eq)
-import Text.Read (Read)
-import Text.Show (Show)
-import Prelude (Integer)
+import Prelude
 
 import Crypto.Types.PubKey.ECC
 import Data.Data

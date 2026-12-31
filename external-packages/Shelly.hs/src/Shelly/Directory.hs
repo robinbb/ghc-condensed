@@ -1,11 +1,7 @@
 {-# OPTIONS -Wall #-}
 module Shelly.Directory where
 
-import Data.List ((++))
-import Data.String (String)
-import System.IO (IO)
-import Prelude (IOError)
-import qualified Prelude (Foldable(null))
+import Prelude
 
 import System.IO.Error (modifyIOError, ioeSetLocation, ioeGetLocation)
 

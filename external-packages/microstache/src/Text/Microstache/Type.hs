@@ -28,22 +28,12 @@ module Text.Microstache.Type
   )
 where
 
-import Data.List ((++))
-import Data.Maybe (Maybe)
-import Data.Function ((.))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Word (Word)
-import Data.String (String)
-import Data.Semigroup (Semigroup)
-import Data.Monoid (Monoid)
-import Text.Show (Show(show))
+import Prelude
 
 import Control.DeepSeq   (NFData (..))
 import Control.Exception (Exception (..))
 import Data.Data         (Data)
 import Data.Map          (Map)
-import Data.Semigroup    (Semigroup (..))
 import Data.String       (IsString (..))
 import Data.Text         (Text)
 import GHC.Generics

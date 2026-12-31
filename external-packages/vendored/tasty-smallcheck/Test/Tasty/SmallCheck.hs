@@ -7,24 +7,7 @@ module Test.Tasty.SmallCheck
   , module Test.SmallCheck
   ) where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst)
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>=)))
-import Data.Bounded (Bounded(maxBound))
-import Data.Enum (Enum)
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Integral, Num((+)), Real, seq, ($!))
+import Prelude
 
 import Test.Tasty.Providers
 import Test.Tasty.Options

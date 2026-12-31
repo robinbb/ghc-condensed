@@ -18,8 +18,7 @@ module Utility.Bloom (
         unsafeFreezeMB,
 ) where
 
-import Data.Bool (Bool)
-import Data.Int (Int)
+import Prelude
 
 import qualified Data.BloomFilter.Mutable as MBloom
 import qualified Data.BloomFilter as Bloom

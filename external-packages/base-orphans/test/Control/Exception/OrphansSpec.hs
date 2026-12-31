@@ -1,10 +1,6 @@
 module Control.Exception.OrphansSpec (main, spec) where
 
-import Control.Monad ((>>))
-
-import Data.Function (($))
-import Data.Ord (Ord((>)))
-import System.IO (IO)
+import Prelude
 
 import Test.Hspec
 import Control.Exception

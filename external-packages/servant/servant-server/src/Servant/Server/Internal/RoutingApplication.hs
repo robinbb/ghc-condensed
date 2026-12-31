@@ -1,7 +1,6 @@
 module Servant.Server.Internal.RoutingApplication where
 
-import Data.Function (($))
-import System.IO (IO)
+import Prelude
 
 import           Network.Wai
                  (Application, Request, Response, ResponseReceived)

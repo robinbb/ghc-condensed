@@ -1,22 +1,7 @@
 
 module Bits (tests) where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.List (concat, drop, length, map, take, (++))
-import Data.Tuple (fst)
-import Data.Bool (Bool(True))
-import Data.Function ((.))
-import Control.Applicative (Applicative)
-import Data.Eq (Eq)
-import Data.Ord (Ord((>), (>=)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show)
-import Prelude (Floating(logBase), Integral(div), Num((*), (+), (-)),
-                RealFrac(ceiling), even, fromIntegral, undefined)
+import Prelude hiding (max)
 
 {-
 
@@ -55,7 +40,7 @@ import Test.Tasty.HUnit
 import Data.Generics
 import Data.Char
 import Data.Maybe
-import Control.Applicative (Alternative(..), Applicative(..))
+import Control.Applicative (Alternative(..))
 import Control.Monad
 import CompanyDatatypes
 

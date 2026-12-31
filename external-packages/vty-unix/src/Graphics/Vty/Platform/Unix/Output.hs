@@ -9,14 +9,7 @@ module Graphics.Vty.Platform.Unix.Output
   )
 where
 
-import Control.Monad ((>>=))
-
-import Data.List (any)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool)
-import Control.Monad (Monad(return))
-import Data.String (String)
-import System.IO (IO)
+import Prelude
 
 import Graphics.Vty.Config
 import Graphics.Vty.Output

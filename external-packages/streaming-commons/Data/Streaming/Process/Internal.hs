@@ -4,15 +4,12 @@ module Data.Streaming.Process.Internal
     , OutputSink (..)
     ) where
 
-import Data.Maybe (Maybe(Just))
-import Control.Monad (Monad(return))
-import System.IO (IO)
+import Prelude
 
 import           Control.Concurrent.STM (TMVar)
 import           System.Exit            (ExitCode)
 import           System.IO              (Handle)
 import           System.Process         (ProcessHandle, StdStream (CreatePipe))
-import Prelude (error)
 
 -- | Class for all things which can be used to provide standard input.
 --

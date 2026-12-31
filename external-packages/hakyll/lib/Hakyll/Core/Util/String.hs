@@ -9,12 +9,7 @@ module Hakyll.Core.Util.String
     ) where
 
 
-import Data.List (concatMap, dropWhile, filter, null, reverse, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (not, otherwise)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.String (String)
+import Prelude
 
 --------------------------------------------------------------------------------
 import Data.Char (isSpace)

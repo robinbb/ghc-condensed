@@ -5,25 +5,8 @@ module Typst.Module.Calc
   )
 where
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational)
-
-import Data.List (map, maximum, minimum, product, sum)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool ((||))
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (MonadFail(fail))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (<=), (>), (>=)))
-import Prelude (Double, Floating(acos, acosh, asin, asinh, atan, atanh, cos,
-                  cosh, exp, log, logBase, pi, sin, sinh, sqrt, tan, tanh,
-                  (**)), Fractional((/)), Integer, Integral(div, quot, rem),
-                Num(abs, (*), (+), (-)), RealFloat(atan2),
-                RealFrac(ceiling, floor, properFraction, round, truncate),
-                even, fromIntegral, gcd, lcm, odd, (^^), (^))
 
 import qualified Data.Map as M
 import Data.Maybe (fromMaybe, mapMaybe)

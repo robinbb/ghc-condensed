@@ -12,9 +12,7 @@ module Annex.InodeSentinal where
 
 import Data.String (fromString)
 
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (($), (.))
-import Text.Show (Show(show))
+import Prelude
 
 import Annex.Common
 import qualified Annex

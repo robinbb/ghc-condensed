@@ -18,12 +18,7 @@ module Logs.MetaData.Pure (
         filterOutEmpty,
 ) where
 
-import Data.List (length, map)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(True), otherwise)
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<)))
+import Prelude
 
 import Types.MetaData
 import Logs.SingleValue.Pure

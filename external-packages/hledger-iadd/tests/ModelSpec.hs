@@ -3,16 +3,7 @@
 module ModelSpec (spec) where
 
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show(show))
-import Prelude (Integer, Num((+)), fromIntegral)
+import Prelude
 
 import           Test.Hspec
 

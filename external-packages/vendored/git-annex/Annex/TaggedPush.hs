@@ -9,13 +9,8 @@
 
 module Annex.TaggedPush where
 
-import Data.Eq ((==))
+import Prelude
 import Data.String (fromString)
-
-import Data.Tuple (snd)
-import Data.Bool (Bool)
-import Data.Function (($), (.))
-import Data.String (String)
 
 import Annex.Common
 import qualified Remote

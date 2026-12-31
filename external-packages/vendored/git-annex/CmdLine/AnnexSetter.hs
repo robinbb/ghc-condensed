@@ -7,7 +7,7 @@
   
 module CmdLine.AnnexSetter where
 
-import Data.Function (id)
+import Prelude
 
 import Common
 import Annex

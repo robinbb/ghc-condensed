@@ -14,9 +14,7 @@ module HsLua.ObjectOrientation.Operation
 
 import Data.String (fromString)
 
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Text.Show (Show)
+import Prelude
 
 import HsLua.Core (Name)
 

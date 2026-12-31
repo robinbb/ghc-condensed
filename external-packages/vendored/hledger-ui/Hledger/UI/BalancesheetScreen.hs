@@ -8,7 +8,7 @@ module Hledger.UI.BalancesheetScreen
  )
 where
 
-import Data.Function (($), (.))
+import Prelude
 
 import Brick hiding (bsDraw)
 

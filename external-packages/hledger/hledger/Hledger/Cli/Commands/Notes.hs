@@ -16,11 +16,7 @@ module Hledger.Cli.Commands.Notes (
 
 import Data.String (fromString)
 
-import Data.List (map)
-import Data.Maybe (Maybe(Just))
-import Data.Function (($))
-import Control.Monad (mapM_)
-import System.IO (IO)
+import Prelude
 
 import Data.List.Extra (nubSort)
 import Data.Text.IO qualified as T

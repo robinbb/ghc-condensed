@@ -24,12 +24,7 @@
 
 module Prettyprinter.Internal.Debug where
 
-import Prelude (fromInteger)
-
-import Data.List (map)
-import Data.Char (Char)
-import Data.Int (Int)
-import Text.Show (Show)
+import Prelude
 
 import Data.Text (Text)
 import Prettyprinter.Internal (PageWidth, Doc)

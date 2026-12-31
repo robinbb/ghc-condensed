@@ -9,11 +9,7 @@
 module Database.Persist.TH.KindEntitiesSpec where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True))
-import Data.Function (($))
-import Data.String (String)
+import Prelude
 
 import Database.Persist.TH.KindEntitiesSpecImports
 import TemplateTestImports

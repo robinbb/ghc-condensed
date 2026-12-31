@@ -7,12 +7,7 @@
 
 module CmdLine.GitAnnexShell.Checks where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (($), (.))
-import Data.String (String)
-import System.IO (FilePath)
+import Prelude
 
 import Annex.Common
 import Command

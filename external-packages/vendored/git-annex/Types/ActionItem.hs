@@ -11,12 +11,7 @@ module Types.ActionItem (
         StringContainingQuotedPath(..),
 ) where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (uncurry)
-import Data.Function (flip, id, ($))
-import Data.Eq (Eq)
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show)
+import Prelude
 
 import Key
 import Types.Transfer

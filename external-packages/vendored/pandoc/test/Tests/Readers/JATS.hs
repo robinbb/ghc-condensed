@@ -13,10 +13,7 @@ Tests for the JATS reader.
 module Tests.Readers.JATS (tests) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Data.Monoid (Monoid(mempty))
+import Prelude
 
 import Data.Text (Text)
 import Test.Tasty

@@ -21,7 +21,7 @@ module Data.Memory.Internal.CompatPrim
     , booleanPrim
     ) where
 
-import Data.Bool (Bool)
+import Prelude
 
 import GHC.Prim
 

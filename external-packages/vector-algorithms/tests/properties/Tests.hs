@@ -2,12 +2,7 @@
 
 module Main (main) where
 
-import Prelude (fromInteger)
-
-import Data.Function (const, ($), (.))
-import Data.Ord (Ord(compare))
-import Data.String (String)
-import System.IO (putStrLn)
+import Prelude
 
 import Properties
 

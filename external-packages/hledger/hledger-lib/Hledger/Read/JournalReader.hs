@@ -67,23 +67,7 @@ module Hledger.Read.JournalReader (
 )
 where
 
-import Prelude (fromInteger, fromRational)
-import Prelude (error)
-
-import Data.Either (Either(Left, Right), either)
-import Data.Tuple (fst, snd, uncurry)
-import Data.Bool (Bool(False, True), not, otherwise, (&&))
-import Data.Function (const, ($), (.))
-import Data.Functor (Functor(fmap, (<$)), (<$>))
-import Control.Monad (Monad(return, (>>), (>>=)), MonadFail(fail), mapM,
-                      mapM_, sequence_, (=<<))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((/=), (==)))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Num((+)))
+import Prelude
 
 --- ** imports
 import Control.Exception qualified as C

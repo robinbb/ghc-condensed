@@ -4,11 +4,7 @@ module OpenSSL.SSL.Option
     , optionToIntegral
     )
     where
-import Prelude (fromInteger)
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Text.Show (Show)
-import Prelude (Integral)
+import Prelude
 
 #include <openssl/ssl.h>
 

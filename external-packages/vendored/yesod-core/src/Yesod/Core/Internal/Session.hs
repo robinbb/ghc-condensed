@@ -7,18 +7,8 @@ module Yesod.Core.Internal.Session
     , SessionBackend(..)
     ) where
 
-import Control.Monad (fail, (>>=), (>>))
+import Prelude
 import Control.Monad (guard)
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right), either)
-import Data.Function (const, ($))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>)))
-import System.IO (IO)
-import Prelude (($!))
 
 import qualified Web.ClientSession as CS
 import Data.Serialize

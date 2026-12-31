@@ -5,16 +5,7 @@
 -- rendering must not appear in what 'show' returns.
 module PubKey.SecrecySpec (spec) where
 
-import Prelude (fromInteger)
-
-import Data.List ((++), (!!))
-import Data.Bool (Bool(False, True), not)
-import Data.Function (($), (.))
-import Data.Eq (Eq)
-import Data.String (String)
-import Text.Read (Read, read)
-import Text.Show (Show(show))
-import Prelude (Integer, Integral(div, mod), fromIntegral)
+import Prelude
 
 import Data.List (isInfixOf)
 

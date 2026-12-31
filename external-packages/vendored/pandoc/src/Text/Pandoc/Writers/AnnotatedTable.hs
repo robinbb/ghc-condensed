@@ -37,25 +37,7 @@ module Text.Pandoc.Writers.AnnotatedTable
   )
 where
 
-import Data.Eq ((==))
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.List (length, map, repeat, splitAt)
-import Data.Tuple (fst, snd)
-import Data.Bool (otherwise)
-import Data.Function (id, ($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import Data.Traversable (Traversable(traverse))
-import Data.Eq (Eq)
-import Data.Ord (Ord(max, min, (<), (>)))
-import Data.Enum (Enum)
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Read (Read)
-import Text.Show (Show)
-import Prelude (Num((+), (-)))
+import Prelude
 
 import           Control.Monad.RWS.Strict
 import           Data.Generics                  ( Data

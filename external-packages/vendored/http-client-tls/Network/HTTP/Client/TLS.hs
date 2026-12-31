@@ -21,25 +21,8 @@ module Network.HTTP.Client.TLS
     , setGlobalManager
     ) where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (concat, filter, lookup, map, null)
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Right))
-import Data.Tuple (fst)
-import Data.Bool (Bool(True), not, otherwise, (||))
-import Data.Function (const, id, ($), (.))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (Read)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (error, fromIntegral)
 
 import Control.Applicative ((<|>))
 import Control.Arrow (first)

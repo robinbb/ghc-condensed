@@ -79,7 +79,11 @@ module Data.Vector.Fusion.Bundle (
   eq, cmp, eqBy, cmpBy
 ) where
 
-import Data.Eq ((==))
+import Prelude hiding (and, concatMap, drop, dropWhile, elem,
+                       enumFromThenTo, enumFromTo, filter, foldl, foldl',
+                       foldl1, foldr, foldr1, length, map, mapM, mapM_,
+                       notElem, null, or, replicate, scanl, scanl1, take,
+                       takeWhile, zip, zip3, zipWith, zipWith3, (++), (!!))
 
 import Data.Vector.Generic.Base ( Vector )
 import Data.Vector.Fusion.Bundle.Size
@@ -88,10 +92,6 @@ import Data.Vector.Fusion.Stream.Monadic ( Stream(..), Step(..) )
 import Data.Vector.Fusion.Bundle.Monadic ( Chunk(..), lift )
 import qualified Data.Vector.Fusion.Bundle.Monadic as M
 import qualified Data.Vector.Fusion.Stream.Monadic as S
-
-import Prelude
-  ( Eq, Ord, Num, Enum, Monad, Bool, Ordering, Int, Maybe
-  , compare, return, seq, (.) )
 
 import Data.Functor.Classes (Eq1 (..), Ord1 (..))
 import GHC.Base ( build )

@@ -1,15 +1,7 @@
 
 module Run(main) where
 
-import Prelude (fromInteger)
-
-import Data.List (elem, reverse)
-import Data.Bool (Bool(False, True))
-import Data.Function (($), (.))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((/=)))
-import Data.String (String)
-import System.IO (IO)
+import Prelude
 
 import Development.Ninja.All
 import System.Environment

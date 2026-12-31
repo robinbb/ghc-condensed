@@ -11,7 +11,7 @@ module Lua.Warn
   ( hsluaL_setwarnf
   ) where
 
-import System.IO (IO)
+import Prelude
 
 import Lua.Types (State (State))
 

@@ -26,10 +26,7 @@ module Data.Functor.Contravariant.Day
   , trans1, trans2
   ) where
 
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst, snd)
-import Data.Function (id, ($), (.))
-import Data.Functor ((<$>))
+import Prelude
 
 import Control.Arrow ((***))
 import Data.Functor.Contravariant

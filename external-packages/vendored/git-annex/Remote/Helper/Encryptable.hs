@@ -28,12 +28,7 @@ module Remote.Helper.Encryptable (
         highRandomQualityField
 ) where
 
-import Data.Either (Either(Left, Right), either)
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Function (const, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.String (String)
+import Prelude
 
 import qualified Data.Map as M
 import qualified Data.Set as S

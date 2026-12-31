@@ -1,4 +1,4 @@
-import System.IO (IO)
+import Prelude
 import Test.Tasty
 
 import qualified Math.NumberTheory.LogarithmsTests as Logarithms

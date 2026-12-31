@@ -1,9 +1,7 @@
 {-# LANGUAGE CPP #-}
 module Examples.LongSub where
 
-import Data.Eq (Eq)
-import Data.String (String)
-import Text.Show (Show)
+import Prelude
 
 import Options.Applicative
 

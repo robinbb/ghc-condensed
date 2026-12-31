@@ -2,21 +2,7 @@
 
 module System.Console.CmdArgs.Implicit.Reader(Reader(..), reader) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right), either)
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), not, otherwise, (&&))
-import Data.Function (const, id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return), mapM)
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((>)))
-import Data.String (String)
-import Text.Read (reads)
-import Text.Show (Show(show))
-import Prelude (Double, Float, Integer, asTypeOf, error)
+import Prelude
 
 import Data.Generics.Any
 import qualified Data.Generics.Any.Prelude as A
@@ -27,7 +13,6 @@ import Data.Word
 import Data.List
 import Data.Maybe
 import qualified Data.List.NonEmpty as NE
-import Text.Read (Read)
 import Data.Data (Data)
 
 

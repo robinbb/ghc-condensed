@@ -3,7 +3,7 @@ module Data.List.Extended
     , breakWhen
     ) where
 
-import Data.Bool (Bool, otherwise)
+import Prelude
 
 import           Data.List
 

@@ -19,13 +19,7 @@ module Data.SOP.Sing
   , lengthSList
   ) where
 
-import Prelude (fromInteger)
-
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Text.Show (Show)
-import Prelude (Num((+)))
+import Prelude
 
 import Data.Kind (Type)
 import Data.Proxy (Proxy(..))

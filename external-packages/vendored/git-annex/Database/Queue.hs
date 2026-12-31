@@ -18,18 +18,7 @@ module Database.Queue (
         queueDb,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>), (>>=)), (=<<))
-import Control.Applicative (Applicative((<*>)))
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (Num((+)))
+import Prelude
 
 import Utility.Monad
 import Utility.DebugLocks

@@ -19,23 +19,8 @@ module Text.Pandoc.Readers.RIS
   )
 where
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (foldr, map, reverse, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (snd)
-import Data.Bool (Bool(False), not, (&&), (||))
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor((<$)), (<$>))
-import Control.Monad (Monad(return), mapM)
-import Control.Applicative (Applicative((*>)))
-import Data.Traversable (Traversable(traverse))
-import Data.Eq (Eq((/=), (==)))
-import Data.Monoid (Monoid(mconcat, mempty))
-import Prelude (Num((+)))
 
 import Text.Pandoc.Options
 import Text.Pandoc.Definition

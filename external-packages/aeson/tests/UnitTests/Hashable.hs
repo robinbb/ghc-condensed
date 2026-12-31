@@ -3,9 +3,7 @@ module UnitTests.Hashable (hashableLaws) where
 
 import Data.String (fromString)
 
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
+import Prelude
 
 import Test.Tasty (TestTree, testGroup)
 import Test.Tasty.HUnit (testCase, assertEqual)

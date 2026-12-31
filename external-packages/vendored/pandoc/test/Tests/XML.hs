@@ -16,10 +16,7 @@ module Tests.XML (tests) where
 
 import Data.String (fromString)
 
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool)
-import Data.Eq (Eq((==)))
-import Data.Monoid (Monoid(mempty))
+import Prelude
 
 import Control.Monad ((>=>))
 import Test.Tasty (TestTree)

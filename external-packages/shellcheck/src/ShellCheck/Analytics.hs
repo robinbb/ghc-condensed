@@ -21,20 +21,7 @@
 {-# LANGUAGE PatternGuards #-}
 module ShellCheck.Analytics (checker, optionalChecks, ShellCheck.Analytics.runTests) where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), not, (&&), (||))
-import Data.Function (const, flip, id, ($), (.))
-import Control.Applicative (Applicative((*>)))
-import Data.Traversable (Traversable(traverse))
-import Data.Eq (Eq((/=), (==)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (read)
-import Text.Show (Show(show))
-import Prelude (Integer, Num((+), (-)))
+import Prelude hiding (exp, mod, pred)
 
 import ShellCheck.AST
 import ShellCheck.ASTLib
@@ -51,12 +38,10 @@ import Control.Monad.Identity
 import Control.Monad.State
 import Control.Monad.Writer
 import Data.Char
-import Data.Functor
 import Data.Function (on)
 import Data.List
 import Data.Maybe
 import Data.Ord
-import Data.Semigroup
 import qualified Data.List.NonEmpty as NE
 import qualified Data.Map.Strict as Map
 import qualified Data.Set as S

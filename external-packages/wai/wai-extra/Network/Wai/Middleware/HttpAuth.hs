@@ -20,15 +20,7 @@ module Network.Wai.Middleware.HttpAuth (
     extractBearerAuth,
 ) where
 
-import Data.List (lookup)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (snd)
-import Data.Bool (Bool(False, True))
-import Data.Function (const, ($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Eq (Eq((==)))
-import System.IO (IO)
+import Prelude
 
 import Data.ByteString (ByteString)
 import qualified Data.ByteString as S

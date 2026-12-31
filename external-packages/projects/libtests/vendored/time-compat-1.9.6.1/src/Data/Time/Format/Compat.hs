@@ -21,10 +21,7 @@ module Data.Time.Format.Compat (
     rfc822DateFormat,
     ) where
 
-import Data.Maybe (Maybe)
-import Data.Bool (Bool(True))
-import Data.String (String)
-import Text.Read (ReadS)
+import Prelude
 
 import Data.Time.Orphans ()
 

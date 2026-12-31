@@ -46,12 +46,7 @@ module GHC.Generics.Lens
   , _UWord
   ) where
 
-import Data.Either (Either(Left, Right))
-import Data.Char (Char)
-import Data.Function (const)
-import Data.Int (Int)
-import Data.Word (Word)
-import Prelude (Double, Float)
+import Prelude
 
 import           Control.Lens
 import           GHC.Exts (Char(..), Double(..), Float(..),

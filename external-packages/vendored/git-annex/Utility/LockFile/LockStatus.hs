@@ -7,7 +7,7 @@
 
 module Utility.LockFile.LockStatus (LockStatus(..)) where
 
-import Data.Eq (Eq)
+import Prelude
 
 import System.Posix
 

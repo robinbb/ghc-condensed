@@ -47,19 +47,7 @@ module Data.Acid.Core
     ) where
 
 
-import Control.Monad ((>>=), (>>))
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst)
-import Data.Function (($), (.))
-import Control.Monad (Monad(return))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (error, undefined)
+import Prelude
 
 import Control.Concurrent                 ( MVar, newMVar, withMVar
                                           , modifyMVar, modifyMVar_ )

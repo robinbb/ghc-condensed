@@ -30,22 +30,7 @@ module HIE.Bios.Cradle (
 
 import Data.String (fromString)
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), not, otherwise, (||))
-import Data.Function (const, ($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((>=)))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mconcat))
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (
-                Num(fromInteger),
-                error)
+import Prelude
 
 import Colog.Core (LogAction (..), WithSeverity (..), Severity (..), (<&))
 import Control.Applicative ((<|>))

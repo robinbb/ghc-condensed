@@ -18,10 +18,7 @@ module Logs.Trust (
         trustMapLoad,
 ) where
 
-import Data.Tuple (snd)
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
+import Prelude
 
 import Annex.Common
 import Types.TrustLevel

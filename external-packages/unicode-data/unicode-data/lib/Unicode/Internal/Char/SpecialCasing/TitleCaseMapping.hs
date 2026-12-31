@@ -12,9 +12,7 @@ module Unicode.Internal.Char.SpecialCasing.TitleCaseMapping
 (toSpecialTitleCase)
 where
 
-import Prelude (fromInteger)
-
-import Data.Char (Char)
+import Prelude
 
 import Data.Int (Int64)
 

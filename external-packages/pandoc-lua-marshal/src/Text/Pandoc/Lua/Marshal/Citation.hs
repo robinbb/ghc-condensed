@@ -15,17 +15,7 @@ module Text.Pandoc.Lua.Marshal.Citation
   ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False))
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative((<*>)))
-import Data.Eq (Eq((==)))
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show(show))
-import Prelude (seq, ($!))
+import Prelude
 
 import Control.Applicative (optional)
 import Data.Aeson (encode)

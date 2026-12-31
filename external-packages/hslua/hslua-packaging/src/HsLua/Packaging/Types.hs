@@ -28,12 +28,7 @@ module HsLua.Packaging.Types
   , HasDescription (..)
   ) where
 
-import Data.Maybe (Maybe)
-import Data.Bool (Bool)
-import Data.Function (($), (.))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Text.Show (Show)
+import Prelude
 
 import Data.Text (Text)
 import Data.Version (Version)

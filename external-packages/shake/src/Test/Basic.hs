@@ -1,18 +1,7 @@
 
 module Test.Basic(main) where
 
-import Prelude (fromInteger, fromRational)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (not)
-import Data.Function (id, ($))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((/=)))
-import Data.Ord (Ord((>)))
-import Text.Show (Show(show))
-import System.IO (IO, appendFile, putStrLn, writeFile)
-import Data.String (String)
+import Prelude
 
 import Development.Shake
 import System.FilePath

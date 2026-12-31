@@ -7,7 +7,7 @@
 
 module Database.RepoSize.Handle where
 
-import Data.Maybe (Maybe)
+import Prelude
 
 import qualified Database.Handle as H
 import Utility.LockPool (LockHandle)

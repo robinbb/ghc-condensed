@@ -7,16 +7,7 @@ module HIE.Bios.Ghc.Check (
 
 import Data.String (fromString)
 
-import Data.List (
-                  map)
-import Data.Maybe (Maybe(Just))
-import Data.Either (Either, either)
-import Data.Function (id, ($))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad((>>), (>>=), return))
-import Data.String (String)
-import Text.Show (Show)
-import System.IO (FilePath, IO)
+import Prelude
 
 import GHC (GhcMonad)
 import qualified GHC as G

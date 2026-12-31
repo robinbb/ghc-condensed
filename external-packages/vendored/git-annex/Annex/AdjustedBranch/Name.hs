@@ -14,15 +14,8 @@ module Annex.AdjustedBranch.Name (
         OrigBranch,
 ) where
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Data.Eq (Eq((/=), (==)))
-import Data.Semigroup (Semigroup((<>)))
-import Prelude (fromIntegral)
 
 import Types.AdjustedBranch
 import Git

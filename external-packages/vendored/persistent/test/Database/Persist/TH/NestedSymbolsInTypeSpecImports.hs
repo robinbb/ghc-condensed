@@ -1,7 +1,7 @@
 
 module Database.Persist.TH.NestedSymbolsInTypeSpecImports where
 
-import Data.Functor ((<$>))
+import Prelude
 
 import TemplateTestImports
 

@@ -6,13 +6,7 @@ module Development.Shake.Util(
     shakeArgsAccumulate, shakeArgsPrune, shakeArgsPruneWith,
     ) where
 
-import Data.List (concatMap, foldl', lines, map, null)
-import Data.Either (Either(Right))
-import Data.Bool (Bool(False, True))
-import Data.Function (flip, ($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure))
-import Data.String (String)
+import Prelude
 
 import Development.Shake
 import Development.Shake.Internal.Rules.File

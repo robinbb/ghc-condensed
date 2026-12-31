@@ -9,21 +9,8 @@
 
 module Database.Persist.TH.EmbedSpec where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.List (length)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (id, ($))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.String (String)
-import Text.Read (Read)
-import Text.Show (Show)
-import System.IO (IO)
 
 import TemplateTestImports
 

@@ -40,24 +40,7 @@ module Linear.Plucker
   , e01, e02, e03, e12, e31, e23
   ) where
 
-import Control.Monad ((>>))
-
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Bool (Bool(False), not, otherwise, (&&))
-import Data.Function (id, ($), (.))
-import Control.Monad (Monad(return, (>>=)))
-import Control.Applicative (Applicative(liftA2, pure, (<*>)))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import Data.Monoid (Monoid(mappend, mempty))
-import Text.Read (Read, lex, readParen)
-import Text.Show (Show, showChar, showParen, showString)
-import Prelude (Floating(acos, acosh, asin, asinh, atan, atanh, cos, cosh,
-                  exp, log, logBase, pi, sin, sinh, sqrt, tan, tanh, (**)),
-                Fractional(fromRational, recip, (/)),
-                Num(abs, fromInteger, negate, signum, (*), (+), (-)), seq,
-                undefined)
+import Prelude
 
 import Control.DeepSeq (NFData(rnf))
 import Control.Monad (liftM)

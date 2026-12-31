@@ -15,7 +15,7 @@
 
 module Generic.Data.Internal.Newtype where
 
-import Data.Bool (Bool(False, True))
+import Prelude
 
 import Data.Coerce (Coercible, coerce)
 import Data.Kind (Constraint, Type)

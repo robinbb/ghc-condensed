@@ -11,15 +11,9 @@ module Text.Pandoc.Lua.Module.Template
   ( documentedModule
   ) where
 
-import Control.Monad (void, (>>=), (>>))
+import Prelude
+import Control.Monad (void)
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (either)
-import Data.Function (($), (.))
-import Control.Applicative (Applicative(pure))
-import Data.Semigroup (Semigroup((<>)))
 
 import Data.Version (makeVersion)
 import HsLua

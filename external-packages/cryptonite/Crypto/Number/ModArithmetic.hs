@@ -20,17 +20,7 @@ module Crypto.Number.ModArithmetic
     , squareRoot
     ) where
 
-import Prelude (fromInteger, negate)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (otherwise, (&&), (||))
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (<=), (>)))
-import Text.Show (Show)
-import Prelude (Integer, Integral(div, divMod, mod), Num((*), (+), (-)),
-                even, odd, (^))
+import Prelude
 
 import Control.Exception (throw, Exception)
 import Crypto.Number.Basic

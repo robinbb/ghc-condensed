@@ -16,21 +16,8 @@ module Yesod.Default.Util
     , wfsHamletSettings
     ) where
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-
-import Data.List (concat, map, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Right), either)
-import Data.Bool (Bool(False, True), not, otherwise, (&&))
-import Data.Function (const, id, ($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return), mapM)
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (FilePath, putStrLn)
-import Prelude (error)
 
 import qualified Data.ByteString.Lazy as L
 import Data.FileEmbed (makeRelativeToProject)

@@ -1,4 +1,4 @@
-import Control.Monad (Monad((>>=)))
+import Prelude
 import System.Process (system)
 import System.Exit (exitWith)
 

@@ -22,9 +22,7 @@ module UnliftIO.MVar
   , mkWeakMVar
   ) where
 
-import Data.Maybe (Maybe)
-import Data.Bool (Bool)
-import Data.Function (($), (.))
+import Prelude
 
 import System.Mem.Weak (Weak)
 import Control.Concurrent.MVar (MVar)

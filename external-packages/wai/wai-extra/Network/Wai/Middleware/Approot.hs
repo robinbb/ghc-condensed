@@ -27,16 +27,8 @@ module Network.Wai.Middleware.Approot (
     getApprootMay,
 ) where
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (const, ($), (.))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative(pure))
-import Data.String (String)
-import Text.Show (Show)
-import System.IO (IO)
 
 import Control.Exception (Exception, throw)
 import Data.ByteString (ByteString)

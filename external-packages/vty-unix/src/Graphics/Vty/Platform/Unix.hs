@@ -12,14 +12,7 @@ module Graphics.Vty.Platform.Unix
   )
 where
 
-import Control.Monad ((>>=), (>>))
-
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool(False))
-import Data.Function (($))
-import Control.Monad ((=<<))
-import Data.Eq (Eq((/=)))
-import System.IO (IO)
+import Prelude
 
 import Control.Monad (when)
 

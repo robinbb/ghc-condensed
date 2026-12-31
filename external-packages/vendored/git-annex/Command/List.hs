@@ -11,11 +11,7 @@
 module Command.List where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Eq (Eq((/=), (==)))
-import Data.String (String)
+import Prelude
 
 import qualified Data.Set as S
 import qualified Data.Map as M

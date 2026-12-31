@@ -7,11 +7,7 @@
 
 module Command.Trust where
 
-import Data.Bool (Bool(True))
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((>=)))
-import Data.String (String)
+import Prelude
 
 import Command
 import qualified Remote

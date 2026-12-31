@@ -24,9 +24,7 @@ module Data.ByteString.Short.Base64
 , parseBase64
 ) where
 
-import Data.Either (Either)
-import Data.Function ((.))
-import Data.Functor (Functor(fmap, (<$)))
+import Prelude
 
 import Data.Base64.Types
 import qualified Data.ByteString.Base64 as B64

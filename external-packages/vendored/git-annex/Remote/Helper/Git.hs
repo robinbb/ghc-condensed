@@ -11,11 +11,7 @@ module Remote.Helper.Git where
 
 import Data.String (fromString)
 
-import Data.Bool (Bool(True), not, otherwise, (&&), (||))
-import Data.Function (($), (.))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (realToFrac)
+import Prelude
 
 import Annex.Common
 import qualified Git

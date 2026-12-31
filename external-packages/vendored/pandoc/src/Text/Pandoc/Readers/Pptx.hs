@@ -12,13 +12,8 @@ Conversion of PPTX (PowerPoint) documents to 'Pandoc' document.
 -}
 module Text.Pandoc.Readers.Pptx (readPptx) where
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-
-import Data.Either (Either(Left, Right))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Semigroup (Semigroup((<>)))
 
 import qualified Data.ByteString.Lazy as B
 import qualified Data.Text as T

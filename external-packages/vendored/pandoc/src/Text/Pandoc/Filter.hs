@@ -18,20 +18,8 @@ module Text.Pandoc.Filter
   , applyJSONFilter
   ) where
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (maybe)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return), MonadFail(fail), mapM)
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (FilePath)
-import Prelude (Integral(div), Num((-)))
 
 import System.CPUTime (getCPUTime)
 import Data.Aeson

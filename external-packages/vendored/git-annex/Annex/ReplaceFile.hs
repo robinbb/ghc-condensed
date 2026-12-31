@@ -13,8 +13,7 @@ module Annex.ReplaceFile (
         replaceFile',
 ) where
 
-import Data.Bool (Bool(True))
-import Data.Function (const, ($))
+import Prelude
 
 import Annex.Common
 import Annex.Tmp

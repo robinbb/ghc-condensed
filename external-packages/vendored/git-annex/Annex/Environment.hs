@@ -15,10 +15,7 @@ module Annex.Environment (
 
 import Data.String (fromString)
 
-import Data.Either (either)
-import Data.Bool (Bool(False), (||))
-import Data.Function (const, id, ($))
-import Data.Eq (Eq((==)))
+import Prelude
 
 import Annex.Common
 import Utility.UserInfo

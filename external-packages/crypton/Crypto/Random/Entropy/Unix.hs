@@ -10,14 +10,7 @@ module Crypto.Random.Entropy.Unix (
     DevURandom,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>), (>>=)))
-import Data.Int (Int)
-import Data.String (String)
+import Prelude
 
 import qualified Control.Exception as E
 import Crypto.Random.Entropy.Source

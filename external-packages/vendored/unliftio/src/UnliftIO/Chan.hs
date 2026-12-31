@@ -11,7 +11,7 @@ module UnliftIO.Chan
   , writeList2Chan
   ) where
 
-import Data.Function ((.))
+import Prelude
 
 import Control.Monad.IO.Unlift
 import Control.Concurrent.Chan (Chan)

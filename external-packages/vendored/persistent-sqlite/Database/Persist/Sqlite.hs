@@ -51,27 +51,8 @@ module Database.Persist.Sqlite
     , withRawSqlitePoolInfo_
     , BackendKey(..)) where
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (any, concatMap, elem, filter, map, null, repeat,
-                  replicate, take, (++))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), not, otherwise)
-import Data.Function (const, flip, id, ($), (.))
-import Data.Functor (Functor(fmap, (<$)), (<$>))
-import Control.Monad (Monad(return, (>>)), mapM_)
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((>=)))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mconcat, mempty))
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Num((*)), error, undefined)
 
 import Control.Concurrent (threadDelay)
 import qualified Control.Exception as E

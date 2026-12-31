@@ -5,11 +5,10 @@
 {-# OPTIONS_GHC -Wno-orphans #-}
 module StreamSpec where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
+import Prelude hiding (all, any, concat, concatMap, foldl1, map, scanl,
+                       take)
 
 import           Control.Arrow (first)
-import           Control.Applicative
 import qualified Control.Monad
 import           Control.Monad (liftM)
 import           Control.Monad.Identity (Identity, runIdentity)
@@ -21,21 +20,16 @@ import           Data.Conduit.Internal.Fusion
 import           Data.Conduit.Internal.List.Stream (takeS, sourceListS, mapS)
 import qualified Data.List
 import           Data.MonoTraversable
-import           Data.Monoid (Monoid(..))
 import qualified Data.NonNull as NonNull
 import           Data.Sequence (Seq)
 import qualified Data.Sequences as Seq
 import           Data.Vector (Vector)
 import qualified Prelude
-import           Prelude
-    ((.), ($), (=<<), return, id, Maybe(..), Either(..), Monad,
-     Bool(..), Int, Eq, Show, String, Functor, fst, snd, either)
 import qualified Safe
 import qualified System.IO as IO
 import           System.IO.Unsafe
 import           Test.Hspec
 import           Test.QuickCheck
-import           Data.Semigroup (Semigroup (..))
 
 spec :: Spec
 spec = do

@@ -1,14 +1,7 @@
 
 module Test.Config(main) where
 
-import Control.Monad ((>>), (>>=))
-
-import Data.Function (($), (.))
-import Control.Monad ((=<<))
-import Data.Eq (Eq((==)))
-import Text.Show (Show(show))
-import System.IO (IO, appendFile, writeFile)
-import Data.String (String)
+import Prelude
 
 import Development.Shake
 import Development.Shake.FilePath

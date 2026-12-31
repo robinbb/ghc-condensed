@@ -18,7 +18,7 @@ module Data.Bit.SIMD
   , selectBitsC
   ) where
 
-import System.IO (IO)
+import Prelude
 
 import Control.Monad.ST
 import Control.Monad.ST.Unsafe (unsafeIOToST)

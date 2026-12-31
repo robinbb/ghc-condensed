@@ -6,11 +6,7 @@ module Test.QuickCheck.Classes.Eq
   , substitutiveEqLaws
   ) where
 
-import Data.Bool (Bool(False, True), not)
-import Data.Function (($))
-import Data.Eq (Eq((/=), (==)))
-import Text.Show (Show)
-import Prelude (Integer)
+import Prelude
 
 import Data.Proxy (Proxy)
 import Test.QuickCheck hiding ((.&.))

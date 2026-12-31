@@ -7,7 +7,7 @@
 
 module Types.AdjustTreeItem where
 
-import Data.Bool (Bool)
+import Prelude
 
 import Annex.Common
 import Types.AdjustedBranch

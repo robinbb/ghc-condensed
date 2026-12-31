@@ -18,10 +18,7 @@ module Data.Text.Lens
   , data Text
   ) where
 
-import Data.Char (Char)
-import Data.Function (id, (.))
-import Data.Int (Int)
-import Data.String (String)
+import Prelude
 
 import           Control.Lens.Type
 import           Control.Lens.Getter

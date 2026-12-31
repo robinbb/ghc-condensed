@@ -48,17 +48,7 @@ module Lens.Micro.GHC
 where
 
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Tuple (uncurry)
-import Data.Bool (otherwise, (&&))
-import Data.Function (const, (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure))
-import Data.Traversable (Traversable(traverse))
-import Data.Ord (Ord((<), (<=)))
-import Prelude (type (~))
+import Prelude
 
 import Lens.Micro
 import Lens.Micro.Internal

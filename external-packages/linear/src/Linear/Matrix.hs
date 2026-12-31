@@ -45,16 +45,7 @@ module Linear.Matrix
   , luDetFinite
   ) where
 
-import Prelude (fromInteger, negate)
-
-import Data.Bool (otherwise)
-import Data.Function (flip, id, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<)))
-import Prelude (Fractional(recip, (/)), Integral, Num((*), (+), (-)),
-                fromIntegral, type (~))
+import Prelude
 
 import Control.Lens hiding (index)
 import Control.Lens.Internal.Context

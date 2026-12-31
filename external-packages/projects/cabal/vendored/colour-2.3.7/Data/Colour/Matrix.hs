@@ -22,13 +22,7 @@ THE SOFTWARE.
 -}
 module Data.Colour.Matrix where
 
-import Prelude (negate)
-import Prelude (error)
-
-import Data.List (map, sum, zipWith)
-import Data.Function ((.))
-import Data.Ratio (Rational)
-import Prelude (Fractional((/)), Num((*), (+), (-)))
+import Prelude
 
 import Data.List (transpose)
 

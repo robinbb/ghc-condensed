@@ -20,19 +20,7 @@ module Utility.SafeCommand (
         segmentXargsUnordered,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.List (elem, length, map, reverse, (++))
-import Data.Maybe (Maybe)
-import Data.Bool (Bool(False, True), otherwise, (&&), (||))
-import Data.Function (id, ($), (.))
-import Data.Functor ((<$>))
-import Data.Eq (Eq)
-import Data.Ord (Ord((<), (>)))
-import Data.String (String)
-import Text.Show (Show)
-import System.IO (IO)
-import Prelude (Num((+)))
+import Prelude
 
 import Utility.Process
 

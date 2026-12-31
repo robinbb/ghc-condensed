@@ -13,8 +13,7 @@
 
 module QC.IPv6.Types where
 
-import Data.Eq (Eq)
-import Text.Show (Show(show))
+import Prelude
 
 import qualified Data.Text as T
 

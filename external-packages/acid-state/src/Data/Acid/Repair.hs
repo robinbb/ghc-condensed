@@ -6,19 +6,7 @@ module Data.Acid.Repair
   ) where
 
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (dropWhile, map, reverse, unzip, zip, (++))
-import Data.Tuple (snd)
-import Data.Bool (Bool(False, True), not)
-import Data.Function (($), (.))
-import Control.Monad (Monad(return, (>>=)), mapM, mapM_)
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Num((+)), error)
+import Prelude
 
 import qualified Data.Acid.Archive as Archive
 import Data.Acid.Local (mkEventsLogKey, mkCheckpointsLogKey)

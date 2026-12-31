@@ -16,11 +16,7 @@ module Utility.Hash.HMAC (
 
 import Data.String (fromString)
 
-import Data.List (map, (++))
-import Data.Bool (Bool)
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.String (String)
+import Prelude
 
 import Utility.Hash.Types
 import qualified Data.ByteString as S

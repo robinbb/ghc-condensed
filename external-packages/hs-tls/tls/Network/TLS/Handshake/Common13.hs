@@ -45,19 +45,7 @@ module Network.TLS.Handshake.Common13 (
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(True), otherwise, (&&))
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Bounded (Bounded(maxBound))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Monoid (Monoid)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Integral(div), Num((*), (+), (-)), error, fromIntegral)
+import Prelude
 
 import Control.Concurrent.MVar
 import Control.Monad.State.Strict

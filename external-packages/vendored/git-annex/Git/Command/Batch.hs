@@ -7,8 +7,7 @@
 
 module Git.Command.Batch where
 
-import Data.Bool (Bool)
-import Data.Function (($))
+import Prelude
 
 import Common
 import Git

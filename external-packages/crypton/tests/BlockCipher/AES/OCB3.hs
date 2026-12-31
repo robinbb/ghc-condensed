@@ -3,10 +3,7 @@
 module BlockCipher.AES.OCB3 where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Int (Int)
+import Prelude
 
 import qualified Data.ByteString as B
 import Data.ByteString.Char8 ()

@@ -16,11 +16,7 @@
 
 module Data.Generics.SYB where
 
-import Data.List (foldl, foldr, map, (!!))
-import Data.Function (id, (.))
-import Control.Monad (Monad)
-import Control.Applicative (Applicative)
-import Data.Int (Int)
+import Prelude
 
 import Data.Generics.Uniplate.Operations
 

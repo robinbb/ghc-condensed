@@ -24,10 +24,7 @@ module Blaze.ByteString.Builder.Char.Utf8
     , fromLazyText
     ) where
 
-import Data.Char (Char)
-import Data.Function ((.))
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 import Blaze.ByteString.Builder.Compat.Write (Write, writePrimBounded)
 import           Data.ByteString.Builder ( Builder )

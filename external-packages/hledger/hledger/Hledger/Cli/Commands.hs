@@ -54,22 +54,8 @@ module Hledger.Cli.Commands (
 ) 
 where
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational)
-import Prelude (error)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), not, otherwise)
-import Data.Function (const, id, ($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>)))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import System.IO (IO)
-import Prelude (Num((+)), seq)
 
 import Data.Char (isAlphaNum, isSpace, toLower)
 import Data.Either (isRight)

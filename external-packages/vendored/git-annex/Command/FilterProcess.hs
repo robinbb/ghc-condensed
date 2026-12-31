@@ -7,9 +7,7 @@
 
 module Command.FilterProcess where
 
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (($), (.))
+import Prelude
 
 import Command
 import qualified Command.Smudge

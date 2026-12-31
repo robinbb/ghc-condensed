@@ -13,10 +13,7 @@ Test parsing of footnotes in org input.
 module Tests.Readers.Org.Inline.Note (tests) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Function (($), (.))
-import Data.Monoid (Monoid(mconcat))
+import Prelude
 
 import Test.Tasty (TestTree)
 import Tests.Helpers ((=?>))

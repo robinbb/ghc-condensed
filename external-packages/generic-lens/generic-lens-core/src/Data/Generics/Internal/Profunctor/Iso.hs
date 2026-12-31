@@ -17,8 +17,7 @@
 -----------------------------------------------------------------------------
 module Data.Generics.Internal.Profunctor.Iso where
 
-import Data.Either (Either(Left, Right))
-import Data.Function (id, ($), (.))
+import Prelude
 
 import Data.Profunctor.Indexed
 import GHC.Generics           ((:*:)(..), (:+:)(..), Generic(..), M1(..), K1(..), Rep)

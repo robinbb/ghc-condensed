@@ -1,6 +1,6 @@
 module Control.Reaper.Internal (Reaper (..)) where
 
-import System.IO (IO)
+import Prelude
 
 -- | A data structure to hold reaper APIs.
 data Reaper workload item = Reaper

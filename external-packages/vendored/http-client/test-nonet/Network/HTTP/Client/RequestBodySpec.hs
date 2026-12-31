@@ -2,10 +2,7 @@
 module Network.HTTP.Client.RequestBodySpec where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
+import Prelude
 
 import Control.Monad
 import Test.Hspec

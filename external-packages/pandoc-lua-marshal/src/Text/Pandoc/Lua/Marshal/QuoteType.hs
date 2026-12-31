@@ -10,8 +10,7 @@ module Text.Pandoc.Lua.Marshal.QuoteType
   , pushQuoteType
   ) where
 
-import Data.Function ((.))
-import Text.Show (Show(show))
+import Prelude
 
 import HsLua
 import Text.Pandoc.Definition (QuoteType)

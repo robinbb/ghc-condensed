@@ -2,8 +2,7 @@
 {-# LANGUAGE Safe        #-}
 module RERE.Tuples where
 
-import Data.Eq (Eq)
-import Data.Ord (Ord)
+import Prelude
 
 -------------------------------------------------------------------------------
 -- 3-tuples

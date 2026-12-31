@@ -2,14 +2,8 @@
 
 module Hledger.Flow.Logging where
 
-import Control.Monad ((>>), (>>=))
+import Prelude
 import Data.String (fromString)
-
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show(show))
-import System.IO (IO)
 
 import Control.Concurrent.Async (wait, withAsync)
 import Control.Concurrent.STM

@@ -25,18 +25,7 @@ module System.IO.HVFS.Combinators ( -- * Restrictions
                                     HVFSChroot, newHVFSChroot)
     where
 
-import Control.Monad ((>>=), (>>))
-
-import Data.List (drop, length, take, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Char (Char)
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((/=)))
-import Data.String (String)
-import Text.Show (Show)
-import System.IO (FilePath, IO)
+import Prelude
 
 import System.IO ( IOMode(ReadMode) )
 import System.IO.Error
@@ -55,7 +44,6 @@ import           System.FilePath                (isPathSeparator, pathSeparator,
 import           System.Path                    (secureAbsNormPath)
 import           System.Path.NameManip          (normalise_path)
 import qualified Data.List.NonEmpty as NE
-import Prelude (error)
 
 ----------------------------------------------------------------------
 -- Providing read-only access

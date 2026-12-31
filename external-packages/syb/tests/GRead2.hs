@@ -1,15 +1,7 @@
 
 module GRead2 (GRead2.gread, runDec, parseConstr, readM, argOf, yareadM) where
 
-import Data.List (drop, length, take)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (otherwise)
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>=)))
-import Control.Applicative (Applicative)
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Prelude (undefined)
+import Prelude hiding (read)
 
 {-
 
@@ -19,7 +11,6 @@ For the full/real story see Data.Generics.Text.
 
 -}
 
-import Control.Applicative (Applicative(..))
 import Control.Monad (ap, liftM)
 import Data.Generics
 

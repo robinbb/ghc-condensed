@@ -45,14 +45,7 @@ module Language.Haskell.Exts.Parser
     , ModuleHeadAndImports(..)
     ) where
 
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.String (String)
-import Text.Show (Show)
+import Prelude
 
 import Data.Data hiding (Fixity)
 import Language.Haskell.Exts.Fixity

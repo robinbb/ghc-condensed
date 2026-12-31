@@ -56,24 +56,8 @@ module Lens.Micro.TH
 where
 
 
-import Prelude (fromInteger, error)
+import Prelude
 import qualified Data.List.NonEmpty as NE
-
-import Data.List (all, any, break, concat, concatMap, elem, foldl, foldr,
-                  length, map, null, or, repeat, zip, zipWith,
-                  (++), (!!))
-import Data.Tuple (snd, uncurry)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Function (const, flip, id, ($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Traversable (Traversable(sequenceA, traverse))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Num((+), (-)))
 
 import           Control.Monad
 import           Control.Monad.Trans.State

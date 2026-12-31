@@ -10,10 +10,7 @@
 module Annex.VariantFile where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
+import Prelude
 
 import Annex.Common
 import Utility.Hash

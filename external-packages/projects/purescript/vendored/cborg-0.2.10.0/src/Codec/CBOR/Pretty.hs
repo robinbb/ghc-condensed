@@ -19,21 +19,7 @@ module Codec.CBOR.Pretty
   ( prettyHexEnc -- :: Encoding -> String
   ) where
 
-import Prelude (fromInteger, negate)
-
-import Data.List (foldr, map, replicate, unwords, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (const, id, ($), (.))
-import Data.Functor (Functor)
-import Control.Monad (Monad(return, (>>), (>>=)), MonadFail(fail))
-import Control.Applicative (Applicative(pure, (*>), (<*), (<*>)))
-import Data.Ord (Ord((<), (>)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show), ShowS, showString, shows)
-import Prelude (Double, Float, Integer, Num((+)), fromIntegral)
+import Prelude
 
 #include "cbor.h"
 

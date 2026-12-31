@@ -3,14 +3,8 @@
 
 module Database.Persist.TH.EntityHaddockSpec (spec) where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-
-import Data.List (unlines)
-import Data.Maybe (Maybe(Just))
-import Data.Function (($))
-import Control.Monad ((=<<))
-import Data.String (String)
 
 import TemplateTestImports
 

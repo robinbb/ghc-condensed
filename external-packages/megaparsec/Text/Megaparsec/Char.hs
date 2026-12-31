@@ -56,12 +56,7 @@ module Text.Megaparsec.Char
   )
 where
 
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool, (&&), (||))
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.String (String)
-import Prelude (type (~))
+import Prelude
 
 import Control.Applicative
 import Data.Char

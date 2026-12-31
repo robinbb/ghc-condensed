@@ -45,17 +45,8 @@ module Hakyll.Web.Meta.JSONLD
   ( jsonldField
   ) where
 
-import Data.Eq ((==))
+import Prelude
 import Data.String (fromString)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (either)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad((>>=)), MonadFail(fail))
-import Control.Applicative (Applicative(pure))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
 
 import Data.Aeson ((.=), pairs)
 import Data.Aeson.Encoding (encodingToLazyByteString)

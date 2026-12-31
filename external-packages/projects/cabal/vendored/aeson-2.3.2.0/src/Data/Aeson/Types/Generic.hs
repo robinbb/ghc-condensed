@@ -31,13 +31,7 @@ module Data.Aeson.Types.Generic
     , (:*)(..)
     ) where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Nothing))
-import Data.Function (($))
-import Data.Functor (Functor)
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 import Data.Kind (Type)
 

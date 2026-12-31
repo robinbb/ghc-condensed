@@ -25,12 +25,7 @@ distinctions' as well.
 
 module FoldTree (tests) where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Bool (Bool(False, True))
-import Data.Int (Int)
-import Text.Show (Show(show))
+import Prelude
 
 import Test.Tasty.HUnit
 

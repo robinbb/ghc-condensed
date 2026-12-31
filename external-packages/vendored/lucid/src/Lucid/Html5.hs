@@ -7,12 +7,10 @@ module Lucid.Html5 where
 
 import Data.String (fromString)
 
-import Data.Function (const, (.))
-import Control.Applicative (Applicative(pure, (*>)))
+import Prelude
 
 import           Lucid.Base
 
-import           Data.Monoid
 import           Data.Text (Text, unwords)
 
 -------------------------------------------------------------------------------

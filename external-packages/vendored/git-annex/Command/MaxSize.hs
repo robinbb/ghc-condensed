@@ -10,16 +10,7 @@
 module Command.MaxSize where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Tuple (snd)
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (const, flip, ($))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<=)))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Num((-)))
+import Prelude
 
 import Command
 import qualified Remote

@@ -12,18 +12,8 @@ Tests for the ODT writers.
 -}
 module Tests.Writers.ODT (tests) where
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(True))
-import Data.Function (($), (.))
-import Control.Monad (Monad(return, (>>)))
-import Data.Eq (Eq((==)))
-import Data.Monoid (Monoid(mempty))
-import System.IO (IO)
 
 import Data.Text (Text)
 import qualified Data.Text as T

@@ -1,12 +1,7 @@
 -- | Like @<https://hackage.haskell.org/package/aeson-qq/docs/Data-Aeson-QQ.html Data.Aeson.QQ>@ but without interpolation.
 module Data.Aeson.QQ.Simple (aesonQQ) where
 
-import Data.List ((++))
-import Data.Either (Either(Left, Right))
-import Data.Function (const, ($))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (error)
+import Prelude
 
 import           Data.Aeson
 import qualified Data.Text                  as T

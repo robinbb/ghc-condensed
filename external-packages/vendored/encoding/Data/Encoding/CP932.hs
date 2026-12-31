@@ -5,13 +5,7 @@ module Data.Encoding.CP932
   (CP932(CP932))
   where
 
-import Prelude (fromInteger)
-
-import Control.Monad (Monad(return, (>>=)))
-import Data.Eq (Eq)
-import Data.Ord (Ord((<), (>)))
-import Text.Show (Show)
-import Prelude (Num((*), (+), (-)), fromIntegral)
+import Prelude
 
 import Control.Throws
 import Data.Encoding.Base

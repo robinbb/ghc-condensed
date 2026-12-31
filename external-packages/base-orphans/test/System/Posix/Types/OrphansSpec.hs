@@ -2,15 +2,7 @@
 {-# OPTIONS_GHC -Wno-deprecations #-}
 module System.Posix.Types.OrphansSpec (main, spec) where
 
-import Control.Monad ((>>))
-
-import Data.Bool (Bool, (&&))
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Bounded (Bounded(maxBound, minBound))
-import System.IO (IO)
-import Prelude (Integral(div, divMod, mod, quot, quotRem, rem, toInteger),
-                fromIntegral)
+import Prelude
 
 #include "HsBaseConfig.h"
 

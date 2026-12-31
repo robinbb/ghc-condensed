@@ -7,14 +7,7 @@
 
 module Git.CheckAttr where
 
-import Prelude (fromInteger)
-
-import Data.Tuple (snd)
-import Data.Bool (Bool(True), otherwise)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Prelude (Num((*), (+)))
+import Prelude
 
 import Common
 import Git

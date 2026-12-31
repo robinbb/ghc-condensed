@@ -4,16 +4,7 @@ module Network.TLS.Record.Decrypt (
     paddingIsValid,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(True), otherwise, (&&), (||))
-import Data.Function (($))
-import Data.Eq (Eq((/=), (==)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Integral(div, mod), Num((*), (+), (-)), fromIntegral, seq)
+import Prelude
 
 import Control.Monad.State.Strict
 import Crypto.Cipher.Types (AuthTag (..))

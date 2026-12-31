@@ -14,25 +14,9 @@ offline, by incorporating linked images, CSS, and scripts into
 the HTML using data URIs.
 -}
 module Text.Pandoc.SelfContained ( makeDataURI, makeSelfContained ) where
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-import Data.List (any, dropWhile, elem, lookup, map, notElem, span, take,
-                  takeWhile, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False), not, otherwise, (&&), (||))
-import Data.Function (const, ($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (void, Monad(return, (>>=)), mapM)
-import Control.Applicative (Applicative((<*)))
-import Data.Eq (Eq((/=), (==)))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show(show))
-import System.IO (FilePath)
-import Prelude (Double)
+import Control.Monad (void)
 import qualified Codec.Compression.Zlib.Internal as Zlib
 import Control.Applicative ((<|>))
 import Data.ByteString (ByteString)

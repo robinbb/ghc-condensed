@@ -5,15 +5,7 @@ module Test.QuickCheck.Classes.Ix
   ( ixLaws
   ) where
 
-import Prelude (fromInteger)
-
-import Data.List (elem, length, map, (!!))
-import Data.Bool ((&&))
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<=), (>=)))
-import Text.Show (Show)
-import Prelude (Num((-)))
+import Prelude
 
 import Data.Ix (Ix(..))
 import Data.Proxy (Proxy)

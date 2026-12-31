@@ -6,13 +6,7 @@
 -- with minor modifications
 module Test.Tasty.HUnit.Orig where
 
-import Data.List (null, reverse, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool)
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO)
+import Prelude
 
 import qualified Control.Exception as E
 import Control.Monad

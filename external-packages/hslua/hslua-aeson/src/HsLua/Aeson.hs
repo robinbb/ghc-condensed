@@ -32,18 +32,8 @@ module HsLua.Aeson
   , pushToAeson
   ) where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Bool (Bool(False, True))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>=)))
-import Control.Applicative (Applicative(pure, (<*)))
-import Data.Eq (Eq((/=)))
-import Prelude (Double, ($!))
 
 import Control.Applicative ((<|>))
 import Control.Monad ((<$!>), void)

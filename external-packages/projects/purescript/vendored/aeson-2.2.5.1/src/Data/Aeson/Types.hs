@@ -173,8 +173,7 @@ module Data.Aeson.Types
     , formatError
     ) where
 
-import Data.Function ((.))
-import Data.Foldable (Foldable)
+import Prelude
 
 import Data.Aeson.Encoding (Encoding, unsafeToEncoding, fromEncoding, Series, pairs)
 import Data.Aeson.Types.Class

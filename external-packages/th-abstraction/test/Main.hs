@@ -23,23 +23,7 @@ the versions of GHC supported by this package.
 -}
 module Main (main) where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.List (length, map, null, unlines, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either, either)
-import Data.Bool (Bool(True))
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Control.Monad (Monad(return), MonadFail(fail), mapM, mapM_, sequence)
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Text.Read (Read)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Double, undefined)
+import Prelude
 
 import           Control.Monad (unless, when, zipWithM_)
 import qualified Data.Map as Map

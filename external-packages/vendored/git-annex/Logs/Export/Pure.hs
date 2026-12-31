@@ -22,11 +22,7 @@ module Logs.Export.Pure (
         updateForExportChange,
 ) where
 
-import Data.Bool (Bool(True), otherwise, (||))
-import Data.Function (const, (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord)
-import Text.Show (Show)
+import Prelude
 
 import Annex.Common
 import Annex.VectorClock

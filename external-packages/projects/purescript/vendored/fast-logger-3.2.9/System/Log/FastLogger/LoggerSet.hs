@@ -29,12 +29,7 @@ module System.Log.FastLogger.LoggerSet (
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool ((&&))
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import System.IO (FilePath, IO)
+import Prelude
 
 import Control.Concurrent (getNumCapabilities)
 import Control.Debounce (debounceAction, defaultDebounceSettings, mkDebounce, debounceThreadName)

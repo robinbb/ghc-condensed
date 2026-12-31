@@ -98,15 +98,8 @@ module Data.Serialize.Get (
     , getNested
   ) where
 
-import Prelude (fromInteger, maybe)
+import Prelude
 import qualified Data.List.NonEmpty as NE
-
-import Data.List (reverse, unlines)
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst)
-import Control.Monad (MonadFail(fail))
-import Text.Show (Show(show))
-import Prelude (Num((+), (-)), fromIntegral)
 
 import qualified Control.Applicative as A
 import qualified Control.Monad as M

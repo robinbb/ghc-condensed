@@ -16,20 +16,7 @@ module Text.Pandoc.Readers.Haddock
     ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (concatMap, elem, length, map, maximum, null, replicate,
-                  span, (++))
-import Data.Maybe (Maybe(Nothing), maybe)
-import Data.Either (Either(Left, Right))
-import Data.Tuple (snd)
-import Data.Bool (Bool(False, True), not, otherwise)
-import Data.Function (($), (.))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mappend, mconcat, mempty))
+import Prelude
 
 import Control.Monad.Except (throwError)
 import Data.List (intersperse)

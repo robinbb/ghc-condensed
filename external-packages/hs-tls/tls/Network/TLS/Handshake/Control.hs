@@ -7,8 +7,7 @@ module Network.TLS.Handshake.Control (
     NegotiatedProtocol,
 ) where
 
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 import Crypto.Debug (DebugShow (..))
 import Network.TLS.Cipher

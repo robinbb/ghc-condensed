@@ -4,13 +4,7 @@ module Zinza.Writer (
     tell,
     ) where
 
-import Data.Tuple (fst)
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>), (>>=)))
-import Control.Applicative (Applicative(pure, (*>), (<*), (<*>)))
-import Data.String (String)
-import Text.Show (ShowS, showString)
+import Prelude
 
 -- | 'String' writer monad.
 newtype Writer a = Writer { unWriter :: ShowS -> (ShowS, a) }

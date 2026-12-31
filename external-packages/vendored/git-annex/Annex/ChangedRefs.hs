@@ -17,11 +17,7 @@ module Annex.ChangedRefs
         ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (const, id, ($), (.))
-import Text.Show (Show)
+import Prelude
 
 import Annex.Common
 import Utility.DirWatcher

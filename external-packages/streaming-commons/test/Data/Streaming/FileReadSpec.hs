@@ -1,9 +1,6 @@
 module Data.Streaming.FileReadSpec (spec) where
 
-import Control.Monad ((>>=))
-
-import Data.Function (id, ($), (.))
-import Control.Monad (Monad(return))
+import Prelude
 
 import Test.Hspec
 import qualified Data.ByteString as S

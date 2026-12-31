@@ -72,7 +72,6 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Applicative (Const(Const))
 import Data.Functor.Identity (Identity(Identity))
-import Data.Monoid (mappend)
 import Data.Proxy (Proxy(Proxy))
 import Text.Show (showListWith)
 

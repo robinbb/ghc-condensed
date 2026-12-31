@@ -29,14 +29,7 @@ module Git.CatFile (
         catObjectMetaDataStream,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), otherwise, (&&))
-import Data.Function (const, flip, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Text.Show (Show(show))
-import Prelude (error, fromIntegral)
+import Prelude
 
 import System.IO
 import qualified Data.ByteString as S

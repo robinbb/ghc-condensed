@@ -5,15 +5,7 @@
 
 module System.TimeManager.Internal where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import System.IO (IO)
+import Prelude
 
 import Control.Concurrent.MVar (MVar, modifyMVar, newMVar)
 import Data.IORef (IORef, readIORef)

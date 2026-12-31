@@ -16,17 +16,7 @@ module OpenSSL.EVP.Digest
     , pkcs5_pbkdf2_hmac_sha1
     )
     where
-import Prelude (fromInteger)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(True))
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>), (>>=)))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Data.String (String)
-import System.IO (IO)
-import Prelude (fromIntegral)
+import Prelude
 #include "HsOpenSSL.h"
 import Data.ByteString.Internal (create)
 import Data.ByteString.Unsafe (unsafeUseAsCStringLen)

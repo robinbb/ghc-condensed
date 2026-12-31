@@ -1,13 +1,8 @@
 {-# LANGUAGE OverloadedStrings #-}
 module Servant.API.ResponseHeadersSpec where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Data.Int (Int)
-import Data.String (String)
 
 import           Data.Proxy
 import           GHC.TypeLits

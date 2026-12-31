@@ -10,12 +10,7 @@
 module Git.Objects where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True), not)
-import Data.Function (flip, id, ($), (.))
-import Data.Eq (Eq((==)))
-import System.IO (FilePath)
+import Prelude
 
 import Common
 import Git

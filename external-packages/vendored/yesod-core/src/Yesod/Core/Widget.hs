@@ -52,17 +52,7 @@ module Yesod.Core.Widget
     , asWidgetT
     ) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either, either)
-import Data.Function (const, flip, id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Monoid (Monoid(mempty))
-import System.IO (FilePath)
-import Prelude (type (~))
+import Prelude
 
 import Data.Monoid (Last (..))
 import qualified Text.Blaze.Html5 as H

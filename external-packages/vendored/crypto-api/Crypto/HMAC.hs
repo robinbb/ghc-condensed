@@ -10,14 +10,7 @@ module Crypto.HMAC
         , MacKey(..)
         ) where
 
-import Prelude (fromInteger)
-
-import Data.Function (($), (.))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq)
-import Data.Ord (Ord(compare), Ordering(EQ, GT, LT))
-import Text.Show (Show)
-import Prelude (Integral(div), Num((-)))
+import Prelude
 
 import qualified Data.ByteString as B
 import qualified Data.ByteString.Lazy as L

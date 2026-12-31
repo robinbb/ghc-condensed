@@ -147,18 +147,7 @@ module Yamlet
 
 import Data.String (fromString)
 import GHC.Records (getField)
-import Prelude (fromInteger)
-
-import Data.List (map, null, (++))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (snd)
-import Data.Bool (otherwise, (&&))
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure))
-import Data.Int (Int)
-import Data.String (String)
-import System.IO (FilePath, IO)
+import Prelude
 
 import Control.Monad
 import Data.Bifunctor

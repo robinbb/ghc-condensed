@@ -12,17 +12,7 @@ module Hledger.Data.PeriodicTransaction (
 where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Bool (Bool(True))
-import Data.Function (($), (.))
-import Control.Monad (mapM_)
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show(show))
+import Prelude
 
 import Data.Function ((&))
 import Data.Maybe (isNothing)

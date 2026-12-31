@@ -13,27 +13,8 @@ module Database.Persist.Types.Base
     , SourceSpan (..)
     ) where
 
-import Data.Eq ((==))
+import Prelude
 import Data.String (fromString)
-
-import Data.List (all, elem, filter, map, notElem, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool, otherwise, (&&))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Applicative (Applicative(pure))
-import Data.Foldable (Foldable(foldMap))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Bounded (Bounded)
-import Data.Enum (Enum)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mappend, mconcat))
-import Text.Read (Read, reads)
-import Text.Show (Show(show))
-import Prelude (Integer, error)
 
 import Control.Exception (Exception)
 import Data.Char (isSpace)

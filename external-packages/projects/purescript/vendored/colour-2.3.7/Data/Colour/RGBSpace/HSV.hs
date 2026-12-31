@@ -29,13 +29,7 @@ module Data.Colour.RGBSpace.HSV
  )
 where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.Ord (Ord)
-import Prelude (Fractional((/)), Integral(mod), Num((*), (-)),
-                RealFrac(floor))
+import Prelude
 
 import Data.Colour.RGB
 

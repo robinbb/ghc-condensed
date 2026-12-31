@@ -13,10 +13,7 @@ Test parsing of org lists.
 module Tests.Readers.Org.Block.List (tests) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Data.Monoid (Monoid(mconcat))
+import Prelude
 
 import Data.Text (Text)
 import Test.Tasty (TestTree)

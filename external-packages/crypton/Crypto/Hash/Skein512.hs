@@ -19,10 +19,7 @@ module Crypto.Hash.Skein512 (
     Skein512_512 (..),
 ) where
 
-import Prelude (fromInteger)
-
-import Text.Show (Show)
-import System.IO (IO)
+import Prelude
 
 import Crypto.Hash.Types
 import Crypto.Internal.Nat

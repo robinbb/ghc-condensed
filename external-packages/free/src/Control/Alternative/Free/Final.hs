@@ -20,9 +20,7 @@ module Control.Alternative.Free.Final
   , hoistAlt
   ) where
 
-import Data.Function (($), (.))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mappend, mempty))
+import Prelude
 
 import Control.Applicative
 import Data.Functor.Apply

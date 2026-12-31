@@ -37,12 +37,7 @@ module Time.Compat
   , diffTimeToTimeOfDay
   ) where
 
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Data.Ratio (Rational)
-import Prelude (Integer, Integral(divMod), Num((*), (-)), Real(toRational),
-                RealFrac(properFraction, round), fromIntegral)
+import Prelude
 
 import           Time.Time ( timeConvert )
 import           Time.Types ( Date, Elapsed (..), TimeOfDay (..) )

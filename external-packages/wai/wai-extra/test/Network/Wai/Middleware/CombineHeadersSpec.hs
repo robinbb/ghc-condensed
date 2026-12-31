@@ -5,15 +5,8 @@ module Network.Wai.Middleware.CombineHeadersSpec (
     spec,
 ) where
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import Control.Applicative (Applicative(pure))
-import Data.Semigroup (Semigroup((<>)))
-import System.IO (IO)
-import Prelude (error)
 
 import Data.ByteString (ByteString)
 import Data.IORef (newIORef, readIORef, writeIORef)

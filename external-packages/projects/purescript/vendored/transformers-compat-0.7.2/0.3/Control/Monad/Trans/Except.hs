@@ -80,11 +80,9 @@ import Control.Monad.Error.Class
 import Control.Monad.RWS.Class
 #endif
 
-import Data.Foldable (Foldable(foldMap))
 import Data.Functor.Classes
 import Data.Functor.Identity
 import Data.Monoid
-import Data.Traversable (Traversable(traverse))
 
 #ifndef HASKELL98
 import GHC.Generics

@@ -3,12 +3,7 @@ module Language.JavaScript.Parser.SrcLocation (
   , tokenPosnEmpty
   ) where
 
-import Prelude (fromInteger)
-
-import Data.Eq (Eq)
-import Data.Int (Int)
-import Text.Read (Read)
-import Text.Show (Show)
+import Prelude
 
 import Data.Data
 

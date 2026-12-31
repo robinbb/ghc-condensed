@@ -10,21 +10,7 @@ module Codec.Picture.Png.Internal.Export( PngSavable( .. )
                                , encodeDynamicPng
                                , writeDynamicPng
                                ) where
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-import Data.List (concat)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(True), otherwise, (||))
-import Data.Function (($), (.))
-import Control.Monad (Monad(return, (>>)))
-import Data.Eq (Eq((/=)))
-import Data.Ord (Ord((<=), (>), (>=)))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import System.IO (FilePath, IO)
-import Prelude (Num((*), (+), (-)), fromIntegral, undefined, type (~))
+import Prelude
 
 import Control.Monad( forM_ )
 import Control.Monad.ST( ST, runST )

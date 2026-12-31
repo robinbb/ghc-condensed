@@ -92,22 +92,8 @@ module Network.CGI (
   , formEncode, urlEncode, formDecode, urlDecode
   ) where
 
-import Control.Monad ((>>))
+import Prelude
 import qualified Data.List.NonEmpty as NE
-import Prelude (fromInteger, error)
-
-import Data.List (break, lookup, map, notElem, null, unlines, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Tuple (fst)
-import Data.Bool (not, (&&), (||))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Eq (Eq((/=), (==)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (Read)
-import Text.Show (Show(show))
 
 import Control.Exception (Exception(..), SomeException, ErrorCall(..))
 import Control.Monad.Catch (MonadCatch(..), handle)

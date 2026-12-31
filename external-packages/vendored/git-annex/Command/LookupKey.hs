@@ -7,10 +7,7 @@
 
 module Command.LookupKey where
 
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.String (String)
+import Prelude
 
 import Command
 import Annex.CatFile

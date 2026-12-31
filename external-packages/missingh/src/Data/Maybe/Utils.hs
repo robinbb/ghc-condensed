@@ -23,10 +23,7 @@ module Data.Maybe.Utils
      forceMaybe, forceMaybeMsg
 ) where
 
-import Data.Maybe (Maybe, maybe)
-import Data.Function (id)
-import Data.String (String)
-import Prelude (error)
+import Prelude
 
 import Data.Maybe (fromJust)
 

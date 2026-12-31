@@ -2,7 +2,7 @@
 {-# OPTIONS_GHC -Wno-missing-signatures #-}
 module Spec.OverloadedStrings.OverloadedStrings where
 
-import Data.String (String)
+import Prelude
 
 import Data.String ( IsString(fromString) )
 

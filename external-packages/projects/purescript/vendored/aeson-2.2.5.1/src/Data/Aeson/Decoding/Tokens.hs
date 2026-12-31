@@ -8,15 +8,7 @@ module Data.Aeson.Decoding.Tokens (
     TkRecord (..),
 ) where
 
-import Data.Function (const)
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Applicative (Applicative(pure))
-import Data.Foldable (Foldable(foldMap))
-import Data.Traversable (Traversable(traverse))
-import Data.Eq (Eq)
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show)
-import Prelude (Integer)
+import Prelude
 
 import           Data.Aeson.Key            (Key)
 import           Data.Bifoldable           (Bifoldable (..))

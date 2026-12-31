@@ -11,13 +11,7 @@ module Annex.StallDetection (
         StallDetection,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Data.Ord (Ord(max, min, (<), (>)))
-import Prelude (Double, Fractional((/)), Integer, Integral(div),
-                Num((*), (-)), RealFrac(ceiling, floor), fromIntegral)
+import Prelude
 
 import Annex.Common
 import Types.StallDetection

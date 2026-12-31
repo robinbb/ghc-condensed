@@ -21,13 +21,7 @@ module Data.Constraint.Deferrable
   , (:~:)(Refl)
   ) where
 
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right), either)
-import Data.Function (id, ($), (.))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (type (~))
+import Prelude
 
 import Control.Exception
 import Control.Monad

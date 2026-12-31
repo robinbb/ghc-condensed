@@ -7,7 +7,7 @@
 
 module Command.PrePush where
 
-import Data.Function (($))
+import Prelude
 
 import Command
 import Remote.List

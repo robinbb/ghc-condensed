@@ -1,7 +1,7 @@
 
 module Spec.TypeDataDecl.TypeDataDecl where
 
-import Data.Int (Int)
+import Prelude
 
 data Kind = MkKind
 

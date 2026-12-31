@@ -35,19 +35,7 @@ module Hledger.Data.Period (
 where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (length, (++), (!!))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (snd)
-import Data.Bool (Bool(False, True), otherwise, (&&), (||))
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<), (<=), (>), (>=)))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Prelude (Integral(div, toInteger), Num((*), (+), (-)))
+import Prelude
 
 import Data.Text (Text)
 import Data.Text qualified as T

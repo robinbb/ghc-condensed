@@ -11,12 +11,7 @@
 module Remote.External.AsyncExtension (runRelayToExternalAsync) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True))
-import Data.Function (($), (.))
-import Data.Enum (Enum(succ))
-import Data.String (String)
+import Prelude
 
 import Common
 import Annex

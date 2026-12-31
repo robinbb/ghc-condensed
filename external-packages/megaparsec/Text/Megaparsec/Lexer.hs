@@ -22,8 +22,7 @@ module Text.Megaparsec.Lexer
   )
 where
 
-import Data.Function (($), (.))
-import Control.Applicative (Applicative((<*)))
+import Prelude
 
 import qualified Data.CaseInsensitive as CI
 import Text.Megaparsec

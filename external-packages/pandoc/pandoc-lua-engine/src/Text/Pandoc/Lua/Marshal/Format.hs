@@ -20,17 +20,7 @@ module Text.Pandoc.Lua.Marshal.Format
 
 import Data.String (fromString)
 
-import Data.List (filter, map, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (fst, snd, uncurry)
-import Data.Bool (Bool(False, True), not)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>=)), (=<<))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
+import Prelude
 
 import Control.Applicative ((<|>))
 import Control.Monad ((<$!>))

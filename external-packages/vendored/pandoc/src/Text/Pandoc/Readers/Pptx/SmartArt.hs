@@ -17,18 +17,7 @@ module Text.Pandoc.Readers.Pptx.SmartArt
   ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (concatMap, filter, foldr, lookup, map, null, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right))
-import Data.Bool (not)
-import Data.Function (id, ($), (.))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Eq (Eq((/=)))
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show)
-import System.IO (FilePath)
+import Prelude
 
 import Codec.Archive.Zip (Archive, findEntryByPath, fromEntry)
 import qualified Data.Map.Strict as M

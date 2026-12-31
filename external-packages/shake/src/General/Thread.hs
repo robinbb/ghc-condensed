@@ -7,12 +7,7 @@ module General.Thread(
     Thread, newThreadFinally, stopThreads
     ) where
 
-import Data.Either (Either(Right), either)
-import Data.Bool (Bool(False, True))
-import Data.Function (flip, ($))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import System.IO (IO)
+import Prelude
 
 import General.Cleanup
 import Data.Hashable

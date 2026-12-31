@@ -16,14 +16,8 @@
 -- Automatic wrapping of JSON responses to convert into JSONP.
 module Network.Wai.Middleware.Jsonp (jsonp) where
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-
-import Data.List (filter, lookup)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($))
-import Data.Eq (Eq((/=)))
-import Data.Monoid (Monoid(mappend))
 
 import Control.Monad (join)
 import Data.ByteString (ByteString)

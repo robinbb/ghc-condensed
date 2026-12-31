@@ -28,8 +28,7 @@ module Data.Constraint.Unsafe
   , unsafeSSymbol
   ) where
 
-import Data.Char (Char)
-import Data.String (String)
+import Prelude
 
 import Data.Coerce
 import Data.Constraint

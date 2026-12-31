@@ -1,8 +1,7 @@
 
 module Database.Persist.TH.KindEntitiesSpecImports where
 
-import Data.Functor ((<$>))
-import Data.Ratio (Rational)
+import Prelude
 
 import Data.Proxy
 import TemplateTestImports

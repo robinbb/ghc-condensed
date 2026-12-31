@@ -41,29 +41,11 @@ module Network.HTTP.Client.Types
     , MaxNumberHeaders (..)
     ) where
 
-import Control.Monad ((>>), (>>=))
+import Prelude
 
-import Data.List (and, unlines, zipWith, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool, otherwise, (&&))
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor)
-import Control.Monad (Monad(return))
 import Data.Foldable (Foldable)
 import Data.Traversable (Traversable)
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (>)), Ordering(GT, LT))
-import Data.Bounded (Bounded)
-import Data.Enum (Enum)
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup)
 import Data.Monoid (Monoid)
-import Text.Read (Read)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Num((+)), error, fromIntegral)
 
 import Network.HTTP.Types
 import Control.Exception (Exception, SomeException, throwIO)
@@ -72,8 +54,6 @@ import qualified Data.ByteString as S
 import qualified Data.ByteString.Lazy as L
 import Blaze.ByteString.Builder (Builder, fromLazyByteString, fromByteString, toLazyByteString)
 import Data.Int (Int64)
-import Data.Monoid (Monoid(..))
-import Data.Semigroup (Semigroup(..))
 import Data.String (IsString, fromString)
 import Data.Time (UTCTime)
 import qualified Data.List as DL

@@ -19,17 +19,7 @@ module Statistics.Sample.Histogram
     , range
     ) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
-import Control.Monad (Monad(return, (>>=)), (=<<))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (>=)))
-import Data.Int (Int)
-import Prelude (Double, Fractional((/)), Num(abs, (*), (+), (-)),
-                RealFrac(truncate), error, fromIntegral, realToFrac)
+import Prelude
 
 import Control.Monad.ST
 import Numeric.MathFunctions.Constants (m_epsilon,m_tiny)

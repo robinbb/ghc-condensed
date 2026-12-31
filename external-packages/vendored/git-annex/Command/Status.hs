@@ -7,9 +7,7 @@
 
 module Command.Status where
 
-import Data.Function (($), (.))
-import Data.String (String)
-import System.IO (FilePath)
+import Prelude
 
 import Command
 import qualified Annex

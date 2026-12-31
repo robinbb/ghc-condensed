@@ -1,12 +1,7 @@
 
 module Test.Live(main) where
 
-import Control.Monad ((>>))
-
-import Data.List (words)
-import Data.Function (($))
-import Data.String (String)
-import System.IO (IO)
+import Prelude
 
 import Development.Shake
 import Test.Type

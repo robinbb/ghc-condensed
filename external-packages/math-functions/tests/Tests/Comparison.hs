@@ -2,12 +2,7 @@
 -- Tests for approximate comparison
 module Tests.Comparison (tests) where
 
-import Prelude (fromInteger, negate)
-
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Prelude (Fractional((/)), Num(abs, (+)), RealFloat(isNaN),
-                fromIntegral)
+import Prelude
 
 import Test.Tasty
 import Test.Tasty.QuickCheck

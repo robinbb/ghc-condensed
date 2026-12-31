@@ -80,29 +80,7 @@ module Codec.Archive.Zip
 
 import Data.String (fromString)
 
-import Data.List (concat, elem, filter, foldl, iterate, length,
-                  map, notElem, null, reverse, scanl, scanl1, sum, (++),
-                  (!!))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right))
-import Data.Tuple (snd)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Char (Char)
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>), (>>=)), MonadFail(fail), mapM,
-                      mapM_)
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<), (<=), (>), (>=)))
-import Data.Enum (Enum(fromEnum, toEnum))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (Read)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Float, Fractional((/)), Integer, Integral(div, toInteger),
-                Num(fromInteger, (*), (+), (-)), RealFrac(floor),
-                fromIntegral, ioError, odd, seq)
+import Prelude
 
 import Data.Time.Calendar ( toGregorian, fromGregorian )
 import Data.Time.Clock ( UTCTime(..) )
@@ -155,7 +133,6 @@ import qualified Codec.Compression.Zlib.Raw as Zlib
 import qualified Codec.Compression.Zlib.Internal as ZlibInt
 import System.IO.Error (isAlreadyExistsError)
 import qualified Data.List.NonEmpty as NE
-import Prelude (error)
 
 -- import Debug.Trace
 

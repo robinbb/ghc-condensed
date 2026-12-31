@@ -5,12 +5,7 @@
 -- given for stability of these interfaces.
 module Network.Wai.Internal where
 
-import Data.List ((++))
-import Data.Maybe (Maybe)
-import Data.Bool (Bool)
-import Text.Show (Show(show))
-import System.IO (FilePath, IO)
-import Prelude (Integer)
+import Prelude
 
 import qualified Data.ByteString as B
 import Data.ByteString.Builder (Builder)

@@ -1,8 +1,6 @@
 module Database.Persist.SqlBackend.Internal.StatementCache where
 
-import Data.Maybe (Maybe)
-import Data.Int (Int)
-import System.IO (IO)
+import Prelude
 
 import Data.Text (Text)
 import Database.Persist.SqlBackend.Internal.Statement

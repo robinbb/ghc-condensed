@@ -13,20 +13,7 @@
 
 module Remote.S3 (remote, iaHost, configIA, iaItemUrl) where
 
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right), either)
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Function (const, flip, id, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(max, min, (<), (>), (>=)))
-import Data.Int (Int)
-import Text.Read (reads)
-import Text.Show (Show(show))
-import Prelude (Double, Fractional((/)), Integer, Integral(div, toInteger),
-                Num((*), (+), (-)), RealFrac(ceiling), fromIntegral,
-                type (~))
+import Prelude
 
 import qualified Aws as AWS
 import qualified Aws.Core as AWS

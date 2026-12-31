@@ -7,8 +7,7 @@
 
 module Types.KeySource where
 
-import Data.Maybe (Maybe)
-import Text.Show (Show)
+import Prelude
 
 import Utility.InodeCache
 import Utility.OsPath

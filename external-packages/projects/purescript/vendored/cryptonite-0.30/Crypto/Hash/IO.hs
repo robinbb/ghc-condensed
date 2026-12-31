@@ -18,14 +18,7 @@ module Crypto.Hash.IO
     , hashMutableReset
     ) where
 
-import Control.Monad ((>>=))
-
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return))
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (fromIntegral, undefined)
+import Prelude
 
 import           Crypto.Hash.Types
 import qualified Crypto.Internal.ByteArray as B

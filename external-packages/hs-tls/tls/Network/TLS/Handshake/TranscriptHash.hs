@@ -12,15 +12,7 @@ module Network.TLS.Handshake.TranscriptHash (
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool, otherwise)
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (error, fromIntegral)
+import Prelude
 
 import Control.Monad.State
 import qualified Data.ByteString as B

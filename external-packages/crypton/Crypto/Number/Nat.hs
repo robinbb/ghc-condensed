@@ -37,14 +37,7 @@ module Crypto.Number.Nat (
     isAtLeast,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(True), otherwise)
-import Data.Function (flip)
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<=)))
-import Prelude (Integral(mod))
+import Prelude
 
 import Data.Type.Equality
 import GHC.TypeLits

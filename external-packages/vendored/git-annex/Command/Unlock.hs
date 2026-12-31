@@ -7,9 +7,7 @@
 
 module Command.Unlock where
 
-import Data.Bool (Bool(False, True))
-import Data.Function (const, ($), (.))
-import Data.String (String)
+import Prelude
 
 import Command
 import Annex.Content

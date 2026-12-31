@@ -13,14 +13,8 @@ module Test.QuickCheck.Classes.Monad
 #endif
   ) where
 
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Eq (Eq)
-import Text.Show (Show)
-import Prelude (Integer)
+import Prelude
 
-import Control.Applicative
 import Test.QuickCheck hiding ((.&.))
 import Control.Monad (ap)
 #if HAVE_UNARY_LAWS

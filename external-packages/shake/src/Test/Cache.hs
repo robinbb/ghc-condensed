@@ -1,15 +1,7 @@
 
 module Test.Cache(main) where
 
-import Control.Monad ((>>), (>>=))
-
-import Data.List (filter, length, (++))
-import Data.Function (($), (.))
-import Control.Monad ((=<<))
-import Control.Applicative (Applicative(pure))
-import Text.Show (Show(show))
-import System.IO (IO, appendFile, writeFile)
-import Data.String (String)
+import Prelude
 
 import Development.Shake
 import Development.Shake.FilePath

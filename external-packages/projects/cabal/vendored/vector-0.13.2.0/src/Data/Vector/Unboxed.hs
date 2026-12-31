@@ -217,8 +217,13 @@ module Data.Vector.Unboxed (
   DoNotUnboxNormalForm(..)
 ) where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
+import Prelude hiding (all, and, any, break, concat, concatMap, drop,
+                       dropWhile, elem, enumFromThenTo, enumFromTo, filter,
+                       foldMap, foldl, foldl', foldl1, foldr, foldr1,
+                       length, map, mapM, mapM_, maximum, minimum, notElem,
+                       null, or, product, replicate, reverse, scanl, scanl1,
+                       scanr, scanr1, span, splitAt, sum, take, takeWhile,
+                       unzip, unzip3, zip, zip3, zipWith, zipWith3, (++))
 
 import Data.Vector.Unboxed.Base
 import qualified Data.Vector.Generic as G
@@ -227,11 +232,6 @@ import Data.Vector.Fusion.Util ( delayed_min )
 
 import Control.Monad.ST ( ST )
 import Control.Monad.Primitive
-
-import Prelude
-  ( Eq, Ord, Num, Enum, Monoid, Traversable, Monad, Read, Show, Bool, Ordering(..), Int, Maybe, Either
-  , compare, mempty, mappend, mconcat, showsPrec
-  , (<), (<=), (>), (>=), (/=) )
 
 import Text.Read      ( Read(..), readListPrecDefault )
 import Data.Semigroup ( Semigroup(..) )

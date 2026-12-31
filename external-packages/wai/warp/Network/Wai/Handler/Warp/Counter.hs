@@ -11,17 +11,7 @@ module Network.Wai.Handler.Warp.Counter (
     threadManager,
 ) where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq)
-import Data.Ord (Ord((<), (<=)))
-import Data.Int (Int)
-import Text.Show (Show)
-import System.IO (IO)
+import Prelude
 
 import Control.Concurrent.STM
 import System.ThreadManager (

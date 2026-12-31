@@ -9,19 +9,8 @@
 
 module Types.View where
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative((<*>)))
-import Data.Eq (Eq)
-import Data.Ord (Ord((>)))
-import Data.String (String)
-import Text.Read (Read)
-import Text.Show (Show)
 
 import Types.MetaData
 import Utility.QuickCheck

@@ -8,13 +8,7 @@ module TOML.Value (
 
 import Data.String (fromString)
 
-import Data.List (map)
-import Data.Bool (Bool)
-import Data.Function (($), (.))
-import Data.Eq (Eq)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show(show))
-import Prelude (Double, Integer)
+import Prelude
 
 import Data.Map.Strict (Map)
 import Data.Map.Strict qualified as Map

@@ -1,14 +1,6 @@
 module Main where
 
-import Data.Eq ((==))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.List (concatMap, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($), (.))
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (error)
+import Prelude
 
 import Control.Concurrent (threadDelay)
 import Control.Monad

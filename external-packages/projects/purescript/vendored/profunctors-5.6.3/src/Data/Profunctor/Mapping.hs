@@ -21,10 +21,7 @@ module Data.Profunctor.Mapping
   , closedMapping
   ) where
 
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad)
-import Control.Applicative (Applicative)
+import Prelude
 
 import Control.Arrow (Kleisli(..))
 import Data.Bifunctor.Tannen

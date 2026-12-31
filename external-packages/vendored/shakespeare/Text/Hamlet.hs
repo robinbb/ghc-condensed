@@ -46,23 +46,7 @@ module Text.Hamlet
     , ixhamlet
     ) where
 
-import Control.Monad (fail, (>>=))
-
-import Data.List (all, concat, concatMap, filter, foldr, lookup, map,
-                  notElem, or, unzip, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return), mapM)
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Data.Monoid (Monoid(mappend, mconcat, mempty))
-import Text.Read (read)
-import Text.Show (Show(show))
-import System.IO (FilePath, IO)
-import Prelude (error)
+import Prelude
 
 import Text.Blaze.Internal (unsafeByteString)
 import Text.Shakespeare.Base

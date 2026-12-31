@@ -3,7 +3,7 @@
 -- | Absurd i.e. not inhabited types.
 module RERE.Absurd (Absurd (..), vacuous) where
 
-import Data.Functor (Functor(fmap))
+import Prelude
 
 import qualified Data.Void as Void
 

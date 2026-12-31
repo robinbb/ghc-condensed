@@ -34,7 +34,7 @@ module Blaze.ByteString.Builder.ByteString
     ) where
 
 
-import Data.Function (($))
+import Prelude
 
 import Blaze.ByteString.Builder.Internal.Write ( Write, exactWrite )
 import Foreign

@@ -14,11 +14,7 @@ Tests for the Man reader.
 module Tests.Readers.Man (tests) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (map, replicate)
-import Data.Function (($), (.))
-import Data.String (String)
+import Prelude
 
 import Data.Text (Text)
 import Test.Tasty

@@ -5,12 +5,7 @@ module Test.HUnit.Terminal (
         terminalAppearance
     ) where
 
-import Data.List (null, reverse, (++))
-import Data.Bool (not, otherwise)
-import Data.Char (Char)
-import Data.Function (id)
-import Data.String (String)
-import Prelude (error, maybe)
+import Prelude
 
 import Data.Char (isPrint)
 import qualified Data.List.NonEmpty as NE

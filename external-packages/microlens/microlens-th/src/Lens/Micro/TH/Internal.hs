@@ -42,22 +42,8 @@ module Lens.Micro.TH.Internal
 )
 where
 
-import Prelude (fromInteger, error)
+import Prelude
 import qualified Data.List.NonEmpty as NE
-
-import Data.List (concatMap, elem, filter, foldl, length, map, null,
-                  (++))
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (id, ($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (sequence)
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Traversable (Traversable(traverse))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
 
 import           Data.Monoid
 import qualified Data.Map as Map

@@ -2,11 +2,7 @@
 
 module Database.Persist.Types.SourceSpan (SourceSpan (..)) where
 
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Text.Read (Read)
-import Text.Show (Show)
+import Prelude
 
 import Data.Text (Text)
 import Language.Haskell.TH.Syntax (Lift)

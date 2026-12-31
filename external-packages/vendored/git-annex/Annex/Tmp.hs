@@ -7,11 +7,7 @@
 
 module Annex.Tmp where
 
-import Prelude (fromInteger)
-
-import Data.Function (($), (.))
-import Data.Ord (Ord((<=)))
-import Prelude (Num((*), (-)), realToFrac)
+import Prelude
 
 import Annex.Common
 import qualified Annex

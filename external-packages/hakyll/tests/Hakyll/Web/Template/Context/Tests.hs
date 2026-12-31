@@ -5,15 +5,8 @@ module Hakyll.Web.Template.Context.Tests
     ) where
 
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-
-import Data.List ((++))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.String (String)
-import System.IO (IO)
-import Prelude (error)
 
 --------------------------------------------------------------------------------
 import           Test.Tasty                  (TestTree, testGroup)

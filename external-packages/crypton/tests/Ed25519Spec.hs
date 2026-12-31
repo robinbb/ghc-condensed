@@ -5,17 +5,7 @@
 module Ed25519Spec (spec) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Either (either)
-import Data.Bool (Bool(False, True))
-import Data.Function (id, ($), (.))
-import Data.Eq (Eq)
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (error)
+import Prelude
 
 import Crypto.Error
 import qualified Crypto.PubKey.Ed25519 as Ed25519

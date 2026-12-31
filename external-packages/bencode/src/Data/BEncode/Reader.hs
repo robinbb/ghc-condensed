@@ -35,15 +35,7 @@ module Data.BEncode.Reader (
     bint, bbytestring, bstring, optional, list, dict
     ) where
 
-import Data.List ((++))
-import Data.Maybe (Maybe(Just))
-import Data.Either (Either(Left))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return), mapM)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Integer)
+import Prelude
 
 import           Control.Applicative
 import           Control.Monad              (MonadPlus)

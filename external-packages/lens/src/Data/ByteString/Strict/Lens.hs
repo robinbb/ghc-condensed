@@ -19,9 +19,7 @@ module Data.ByteString.Strict.Lens
   , data Chars
   ) where
 
-import Data.Char (Char)
-import Data.Int (Int)
-import Data.String (String)
+import Prelude
 
 import Control.Lens
 import Control.Lens.Internal.ByteString

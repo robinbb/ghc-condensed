@@ -6,21 +6,7 @@
 -- or announcement. It is not subject to the PVP.
 module System.Process.Typed.Internal where
 
-import Control.Monad ((>>))
-
-import Data.List (any, concat, elem, map, unlines, unwords, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (Bool(False), otherwise)
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor)
-import Control.Monad (Monad(return, (>>=)))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (FilePath, IO)
-import Prelude (error, type (~))
+import Prelude
 
 import qualified Data.ByteString as S
 import Data.ByteString.Lazy.Internal (defaultChunkSize)

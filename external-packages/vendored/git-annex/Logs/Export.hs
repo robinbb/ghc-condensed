@@ -22,10 +22,7 @@ module Logs.Export (
         getExportExcluded,
 ) where
 
-import Data.Bool (Bool(False), otherwise)
-import Data.Function (flip, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Prelude (fromIntegral)
+import Prelude
 
 import Annex.Common
 import qualified Annex.Branch

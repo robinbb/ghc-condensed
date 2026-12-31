@@ -11,9 +11,7 @@
 module Database.Persist.TH.SumSpec where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True))
+import Prelude
 
 import TemplateTestImports
 

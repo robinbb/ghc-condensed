@@ -25,8 +25,7 @@ module Data.Generics.Product.Subtype
   ) where
 
 
-import Data.Function (flip, id, ($), (.))
-import Prelude (undefined)
+import Prelude
 
 import "this" Data.Generics.Internal.VL.Lens as VL
 

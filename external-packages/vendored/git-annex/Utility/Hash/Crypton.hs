@@ -66,13 +66,7 @@ module Utility.Hash.Crypton (
         hashDigest,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($), (.))
-import Control.Monad (Monad(return, (>>=)))
-import System.IO (IO)
-import Prelude (Num((+)), fromIntegral)
+import Prelude
 
 import qualified Data.ByteString as S
 import qualified Data.ByteString.Lazy as L

@@ -9,10 +9,7 @@
 
 module Annex.Multicast where
 
-import Data.Bool (Bool(True))
-import Data.Function (($))
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 import Common
 import Annex.Path

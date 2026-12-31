@@ -11,13 +11,7 @@ module HsLua.List
   , newListMetatable
   ) where
 
-import Data.Eq ((==))
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Control.Monad (Monad((>>=)))
-import Control.Applicative (Applicative(pure))
-import System.IO (IO)
+import Prelude
 
 import Data.ByteString (useAsCString)
 import Foreign.C

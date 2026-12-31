@@ -1,15 +1,7 @@
 {-# OPTIONS -fno-spec-constr-count #-}
 module Bench.Vector.Algo.AwShCC (awshcc) where
 
-import Prelude (fromInteger)
-
-import Data.Tuple (snd)
-import Data.Bool (not, otherwise, (&&))
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import Prelude (Num((-)))
+import Prelude
 
 import Data.Vector.Unboxed as V
 

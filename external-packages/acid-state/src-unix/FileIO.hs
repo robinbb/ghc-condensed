@@ -4,12 +4,7 @@
 module FileIO(FHandle,open,write,flush,close) where
 
 
-import Data.Maybe (Maybe(Just))
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>)))
-import System.IO (FilePath, IO)
-import Prelude (fromIntegral)
+import Prelude hiding (length)
 
 import System.Posix
   ( Fd(Fd), openFd, fdWriteBuf, closeFd

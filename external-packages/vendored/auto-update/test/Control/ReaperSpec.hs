@@ -1,6 +1,6 @@
 module Control.ReaperSpec (spec) where
 
-import Control.Monad (Monad(return))
+import Prelude
 
 -- import Control.Concurrent
 -- import Control.Reaper

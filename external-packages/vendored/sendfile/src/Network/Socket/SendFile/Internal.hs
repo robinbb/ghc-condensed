@@ -13,15 +13,7 @@ module Network.Socket.SendFile.Internal (
     sendFileMode,
     ) where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Data.String (String)
-import System.IO (FilePath, IO)
-import Prelude (Integer)
+import Prelude
 
 #if defined(PORTABLE_SENDFILE)
 import Network.Socket.SendFile.Portable (sendFileMode, sendFile'', sendFileIterWith'', unsafeSendFile'', unsafeSendFileIterWith'')

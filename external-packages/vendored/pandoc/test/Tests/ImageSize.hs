@@ -12,17 +12,8 @@ Tests for image type and size detection.
 -}
 module Tests.ImageSize (tests) where
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational)
-
-import Data.List (map)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Function (($), (.))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Prelude (Num((*), (+)), fromIntegral)
 
 import Data.Bits (shiftR)
 import qualified Data.ByteString as B

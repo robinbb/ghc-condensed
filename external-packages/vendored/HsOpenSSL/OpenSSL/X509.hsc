@@ -50,15 +50,7 @@ module OpenSSL.X509
     , getSubjectEmail
     )
     where
-import Prelude (fromInteger)
-import Data.Bool (Bool, otherwise)
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<), (>)), Ordering(EQ, GT, LT))
-import Data.Int (Int)
-import Data.String (String)
-import System.IO (IO)
-import Prelude (Integer, fromIntegral)
+import Prelude
 #include "HsOpenSSL.h"
 import Control.Monad
 import Data.Time.Clock

@@ -27,20 +27,7 @@ module Linear.Vector
   , unit
   ) where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (otherwise)
-import Data.Function (const, ($))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return))
-import Data.Foldable (Foldable)
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare), Ordering(EQ, GT, LT))
-import Data.Int (Int)
-import Data.Monoid (Monoid(mempty))
-import Prelude (Fractional((/)), Num(negate, (*), (+), (-)))
-import qualified Prelude (zipWith)
+import Prelude
 
 import Control.Applicative
 import Control.Lens

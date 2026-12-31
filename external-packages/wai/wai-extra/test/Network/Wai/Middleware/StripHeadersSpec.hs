@@ -6,17 +6,9 @@ module Network.Wai.Middleware.StripHeadersSpec (
     spec,
 ) where
 
-import Control.Monad ((>>), (>>=))
+import Prelude
 import qualified Data.List.NonEmpty as NE
 import Data.String (fromString)
-import Prelude (fromInteger, maybe, error)
-
-import Data.List (drop, map)
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool(False, True))
-import Data.Function (const, ($), (.))
-import Data.Semigroup (Semigroup((<>)))
-import System.IO (IO)
 
 import Control.Arrow (first)
 import Data.ByteString (ByteString)

@@ -14,16 +14,7 @@ module Codec.Binary.Base16
     , decode
     ) where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right))
-import Data.Function (($), (.))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Enum (Enum(fromEnum, toEnum))
-import System.IO (IO)
-import Prelude (Num((*)))
+import Prelude
 
 import Foreign
 import Foreign.C.Types

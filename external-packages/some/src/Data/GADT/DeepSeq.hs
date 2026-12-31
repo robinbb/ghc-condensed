@@ -4,7 +4,7 @@ module Data.GADT.DeepSeq (
     GNFData (..),
     ) where
 
-import Prelude (seq)
+import Prelude
 
 import Data.Functor.Product (Product (..))
 import Data.Functor.Sum     (Sum (..))

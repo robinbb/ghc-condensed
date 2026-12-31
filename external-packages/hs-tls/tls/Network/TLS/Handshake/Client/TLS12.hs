@@ -7,14 +7,7 @@ module Network.TLS.Handshake.Client.TLS12 (
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True), (&&))
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (fromIntegral)
+import Prelude
 
 import Control.Monad.State.Strict
 import Data.ByteArray (convert)

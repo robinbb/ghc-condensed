@@ -8,8 +8,7 @@ module Barbies.Generics.Constraints
 
 where
 
-import Data.Function (id, (.))
-import Prelude (undefined)
+import Prelude
 
 import Barbies.Internal.Dicts(Dict (..))
 

@@ -4,7 +4,7 @@ module BlockCipher.CAST5Spec (spec) where
 
 import Data.String (fromString)
 
-import Prelude (undefined)
+import Prelude
 
 import BlockCipher
 import qualified Crypto.Cipher.CAST5 as CAST5

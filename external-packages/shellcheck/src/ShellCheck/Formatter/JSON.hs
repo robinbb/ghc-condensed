@@ -20,12 +20,7 @@
 -}
 module ShellCheck.Formatter.JSON (format) where
 
-import Control.Monad ((>>=))
-
-import Data.List ((++))
-import Data.Function (($))
-import Control.Monad (Monad(return), mapM_)
-import Data.String (String)
+import Prelude
 
 import ShellCheck.Interface
 import ShellCheck.Formatter.Format
@@ -33,7 +28,6 @@ import ShellCheck.Formatter.Format
 import Control.DeepSeq
 import Data.Aeson
 import Data.IORef
-import Data.Monoid
 import GHC.Exts
 import System.IO
 import qualified Data.ByteString.Lazy.Char8 as BL

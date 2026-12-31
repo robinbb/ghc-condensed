@@ -13,13 +13,10 @@
 module Data.Acid.Common where
 
 
-import Data.List (map)
-import Data.Function (($), (.))
-import Control.Applicative (Applicative)
+import Prelude
 
 import Data.Acid.Core
 
-import Control.Monad
 import Control.Monad.State   (MonadState, get, State)
 import Control.Monad.Reader  (MonadReader, Reader, runReader)
 

@@ -9,13 +9,7 @@
 
 module Assistant.TransferSlots where
 
-import Prelude (fromInteger)
-
-import Data.Tuple (snd)
-import Data.Bool (Bool(False, True), not, otherwise)
-import Data.Function (flip, id, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Text.Show (Show(show))
+import Prelude
 
 import Control.Concurrent.STM
 

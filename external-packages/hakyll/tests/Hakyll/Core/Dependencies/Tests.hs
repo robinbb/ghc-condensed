@@ -7,7 +7,7 @@ module Hakyll.Core.Dependencies.Tests
 
 import Data.String (fromString)
 
-import Data.Function (($))
+import Prelude
 
 --------------------------------------------------------------------------------
 import           Data.List                (delete)

@@ -4,19 +4,9 @@
 
 module Common.Unit where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
 import GHC.IsList (fromListN)
-import Prelude (fromInteger)
-
-import Data.List (take, (++))
-import Data.Maybe (Maybe(Just))
-import Data.Either (Either(Left, Right))
-import Data.Function (($))
-import Control.Monad (Monad(return), mapM_)
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Show (Show(show))
 
 import Hledger.Flow.BaseDir (relativeToBase')
 import Hledger.Flow.Common

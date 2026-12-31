@@ -4,11 +4,7 @@ module GhcTags.ETag
   , compareTags
   ) where
 
-import Data.Ord (Ord(compare),
-                 Ordering)
-import Data.Semigroup (Semigroup((<>)))
-import Prelude (
-                Num(fromInteger))
+import Prelude
 
 import           Data.Function (on)
 

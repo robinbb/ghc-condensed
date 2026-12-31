@@ -19,18 +19,7 @@
 -}
 module ShellCheck.Formatter.TTY (format) where
 
-import Prelude (fromInteger)
-
-import Data.Either (either)
-import Data.Bool (Bool(True), (&&), (||))
-import Data.Char (Char)
-import Data.Function (const, id, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.Bounded (Bounded(maxBound, minBound))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Integer, Num((+), (-)), fromIntegral, ($!))
+import Prelude hiding (error)
 
 import ShellCheck.Fixer
 import ShellCheck.Interface
@@ -40,7 +29,6 @@ import Control.DeepSeq
 import Control.Monad
 import Data.Array
 import Data.Foldable
-import Data.Ord
 import Data.IORef
 import Data.List
 import Data.Maybe

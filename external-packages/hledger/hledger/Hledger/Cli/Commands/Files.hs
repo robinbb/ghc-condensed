@@ -11,16 +11,7 @@ module Hledger.Cli.Commands.Files (
  ,files
 ) where
 
-import Control.Monad ((>>=))
-
-import Data.List (filter, map)
-import Data.Maybe (Maybe(Just), maybe)
-import Data.Either (either)
-import Data.Tuple (fst)
-import Data.Function (id, ($), (.))
-import Control.Monad (MonadFail(fail), mapM, mapM_)
-import Control.Applicative (Applicative(pure))
-import System.IO (IO, putStrLn)
+import Prelude
 
 import Data.Text qualified as T
 import Safe (headMay)

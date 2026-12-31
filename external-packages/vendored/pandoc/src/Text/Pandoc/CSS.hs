@@ -18,15 +18,7 @@ module Text.Pandoc.CSS
   )
 where
 
-import Control.Monad ((>>=))
-
-import Data.List (elem, filter, lookup)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (either)
-import Data.Tuple (fst)
-import Data.Function (const, ($))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative((<*)))
+import Prelude
 
 import Data.Either (fromRight)
 import Data.Maybe (mapMaybe, listToMaybe)

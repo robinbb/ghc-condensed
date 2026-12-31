@@ -10,11 +10,7 @@
 module Assistant.WebApp.Configurators.Delete where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True), not)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
+import Prelude
 
 import Assistant.WebApp.Common
 import Assistant.DeleteRemote

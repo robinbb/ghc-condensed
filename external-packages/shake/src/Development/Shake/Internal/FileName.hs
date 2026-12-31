@@ -7,13 +7,7 @@ module Development.Shake.Internal.FileName(
     filepathNormalise
     ) where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool(False, True), not, otherwise, (&&))
-import Data.Function (id, ($), (.))
-import System.IO (FilePath)
-import Prelude (Num((+), (-)))
+import Prelude
 
 import qualified Data.ByteString.Char8 as BS
 import qualified Data.ByteString.UTF8 as UTF8

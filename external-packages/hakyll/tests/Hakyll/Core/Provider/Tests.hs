@@ -5,12 +5,8 @@ module Hakyll.Core.Provider.Tests
     ) where
 
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool(True))
-import Data.Monoid (Monoid(mempty))
 
 --------------------------------------------------------------------------------
 import           Hakyll.Core.Metadata

@@ -53,12 +53,7 @@ module Data.Generics.Uniplate.Direct(
     plateProject
     ) where
 
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Data.Int (Int)
-import Prelude (Double, Float, Integer)
-import Prelude (error)
+import Prelude
 
 import Control.Arrow
 import Data.Generics.Uniplate.Operations

@@ -18,9 +18,7 @@ module Data.Unicode.Types
       NormalizationMode(..)
     ) where
 
-import Data.Eq (Eq)
-import Data.Enum (Enum)
-import Text.Show (Show)
+import Prelude
 
 
 -- |

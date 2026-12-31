@@ -22,8 +22,7 @@ module Data.Functor.Kan.Ran
   , composedRepToRan, ranToComposedRep
   ) where
 
-import Data.Function (flip, id, ($), (.))
-import Data.Functor (Functor(fmap))
+import Prelude
 
 import Data.Functor.Adjunction
 import Data.Functor.Composition

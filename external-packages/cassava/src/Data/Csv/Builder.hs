@@ -15,7 +15,7 @@ module Data.Csv.Builder
     , encodeDefaultOrderedNamedRecordWith
     ) where
 
-import Prelude (undefined)
+import Prelude
 
 import qualified Data.Monoid as Mon
 

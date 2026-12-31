@@ -1,13 +1,7 @@
 
 module Yesod.Form.Option where
 
-import Control.Monad ((>>=))
-
-import Data.List (map)
-import Data.Function (flip, ($))
-import Control.Applicative (Applicative(pure))
-import Data.Bounded (Bounded(maxBound, minBound))
-import Data.Enum (Enum)
+import Prelude
 
 import Yesod.Core
 import Yesod.Form.Fields

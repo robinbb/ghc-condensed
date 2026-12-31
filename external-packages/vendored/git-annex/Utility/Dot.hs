@@ -19,11 +19,7 @@ module Utility.Dot (
         quote,
 ) where
 
-import Data.List (filter, map, unlines, (++))
-import Data.Maybe (Maybe, maybe)
-import Data.Function (($))
-import Data.Eq (Eq((/=)))
-import Data.String (String)
+import Prelude
 
 {- generates a graph description from a list of lines -}
 graph :: [String] -> String

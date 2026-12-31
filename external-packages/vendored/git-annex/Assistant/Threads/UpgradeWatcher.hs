@@ -11,12 +11,7 @@ module Assistant.Threads.UpgradeWatcher (
         upgradeWatcherThread
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Prelude (Num((+)))
+import Prelude
 
 import Assistant.Common
 import Assistant.Upgrade

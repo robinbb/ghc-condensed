@@ -16,10 +16,7 @@ module Crypto.Hash.Keccak (
     Keccak_512 (..),
 ) where
 
-import Prelude (fromInteger)
-
-import Text.Show (Show)
-import System.IO (IO)
+import Prelude
 
 import Crypto.Hash.Types
 import Data.Data

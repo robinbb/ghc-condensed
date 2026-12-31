@@ -370,7 +370,8 @@ regenerate the parser and lexer for the same check.
   Prelude preamble and the block of rebindable names (`imports.rb insert`,
   `insert --supplement`, a `check.rb --all --no-tests
   --ghc-options=-ddump-minimal-imports` build, `collect`, `collect
-  --homes`), so it needs `--build-root` and a compiler; `--no-rewrite` skips
+  --homes`, then `whole.rb convert`, which puts `import Prelude` in place of
+  the lists), so it needs `--build-root` and a compiler; `--no-rewrite` skips
   it. The modules a package compiled with NoImplicitPrelude or
   RebindableSyntax are recorded before the strip removes the pragma
   (`no-implicit-prelude.txt`; the RebindableSyntax ones, which get no block,
@@ -455,6 +456,15 @@ position. So `import Data.Int (Int)` beside a whole `import Prelude` is
 always redundant; a test about two import forms puts each on its own
 module with a use, and one that cannot goes, since the error silences
 the warning it showed.
+
+Every module imports the Prelude whole since 2026-12-31
+(`prelude-imports/README.md`, "The whole Prelude"): new code does not list a
+name that the Prelude exports, and hides one that clashes. A type variable
+named like a Prelude function (`id`, `mod`) then gives GHC-54201, a warning
+in `-Wall`, cured by hiding the name. A typecheck of the corpus does not see
+a `Setup.hs`, an `.hsc` file or a module under a macro that `typecheck.rb`
+does not define; `check.rb --all --no-tests` does. weeder's `.stdout` and
+`.failing` files hold line numbers of their fixtures.
 
 A dodgy import is an error with no flag too (`DELETED-WARNINGS.md`): a
 `hiding` clause naming something the module does not export (the old

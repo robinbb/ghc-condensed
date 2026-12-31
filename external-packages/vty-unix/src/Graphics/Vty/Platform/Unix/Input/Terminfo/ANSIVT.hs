@@ -11,14 +11,7 @@ module Graphics.Vty.Platform.Unix.Input.Terminfo.ANSIVT
   )
 where
 
-import Prelude (fromInteger, maybe, error)
-
-import Data.List (concat, zipWith, (++))
-import Data.Function (($))
-import Data.Eq (Eq((/=)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import Prelude (Num((+), (-)))
+import Prelude
 
 import Graphics.Vty.Input.Events
 import qualified Data.List.NonEmpty as NE

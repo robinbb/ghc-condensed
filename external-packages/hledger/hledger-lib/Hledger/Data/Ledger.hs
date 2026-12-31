@@ -24,16 +24,8 @@ module Hledger.Data.Ledger (
 )
 where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (drop, filter, length, map, null)
-import Data.Maybe (Maybe(Just))
-import Data.Bool (not)
-import Data.Function (const, ($), (.))
-import Text.Show (Show(show))
-import Prelude (Num((+)))
 
 import Data.Map qualified as M
 import Safe (headDef)

@@ -2,15 +2,7 @@
  -}
 module Data.Encoding.ISO88591 where
 
-import Control.Monad ((>>=))
-
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq)
-import Data.Ord (Ord((<=), (>)))
-import Text.Show (Show)
-import Prelude (fromIntegral)
+import Prelude
 
 import Control.Throws
 import Data.Encoding.Base

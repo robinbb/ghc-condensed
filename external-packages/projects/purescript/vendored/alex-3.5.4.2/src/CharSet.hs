@@ -39,20 +39,7 @@ module CharSet (
   ) where
 
 import GHC.IsList (fromList, fromListN)
-import Prelude (fromInteger)
-
-import Data.List (concat, filter, foldr, length, map, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Data.Eq (Eq((==)))
-import Data.Bounded (Bounded(maxBound, minBound))
-import Data.Enum (Enum(pred, succ))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (error, fromIntegral)
+import Prelude
 
 import           Data.Array         ( Array, array )
 import           Data.Char          ( chr, ord )

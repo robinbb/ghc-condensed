@@ -12,26 +12,8 @@
 Conversion of 'Pandoc' documents to Ansi terminal output.
 -}
 module Text.Pandoc.Writers.ANSI ( writeANSI ) where
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-import Data.List (filter, foldr, length, lookup, map, notElem, null,
-                  reverse, splitAt, sum, take, zipWith)
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), not, otherwise, (&&))
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>=)), mapM)
-import Data.Traversable (Traversable(traverse))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(max, (>), (>=)))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Prelude (Fractional((/)), Integral(div), Num((*), (+), (-)),
-                Real(toRational), RealFrac(floor), fromIntegral)
 import Control.Monad.State.Strict ( StateT, gets, modify, evalStateT )
 import Control.Monad (foldM)
 import Data.List (intersperse)

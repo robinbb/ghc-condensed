@@ -1,11 +1,6 @@
 module Data.Conduit.Process.TypedSpec (spec) where
 
-import Control.Monad ((>>), (>>=))
-
-import Data.Function (const, ($))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative((<*)))
-import Prelude (error)
+import Prelude
 
 import Test.Hspec
 import Data.Conduit

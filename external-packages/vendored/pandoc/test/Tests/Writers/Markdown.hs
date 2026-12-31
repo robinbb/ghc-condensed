@@ -2,12 +2,7 @@
 module Tests.Writers.Markdown (tests) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (unlines, (++))
-import Data.Bool (Bool(True))
-import Data.Function (($), (.))
-import Data.String (String)
+import Prelude
 
 import Data.Text (unpack)
 import Test.Tasty

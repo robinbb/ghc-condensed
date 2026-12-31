@@ -25,20 +25,7 @@ module Crypto.PubKey.Rabin.RW (
     verifyDigest,
 ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False), otherwise, (||))
-import Data.Function (($), (.))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<), (>), (>=)))
-import Data.Int (Int)
-import Text.Read (Read)
-import Text.Show (Show(showsPrec), showChar, showParen, showString, shows)
-import Prelude (Integer, Integral(div, mod), Num((*), (+), (-)))
+import Prelude
 
 import Crypto.Debug (DebugShow (..))
 import Data.ByteString

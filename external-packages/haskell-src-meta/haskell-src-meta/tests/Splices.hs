@@ -7,19 +7,7 @@
 {-# LANGUAGE QuantifiedConstraints #-}
 
 -- | Tests stuff mostly by just compiling correctly
-import Control.Monad (fail, (>>=))
-import Prelude (fromInteger)
-import Data.List (unlines)
-import Data.Either (either)
-import Data.Bool (Bool(True))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (error, (^))
+import Prelude
 import qualified Language.Haskell.Exts.Extension as Extension
 import qualified Language.Haskell.Exts.Parser    as Parser
 import qualified Language.Haskell.Meta           as Meta

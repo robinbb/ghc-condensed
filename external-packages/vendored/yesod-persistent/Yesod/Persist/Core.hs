@@ -21,15 +21,7 @@ module Yesod.Persist.Core
     , insert400_
     ) where
 
-import Control.Monad ((>>=))
-
-import Data.List (map)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (fst)
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>)))
-import Prelude (type (~))
+import Prelude
 
 import Database.Persist
 import Control.Monad.Trans.Reader (ReaderT, runReaderT)

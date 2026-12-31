@@ -14,10 +14,7 @@ module Text.Pandoc.Readers.Xlsx (readXlsx) where
 
 import Data.String (fromString)
 
-import Data.Either (Either(Left, Right))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Semigroup (Semigroup((<>)))
+import Prelude
 
 import qualified Data.ByteString.Lazy as B
 import qualified Data.Text as T

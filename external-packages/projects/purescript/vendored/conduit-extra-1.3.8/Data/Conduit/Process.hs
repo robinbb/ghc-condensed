@@ -25,17 +25,7 @@ module Data.Conduit.Process
     , module Data.Streaming.Process
     ) where
 
-import Control.Monad ((>>=))
-
-import Data.Maybe (Maybe(Just))
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>)))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Prelude (IOError, type (~))
-import Prelude (error)
+import Prelude
 
 import Data.Streaming.Process
 import Data.Streaming.Process.Internal

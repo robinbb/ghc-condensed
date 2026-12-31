@@ -8,8 +8,7 @@ module Crypto.HPKE.PublicKey (
 )
 where
 
-import Data.Either (Either(Left, Right))
-import Data.Function (($))
+import Prelude
 
 import Crypto.ECC (
     EllipticCurve (..),

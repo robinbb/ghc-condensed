@@ -21,9 +21,7 @@ module Text.Jira.Parser
 
 import Data.String (fromString)
 
-import Data.Either (Either)
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative((*>)))
+import Prelude
 
 import Data.Text (Text)
 import Text.Jira.Markup

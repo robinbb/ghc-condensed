@@ -3,15 +3,7 @@
 module Text.XmlHtml.XML.Parse where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), not, otherwise, (&&))
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<), (<=), (>=)))
-import Data.Int (Int)
-import Prelude (Num((*), (+), (-)))
+import Prelude
 
 import           Control.Applicative
 import           Control.Monad

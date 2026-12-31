@@ -8,13 +8,8 @@
 
 module Database.Persist.TH.TypeLitFieldDefsSpec where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
 
 import GHC.TypeLits
 import TemplateTestImports

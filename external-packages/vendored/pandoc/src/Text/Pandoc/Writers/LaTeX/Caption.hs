@@ -13,13 +13,7 @@ module Text.Pandoc.Writers.LaTeX.Caption
   ( getCaption
   ) where
 
-import Control.Monad ((>>=), (>>))
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return))
+import Prelude
 
 import Control.Monad.State.Strict
 import Data.Monoid (Any(..))

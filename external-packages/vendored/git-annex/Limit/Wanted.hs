@@ -7,10 +7,7 @@
 
 module Limit.Wanted where
 
-import Data.Either (Either(Right))
-import Data.Bool (Bool(False))
-import Data.Function (const, ($))
-import Data.String (String)
+import Prelude
 
 import Annex.Common
 import Annex.Wanted

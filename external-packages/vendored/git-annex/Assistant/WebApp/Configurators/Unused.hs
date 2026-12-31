@@ -10,12 +10,7 @@
 module Assistant.WebApp.Configurators.Unused where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True), not, (||))
-import Data.Function (($), (.))
-import Data.Ord (Ord((<)))
-import Prelude (Integer)
+import Prelude
 
 import Assistant.WebApp.Common
 import qualified Annex

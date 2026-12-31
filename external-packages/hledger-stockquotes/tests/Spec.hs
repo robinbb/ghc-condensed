@@ -1,10 +1,4 @@
-import Prelude (fromInteger)
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Control.Monad (Monad((>>=)))
-import Control.Applicative (Applicative((<*>)))
-import System.IO (IO)
-import Prelude (Integer, Num((+)))
+import Prelude
 import Hedgehog
 import Test.Tasty
 import Test.Tasty.HUnit

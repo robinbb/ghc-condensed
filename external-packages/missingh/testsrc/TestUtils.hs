@@ -2,16 +2,7 @@
 
 module TestUtils (mapassertEqual, assertRaises, errorCallMsg) where
 
-import Control.Monad ((>>=))
-
-import Data.List ((++))
-import Data.Bool (Bool, otherwise)
-import Data.Function (($))
-import Control.Monad (Monad(return, (>>)))
-import Data.Eq (Eq)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO)
+import Prelude
 
 import           Control.Exception (ErrorCall (..), Exception,
                                     Handler (Handler), SomeException, catches)

@@ -3,8 +3,7 @@ module Development.Shake.Internal.Rules.OrderOnly(
      orderOnly, orderOnlyBS
     ) where
 
-import Data.Function ((.))
-import System.IO (FilePath)
+import Prelude
 
 import Development.Shake.Internal.Core.Types
 import Development.Shake.Internal.Core.Action

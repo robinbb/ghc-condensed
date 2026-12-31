@@ -2,13 +2,7 @@
 module Tests.Writers.HTML (tests) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Bool (Bool(True))
-import Data.Function (($), (.))
-import Data.String (String)
-import Data.Monoid (Monoid(mempty))
+import Prelude
 
 import Data.Text (unpack)
 import qualified Data.Text as T

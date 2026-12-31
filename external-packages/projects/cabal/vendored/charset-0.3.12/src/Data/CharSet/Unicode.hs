@@ -38,10 +38,7 @@ module Data.CharSet.Unicode
     , control, format, privateUse, surrogate, notAssigned, other
     ) where
 
-import Data.Function ((.))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Show (Show)
+import Prelude
 
 import Data.Char
 import Data.Data

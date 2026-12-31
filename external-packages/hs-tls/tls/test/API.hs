@@ -4,8 +4,7 @@ module API where
 
 import Data.String (fromString)
 
-import Data.Function (($))
-import System.IO (IO)
+import Prelude
 
 import Control.Applicative
 import Control.Monad

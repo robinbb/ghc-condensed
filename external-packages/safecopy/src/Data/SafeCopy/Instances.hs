@@ -4,24 +4,7 @@
 
 module Data.SafeCopy.Instances where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.List (length, reverse)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True))
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative((<*>)))
-import Data.Ord (Ord, Ordering)
-import Data.Enum (Enum(fromEnum, toEnum))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Double, Float, Fractional(fromRational), Integer, Integral,
-                Num((-)), Real(toRational),
-                RealFloat(decodeFloat, encodeFloat), seq, undefined)
+import Prelude
 
 import Data.SafeCopy.SafeCopy
 

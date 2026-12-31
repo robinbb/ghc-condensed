@@ -20,18 +20,7 @@ module Development.Shake.Internal.Core.Action(
     actionShareList, actionShareRemove, actionShareSanity
     ) where
 
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Function (const, flip, id, ($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure))
-import Data.Ord (Ord((<=), (>), (>=)))
-import Data.Int (Int)
-import Data.String (String)
-import System.IO (FilePath, IO)
-import Prelude (Double, Fractional((/)), Num(negate, (+), (-)), error)
+import Prelude hiding (pred)
 
 import Control.Exception
 import Control.Monad.Extra

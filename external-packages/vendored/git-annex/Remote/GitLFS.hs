@@ -10,15 +10,7 @@
 
 module Remote.GitLFS (remote, gen, configKnownUrl) where
 
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Function (const, flip, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import Prelude (Integer, error)
+import Prelude
 
 import Annex.Common
 import Types.Remote

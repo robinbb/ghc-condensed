@@ -14,8 +14,7 @@ module Compat.TempFile (
     openTempFile
   ) where
 
-import Data.String (String)
-import System.IO (FilePath, IO)
+import Prelude
 
 #define NEEDS_TEMP_WORKAROUND 0
 

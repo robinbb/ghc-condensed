@@ -2,8 +2,7 @@
 
 module T80Spec (main, spec) where
 
-import Control.Monad (Monad(return))
-import System.IO (IO)
+import Prelude
 
 import Generics.Deriving.TH
 import Test.Hspec

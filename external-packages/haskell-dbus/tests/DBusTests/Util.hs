@@ -44,24 +44,7 @@ module DBusTests.Util
     , DBusTests.Util.requireRight
     ) where
 
-import Prelude (fromInteger, maybe)
-
-import Data.List (map, null, or, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(True), (&&), (||))
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>), (>>=)), sequence)
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(min, (<=), (>), (>=)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Integral(div, toInteger), Num((+)), error, undefined)
+import Prelude
 
 import Control.Concurrent
 import Control.Exception (Exception, IOException, try, bracket, bracket_)

@@ -6,9 +6,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module ShellCheck.Checks.Custom (checker, ShellCheck.Checks.Custom.runTests) where
 
-import Data.Bool (Bool(True))
-import Data.Function (const, ($))
-import Control.Monad (Monad(return))
+import Prelude
 
 import ShellCheck.AnalyzerLib
 import Test.QuickCheck

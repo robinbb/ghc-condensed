@@ -32,22 +32,7 @@ module Text.Megaparsec.Pos
   )
 where
 
-import Control.Monad (fail, (>>=))
-import Prelude (fromInteger)
-
-import Data.List (null)
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq)
-import Data.Ord (Ord((<=), (>)))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Read (Read(readsPrec), lex, readParen)
-import Text.Show (Show(show))
-import System.IO (FilePath)
-import Prelude (Num((+)))
+import Prelude
 
 import Control.DeepSeq
 import Control.Exception

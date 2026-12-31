@@ -18,24 +18,7 @@
 
 module DBus.Internal.Types where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.List (any, concat, concatMap, filter, length, map, null,
-                  reverse, sum, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True), not, otherwise, (&&))
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>)), mapM)
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<=), (>), (>=)))
-import Data.String (String)
-import Text.Show (Show(show, showsPrec), showParen, showString, shows)
-import Prelude (Double, Num((+)), error, fromIntegral, userError)
+import Prelude
 
 import           Control.DeepSeq
 import           Control.Monad (liftM, when, (>=>))

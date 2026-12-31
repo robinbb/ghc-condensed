@@ -2,17 +2,7 @@
 
 module BuilderSpec where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (<=)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Num((*), (+), (-)))
+import Prelude
 
 import Control.Monad
 import qualified Data.ByteString.Builder as BB

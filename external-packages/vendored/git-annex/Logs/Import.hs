@@ -10,9 +10,7 @@ module Logs.Import (
         getContentIdentifierTree
 ) where
 
-import Data.Bool ((&&))
-import Data.Function (($))
-import Data.Eq (Eq((==)))
+import Prelude
 
 import Annex.Common
 import Git.Types

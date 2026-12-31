@@ -10,14 +10,7 @@
 module Messages.Progress where
 
 import Data.String (fromString)
-import Prelude (fromRational)
-
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (const, id, ($), (.))
-import Data.Eq (Eq((/=)))
-import Data.Ord (Ord(min))
-import Data.String (String)
-import System.IO (FilePath)
+import Prelude
 
 import Common
 import qualified Annex

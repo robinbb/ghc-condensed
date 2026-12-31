@@ -18,19 +18,7 @@ module Crypto.ECC.Simple.Prim (
     isPointInSubgroup,
 ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.List (and)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return), (=<<))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(max, (<), (<=), (>), (>=)))
-import Data.Int (Int)
-import Prelude (Integer, Integral(div, mod), Num(negate, (*), (+), (-)),
-                odd, (^))
+import Prelude
 
 import Crypto.ECC.Simple.Types
 import Crypto.Error

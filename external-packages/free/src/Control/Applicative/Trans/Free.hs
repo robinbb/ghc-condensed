@@ -42,11 +42,7 @@ module Control.Applicative.Trans.Free
   , runAlt
   ) where
 
-import Data.List (foldr)
-import Data.Function (flip, id, ($), (.))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Foldable (Foldable)
-import Data.Monoid (Monoid)
+import Prelude
 
 import Control.Applicative
 import Control.Monad (liftM)

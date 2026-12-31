@@ -17,14 +17,7 @@ module Hledger.Cli.Commands.Help (
 
   ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.List (elem, take)
-import Data.Bool (not, otherwise)
-import Data.Function (($))
-import Data.Functor ((<$>))
+import Prelude
 
 import Data.Maybe
 import Safe (headMay)

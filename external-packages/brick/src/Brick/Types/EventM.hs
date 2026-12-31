@@ -7,11 +7,7 @@ module Brick.Types.EventM
   )
 where
 
-import Data.Function (($), (.))
-import Data.Functor (Functor)
-import Control.Monad (Monad)
-import Control.Applicative (Applicative)
-import System.IO (IO)
+import Prelude
 
 import Control.Monad.Catch (MonadThrow, MonadCatch, MonadMask)
 import Control.Monad.Reader

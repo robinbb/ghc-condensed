@@ -18,10 +18,7 @@ module Hledger.Cli.Commands.Cashflow (
 
 import Data.String (fromString)
 
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool(True))
-import Data.Function (id)
-import System.IO (IO)
+import Prelude
 
 import System.Console.CmdArgs.Explicit
 

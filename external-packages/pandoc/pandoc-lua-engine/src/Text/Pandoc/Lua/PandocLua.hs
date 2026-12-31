@@ -16,15 +16,10 @@ module Text.Pandoc.Lua.PandocLua
   , liftPandocLua
   ) where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
 
-import Data.Either (Either(Left, Right))
-import Data.Function (($), (.))
-import Data.Functor (Functor((<$)))
-import Control.Monad (void, Monad(return, (>>=)))
-import Control.Applicative (Applicative)
+import Control.Monad (void)
 
 import Control.Monad.Catch (MonadCatch, MonadMask, MonadThrow)
 import Control.Monad.Except (MonadError (catchError, throwError))

@@ -20,17 +20,8 @@ module CheckpointCutsEvent (main) where
 
 
 -- import           Control.Concurrent
-import Prelude (fromInteger)
+import Prelude
 
-import Data.List ((++))
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.Enum (Enum(succ))
-import Text.Show (Show(show))
-import System.IO (FilePath, IO, print, putStrLn, readFile)
-import Prelude (Integer, error)
-
-import           Control.Applicative
 import           Control.Monad
 import           Control.Monad.State  ( get, put )
 import           Data.Acid

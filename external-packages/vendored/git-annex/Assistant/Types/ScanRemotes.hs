@@ -7,8 +7,7 @@
 
 module Assistant.Types.ScanRemotes where
 
-import Data.Bool (Bool)
-import Prelude (Float)
+import Prelude
 
 import Annex.Common
 

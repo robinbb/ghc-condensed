@@ -30,16 +30,7 @@ module Data.Streaming.Process
     , module System.Process
     ) where
 
-import Data.List (any, concat, map, unwords)
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (either)
-import Data.Bool (otherwise, (||))
-import Data.Function (id, ($), (.))
-import Control.Monad (Monad(return, (>>), (>>=)))
-import Control.Applicative (Applicative((<*>)))
-import Data.Eq (Eq((==)))
-import Text.Show (Show(show))
-import System.IO (IO)
+import Prelude
 
 import           Control.Applicative             as A ((<$>), (<*>))
 import           Control.Concurrent              (forkIOWithUnmask)
@@ -54,7 +45,6 @@ import           Data.Streaming.Process.Internal
 import           System.Exit                     (ExitCode (ExitSuccess))
 import           System.IO                       (Handle, hClose)
 import           System.Process
-import Prelude (error)
 
 import qualified System.Process.Internals        as PI
 

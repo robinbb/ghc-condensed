@@ -7,22 +7,7 @@
 -- need to import it directly.
 module Test.QuickCheck.Gen where
 
-import Data.List (all, any, length, lines, map, repeat, sum, take, unlines,
-                  zip, (++), (!!))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), otherwise, (&&))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>), (>>=)), sequence, sequence_)
-import Data.Eq (Eq((==)))
-import Data.Bounded (Bounded(maxBound, minBound))
-import Data.Enum (Enum(fromEnum, toEnum))
-import Text.Show (Show(show))
-import System.IO (IO, print, putStrLn)
-import Prelude (Double, Float, Floating(log), Integer,
-                Integral(div, toInteger), Num(fromInteger, (*), (+), (-)),
-                RealFrac(round), asTypeOf, error, fromIntegral, ($!))
+import Prelude
 
 --------------------------------------------------------------------------
 -- imports
@@ -52,7 +37,6 @@ import Data.Maybe
 import System.Random.SplitMix(bitmaskWithRejection64', nextInteger, nextDouble, nextFloat)
 import Data.Word
 import Data.Int
-import Control.Applicative
 import GHC.Stack
 #define WITHCALLSTACK(ty) HasCallStack => ty
 

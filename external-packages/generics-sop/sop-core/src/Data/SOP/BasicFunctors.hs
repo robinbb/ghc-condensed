@@ -43,18 +43,7 @@ module Data.SOP.BasicFunctors
   , mapKKK
   ) where
 
-import Data.Function (($))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad((>>=)))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Foldable (Foldable(foldMap))
-import Data.Traversable (Traversable(traverse))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mappend, mempty))
-import Text.Read (Read(readList, readsPrec))
-import Text.Show (Show(showList, showsPrec))
+import Prelude
 
 import Data.Kind (Type)
 import qualified GHC.Generics as GHC

@@ -10,7 +10,7 @@ module Assistant.WebApp.MakeRemote (
         module Assistant.WebApp.MakeRemote
 ) where
 
-import Data.Function (($), (.))
+import Prelude
 
 import Assistant.Common
 import Assistant.WebApp.Types

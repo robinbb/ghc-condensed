@@ -17,10 +17,7 @@ module Utility.Su (
         mkSuCommand,
 ) where
 
-import Data.Bool (Bool(False), not)
-import Data.Function (($))
-import Data.String (String)
-import Text.Show (Show)
+import Prelude
 
 import Common
 

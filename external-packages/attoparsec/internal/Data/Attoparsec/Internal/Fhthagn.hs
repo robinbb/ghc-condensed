@@ -6,7 +6,7 @@ module Data.Attoparsec.Internal.Fhthagn
       inlinePerformIO
     ) where
 
-import System.IO (IO)
+import Prelude
 
 import GHC.Exts (realWorld#)
 import GHC.IO (IO(IO))

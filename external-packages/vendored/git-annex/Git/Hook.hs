@@ -12,12 +12,7 @@ module Git.Hook where
 
 import Data.String (fromString)
 
-import Data.Bool (Bool(False, True))
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord)
-import Data.String (String)
-import System.IO (FilePath)
+import Prelude
 
 import Common
 import Git

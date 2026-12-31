@@ -2,22 +2,8 @@
 module Text.Pandoc.Readers.LaTeX.SIunitx
   ( siunitxCommands )
 where
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger, maybe, error)
-import Data.List (lookup, map, repeat, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True), otherwise, (||))
-import Data.Function (($), (.))
-import Data.Functor (Functor((<$)), (<$>))
-import Control.Monad (Monad(return), MonadFail(fail))
-import Control.Applicative (Applicative(pure, (*>), (<*), (<*>)))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>)))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mconcat, mempty))
-import Prelude (Num((-)))
 import Text.Pandoc.Builder
     ( space,
       subscript,

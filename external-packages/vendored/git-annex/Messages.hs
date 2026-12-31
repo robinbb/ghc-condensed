@@ -58,16 +58,7 @@ module Messages (
         enableNormalOutput,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (const, id, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<)))
-import Data.Enum (Enum(pred))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup)
-import Text.Show (Show(show))
+import Prelude
 
 import Control.Concurrent
 import Control.Monad.IO.Class

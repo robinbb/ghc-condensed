@@ -7,20 +7,7 @@
 
 module Assistant.Gpg where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.List (filter, map, (++))
-import Data.Either (either)
-import Data.Function (const, id, ($))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (error)
+import Prelude
 
 import Utility.Gpg
 import Utility.UserInfo

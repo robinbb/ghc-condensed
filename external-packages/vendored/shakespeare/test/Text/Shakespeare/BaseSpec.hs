@@ -1,13 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module Text.Shakespeare.BaseSpec (spec) where
 
-import Control.Monad ((>>))
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Right))
-import Data.Bool (Bool(True))
-import Data.Function (($))
-import Prelude (undefined)
+import Prelude
 
 import Test.Hspec
 import Text.Shakespeare

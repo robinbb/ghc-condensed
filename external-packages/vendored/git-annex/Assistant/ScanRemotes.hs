@@ -7,12 +7,7 @@
 
 module Assistant.ScanRemotes where
 
-import Prelude (fromInteger)
-
-import Data.Tuple (snd)
-import Data.Bool (Bool, (||))
-import Data.Ord (Ord(compare, max))
-import Prelude (Num((*)))
+import Prelude
 
 import Assistant.Common
 import Assistant.Types.ScanRemotes

@@ -11,20 +11,7 @@ module Text.Pandoc.Lua.Writer.Scaffolding
   ( pushWriterScaffolding
   ) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (break, elem, filter, map)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (not)
-import Data.Function (const, ($), (.))
-import Data.Functor (Functor((<$)), (<$>))
-import Control.Monad (Monad(return, (>>=)), mapM, (=<<))
-import Control.Applicative (Applicative(pure, (*>), (<*), (<*>)))
-import Data.Eq (Eq((==)))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mconcat))
-import Text.Show (Show(show))
+import Prelude
 
 import Control.Monad ((<$!>), void)
 import Data.ByteString (ByteString)

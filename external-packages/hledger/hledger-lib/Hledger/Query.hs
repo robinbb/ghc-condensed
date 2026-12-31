@@ -77,26 +77,7 @@ module Hledger.Query (
 where
 
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.List (all, any, concat, elem, filter, length, map, unzip, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right), either)
-import Data.Tuple (fst, uncurry)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Char (Char)
-import Data.Function (const, id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>), (>>=)), MonadFail(fail), mapM)
-import Data.Foldable (Foldable(foldMap))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(compare, (<), (<=), (>), (>=)), Ordering(EQ, GT, LT))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show(show))
-import Prelude (Num(abs))
+import Prelude
 
 import Control.Applicative
 import Data.Default (Default(..))

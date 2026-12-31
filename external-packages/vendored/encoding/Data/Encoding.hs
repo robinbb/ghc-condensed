@@ -22,15 +22,7 @@ module Data.Encoding
     )
     where
 
-import Data.List (map, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right))
-import Data.Tuple (snd)
-import Data.Function (id, ($), (.))
-import Control.Monad (Monad(return, (>>=)))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (error)
+import Prelude
 
 import Data.Encoding.Base
 import Data.Encoding.ByteSource

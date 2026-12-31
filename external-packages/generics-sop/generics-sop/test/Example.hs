@@ -5,18 +5,7 @@
 {-# OPTIONS_GHC -Wno-deprecations #-}
 module Main (main, toTreeC, toDataFamC) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (concat, (++))
-import Data.Maybe (Maybe)
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO, print)
+import Prelude
 
 import qualified GHC.Generics as GHC
 import Generics.SOP

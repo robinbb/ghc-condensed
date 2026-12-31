@@ -1,10 +1,7 @@
 {-# OPTIONS_HADDOCK not-home    #-}
 module Servant.API.Empty(EmptyAPI(..)) where
 
-import Data.Eq (Eq)
-import Data.Bounded (Bounded)
-import Data.Enum (Enum)
-import Text.Show (Show)
+import Prelude
 
 
 -- | An empty API: one which serves nothing. Morally speaking, this should be

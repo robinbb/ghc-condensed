@@ -18,14 +18,7 @@ module Data.Yaml.TH
   , FromJSON (..)
   ) where
 
-import Control.Monad ((>>=), (>>))
-
-import Data.List ((++))
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Control.Monad (MonadFail(fail))
-import Data.String (String)
-import System.IO (FilePath)
+import Prelude
 
 import           Data.Text.Encoding
 import qualified Data.Text as T

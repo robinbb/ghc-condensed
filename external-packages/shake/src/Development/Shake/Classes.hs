@@ -5,8 +5,7 @@ module Development.Shake.Classes(
     Show(..), Typeable, Eq(..), Hashable(..), Binary(..), NFData(..)
     ) where
 
-import Data.Eq (Eq((/=), (==)))
-import Text.Show (Show(show, showList, showsPrec))
+import Prelude
 
 -- I would probably reexport this module by default in Development.Shake,
 -- but Binary defines 'get', which clashes with the State monad.

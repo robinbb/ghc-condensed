@@ -15,16 +15,7 @@ module Crypto.PubKey.Rabin.OAEP
     , unpad
     ) where
         
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Nothing), maybe)
-import Data.Either (Either(Left, Right))
-import Data.Bool (otherwise)
-import Data.Function (id, ($))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<), (>)))
-import Data.Int (Int)
-import Prelude (Num((*), (+), (-)))
+import Prelude
 
 import           Data.ByteString (ByteString)
 import qualified Data.ByteString as B

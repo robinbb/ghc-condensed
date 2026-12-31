@@ -2,17 +2,7 @@
 
 module Test.Builtin(main) where
 
-import Control.Monad ((>>), (>>=))
-
-import Data.List (reverse)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool ((&&))
-import Data.Function (const, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad ((=<<))
-import Control.Applicative (Applicative(pure))
-import System.IO (IO, FilePath, appendFile, readFile, writeFile)
-import Data.String (String)
+import Prelude
 
 import Development.Shake
 import Development.Shake.Classes

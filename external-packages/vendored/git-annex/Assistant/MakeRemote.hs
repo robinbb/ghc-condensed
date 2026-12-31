@@ -10,16 +10,7 @@
 module Assistant.MakeRemote where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True), not, otherwise)
-import Data.Function (const, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.Enum (Enum(succ))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Num((+)))
+import Prelude
 
 import Assistant.Common
 import Assistant.Ssh

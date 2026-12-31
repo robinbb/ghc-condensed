@@ -105,15 +105,8 @@ module Text.Pretty.Simple
   -- $examples
   ) where
 
-import Control.Monad ((>>), (>>=))
+import Prelude
 import Data.String (fromString)
-
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Applicative (Applicative(pure))
-import Data.String (String)
-import Text.Show (Show(show))
-
 
 import Control.Monad.IO.Class (MonadIO, liftIO)
 import Data.Text.Lazy (Text)

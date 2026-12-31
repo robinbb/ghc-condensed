@@ -24,22 +24,7 @@ module Data.Csv.Parser.Megaparsec.Internals
 where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just))
-import Data.Either (Either(Left, Right))
-import Data.Bool ((&&))
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative((*>), (<*)))
-import Data.Eq (Eq((/=)))
-import Data.Ord (Ord)
-import Data.String (String)
-import Text.Read (Read)
-import Text.Show (Show)
-import System.IO (FilePath)
-import Prelude (($!))
+import Prelude
 
 import Control.Monad
 import Data.ByteString (ByteString)

@@ -16,13 +16,7 @@ module Data.Digest.CRC32 (
     CRC32, crc32, crc32Update
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import System.IO (IO)
-import Prelude (fromIntegral)
+import Prelude
 
 import Data.ByteString.Unsafe (unsafeUseAsCStringLen)
 import Foreign

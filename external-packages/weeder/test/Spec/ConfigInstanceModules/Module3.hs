@@ -1,5 +1,5 @@
 module Spec.ConfigInstanceModules.Module3 where
 
-import Data.Bounded (Bounded)
+import Prelude
 
 data A = MkA deriving Bounded

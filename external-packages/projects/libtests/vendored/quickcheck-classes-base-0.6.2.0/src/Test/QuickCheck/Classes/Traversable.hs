@@ -13,13 +13,7 @@ module Test.QuickCheck.Classes.Traversable
 #endif
   ) where
 
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Data.Foldable (Foldable(foldMap))
-import Data.Traversable (Traversable(sequenceA, traverse))
-import Data.Eq (Eq((==)))
-import Text.Show (Show)
-import Prelude (Integer)
+import Prelude
 
 import Data.Traversable (fmapDefault,foldMapDefault)
 import Test.QuickCheck hiding ((.&.))

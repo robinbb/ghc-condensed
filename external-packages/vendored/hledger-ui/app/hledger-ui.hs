@@ -1,4 +1,4 @@
-import System.IO (IO)
+import Prelude
 import Hledger.UI.Main (hledgerUiMain)
 
 main :: IO ()

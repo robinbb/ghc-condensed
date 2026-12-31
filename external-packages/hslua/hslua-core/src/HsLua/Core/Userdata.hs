@@ -17,12 +17,7 @@ module HsLua.Core.Userdata
   , putuserdata
   ) where
 
-import Data.Maybe (Maybe)
-import Data.Bool (Bool)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Data.Int (Int)
-import Prelude (fromIntegral)
+import Prelude
 
 import HsLua.Core.Types (LuaE, Name (..), StackIndex, liftLua, fromLuaBool)
 import Lua.Userdata

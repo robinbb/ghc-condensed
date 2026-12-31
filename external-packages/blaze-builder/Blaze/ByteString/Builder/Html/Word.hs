@@ -27,10 +27,7 @@ module Blaze.ByteString.Builder.Html.Word
   , fromHtmlEscapedLazyByteString
   ) where
 
-import Data.Bool ((||))
-import Data.Function (const, ($))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>), (>=)))
+import Prelude
 
 import qualified Blaze.ByteString.Builder.Compat.Write as W
 import qualified Data.ByteString as BS

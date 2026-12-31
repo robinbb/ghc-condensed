@@ -27,20 +27,8 @@ module Statistics.Distribution.Laplace
     , ldScale
     ) where
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Bool (otherwise, (&&))
-import Data.Function (id, ($), (.))
-import Control.Monad (Monad(return, (>>)), MonadFail(fail))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (<=), (>), (>=)))
-import Data.String (String)
-import Prelude (Double, Floating(exp, log), Fractional((/)),
-                Num(abs, (*), (+), (-)), error, ($!))
 
 import Control.Applicative
 import Data.Aeson           (FromJSON(..), ToJSON, Value(..), (.:))

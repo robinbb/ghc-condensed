@@ -40,22 +40,7 @@ module Data.Progress.Meter (-- * Types
                                killAutoDisplayMeter
                                ) where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger, maybe, error)
-
-import Data.List (elem, filter, length, replicate, take, (++), (!!))
-import Data.Bool (Bool(False, True))
-import Data.Char (Char)
-import Data.Function (($))
-import Control.Monad (Monad(return), mapM)
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Double, Integer, Integral(div), Num((*), (-)),
-                RealFrac(floor))
+import Prelude
 
 import safe Data.Progress.Tracker
     ( ProgressStatuses(..),

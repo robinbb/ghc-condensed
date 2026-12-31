@@ -60,15 +60,7 @@ module Text.Pandoc.Readers.Docx.Combine ( combineBlocks
 
 import Data.String (fromString)
 
-import Data.List (any, elem, filter, length, null, reverse, splitAt)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (uncurry)
-import Data.Bool (Bool(False, True), otherwise, (&&))
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Data.Eq (Eq((==)))
-import Data.Monoid (Monoid(mempty))
-import Prelude (Num((-)))
+import Prelude
 
 import qualified Data.List as L
 import Data.Bifunctor

@@ -7,7 +7,7 @@
 
 module Assistant.Types.DaemonStatus where
 
-import Data.Bool (Bool(False))
+import Prelude
 
 import Annex.Common
 import Utility.NotificationBroadcaster

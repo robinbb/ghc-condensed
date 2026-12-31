@@ -61,14 +61,7 @@ module Network.Wai.Logger (
     DateCacheUpdater,
 ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import System.IO (IO)
-import Prelude (Integer)
+import Prelude
 
 import Control.Exception (bracket)
 import Control.Monad (void)

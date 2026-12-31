@@ -3,9 +3,7 @@
 -- These are simple tests to observe (data)type representations.
 module Datatype  where
 
-import Data.Int (Int)
-import Text.Show (Show(show))
-import Prelude (undefined)
+import Prelude
 
 import Test.Tasty.HUnit
 

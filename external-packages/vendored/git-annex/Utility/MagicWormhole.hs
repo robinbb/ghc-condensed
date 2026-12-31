@@ -24,15 +24,7 @@ module Utility.MagicWormhole (
         isInstalled,
 ) where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True), not, otherwise, (||))
-import Data.Function (const, ($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>), (>>=)))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Show (Show)
-import Prelude (error)
+import Prelude
 
 import Utility.Process
 import Utility.SafeCommand

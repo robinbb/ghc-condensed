@@ -8,9 +8,8 @@
 -- and 'TraversableWithIndex' type classes.
 module Data.Functor.WithIndex.Instances () where
 
-import Prelude (Int, flip, (.))
+import Prelude
 
-import Control.Applicative ((<$>))
 import Data.HashMap.Lazy   (HashMap)
 import Data.Tagged         (Tagged (..))
 import Data.Vector         (Vector)

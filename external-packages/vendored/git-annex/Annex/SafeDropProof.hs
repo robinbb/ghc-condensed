@@ -16,9 +16,7 @@ module Annex.SafeDropProof (
 
 import Data.String (fromString)
 
-import Data.Bool (Bool(True))
-import Data.Function (($))
-import Data.Ord (Ord((>)))
+import Prelude
 
 import Annex.Common
 import Types.NumCopies

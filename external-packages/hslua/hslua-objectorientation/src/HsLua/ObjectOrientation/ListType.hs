@@ -7,21 +7,8 @@ module HsLua.ObjectOrientation.ListType
   , listExtension
   ) where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (length, null, splitAt, zip)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False))
-import Data.Function (const, ($))
-import Data.Functor (Functor((<$)))
-import Control.Monad (Monad(return, (>>=)))
-import Control.Applicative (Applicative(pure, (<*)))
-import Data.Ord (Ord(max, (<=)))
-import Data.Semigroup (Semigroup((<>)))
-import System.IO (IO)
-import Prelude (Num((+), (-)), fromIntegral)
 
 import Control.Monad ((<$!>), forM_, void)
 import Foreign.Ptr (FunPtr)

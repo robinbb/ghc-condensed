@@ -5,14 +5,7 @@
 module Data.Acid.CheckpointSpec where
 
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Control.Monad (Monad(return), sequence)
-import Data.Int (Int)
-import System.IO (FilePath, IO)
-import Prelude (Num((+), (-)))
+import Prelude
 
 import Test.Hspec
 

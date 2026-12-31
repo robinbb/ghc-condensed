@@ -28,13 +28,7 @@ module Unicode.Internal.Division
     , quotRem28
     ) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Data.Eq (Eq((/=)))
-import Data.Int (Int)
-import Data.Word (Word)
-import Prelude (Integral(quotRem), Num((*), (-)), fromIntegral)
+import Prelude
 
 import Data.Bits (Bits(..), FiniteBits(..))
 import GHC.Exts (Word(..), timesWord2#)

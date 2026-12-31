@@ -41,18 +41,7 @@ module System.Log.Handler.Syslog(
                                        Option(..)
                                        ) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger, maybe, error)
-
-import Data.List (elem, (++))
-import Data.Function (($), (.))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Eq (Eq)
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (Read)
-import Text.Show (Show(show))
-import Prelude (undefined)
+import Prelude
 
 import qualified Control.Exception as E
 import System.Log

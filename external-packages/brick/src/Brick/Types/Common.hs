@@ -11,20 +11,7 @@ module Brick.Types.Common
   , eTopL, eBottomL, eRightL, eLeftL
   ) where
 
-import Prelude (fromInteger)
-
-import Data.Function ((.))
-import Data.Functor (Functor)
-import Control.Monad (Monad((>>=)))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mappend, mempty))
-import Text.Read (Read)
-import Text.Show (Show)
-import Prelude (Num((+)))
+import Prelude
 
 import Brick.Types.TH (suffixLenses)
 import qualified Data.Semigroup as Sem

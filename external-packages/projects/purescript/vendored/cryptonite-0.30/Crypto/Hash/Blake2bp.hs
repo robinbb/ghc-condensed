@@ -13,10 +13,7 @@ module Crypto.Hash.Blake2bp
     (  Blake2bp_512 (..)
     ) where
 
-import Prelude (fromInteger)
-
-import Text.Show (Show)
-import System.IO (IO)
+import Prelude
 
 import           Crypto.Hash.Types
 import           Foreign.Ptr (Ptr)

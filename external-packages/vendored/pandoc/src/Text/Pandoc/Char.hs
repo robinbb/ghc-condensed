@@ -12,9 +12,7 @@ Character functions not defined in Data.Char.
 module Text.Pandoc.Char ( isCJK )
 where
 
-import Data.Bool (Bool, (&&), (||))
-import Data.Char (Char)
-import Data.Ord (Ord((<=), (>=)))
+import Prelude
 
 -- | Returns True if character is CJK. Matches anything in:
 --

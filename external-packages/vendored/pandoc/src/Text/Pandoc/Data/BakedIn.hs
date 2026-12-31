@@ -12,10 +12,7 @@ Provide contents data files as Haskell values.
 -}
 module Text.Pandoc.Data.BakedIn (dataFiles) where
 
-import Prelude (fromInteger)
-
-import Data.List (map)
-import System.IO (FilePath)
+import Prelude
 
 import qualified Data.ByteString as B
 import Data.FileEmbed

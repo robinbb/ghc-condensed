@@ -3,13 +3,7 @@ module Network.Wai.Logger.IP (
     showSockAddr,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Bool (Bool(False), otherwise)
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 import Data.Bits (shift, (.&.))
 import Data.Word (Word32)

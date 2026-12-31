@@ -58,17 +58,7 @@ module System.Console.CmdArgs.Quote(
     (&=#), modes#, cmdArgsMode#, cmdArgs#, enum#
     ) where
 
-import Prelude (fromInteger)
-
-import Data.List (concat, concatMap, length, lookup, map, notElem, null,
-                  unzip, zip, (++))
-import Data.Either (Either(Left, Right))
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (error)
+import Prelude hiding (exp)
 
 import Language.Haskell.TH
 import Control.Arrow

@@ -17,11 +17,7 @@ module Text.Pandoc.Readers.HTML.Types
   )
 where
 
-import Data.List (reverse)
-import Data.Maybe (Maybe)
-import Data.Bool (Bool(False))
-import Data.Function (($), (.))
-import Data.Int (Int)
+import Prelude
 
 import Control.Monad.Reader (ReaderT, asks, local)
 import Data.Default (Default (def))

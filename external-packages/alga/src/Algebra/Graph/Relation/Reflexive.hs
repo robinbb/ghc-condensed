@@ -14,13 +14,7 @@ module Algebra.Graph.Relation.Reflexive (
     ReflexiveRelation, fromRelation, toRelation
     ) where
 
-import Data.Eq ((==))
-
-import Data.Function (($), (.))
-import Data.Eq (Eq)
-import Data.Ord (Ord(compare))
-import Text.Show (Show(show))
-import Prelude (Num)
+import Prelude
 
 import Algebra.Graph.Relation
 import Control.DeepSeq

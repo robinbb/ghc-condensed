@@ -10,10 +10,7 @@ module Annex.GitOverlay (
         AltIndexFile(..),
 ) where
 
-import Data.Either (either)
-import Data.Bool (Bool(True))
-import Data.Function (const, ($), (.))
-import Data.Eq (Eq((==)))
+import Prelude
 
 import qualified Control.Exception as E
 

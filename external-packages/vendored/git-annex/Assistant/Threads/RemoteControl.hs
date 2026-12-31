@@ -7,9 +7,7 @@
 
 module Assistant.Threads.RemoteControl where
 
-import Data.Function (id, ($), (.))
-import Text.Show (Show(show))
-import Prelude (error)
+import Prelude
 
 import Assistant.Common
 import RemoteDaemon.Types

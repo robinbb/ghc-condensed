@@ -11,11 +11,7 @@ module Utility.Data (
         eitherToMaybe,
 ) where
 
-import Data.List (dropWhile)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either, either)
-import Data.Function (const)
-import Data.Eq (Eq((==)))
+import Prelude
 
 {- First item in the list that is not Nothing. -}
 firstJust :: Eq a => [Maybe a] -> Maybe a

@@ -7,18 +7,7 @@ module Network.CGI.Accept (
   , negotiate
                           ) where
 
-import Prelude (fromInteger)
-
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool, otherwise, (&&), (||))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>), (>>=)))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare, (>)), Ordering(EQ, GT, LT))
-import Data.String (String)
-import Text.Read (read)
-import Text.Show (Show)
-import Prelude (Double, error)
+import Prelude
 
 import Data.Function
 import Data.List

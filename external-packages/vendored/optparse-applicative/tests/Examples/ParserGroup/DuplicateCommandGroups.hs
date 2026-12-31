@@ -2,16 +2,8 @@
 
 module Examples.ParserGroup.DuplicateCommandGroups (opts, main) where
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-
-import Data.Bool (Bool)
-import Data.Function (($))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show)
-import System.IO (IO, print)
 
 import Options.Applicative
 

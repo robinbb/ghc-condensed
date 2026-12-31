@@ -26,16 +26,7 @@ module OpenSSL.Cipher
     )
     where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (any)
-import Data.Function (($))
-import Control.Monad (Monad(return, (>>=)), MonadFail(fail))
-import Data.Eq (Eq((/=), (==)))
-import Text.Show (Show)
-import System.IO (IO)
-import Prelude (Integral(mod), Num((*)), fromIntegral)
+import Prelude
 
 import           Control.Monad (when, unless)
 import           Data.IORef

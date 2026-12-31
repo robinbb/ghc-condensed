@@ -10,14 +10,7 @@ module RERE.CFG (
     cfgToRE,
     ) where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (otherwise)
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Data.Traversable (Traversable(traverse))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord)
+import Prelude
 
 import Data.Fin      (Fin (..))
 import Data.Nat      (Nat (..))
@@ -28,8 +21,6 @@ import qualified Data.Vec.Lazy as V
 
 import RERE.Type
 import RERE.Var
-
-import Prelude (error)
 
 -- $setup
 -- >>> :set -XOverloadedStrings

@@ -1,19 +1,8 @@
 {-# LANGUAGE OverloadedStrings #-}
 module UnitTests.MonadFix (monadFixTests) where
 
-import Data.Eq ((==))
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (take)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Char (Char)
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return), MonadFail(fail))
-import Data.Traversable (Traversable(traverse))
-import Data.String (String)
 
 import Test.Tasty (TestTree, testGroup)
 import Test.Tasty.HUnit (testCase, Assertion, (@?=))

@@ -13,7 +13,7 @@ module Crypto.Internal.Endian (
     toLE64,
 ) where
 
-import Data.Function (id)
+import Prelude
 
 import Crypto.Internal.Compat (byteSwap64)
 import Data.Word (Word64)

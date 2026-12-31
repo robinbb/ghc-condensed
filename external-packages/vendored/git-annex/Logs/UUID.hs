@@ -19,8 +19,7 @@ module Logs.UUID (
 
 import Data.String (fromString)
 
-import Data.Function (const, flip, ($), (.))
-import Prelude (fromIntegral)
+import Prelude
 
 import Types.UUID
 import Annex.Common

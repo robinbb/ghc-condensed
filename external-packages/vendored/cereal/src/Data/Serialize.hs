@@ -41,24 +41,7 @@ module Data.Serialize (
     , GSerializeGet(..)
     ) where
 
-import Prelude (fromInteger, negate)
-
-import Data.List (foldr, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True), otherwise, (&&))
-import Data.Char (Char)
-import Data.Function (flip, ($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure, (*>), (<*>)))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (<=), (>), (>=)), Ordering(EQ, GT, LT))
-import Data.Bounded (Bounded(maxBound, minBound))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Double, Float, Integer, Integral(div),
-                Num(abs, signum, (*), (+), (-)), error, fromIntegral, seq,
-                until, ($!), (^))
+import Prelude
 
 import Data.Kind (Type)
 import Data.Serialize.Put

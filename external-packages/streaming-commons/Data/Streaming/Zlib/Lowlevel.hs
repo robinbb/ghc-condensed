@@ -24,14 +24,7 @@ module Data.Streaming.Zlib.Lowlevel
     ) where
 
 
-import Data.Function (($))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Enum (Enum(fromEnum))
-import Data.Int (Int)
-import Text.Show (Show)
-import System.IO (IO)
-import Prelude (fromIntegral)
+import Prelude
 
 import Data.Functor (void)
 import Foreign.C

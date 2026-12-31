@@ -35,11 +35,7 @@ module Network.Socks5
     , socksConnectName
     ) where
 
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import System.IO (IO)
-import Prelude (error)
+import Prelude
 
 import Control.Monad
 import Control.Exception

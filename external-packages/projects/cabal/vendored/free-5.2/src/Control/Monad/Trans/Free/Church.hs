@@ -41,14 +41,7 @@ module Control.Monad.Trans.Free.Church
   , liftF
   ) where
 
-import Data.List (foldl', foldr)
-import Data.Maybe (Maybe)
-import Data.Function (flip, id, ($), (.))
-import Data.Foldable (Foldable)
-import Data.Traversable (Traversable(traverse))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare))
-import Prelude (Integer, ($!))
+import Prelude
 
 import Control.Applicative
 import Control.Category ((<<<), (>>>))

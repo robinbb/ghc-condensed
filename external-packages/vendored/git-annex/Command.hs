@@ -10,10 +10,7 @@ module Command (
         module ReExported
 ) where
 
-import Data.Bool (Bool(False, True))
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.String (String)
+import Prelude
 
 import Annex.Common as ReExported
 import Types.Command as ReExported

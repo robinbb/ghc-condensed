@@ -11,11 +11,7 @@ module Annex.Debug.Utility (
         DebugSelector,
 ) where
 
-import Data.List (any, map)
-import Data.Maybe (maybe)
-import Data.Bool (Bool)
-import Data.Function ((.))
-import Data.String (String)
+import Prelude
 
 import Types.GitConfig
 import Utility.Debug

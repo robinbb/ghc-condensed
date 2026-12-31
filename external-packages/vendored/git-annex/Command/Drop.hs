@@ -11,11 +11,7 @@ module Command.Drop where
 
 import Data.String (fromString)
 
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (const, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((>=)))
-import Text.Show (Show(show))
+import Prelude
 
 import Command
 import qualified Remote

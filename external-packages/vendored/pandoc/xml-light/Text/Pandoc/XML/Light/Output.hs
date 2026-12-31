@@ -31,16 +31,7 @@ module Text.Pandoc.XML.Light.Output
   ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (map, null)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True), not, otherwise, (||))
-import Data.Char (Char)
-import Data.Function (const, (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mconcat, mempty))
+import Prelude
 
 import Data.List (intersperse)
 import Data.Text (Text)

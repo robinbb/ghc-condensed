@@ -63,17 +63,8 @@ module Text.Megaparsec.Char.Lexer
   )
 where
 
-import Data.List (foldl', length)
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Bool (Bool(False), otherwise, (||))
-import Data.Char (Char)
-import Data.Function (id, ($), (.))
-import Control.Monad (Monad(return, (>>), (>>=)))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(compare, (<=)), Ordering(EQ, GT))
-import Data.Int (Int)
-import Prelude (Integer, Num(fromInteger, negate, (*), (+), (-)), RealFloat,
-                fromIntegral, type (~))
+import Prelude
+import Data.List (foldl')
 
 import Control.Applicative
 import Control.Monad (void)
@@ -88,7 +79,6 @@ import Text.Megaparsec
 import qualified Text.Megaparsec.Char as C
 import Text.Megaparsec.Lexer
 import qualified Data.List.NonEmpty as NE
-import Prelude (error)
 
 ----------------------------------------------------------------------------
 -- White space

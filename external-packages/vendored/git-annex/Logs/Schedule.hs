@@ -17,10 +17,7 @@ module Logs.Schedule (
         setLastRunTime,
 ) where
 
-import Data.Either (either)
-import Data.Function (($), (.))
-import Text.Show (Show(show))
-import Prelude (error)
+import Prelude
 
 import qualified Data.Map as M
 import qualified Data.Set as S

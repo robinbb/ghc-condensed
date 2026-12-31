@@ -7,12 +7,7 @@
 
 module Git.Ssh (module Git.Ssh, module Utility.SshHost) where
 
-import Data.Bool (Bool, otherwise)
-import Data.Function (($))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (FilePath)
-import Prelude (Integer)
+import Prelude
 
 import Common
 import Utility.Env

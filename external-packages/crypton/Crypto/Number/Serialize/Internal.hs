@@ -14,16 +14,7 @@ module Crypto.Number.Serialize.Internal (
     os2ip,
 ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Control.Monad (Monad(return, (>>)))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (<=)))
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (Integer, Integral(divMod), Num((+), (-)), fromIntegral)
+import Prelude
 
 import Crypto.Number.Basic
 import Crypto.Number.Compat

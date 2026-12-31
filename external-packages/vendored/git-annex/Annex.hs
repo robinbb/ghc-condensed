@@ -42,16 +42,7 @@ module Annex (
         incError,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Either (Either)
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False))
-import Data.Function (id, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Data.String (String)
-import Prelude (Integer, Num((+)))
+import Prelude
 
 import Common
 import qualified Git

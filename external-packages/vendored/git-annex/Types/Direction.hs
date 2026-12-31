@@ -9,14 +9,8 @@
 
 module Types.Direction where
 
-import Data.Eq ((==))
+import Prelude
 import Data.String (fromString)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Text.Read (Read)
-import Text.Show (Show)
 
 import Data.ByteString.Short
 

@@ -10,16 +10,7 @@
 module Assistant.WebApp.Configurators.IA where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False), not, (&&))
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord)
-import Data.Bounded (Bounded(minBound))
-import Data.Enum (Enum)
-import Data.String (String)
+import Prelude
 
 import Assistant.WebApp.Common
 import qualified Assistant.WebApp.Configurators.AWS as AWS

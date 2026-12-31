@@ -3,11 +3,7 @@
 module HIE.Bios.Ghc.Doc where
 
 
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Control.Monad (Monad)
-import Control.Applicative (Applicative(pure))
-import Data.String (String)
+import Prelude
 
 import GHC (DynFlags
 #if __GLASGOW_HASKELL__ < 905

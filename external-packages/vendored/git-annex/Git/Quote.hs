@@ -19,12 +19,7 @@ module Git.Quote (
         prop_quote_unquote_roundtrip,
 ) where
 
-import Data.Bool (Bool(False, True), otherwise, (||))
-import Data.Function (id, (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Semigroup (Semigroup)
-import Text.Show (Show)
-import Prelude (fromIntegral)
+import Prelude
 
 import Common
 import Utility.Format (decode_c, encode_c, encode_c', isUtf8Byte)

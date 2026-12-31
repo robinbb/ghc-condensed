@@ -33,17 +33,7 @@ module System.IO.HVFS.Utils (recurseDir,
                               )
 where
 
-import Prelude (fromInteger)
-
-import Data.List (concat, filter, map, unlines, (++))
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), (&&))
-import Data.Function (($), (.))
-import Control.Monad (Monad(return, (>>=)), mapM, mapM_)
-import Data.Eq (Eq((/=)))
-import Data.String (String)
-import System.IO (FilePath, IO)
-import Prelude (Integral(toInteger))
+import Prelude
 
 import System.FilePath      (pathSeparator, (</>))
 import System.IO.HVFS

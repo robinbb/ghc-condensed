@@ -82,14 +82,7 @@ module Control.Applicative.Combinators
   )
 where
 
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right))
-import Data.Bool (otherwise, (||))
-import Data.Foldable (Foldable)
-import Data.Ord (Ord((<=), (>)))
-import Data.Int (Int)
-import Prelude (Num((-)))
+import Prelude
 
 -- MicroHs has @Control.Applicative.asum :: Alternative f => [f a] -> f a@
 -- so we use @Data.Foldable.asum@

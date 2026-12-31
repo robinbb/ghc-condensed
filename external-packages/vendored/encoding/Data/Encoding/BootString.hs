@@ -4,25 +4,7 @@ module Data.Encoding.BootString
         (BootString(..)
         ,punycode) where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger, maybe)
-
-import Data.List (filter, iterate, length, map, minimum, null,
-                  splitAt, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), not, otherwise)
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Control.Monad (Monad(return), mapM, mapM_)
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare, (<), (<=), (>), (>=)), Ordering(EQ, GT, LT))
-import Data.Bounded (Bounded(maxBound))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show)
-import Prelude (Integral(div, divMod), Num((*), (+), (-)), error,
-                fromIntegral)
+import Prelude
 
 import Data.Encoding.Base
 import Data.Encoding.Exception

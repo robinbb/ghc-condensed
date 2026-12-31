@@ -26,20 +26,8 @@ module Data.Yaml.Config
     ) where
 
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-
-import Data.List (map, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (Bool(False, True), not)
-import Data.Function (const, flip, id, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Monoid (Monoid(mempty))
-import System.IO (FilePath, IO)
-import Prelude (error)
 
 import Data.Semigroup
 import Data.List.NonEmpty (nonEmpty)

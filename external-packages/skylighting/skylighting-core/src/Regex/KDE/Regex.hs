@@ -8,12 +8,7 @@ module Regex.KDE.Regex
 
 import Data.String (fromString)
 
-import Data.Bool (Bool, (||))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mappend, mempty))
-import Text.Show (Show(show))
+import Prelude
 
 import Data.Char
 

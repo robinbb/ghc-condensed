@@ -9,17 +9,8 @@
 
 module Remote.Bup (remote) where
 
-import Data.Eq ((==))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True), not, otherwise)
-import Data.Function (const, ($), (.))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (FilePath)
-import Prelude (error)
 
 import qualified Data.Map as M
 import qualified Data.ByteString as S

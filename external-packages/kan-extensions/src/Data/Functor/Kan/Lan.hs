@@ -21,9 +21,7 @@ module Data.Functor.Kan.Lan
   , composedAdjointToLan, lanToComposedAdjoint
   ) where
 
-import Data.Tuple (fst, snd)
-import Data.Function (const, id, (.))
-import Control.Applicative (Applicative(liftA2, pure, (<*>)))
+import Prelude
 
 import Data.Functor.Adjunction
 import Data.Functor.Apply

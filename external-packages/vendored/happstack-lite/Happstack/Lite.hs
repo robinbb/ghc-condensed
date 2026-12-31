@@ -81,16 +81,7 @@ module Happstack.Lite
      , msum
      , noContent, badGateway, badRequest, forbidden, requestEntityTooLarge, found, movedPermanently, tempRedirect) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe)
-import Data.Bool (Bool)
-import Data.Function (($), (.))
-import Data.Int (Int)
-import Data.String (String)
-import System.IO (FilePath, IO)
-import Prelude (Integral(div), Num((*)), (^))
+import Prelude
 
 import Control.Monad              (MonadPlus(..), msum)
 import Control.Monad.Trans        (liftIO)

@@ -4,7 +4,7 @@ module BlockCipher.BlowfishSpec where
 
 import Data.String (fromString)
 
-import Prelude (undefined)
+import Prelude
 
 import BlockCipher
 import Crypto.Cipher.Blowfish

@@ -1,15 +1,7 @@
 
 module Test.Pool(main) where
 
-import Prelude (fromInteger, fromRational)
-
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool(False, True))
-import Data.Function (const, flip, ($), (.))
-import Control.Applicative (Applicative(pure))
-import Data.Ord (Ord(max, min))
-import System.IO (print)
-import Prelude (Num((+), (-)))
+import Prelude
 
 import Test.Type
 import General.Pool

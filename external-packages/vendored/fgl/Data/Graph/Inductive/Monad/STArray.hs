@@ -9,18 +9,7 @@ module Data.Graph.Inductive.Monad.STArray(
     removeDel,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.List (concatMap, filter, length, map, maximum, minimum, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), not, otherwise)
-import Data.Function ((.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Num((-)), error)
+import Prelude
 
 import Data.Graph.Inductive.Graph
 import Data.Graph.Inductive.Monad

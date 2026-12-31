@@ -20,14 +20,7 @@ module Data.ASN1.Types
     , module Data.ASN1.OID
     ) where
 
-import Data.Maybe (Maybe)
-import Data.Either (Either)
-import Data.Bool (Bool)
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.String (String)
-import Text.Show (Show)
-import Prelude (Double, Integer)
+import Prelude
 
 import Data.Hourglass
 import Data.ASN1.BitArray

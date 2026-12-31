@@ -4,22 +4,8 @@ module Codec.Picture.Png.Internal.Metadata( extractMetadatas
                                  , encodeMetadatas
                                  ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Either (Either)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative(pure, (<*), (<*>)))
-import Data.Foldable (Foldable(foldMap))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show)
-import Prelude (fromIntegral)
-
 
 import Data.Maybe( fromMaybe )
 import Data.Binary( Binary( get, put ), encode )

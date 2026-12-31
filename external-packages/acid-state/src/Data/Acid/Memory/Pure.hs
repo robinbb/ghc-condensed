@@ -35,8 +35,7 @@ module Data.Acid.Memory.Pure
     ) where
 
 
-import Data.Tuple (fst)
-import Data.Function (($))
+import Prelude
 
 import Data.Acid.Core
 import Data.Acid.Common

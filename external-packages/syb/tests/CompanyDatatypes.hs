@@ -1,12 +1,7 @@
 
 module CompanyDatatypes where
 
-import Prelude (fromInteger)
-
-import Data.Eq (Eq)
-import Data.String (String)
-import Text.Show (Show)
-import Prelude (Double, undefined)
+import Prelude
 
 import Data.Generics (Data)
 

@@ -23,8 +23,7 @@ module Data.Generics.Sum.Internal.Typed
   , GAsType (..)
   ) where
 
-import Data.Bool (Bool(False, True))
-import Data.Function ((.))
+import Prelude
 
 import Data.Kind
 import GHC.Generics

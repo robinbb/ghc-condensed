@@ -41,17 +41,7 @@ module Network.TLS.Crypto (
     RSAEncoding (..),
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right))
-import Data.Tuple (uncurry)
-import Data.Bool (Bool(False, True))
-import Data.Function (const, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Integer, Num((*), (+)), error, fromIntegral)
+import Prelude
 
 import qualified Crypto.ECC as ECDSA
 import Crypto.Error

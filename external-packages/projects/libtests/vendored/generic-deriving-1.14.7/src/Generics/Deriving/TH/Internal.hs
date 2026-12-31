@@ -17,23 +17,7 @@ Template Haskell-related utilities.
 
 module Generics.Deriving.TH.Internal where
 
-import Prelude (fromInteger, maybe)
-
-import Data.List (all, any, elem, length, map, notElem, null,
-                  splitAt, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Function (flip, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>=)), MonadFail(fail), mapM)
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>)))
-import Data.Enum (Enum)
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show), ShowS, showParen, showString)
-import Prelude (Integral(div), Num((+), (-)), error, seq, undefined)
+import Prelude
 
 import           Control.Monad (unless)
 

@@ -11,9 +11,7 @@ module Annex.GitShaKey where
 
 import Data.String (fromString)
 
-import Data.Bool (Bool, otherwise)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
+import Prelude
 
 import Types
 import Types.Key

@@ -29,17 +29,7 @@ module Text.Pandoc.Readers.OOXML.Shared
   ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (foldr)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool, (&&))
-import Data.Function (id, (.))
-import Data.Eq (Eq((==)))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Prelude (Double, Fractional((/)), Integer, Num((*)), RealFrac(round),
-                fromIntegral)
+import Prelude
 
 import qualified Data.Map as M
 import qualified Data.Text as T

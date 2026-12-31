@@ -37,23 +37,7 @@ module Numeric.RootFinding
     -- $references
     ) where
 
-import Prelude (fromInteger, fromRational)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(True), otherwise, (&&), (||))
-import Data.Function (($))
-import Data.Functor (Functor)
-import Control.Monad (Monad(return, (>>=)))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Foldable (Foldable)
-import Data.Traversable (Traversable)
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (<=), (>), (>=)))
-import Data.Int (Int)
-import Text.Read (Read)
-import Text.Show (Show)
-import Prelude (Double, Floating(sqrt), Fractional((/)),
-                Num(abs, signum, (*), (+), (-)), seq)
+import Prelude
 
 import Control.Applicative              (Alternative(..))
 import Control.Monad                    (MonadPlus(..), ap)

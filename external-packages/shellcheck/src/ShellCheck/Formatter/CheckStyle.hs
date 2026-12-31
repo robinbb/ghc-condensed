@@ -19,21 +19,12 @@
 -}
 module ShellCheck.Formatter.CheckStyle (format) where
 
-import Control.Monad ((>>=), (>>))
-
-import Data.Maybe (Maybe(Just))
-import Data.Either (either)
-import Data.Bool (Bool(True))
-import Data.Function (const, id, ($), (.))
-import Control.Monad (Monad(return), mapM_)
-import Text.Show (Show(show))
+import Prelude hiding (error)
 
 import ShellCheck.Interface
 import ShellCheck.Formatter.Format
 
 import Data.Char
-import Data.List
-import System.IO
 import qualified Data.List.NonEmpty as NE
 
 format :: IO Formatter

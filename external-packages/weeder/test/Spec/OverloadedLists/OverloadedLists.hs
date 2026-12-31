@@ -1,9 +1,7 @@
 {-# LANGUAGE OverloadedLists #-}
 module Spec.OverloadedLists.OverloadedLists where
 
-import Data.List (foldr)
-import Data.Int (Int)
-import Prelude (Num(fromInteger))
+import Prelude
 
 import GHC.IsList ( IsList(..) )
 

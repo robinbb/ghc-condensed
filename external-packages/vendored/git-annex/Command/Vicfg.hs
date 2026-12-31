@@ -8,14 +8,7 @@
 
 module Command.Vicfg where
 
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst, uncurry)
-import Data.Bool (Bool(False), otherwise, (||))
-import Data.Function (const, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.Bounded (Bounded(maxBound, minBound))
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 import qualified Data.Map as M
 import qualified Data.Set as S

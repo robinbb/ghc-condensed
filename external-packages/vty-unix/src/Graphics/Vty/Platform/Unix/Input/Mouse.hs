@@ -13,17 +13,7 @@ module Graphics.Vty.Platform.Unix.Input.Mouse
   )
 where
 
-import Prelude (fromInteger)
-
-import Data.List (lookup)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True), not, (||))
-import Data.Function (($))
-import Data.Eq (Eq((/=)))
-import Data.Ord (Ord((>)))
-import Data.Enum (Enum(fromEnum))
-import Data.Int (Int)
-import Prelude (Num((-)))
+import Prelude
 
 import Graphics.Vty.Input.Events
 import Graphics.Vty.Platform.Unix.Input.Classify.Types

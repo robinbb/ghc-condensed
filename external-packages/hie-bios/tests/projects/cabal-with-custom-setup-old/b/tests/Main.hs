@@ -1,6 +1,5 @@
 module Main where
 
-import System.IO (
-                  putStrLn)
+import Prelude
 
 main = putStrLn "Not implemented"

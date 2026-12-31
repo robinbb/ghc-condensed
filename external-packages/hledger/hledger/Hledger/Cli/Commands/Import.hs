@@ -10,12 +10,7 @@ where
 
 import Data.String (fromString)
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (Bool(False, True))
-import Data.Function (flip, ($), (.))
-import Control.Applicative (Applicative(pure))
-import Data.Semigroup (Semigroup((<>)))
+import Prelude
 
 import Control.Monad
 import Data.List

@@ -10,14 +10,7 @@ For license and copyright information, see the file LICENSE
 
 module Eithertest(tests) where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Data.String (String)
+import Prelude hiding (exp)
 
 import           Data.Either.Utils
 import           Test.HUnit

@@ -19,7 +19,7 @@ module Data.ByteString.Base64.Internal.Tables
 ) where
 
 
-import Prelude (fromInteger)
+import Prelude
 
 import Data.ByteString.Base64.Internal.Utils
 

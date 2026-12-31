@@ -35,25 +35,8 @@ module Network.Wai.Test (
     assertClientCookieValue,
 ) where
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-
-import Data.List (concat, filter, lookup, map, null, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(True), not, otherwise, (&&))
-import Data.Function (flip, ($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<)))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Monoid (Monoid(mappend, mempty))
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (error, seq)
-
 
 import Control.Monad (unless)
 import Control.Monad.IO.Class (liftIO)

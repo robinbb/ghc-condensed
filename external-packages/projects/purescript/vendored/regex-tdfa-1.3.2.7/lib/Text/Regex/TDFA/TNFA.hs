@@ -34,24 +34,7 @@ module Text.Regex.TDFA.TNFA
   , QNFA(..), QT(..), QTrans, TagUpdate(..)
   ) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (all, foldr, foldr1, map, null, reverse, unlines, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right), either)
-import Data.Tuple (snd)
-import Data.Bool (Bool(False, True), not, otherwise, (&&))
-import Data.Char (Char)
-import Data.Function (const, id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>=)), sequence, (=<<))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare), Ordering(EQ, GT, LT))
-import Data.Enum (Enum(pred, succ))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (seq, ($!))
+import Prelude
 
 {- By Chris Kuklewicz, 2007. BSD License, see the LICENSE file. -}
 

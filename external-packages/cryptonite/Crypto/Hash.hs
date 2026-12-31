@@ -43,20 +43,7 @@ module Crypto.Hash
     , module Crypto.Hash.Algorithms
     ) where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.List (filter, null)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (not, otherwise)
-import Data.Function (($), (.))
-import Control.Monad (Monad(return), mapM_)
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(min))
-import Data.Bounded (Bounded(maxBound))
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (Num((-)), fromIntegral, undefined)
+import Prelude
 
 import           Basement.Types.OffsetSize (CountOf (..))
 import           Basement.Block (Block, unsafeFreeze)

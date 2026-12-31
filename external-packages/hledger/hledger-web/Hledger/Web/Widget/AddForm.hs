@@ -8,29 +8,8 @@ module Hledger.Web.Widget.AddForm
   , addModal
   ) where
 
-import Data.Eq ((==))
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (elem, filter, foldl, length, map, replicate, zip, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (const, flip, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative(pure, (<*), (<*>)))
-import Data.Foldable (Foldable(foldMap))
-import Data.Traversable (Traversable(traverse))
-import Data.Eq (Eq((/=)))
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show(show))
-import System.IO (FilePath)
-import Prelude (Num((-)))
 
 import Control.Monad.State.Strict (evalStateT)
 import Data.Base64.Types (extractBase64)

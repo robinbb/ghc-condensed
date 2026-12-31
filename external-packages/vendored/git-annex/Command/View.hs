@@ -11,11 +11,7 @@ module Command.View where
 
 import Data.String (fromString)
 
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.String (String)
+import Prelude
 
 import Command
 import qualified Annex

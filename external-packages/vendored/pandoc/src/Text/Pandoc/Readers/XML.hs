@@ -12,25 +12,8 @@
 -- Conversion of (Pandoc specific) xml to 'Pandoc' document.
 module Text.Pandoc.Readers.XML (readXML) where
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational)
-
-import Data.List (concat, concatMap, elem, filter, map, null, replicate,
-                  reverse)
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Right), either)
-import Data.Tuple (uncurry)
-import Data.Bool (Bool(False, True), otherwise, (||))
-import Data.Function (flip, ($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return), mapM, mapM_)
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Data.Monoid (Monoid(mconcat, mempty))
-import Text.Read (read, reads)
-import Text.Show (Show)
 
 import Control.Monad (msum)
 import Control.Monad.Except (throwError)

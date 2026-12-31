@@ -14,12 +14,7 @@ module Types.Group (
         groupUUIDs
 ) where
 
-import Data.Function ((.))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.String (String)
-import Text.Read (Read)
-import Text.Show (Show)
+import Prelude
 
 import Types.UUID
 import Utility.FileSystemEncoding

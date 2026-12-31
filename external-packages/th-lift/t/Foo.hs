@@ -8,13 +8,7 @@
 {-# LANGUAGE UnliftedNewtypes #-}
 module Foo where
 
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Function ((.))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq)
-import Data.Int (Int)
-import Text.Show (Show)
+import Prelude
 
 import GHC.Exts (Char#, Double#, Float#, Int#, Word#)
 

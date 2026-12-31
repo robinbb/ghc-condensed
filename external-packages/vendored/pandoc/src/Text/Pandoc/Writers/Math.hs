@@ -7,15 +7,8 @@ module Text.Pandoc.Writers.Math
   )
 where
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import Data.Semigroup (Semigroup((<>)))
 
 import qualified Data.Text as T
 import Text.Pandoc.Class.PandocMonad

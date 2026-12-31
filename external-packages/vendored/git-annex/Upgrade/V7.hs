@@ -10,14 +10,8 @@
 
 module Upgrade.V7 where
 
-import Data.Eq ((==))
+import Prelude
 import Data.String (fromString)
-
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool)
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=)))
-import Text.Show (Show(show))
 
 import qualified Annex
 import Annex.Common

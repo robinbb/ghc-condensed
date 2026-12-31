@@ -4,13 +4,9 @@
 
 module CSVImport.ImportHelperTests where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
 import GHC.IsList (fromListN)
-
-import Data.Either (Either(Left, Right))
-import Data.Function (($))
-import Data.Semigroup (Semigroup((<>)))
 
 import qualified Data.Text as T
 import Hledger.Flow.DocHelpers (docURL)

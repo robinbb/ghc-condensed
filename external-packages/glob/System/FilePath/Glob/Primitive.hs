@@ -12,16 +12,7 @@ module System.FilePath.Glob.Primitive
    , charRange, numberRange
    ) where
 
-import Data.List (map)
-import Data.Maybe (Maybe)
-import Data.Either (Either)
-import Data.Bool (Bool, otherwise)
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Integer)
+import Prelude
 
 import System.FilePath (isPathSeparator, isExtSeparator)
 

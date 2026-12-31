@@ -8,14 +8,7 @@
 
 module Types.RemoteConfig where
 
-import Data.List (filter, map, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either)
-import Data.Bool (Bool, not)
-import Control.Monad (Monad)
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq)
-import Data.String (String)
+import Prelude
 
 import qualified Data.Map as M
 import qualified Data.Set as S

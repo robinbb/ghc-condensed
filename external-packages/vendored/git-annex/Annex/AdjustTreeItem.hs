@@ -12,9 +12,7 @@ module Annex.AdjustTreeItem (
         getAdjustTreeItem
 ) where
 
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
+import Prelude
 
 import Annex.Common
 import Types.AdjustedBranch

@@ -1,13 +1,6 @@
 module Tests.Writers.Powerpoint (tests) where
 
-import Prelude (fromInteger)
-
-import Data.List (unzip, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(True))
-import Data.Function (($), (.))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
+import Prelude
 
 import Control.Arrow ((***))
 import Tests.Writers.OOXML (ooxmlTest)

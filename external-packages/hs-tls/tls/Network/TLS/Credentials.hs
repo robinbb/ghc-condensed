@@ -15,15 +15,7 @@ module Network.TLS.Credentials (
     credentialMatchesHashSignatures,
 ) where
 
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True), otherwise, (||))
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show)
-import System.IO (FilePath, IO)
-import Prelude (seq)
+import Prelude
 
 import Data.X509
 import qualified Data.X509 as X509

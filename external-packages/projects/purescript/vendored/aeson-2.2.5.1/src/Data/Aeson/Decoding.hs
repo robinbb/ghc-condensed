@@ -14,12 +14,7 @@ module Data.Aeson.Decoding (
     unescapeText,
 ) where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
-import Control.Applicative (Applicative(pure))
-import Data.String (String)
+import Prelude
 
 import           Control.Monad.Catch                 (MonadThrow (..))
 import           Data.Aeson.Types.Internal           (AesonException (..), formatError)

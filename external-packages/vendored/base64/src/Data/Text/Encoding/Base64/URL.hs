@@ -33,9 +33,7 @@ module Data.Text.Encoding.Base64.URL
 ) where
 
 
-import Data.Either (Either(Left, Right))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap, (<$)))
+import Prelude
 
 import Data.Base64.Types
 

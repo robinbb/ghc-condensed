@@ -38,25 +38,8 @@ module SDL.Input.Mouse
   , createSystemCursor
   ) where
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (concat, length, map, unzip)
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>)))
-import Control.Applicative (Applicative((<*>)))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord)
-import Data.Bounded (Bounded)
-import Data.Enum (Enum)
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Read (Read)
-import Text.Show (Show(show))
-import Prelude (Num((+), (-)), error, fromIntegral)
 
 import Control.Monad (void)
 import Control.Monad.IO.Class (MonadIO, liftIO)

@@ -7,14 +7,7 @@
 
 module Utility.DirWatcher.INotify (watchDir) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True), otherwise, (||))
-import Data.Function (const, flip, ($))
-import Data.String (String)
-import Text.Read (Read)
-import Text.Show (Show(show))
-import Prelude (Integer, Num((*)))
+import Prelude
 
 import Common
 import Utility.ThreadLock

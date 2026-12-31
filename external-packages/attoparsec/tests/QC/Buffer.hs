@@ -2,18 +2,8 @@
 
 module QC.Buffer (tests) where
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (map)
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq)
-import Data.Monoid (Monoid(mconcat))
-import Text.Show (Show)
-import Prelude (Num((-)), ($!))
 
 import QC.Common ()
 import Test.Tasty (TestTree)

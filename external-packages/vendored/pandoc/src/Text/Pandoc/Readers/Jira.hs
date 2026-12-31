@@ -12,16 +12,7 @@ module Text.Pandoc.Readers.Jira ( readJira ) where
 
 import Data.String (fromString)
 
-import Data.List (all, foldr, map)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True))
-import Data.Function (id, ($), (.))
-import Control.Monad (Monad(return))
-import Data.Foldable (Foldable(foldMap))
-import Data.Eq (Eq((==)))
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show(show))
+import Prelude
 
 import Control.Monad.Except (throwError)
 import Data.List (partition)

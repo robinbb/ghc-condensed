@@ -36,9 +36,7 @@ module UnliftIO.Process (
   , createPipeFd
   ) where
 
-import Data.Maybe (Maybe)
-import Data.Function ((.))
-import Data.String (String)
+import Prelude
 
 import Control.Monad.IO.Unlift
 import System.Exit

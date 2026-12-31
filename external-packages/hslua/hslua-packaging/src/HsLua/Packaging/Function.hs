@@ -50,20 +50,8 @@ module HsLua.Packaging.Function
   , toHsFnPrecursor
   ) where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (length, map, reverse)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True))
-import Data.Function (($), (.))
-import Data.Functor (Functor((<$)))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Prelude (Num((+)), fromIntegral, ($!))
 
 import Control.Applicative ((<|>))
 import Control.Monad ((<$!>), forM_)

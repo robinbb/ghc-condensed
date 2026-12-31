@@ -1,9 +1,6 @@
 module Data.Conduit.FilesystemSpec (spec) where
 
-import Control.Monad ((>>), (>>=))
-
-import Data.Bool (Bool(False, True), not)
-import Data.Function (($), (.))
+import Prelude
 
 import Test.Hspec
 import Data.Conduit

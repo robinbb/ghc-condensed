@@ -8,18 +8,7 @@ module Brick.Widgets.Internal
   )
 where
 
-import Prelude (fromInteger)
-
-import Data.List (concat, or)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (snd)
-import Data.Bool (Bool(False, True), otherwise, (&&))
-import Data.Function (const, flip, ($), (.))
-import Data.Functor ((<$>))
-import Data.Ord (Ord(max, min, (<), (>), (>=)))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Prelude (Num(abs, (+), (-)))
+import Prelude
 
 import Lens.Micro ((^.), (&), (%~), (.~))
 import Lens.Micro.Mtl ((%=))

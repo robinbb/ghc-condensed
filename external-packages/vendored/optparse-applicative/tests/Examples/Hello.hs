@@ -1,17 +1,7 @@
 {-# LANGUAGE CPP #-}
 module Examples.Hello where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Bool (Bool(False))
-import Data.Function (($), (.))
-import Control.Monad (Monad(return), (=<<))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show)
-import System.IO (IO, putStrLn)
+import Prelude
 
 import Options.Applicative
 import Control.Monad (replicateM_)

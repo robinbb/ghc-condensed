@@ -31,17 +31,7 @@ module Network.TLS.Parameters (
     Information (..),
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True), not, otherwise)
-import Data.Function (const, ($))
-import Data.Eq (Eq)
-import Data.Int (Int)
-import Data.String (String)
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show(show))
-import System.IO (FilePath, IO, appendFile)
-import Prelude (error, even)
+import Prelude
 
 import Control.Concurrent (MVar, newMVar, withMVar)
 import Crypto.HPKE

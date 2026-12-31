@@ -15,9 +15,7 @@ module Crypto.Cipher.Blowfish (
     Blowfish448,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Functor (Functor(fmap))
+import Prelude
 
 import Crypto.Cipher.Blowfish.Primitive
 import Crypto.Cipher.Types

@@ -192,18 +192,7 @@ logger hierarchy. -}
                                saveGlobalLogger,
                                updateGlobalLogger
                                ) where
-import Control.Monad ((>>))
-import Prelude (fromInteger, error)
-import Data.List (concat, concatMap, drop, length, map, reverse, 
-                  (++))
-import Data.Bool (Bool, not)
-import Data.Function (($), (.))
-import Control.Monad (Monad(return, (>>=)), mapM_, sequence_)
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>=)))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (undefined)
+import Prelude
 import System.Log
 import System.Log.Handler(LogHandler, close)
 import qualified System.Log.Handler(handle)

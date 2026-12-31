@@ -16,15 +16,7 @@
 #endif
 {-# OPTIONS_GHC -w #-}
 module Happy.Frontend.AttrGrammar.Parser (agParser) where
-import Prelude (fromInteger)
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Text.Show (Show(show))
-import Prelude (Integral(mod), Num((*), (+), (-)), error, seq)
-import qualified Prelude (Bool(..), Int, Maybe(..), Monad(return, (>>=)), String,
-                          concatMap, map, zip, (!!))
+import Prelude
 import Happy.Frontend.ParseMonad.Class
 import Happy.Frontend.ParseMonad
 import Happy.Frontend.AttrGrammar

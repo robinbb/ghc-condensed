@@ -15,7 +15,7 @@ module System.PosixCompat (
     , usingPortableImpl
     ) where
 
-import Data.Bool (Bool(False))
+import Prelude
 
 import System.PosixCompat.Files
 import System.PosixCompat.Process

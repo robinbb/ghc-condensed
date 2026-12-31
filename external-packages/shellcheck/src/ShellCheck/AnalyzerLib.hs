@@ -20,17 +20,7 @@
 {-# LANGUAGE TemplateHaskell  #-}
 module ShellCheck.AnalyzerLib where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), not, (&&), (||))
-import Data.Function (const, ($), (.))
-import Data.Functor ((<$>))
-import Data.Eq (Eq((/=), (==)))
-import Data.String (String)
-import Data.Monoid (Monoid(mappend, mempty))
-import Text.Show (Show)
+import Prelude hiding (id, read)
 
 import ShellCheck.AST
 import ShellCheck.ASTLib

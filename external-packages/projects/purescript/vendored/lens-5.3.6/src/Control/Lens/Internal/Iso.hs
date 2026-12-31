@@ -17,9 +17,8 @@ module Control.Lens.Internal.Iso
   , Reversing(..)
   ) where
 
-import Data.Function ((.))
-import Data.Functor (Functor(fmap))
-import qualified Prelude (reverse)
+import Prelude
+import qualified Prelude ()
 
 import Data.Profunctor
 import Data.Profunctor.Unsafe

@@ -1,15 +1,10 @@
 
 module Test.Forward(main) where
 
-import Control.Monad ((>>), (>>=))
-
-import Data.Bool (not)
-import Data.Function (($))
-import Control.Applicative (Applicative(pure))
+import Prelude
 
 import Data.Char
 import Data.List.Extra
-import Data.String (String)
 import Development.Shake
 import System.Info.Extra
 import Development.Shake.Forward

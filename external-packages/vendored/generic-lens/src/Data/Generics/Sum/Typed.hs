@@ -24,10 +24,7 @@ module Data.Generics.Sum.Typed
     AsType (..)
   ) where
 
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right), either)
-import Data.Function (const, id, (.))
-import Prelude (undefined)
+import Prelude
 
 import "this" Data.Generics.Internal.VL.Prism
 

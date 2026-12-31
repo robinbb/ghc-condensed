@@ -40,23 +40,7 @@ module Language.Haskell.Exts.Extension (
 
     ) where
 
-import Prelude (fromInteger, maybe)
-
-import Data.List (concat, concatMap, elem, filter, lookup, map, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (not, otherwise)
-import Data.Char (Char)
-import Data.Function (flip, ($), (.))
-import Data.Functor ((<$>))
-import Control.Monad ((=<<))
-import Data.Eq (Eq((/=)))
-import Data.Ord (Ord)
-import Data.Bounded (Bounded(maxBound, minBound))
-import Data.Enum (Enum(toEnum))
-import Data.String (String)
-import Text.Read (Read, lex, reads)
-import Text.Show (Show(show))
-import Prelude (error)
+import Prelude
 
 import Control.Applicative ((<|>))
 import Data.Array (Array, accumArray, bounds, Ix(inRange), (!))

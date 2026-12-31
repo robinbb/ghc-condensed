@@ -16,10 +16,7 @@ module Text.Pandoc.Lua.Marshal.Template
 
 import Data.String (fromString)
 
-import Data.Either (Either(Left, Right))
-import Data.Function ((.))
-import Control.Monad (Monad((>>=)))
-import Control.Applicative (Applicative(pure))
+import Prelude
 
 import Data.Text (Text)
 import HsLua as Lua

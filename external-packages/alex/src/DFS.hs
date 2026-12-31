@@ -23,13 +23,7 @@ Chris Dornan, 23-Jun-94, 2-Jul-96, 29-Aug-96, 29-Sep-97
 
 module DFS where
 
-import Prelude (fromInteger)
-
-import Data.List (foldr, map, reverse, (++))
-import Data.Tuple (snd)
-import Data.Function (flip, (.))
-import Data.Int (Int)
-import Prelude (Num((-)), error)
+import Prelude
 
 import Data.Array ( (!), accumArray, listArray )
 import Data.Set   ( Set )

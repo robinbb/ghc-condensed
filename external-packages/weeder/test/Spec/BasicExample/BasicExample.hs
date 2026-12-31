@@ -1,7 +1,6 @@
 module Spec.BasicExample.BasicExample where
 
-import Data.Int (Int)
-import Prelude (Num(fromInteger, (+)))
+import Prelude
 
 unrelated :: Int
 unrelated = 3

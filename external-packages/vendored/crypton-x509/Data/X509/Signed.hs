@@ -41,16 +41,7 @@ module Data.X509.Signed (
     signedToExact,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.List (concatMap, map, reverse, (++))
-import Data.Either (Either(Left, Right), either)
-import Data.Tuple (fst, snd)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Data.Eq (Eq)
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 import Control.Arrow (first)
 import Data.ASN1.BinaryEncoding

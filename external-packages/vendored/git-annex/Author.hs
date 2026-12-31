@@ -8,15 +8,7 @@
 
 module Author where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool, otherwise)
-import Data.Function ((.))
-import Control.Monad (Monad)
-import Control.Applicative (Applicative(pure))
-import Data.Ord (Ord((>=)))
-import Data.Enum (Enum(pred))
-import Data.Int (Int)
+import Prelude
 
 data Author = JoeyHess
 

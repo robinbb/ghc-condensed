@@ -73,8 +73,7 @@ module Language.Haskell.TH.Datatype.TyVarBndr (
   , tvFlag
   ) where
 
-import Data.List (map)
-import Data.Function (id)
+import Prelude
 
 import Control.Applicative
 import Control.Monad

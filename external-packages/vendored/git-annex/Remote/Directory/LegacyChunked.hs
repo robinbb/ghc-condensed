@@ -13,12 +13,7 @@ module Remote.Directory.LegacyChunked where
 
 import Data.String (fromString)
 
-import Data.Bool (Bool(False, True), otherwise, (||))
-import Data.Function (const, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<=)))
-import System.IO (FilePath)
-import Prelude (Num((-)), error, fromIntegral)
+import Prelude
 
 import qualified Data.ByteString.Lazy as L
 import qualified Data.ByteString as S

@@ -16,13 +16,7 @@ module CmdLine (
 
 import Data.String (fromString)
 
-import Data.Either (Either(Left, Right))
-import Data.Tuple (uncurry)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import System.IO (FilePath)
+import Prelude
 
 import qualified Options.Applicative as O
 import qualified Options.Applicative.Help as H

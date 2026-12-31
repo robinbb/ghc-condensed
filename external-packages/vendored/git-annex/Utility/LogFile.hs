@@ -17,16 +17,7 @@ module Utility.LogFile (
 #endif
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (FilePath)
-import Prelude (Num((+)))
+import Prelude
 
 import Common
 import Utility.RawFilePath

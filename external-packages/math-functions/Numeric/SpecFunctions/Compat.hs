@@ -9,7 +9,7 @@ module Numeric.SpecFunctions.Compat (
   , expm1
   ) where
 
-import Prelude (Double)
+import Prelude
 
 #if !defined(USE_SYSTEM_ERF) || !defined(USE_SYSTEM_EXPM1)
 import qualified Data.Vector.Unboxed as U
@@ -21,7 +21,6 @@ import Numeric.Polynomial              (evaluateOddPolynomial)
 #endif
 
 #if !defined(USE_SYSTEM_EXPM1)
-import Control.Applicative             (liftA2)
 import Numeric.Polynomial.Chebyshev    (chebyshevBroucke)
 import Numeric.Series                  (scanSequence,sumSeries,enumSequenceFrom)
 import Numeric.MathFunctions.Constants

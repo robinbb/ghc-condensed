@@ -9,11 +9,7 @@
 
 module Types.Backend where
 
-import Data.List ((++))
-import Data.Maybe (Maybe)
-import Data.Bool (Bool)
-import Data.Eq (Eq((==)))
-import Text.Show (Show(show))
+import Prelude
 
 import Types.Key
 import Types.KeySource

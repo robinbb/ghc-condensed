@@ -28,22 +28,8 @@ module Hledger.Data.Valuation (
 )
 where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, error)
-
-import Data.List (concatMap, length, map, maximum, notElem, null,
-                  product, zip, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), not, otherwise)
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(compare, (<), (>)))
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show(show))
-import Prelude (Fractional((/)), Num((*), (+)))
 
 import Control.Applicative ((<|>))
 import Data.Function ((&))

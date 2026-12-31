@@ -12,7 +12,7 @@ module Unicode.Internal.Char.UnicodeData.Decompositions
 (decompose)
 where
 
-import Data.Char (Char)
+import Prelude
 
 {-# NOINLINE decompose #-}
 decompose :: Char -> [Char]

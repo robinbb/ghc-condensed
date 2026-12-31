@@ -4,8 +4,7 @@ module System.Console.Terminal.Posix
   ( size, fdSize, hSize
   ) where
 
-import Control.Monad (return, (>>=), (>>))
-import Prelude (fromInteger)
+import Prelude
 
 import System.Console.Terminal.Common
 import Control.Exception (catch)
@@ -16,10 +15,6 @@ import Foreign.C.Types
 import GHC.IO.FD (FD(FD, fdFD))
 import GHC.IO.Handle.Internals (withHandle_)
 import GHC.IO.Handle.Types (Handle, Handle__(Handle__, haDevice))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($), (.))
-import System.IO (IO)
-import Prelude (IOError, Integral, fromIntegral)
 import System.Posix.Types (Fd(Fd))
 
 #include <sys/ioctl.h>

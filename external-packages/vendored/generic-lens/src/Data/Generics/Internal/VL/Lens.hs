@@ -18,8 +18,7 @@
 -----------------------------------------------------------------------------
 module Data.Generics.Internal.VL.Lens where
 
-import Data.Function (const, ($), (.))
-import Data.Functor (Functor, (<$>))
+import Prelude
 
 import "generic-lens-core" Data.Generics.Internal.Profunctor.Lens (ALens (..), idLens)
 

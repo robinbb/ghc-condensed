@@ -11,8 +11,7 @@ module Command.Forget where
 
 import Data.String (fromString)
 
-import Data.Bool (Bool(False, True))
-import Data.Function (($), (.))
+import Prelude
 
 import Command
 import qualified Annex.Branch as Branch

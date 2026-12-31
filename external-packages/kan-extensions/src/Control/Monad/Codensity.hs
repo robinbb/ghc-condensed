@@ -27,8 +27,7 @@ module Control.Monad.Codensity
   , shift
   ) where
 
-import Data.Function (const, ($), (.))
-import Control.Monad (Monad(return, (>>=)), MonadFail(fail))
+import Prelude
 
 import Control.Applicative
 import Control.Monad (MonadPlus(..))

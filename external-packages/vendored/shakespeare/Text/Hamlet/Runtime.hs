@@ -48,16 +48,7 @@ module Text.Hamlet.Runtime
     , renderHamletTemplate
     ) where
 
-import Control.Monad ((>>=))
-
-import Data.List (map)
-import Data.Maybe (Maybe)
-import Data.Bool (Bool(True))
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return))
-import System.IO (FilePath)
-import Prelude (error, type (~))
+import Prelude
 
 import Control.Arrow ((***))
 import Control.Monad.Catch (MonadThrow)

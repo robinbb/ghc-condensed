@@ -8,18 +8,8 @@ module Commonmark.SourceMap
   , addName
   )
 where
-import Control.Monad ((>>), (>>=))
+import Prelude
 import Data.String (fromString)
-import Data.List (foldr, unzip)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($))
-import Data.Functor (Functor((<$)), (<$>))
-import Control.Monad (Monad(return), sequence)
-import Control.Applicative (Applicative((<*), (<*>)))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mappend, mempty))
-import Text.Show (Show(show))
-import Prelude (($!))
 import           Data.Text            (Text)
 import qualified Data.Text            as T
 import qualified Data.Map.Strict      as M

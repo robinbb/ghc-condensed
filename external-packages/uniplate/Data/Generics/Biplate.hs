@@ -25,9 +25,7 @@ module Data.Generics.Biplate
     module Data.Generics.Biplate
     ) where
 
-import Data.Maybe (Maybe)
-import Data.Function ((.))
-import Control.Monad (Monad)
+import Prelude
 
 import Data.Generics.UniplateStrOn
 

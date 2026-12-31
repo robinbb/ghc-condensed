@@ -13,17 +13,7 @@ module Crypto.PubKey.ECC.Prim
     , isPointValid
     ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger, negate)
-
-import Data.List (and)
-import Data.Bool (Bool(False, True), otherwise, (&&))
-import Data.Function (($), (.))
-import Control.Monad (Monad(return), (=<<))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (>=)))
-import Data.Int (Int)
-import Prelude (Integer, Integral(div, mod), Num((*), (+), (-)), odd, (^))
+import Prelude
 
 import Data.Maybe
 import Crypto.Number.ModArithmetic

@@ -5,11 +5,7 @@ module Hakyll.Core.Writable
     ) where
 
 
-import Data.Char (Char)
-import Data.Function ((.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return))
-import System.IO (FilePath, IO, writeFile)
+import Prelude
 
 --------------------------------------------------------------------------------
 import qualified Data.ByteString                 as SB

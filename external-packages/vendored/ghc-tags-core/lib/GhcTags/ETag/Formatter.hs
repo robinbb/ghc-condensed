@@ -10,19 +10,7 @@ module GhcTags.ETag.Formatter
   , BuilderWithSize (..)
   ) where
 
-import Data.List (
-                  length)
-import Data.Function (flip, ($), (.))
-import Data.Foldable (Foldable(foldMap))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show(show))
-import Prelude (
-                Num((+), fromInteger))
+import Prelude
 
 import qualified Data.ByteString as BS
 import qualified Data.ByteString.Char8 as BS.Char8

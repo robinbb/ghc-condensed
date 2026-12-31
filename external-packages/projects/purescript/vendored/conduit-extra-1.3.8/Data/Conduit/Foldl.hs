@@ -3,9 +3,7 @@
 -- @since 1.1.16
 module Data.Conduit.Foldl where
 
-import Data.Function ((.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad, (=<<))
+import Prelude
 
 import Data.Conduit
 import Control.Monad.Trans.Class (lift)

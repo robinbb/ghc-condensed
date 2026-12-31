@@ -4,8 +4,7 @@ module TOML.Utils.NonEmpty (
   zipHistory,
 ) where
 
-import Data.Function (($))
-import Data.Semigroup (Semigroup((<>)))
+import Prelude
 
 import Data.List (scanl')
 import Data.List.NonEmpty (NonEmpty ((:|)))

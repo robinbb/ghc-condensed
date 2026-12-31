@@ -1,7 +1,6 @@
 module Language.Javascript.JMacro.ParseTH (parseHSExp) where
 
-import Data.Either (Either)
-import Data.String (String)
+import Prelude
 
 import Language.Haskell.Meta.Parse
 import qualified Language.Haskell.TH as TH

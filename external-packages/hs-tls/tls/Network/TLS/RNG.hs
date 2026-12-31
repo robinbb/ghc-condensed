@@ -12,8 +12,7 @@ module Network.TLS.RNG (
     getRandomBytes,
 ) where
 
-import Data.Function (($))
-import Text.Show (Show(show))
+import Prelude
 
 import Crypto.Random
 

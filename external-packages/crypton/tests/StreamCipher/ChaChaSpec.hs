@@ -3,17 +3,7 @@
 module StreamCipher.ChaChaSpec (spec) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(min))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import Prelude (Num((+), (-)), fromIntegral)
+import Prelude
 
 import qualified Crypto.Cipher.ChaCha as ChaCha
 import Crypto.Hash (Digest, SHA256, hash)

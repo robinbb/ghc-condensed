@@ -8,12 +8,7 @@
 
 module Utility.Network (getHostname) where
 
-import Data.List (takeWhile)
-import Data.Maybe (Maybe)
-import Data.Functor ((<$>))
-import Data.Eq (Eq((/=)))
-import Data.String (String)
-import System.IO (IO)
+import Prelude
 
 import Utility.Process
 import Utility.Exception

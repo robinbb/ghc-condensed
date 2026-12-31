@@ -5,11 +5,8 @@ module Hakyll.Web.Feed.Tests
     ) where
 
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-
-import Data.Function (($))
-import Data.Monoid (Monoid(mappend))
 
 --------------------------------------------------------------------------------
 import           Test.Tasty       (TestTree, testGroup)

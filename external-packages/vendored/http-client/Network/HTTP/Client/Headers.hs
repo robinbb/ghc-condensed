@@ -8,19 +8,7 @@ module Network.HTTP.Client.Headers
     ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Tuple (fst)
-import Data.Bool (Bool(True), otherwise, (&&))
-import Data.Function (id, ($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>), (>=)))
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (Num((+), (-)), ($!))
+import Prelude
 
 import           Control.Applicative            as A ((<$>), (<*>))
 import           Control.Monad
@@ -28,7 +16,6 @@ import qualified Data.ByteString                as S
 import qualified Data.ByteString.Char8          as S8
 import qualified Data.CaseInsensitive           as CI
 import           Data.Maybe (mapMaybe)
-import           Data.Monoid
 import           Data.Word (Word8)
 import           Network.HTTP.Client.Connection
 import           Network.HTTP.Client.Types

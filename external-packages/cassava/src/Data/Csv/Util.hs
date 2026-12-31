@@ -11,15 +11,8 @@ module Data.Csv.Util
     , toStrict
     ) where
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool, (&&))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative((*>)))
-import Data.Eq (Eq((==)))
-import Prelude (($!))
 
 import Control.Applicative ((<|>))
 import Data.Word (Word8)

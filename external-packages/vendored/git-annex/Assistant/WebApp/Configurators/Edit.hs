@@ -10,15 +10,7 @@
 module Assistant.WebApp.Configurators.Edit where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Either (either)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Function (const, id, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Bounded (Bounded(maxBound, minBound))
-import Data.String (String)
-import Text.Show (Show)
+import Prelude
 
 import Assistant.WebApp.Common
 import Assistant.WebApp.Gpg

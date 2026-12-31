@@ -11,15 +11,7 @@ module Yesod.Default.Main
     ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (lookup, (++))
-import Data.Maybe (Maybe(Nothing))
-import Data.Function (const, ($), (.))
-import Control.Monad (Monad(return, (>>), (>>=)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
+import Prelude
 
 import Yesod.Default.Config
 import Network.Wai (Application)

@@ -7,9 +7,7 @@
 
 module Annex.Wanted where
 
-import Data.Bool (Bool)
-import Data.Function (id, (.))
-import Data.Eq (Eq((/=), (==)))
+import Prelude
 
 import Annex.Common
 import Logs.PreferredContent

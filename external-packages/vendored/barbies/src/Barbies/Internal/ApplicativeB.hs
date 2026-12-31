@@ -9,10 +9,7 @@ module Barbies.Internal.ApplicativeB
 
 where
 
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Monoid (Monoid(mappend, mempty))
+import Prelude
 
 import Barbies.Generics.Applicative(GApplicative(..))
 import Barbies.Internal.FunctorB (FunctorB (..))

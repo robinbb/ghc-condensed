@@ -38,8 +38,7 @@ module Data.Profunctor.Rep
   , coprepCounit
   ) where
 
-import Data.Function (const, ($), (.))
-import Control.Monad (Monad((>>=)))
+import Prelude
 
 import Data.Kind (Type)
 import Control.Applicative

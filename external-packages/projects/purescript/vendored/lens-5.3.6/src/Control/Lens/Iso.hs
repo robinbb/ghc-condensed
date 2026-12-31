@@ -70,13 +70,7 @@ module Control.Lens.Iso
   , coerced
   ) where
 
-import Data.Tuple (curry, uncurry)
-import Data.Bool (Bool, otherwise)
-import Data.Function (flip, id, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Data.Eq (Eq)
-import Data.Enum (Enum(fromEnum, toEnum))
-import Data.Int (Int)
+import Prelude
 
 import Control.Lens.Equality (simple)
 import Control.Lens.Getter

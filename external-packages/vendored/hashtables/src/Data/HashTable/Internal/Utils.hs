@@ -22,16 +22,7 @@ module Data.HashTable.Internal.Utils
   , unsafeIOToST
   ) where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Ord (Ord(compare, (<=)))
-import Data.Enum (Enum(fromEnum, toEnum))
-import Prelude (Fractional((/)), Integer, Integral(div, mod), Num((+), (-)),
-                RealFrac(ceiling), fromIntegral, ($!))
+import Prelude
 
 import           Data.Bits                        hiding (shiftL)
 import           Data.HashTable.Internal.IntArray (Elem)

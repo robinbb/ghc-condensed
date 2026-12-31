@@ -20,7 +20,6 @@ module ParserM (
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 
-import Control.Applicative (Applicative(..))
 import Control.Monad (ap, liftM)
 import Control.Monad.Except (throwError)
 import Control.Monad.State (StateT, evalStateT, get, put)

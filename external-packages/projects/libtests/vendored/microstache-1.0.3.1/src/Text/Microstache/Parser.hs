@@ -15,22 +15,7 @@ module Text.Microstache.Parser
   ( parseMustache )
 where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either)
-import Data.Bool (not, (&&))
-import Data.Char (Char)
-import Data.Function (const, flip, ($), (.))
-import Data.Functor (Functor(fmap, (<$)), (<$>))
-import Control.Monad (Monad(return, (>>)))
-import Control.Applicative (Applicative((*>), (<*), (<*>)))
-import Data.Eq (Eq((/=), (==)))
-import Data.String (String)
-import System.IO (FilePath)
-import Prelude (fromIntegral)
+import Prelude
 
 import Control.Applicative   (Alternative (..))
 import Control.Monad         (unless, void)
@@ -39,7 +24,6 @@ import Data.Functor.Identity (Identity, runIdentity)
 import Data.List             (intercalate)
 import Data.Maybe            (catMaybes)
 import Data.Text.Lazy        (Text)
-import Data.Word             (Word)
 import Text.Parsec
        (ParseError, ParsecT, Stream, anyChar, between, char, choice, eof,
        getPosition, getState, label, lookAhead, manyTill, notFollowedBy, oneOf,

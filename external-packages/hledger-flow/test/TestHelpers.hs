@@ -4,15 +4,8 @@
 
 module TestHelpers where
 
-import Control.Monad ((>>), (>>=))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Nothing))
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import Control.Monad (mapM_)
-import System.IO (FilePath, IO, appendFile)
 
 import Hledger.Flow.Internals (SystemInfo (..), versionInfo)
 import Hledger.Flow.PathHelpers (AbsDir)

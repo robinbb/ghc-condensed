@@ -40,12 +40,7 @@ module Text.Megaparsec.Byte.Binary
   )
 where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just))
-import Data.Functor ((<$>))
-import Data.String (String)
-import Prelude (Integral(div), Num((+), (-)), fromIntegral, undefined)
+import Prelude
 
 import Data.Bits
 import qualified Data.ByteString as B

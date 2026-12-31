@@ -63,19 +63,7 @@ module HIE.Bios.Ghc.Gap (
   , removeRTS
   ) where
 
-import Data.List (
-                  foldr,
-                  length, map)
-import Data.Maybe (Maybe)
-import Data.Bool (Bool(True), otherwise)
-import Data.Function (const, id, ($), (.))
-import Control.Monad (Monad((>>=), return))
-import Control.Applicative (Applicative(pure))
-import Data.Int (Int)
-import Data.String (String)
-import System.IO (FilePath, IO)
-import Prelude (
-                error)
+import Prelude
 
 import Control.Monad.IO.Class
 import qualified Control.Monad.Catch as E

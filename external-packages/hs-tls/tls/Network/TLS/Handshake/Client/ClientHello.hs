@@ -9,17 +9,7 @@ module Network.TLS.Handshake.Client.ClientHello (
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Either (Either(Right))
-import Data.Tuple (fst)
-import Data.Bool (Bool(True), not, otherwise, (&&), (||))
-import Data.Function (id, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Text.Show (Show)
-import System.IO (IO)
-import Prelude (Num((*), (+), (-)), error, fromIntegral)
+import Prelude
 
 import qualified Control.Exception as E
 import Crypto.HPKE hiding (CipherText, PlainText)

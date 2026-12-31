@@ -4,16 +4,7 @@ module Happstack.Server.Internal.Socket
     , sockAddrToPeer
     ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.List (concat, map)
-import Data.Function (flip, (.))
-import Control.Monad (Monad(return))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Integral(quotRem), error)
+import Prelude
 
 import Data.List (intersperse)
 import Data.Word (Word32)

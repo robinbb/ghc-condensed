@@ -1,16 +1,7 @@
 
 module General.Timing(resetTimings, addTiming, getTimings) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Fractional((/)), Num((*), (+), (-)), RealFrac(floor))
+import Prelude
 
 import Data.IORef.Extra
 import System.IO.Unsafe

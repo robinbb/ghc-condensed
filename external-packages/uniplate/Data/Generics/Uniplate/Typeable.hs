@@ -29,15 +29,7 @@ module Data.Generics.Uniplate.Typeable(
     plate, (|+), (|-), plateProject
     ) where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst, uncurry)
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Data.Int (Int)
-import Prelude (Double, Float, Integer, Integral, asTypeOf)
-import Prelude (error)
+import Prelude
 
 import Control.Arrow
 import Data.Generics.Uniplate.Operations

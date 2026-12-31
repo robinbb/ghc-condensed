@@ -12,8 +12,7 @@
 ----------------------------------------------------------------------------
 module Data.Profunctor.Monad where
 
-import Data.Function (($), (.))
-import Control.Monad (Monad(return, (>>=)))
+import Prelude
 
 import Control.Comonad
 import Data.Bifunctor.Tannen

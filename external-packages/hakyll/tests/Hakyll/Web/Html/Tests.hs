@@ -4,11 +4,7 @@ module Hakyll.Web.Html.Tests
     ) where
 
 
-import Prelude (fromInteger)
-
-import Data.List (concat, map)
-import Data.Bool (Bool(False, True))
-import Data.Function (const, id, ($))
+import Prelude
 
 --------------------------------------------------------------------------------
 import           Data.Char        (toUpper)

@@ -43,19 +43,7 @@ module Remote.External.Types (
         supportedProtocolVersions,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (($), (.))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup)
-import Text.Show (Show(show))
-import System.IO (FilePath)
-import Prelude (Integer)
+import Prelude
 
 import Annex.Common
 import Types.StandardGroups (PreferredContentExpression)

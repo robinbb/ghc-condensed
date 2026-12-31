@@ -15,20 +15,7 @@ module Codec.Binary.Base85
    , decode
    ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.List (reverse)
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right), either)
-import Data.Function (($), (.))
-import Control.Monad (Monad(return, (>>)))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(max))
-import Data.Enum (Enum(fromEnum, toEnum))
-import System.IO (IO)
-import Prelude (Integral(div), Num((*)))
+import Prelude
 
 import qualified Data.ByteString as BS
 import Foreign

@@ -12,20 +12,8 @@
 {-# LANGUAGE DerivingStrategies #-}
 {-# LANGUAGE DerivingVia #-}
 
-import Prelude (fromInteger)
-import Data.List (length, map, zipWith, (++))
-import Data.Tuple (uncurry)
-import Data.Bool ((&&))
-import Data.Function (($))
-import Control.Applicative (Applicative((*>), (<*)))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(compare, max, min, (<), (<=), (>)))
-import Data.Enum (Enum(enumFromTo))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mappend, mconcat))
-import Text.Show (Show(show))
-import Prelude (Num((*), (+), (-)), error, ($!))
+import Prelude
+import Data.List ((++))
 import Control.Monad
 import Control.Monad.ST
 import Data.Complex

@@ -13,20 +13,11 @@ Written by Volker Wysk
 
 module System.Path.NameManip where
 
-import Data.List (break, filter, reverse, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (fst, snd)
-import Data.Bool ((&&))
-import Data.Function (flip, ($), (.))
-import Data.Functor (Functor(fmap))
-import Data.Eq (Eq((/=), (==)))
-import Data.String (String)
-import System.IO (IO)
+import Prelude
 
 import           Data.List        (intercalate, unfoldr)
 import           System.Directory (getCurrentDirectory)
 import           System.FilePath  (isPathSeparator, pathSeparator, (</>))
-import Prelude (error, maybe)
 import qualified Data.List.NonEmpty as NE
 
 {- | Split a path in components. Repeated \"@\/@\" characters don\'t lead to empty

@@ -19,18 +19,7 @@ module Toml.Syntax.Position (
     move,
     ) where
 
-import Prelude (fromInteger)
-
-import Data.Char (Char)
-import Data.Functor (Functor)
-import Data.Foldable (Foldable)
-import Data.Traversable (Traversable)
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Text.Read (Read)
-import Text.Show (Show)
-import Prelude (Integral(quot), Num((*), (+)))
+import Prelude
 
 -- | A value annotated with its text file position
 data Located a = Located

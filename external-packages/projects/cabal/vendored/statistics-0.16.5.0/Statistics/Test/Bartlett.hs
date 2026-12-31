@@ -27,17 +27,7 @@ module Statistics.Test.Bartlett (
     module Statistics.Distribution.ChiSquared
 ) where
 
-import Prelude (fromInteger)
-
-import Data.List (any, length, map, sum)
-import Data.Either (Either(Left, Right))
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Data.Ord (Ord(max, (<), (<=)))
-import Data.String (String)
-import Prelude (Double, Floating(log), Fractional((/)), Num((*), (+), (-)),
-                fromIntegral)
+import Prelude
 
 import qualified Data.Vector           as V
 import qualified Data.Vector.Unboxed   as VU

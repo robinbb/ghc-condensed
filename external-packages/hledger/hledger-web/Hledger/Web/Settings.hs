@@ -11,23 +11,8 @@ by overriding methods in the Yesod typeclass in App.hs.
 
 module Hledger.Web.Settings where
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (elem, (++))
-import Data.Maybe (Maybe)
-import Data.Bool (Bool(False), not)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (MonadFail(fail))
-import Control.Applicative (Applicative((<*>)))
-import Data.Eq (Eq((/=)))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show(show))
-import System.IO (FilePath)
 
 import Control.Monad (unless)
 import Data.Default (def)

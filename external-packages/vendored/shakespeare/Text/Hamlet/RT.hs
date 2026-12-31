@@ -12,18 +12,7 @@ module Text.Hamlet.RT
     , SimpleDoc (..)
     ) where
 
-import Control.Monad ((>>=))
-
-import Data.List (lookup, map, reverse, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Bool (Bool(False, True))
-import Data.Function (($), (.))
-import Control.Monad (Monad(return), mapM)
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Data.Monoid (Monoid(mconcat))
-import Text.Show (Show)
-import Prelude (error)
+import Prelude
 
 import Text.Shakespeare.Base
 import Control.Monad (liftM, forM)

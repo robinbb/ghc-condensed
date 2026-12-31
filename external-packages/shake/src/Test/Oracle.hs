@@ -4,17 +4,7 @@
 
 module Test.Oracle(main) where
 
-import Prelude (fromInteger)
-
-import Data.Either (Either(Right))
-import Data.Bool (Bool(False), not)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure))
-import Data.Int (Int)
-import Data.String (String)
-import System.IO (IO, appendFile, writeFile)
-import Prelude (type (~))
+import Prelude
 
 import Development.Shake
 import Development.Shake.Classes

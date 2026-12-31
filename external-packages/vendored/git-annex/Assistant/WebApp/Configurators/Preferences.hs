@@ -13,14 +13,7 @@ module Assistant.WebApp.Configurators.Preferences (
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False), otherwise)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
+import Prelude
 
 import Assistant.WebApp.Common
 import qualified Annex

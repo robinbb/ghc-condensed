@@ -39,19 +39,7 @@ module Text.Pandoc.Readers.Org.ParserState
   ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (concat, drop, null, reverse)
-import Data.Maybe (Maybe(Nothing))
-import Data.Either (Either(Left))
-import Data.Bool (Bool(False, True), (||))
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Text.Show (Show)
+import Prelude
 
 import Control.Monad.Reader (ReaderT, asks, local)
 

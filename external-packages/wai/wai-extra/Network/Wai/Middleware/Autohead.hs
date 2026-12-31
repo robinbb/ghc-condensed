@@ -6,10 +6,7 @@ module Network.Wai.Middleware.Autohead (autohead) where
 
 import Data.String (fromString)
 
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.Monoid (Monoid(mempty))
+import Prelude
 
 import Network.Wai (
     Middleware,

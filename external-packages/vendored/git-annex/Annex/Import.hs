@@ -26,18 +26,7 @@ module Annex.Import (
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right), either)
-import Data.Tuple (fst, uncurry)
-import Data.Bool (Bool(False, True), not, otherwise, (&&))
-import Data.Function (const, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Enum (Enum(succ))
-import Data.String (String)
-import Data.Semigroup (Semigroup)
-import Text.Show (Show(show))
-import Prelude (Integer, error)
+import Prelude
 
 import Annex.Common
 import Types.Import

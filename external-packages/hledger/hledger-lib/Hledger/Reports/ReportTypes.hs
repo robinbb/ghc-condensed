@@ -33,19 +33,7 @@ module Hledger.Reports.ReportTypes
 , prrAdd
 ) where
 
-import Prelude (fromInteger, maybe, error)
-
-import Data.List (map, unwords)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show)
+import Prelude
 
 import Data.Aeson (ToJSON(..))
 import Data.Bifunctor (Bifunctor(..))

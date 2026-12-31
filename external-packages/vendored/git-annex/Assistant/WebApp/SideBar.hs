@@ -10,14 +10,7 @@
 module Assistant.WebApp.SideBar where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (not, otherwise)
-import Data.Function (($), (.))
-import Data.Ord (Ord((>), (>=)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import Prelude (Num((-)))
+import Prelude
 
 import Assistant.Common
 import Assistant.WebApp

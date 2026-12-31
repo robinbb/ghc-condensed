@@ -14,19 +14,8 @@ module Text.Pandoc.Lua.Marshal.Caption
   , mkCaption
   ) where
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-
-import Data.Maybe (Maybe(Nothing), maybe)
-import Data.Bool (Bool(False))
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return), (=<<))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Eq (Eq((==)))
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show(show))
-import Prelude (($!))
 
 import Control.Applicative ((<|>), optional)
 import Control.Monad ((<$!>))

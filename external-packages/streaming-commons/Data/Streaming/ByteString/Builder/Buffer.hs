@@ -37,17 +37,7 @@ module Data.Streaming.ByteString.Builder.Buffer
     , defaultStrategy
     ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Ord (Ord(max, (<=), (>=)))
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (($!))
+import Prelude
 
 import Data.ByteString.Lazy.Internal (defaultChunkSize)
 

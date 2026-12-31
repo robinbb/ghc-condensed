@@ -7,11 +7,7 @@
 -}
 module System.Console.CmdArgs.Implicit.UI where
 
-import Data.Maybe (Maybe(Just))
-import Data.Function (($))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 import System.Console.CmdArgs.Implicit.Ann
 import Data.Typeable

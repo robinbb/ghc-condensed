@@ -1,8 +1,6 @@
 module Main (main) where
 
-import Control.Monad (Monad((>>), (>>=)),
-                      mapM_)
-import System.IO (IO)
+import Prelude
 
 import System.Directory (getCurrentDirectory)
 import System.Environment (getArgs, getEnv)

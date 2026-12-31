@@ -29,16 +29,7 @@ module Language.Haskell.Meta.Parse (
   emptyHsModule
  ) where
 
-import Prelude (fromInteger)
-
-import Data.List (map, unlines)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Function ((.))
-import Data.Functor (Functor(fmap))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Num((-)))
+import Prelude
 
 import           Language.Haskell.Exts.Extension
 import           Language.Haskell.Exts.Parser           hiding

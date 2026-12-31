@@ -15,9 +15,7 @@ module Utility.Yesod
         , hamletTemplate
         ) where
 
-import Data.Function (($))
-import Data.String (String)
-import System.IO (FilePath)
+import Prelude
 
 import Yesod as Y
 import Yesod.Form.Bootstrap3 as Y hiding (bfs)

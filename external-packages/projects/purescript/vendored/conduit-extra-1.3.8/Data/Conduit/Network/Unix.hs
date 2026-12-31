@@ -22,7 +22,7 @@ module Data.Conduit.Network.Unix
     , SN.setAfterBind
     ) where
 
-import System.IO (FilePath)
+import Prelude
 
 import Data.Conduit.Network (appSource, appSink, sourceSocket, sinkSocket)
 import qualified Data.Streaming.Network as SN

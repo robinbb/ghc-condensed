@@ -15,17 +15,7 @@ module Text.Pandoc.Readers.Pptx.Slides
   ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (concat, filter)
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Bool (not)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>=)), mapM)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show(show))
+import Prelude
 
 import Codec.Archive.Zip (Archive)
 import Data.List (find)

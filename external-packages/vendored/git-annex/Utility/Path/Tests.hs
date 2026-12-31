@@ -18,10 +18,7 @@ module Utility.Path.Tests (
 
 import Data.String (fromString)
 
-import Data.Bool (Bool, not, otherwise)
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=), (==)))
-import System.IO (FilePath)
+import Prelude
 
 import Common
 import Utility.QuickCheck

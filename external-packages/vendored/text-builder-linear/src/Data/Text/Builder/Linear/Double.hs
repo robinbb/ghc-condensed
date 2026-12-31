@@ -7,15 +7,7 @@ module Data.Text.Builder.Linear.Double (
   (%<|),
 ) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.Function (($), (.))
-import Control.Monad (Monad(return, (>>=)))
-import Control.Applicative (Applicative(pure))
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (Double, Num((-)), undefined)
+import Prelude
 
 import Data.ByteString.Builder qualified as BB
 import Data.ByteString.Builder.Internal qualified as BBI

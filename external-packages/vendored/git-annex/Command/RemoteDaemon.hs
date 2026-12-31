@@ -9,8 +9,7 @@
 
 module Command.RemoteDaemon where
 
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (const, ($))
+import Prelude
 
 import Command
 import RemoteDaemon.Core

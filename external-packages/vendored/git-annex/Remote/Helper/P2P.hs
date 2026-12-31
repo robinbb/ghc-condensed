@@ -8,12 +8,7 @@
 
 module Remote.Helper.P2P where
 
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import Data.Eq (Eq((/=)))
-import Data.String (String)
-import Prelude (Num((+)), fromIntegral)
+import Prelude
 
 import Annex.Common
 import qualified P2P.Protocol as P2P

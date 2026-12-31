@@ -1,6 +1,6 @@
 module Ext (Ext.extQ, Q(..), Ext.extT, T(..), Ext.extM, M(..)) where
 
-import Data.Maybe (Maybe(Just, Nothing))
+import Prelude
 
 -- There were typos in these definitions in the ICFP 2004 paper.
 

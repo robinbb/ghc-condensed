@@ -7,8 +7,7 @@
 
 module RemoteDaemon.Transport.GCrypt (transport) where
 
-import Data.Bool (otherwise)
-import Data.Function (($))
+import Prelude
 
 import Annex.Common
 import RemoteDaemon.Types

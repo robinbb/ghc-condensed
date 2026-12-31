@@ -7,10 +7,7 @@
 
 module CmdLine.GitRemoteTorAnnex where
 
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Data.Eq (Eq((/=), (==)))
-import Data.String (String)
+import Prelude
 
 import Common
 import Utility.Tor

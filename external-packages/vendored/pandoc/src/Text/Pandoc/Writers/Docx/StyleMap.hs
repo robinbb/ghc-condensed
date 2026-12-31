@@ -23,10 +23,7 @@ module Text.Pandoc.Writers.Docx.StyleMap ( StyleMaps(..)
                                          , fromStyleName
                                          ) where
 
-import Data.Maybe (maybe)
-import Data.Bool (Bool, not)
-import Data.Function ((.))
-import Data.Ord (Ord)
+import Prelude
 
 import Text.Pandoc.Readers.Docx.Parse.Styles
 import Codec.Archive.Zip

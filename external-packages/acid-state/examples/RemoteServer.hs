@@ -1,10 +1,7 @@
 module RemoteServer where
 
 
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import System.IO (IO)
+import Prelude
 
 import           Control.Exception (bracket)
 import           Data.Acid         (closeAcidState, openLocalState)

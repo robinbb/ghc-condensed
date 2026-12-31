@@ -1,6 +1,6 @@
 module Spec.ModuleRoot.InstanceNotRoot (C(..), T(..)) where
 
-import Data.Function (id)
+import Prelude
 
 class C a where
   method :: a -> a

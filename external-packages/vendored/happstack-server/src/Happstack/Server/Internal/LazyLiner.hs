@@ -3,16 +3,7 @@ module Happstack.Server.Internal.LazyLiner
     (Lazy, newLinerHandle, headerLines, getBytes, getBytesStrict, getRest, L.toChunks
     ) where
 
-import Prelude (fromInteger)
-
-import Data.List (reverse)
-import Data.Bool ((||))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return), (=<<))
-import Data.Eq (Eq((/=), (==)))
-import Data.Int (Int)
-import Prelude (fromIntegral)
+import Prelude
 
 import Control.Concurrent.MVar
 import System.IO

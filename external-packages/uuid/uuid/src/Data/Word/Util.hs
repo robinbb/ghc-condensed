@@ -2,9 +2,7 @@
 -- | Internal utilites
 module Data.Word.Util where
 
-import Prelude (fromInteger)
-
-import Prelude (fromIntegral)
+import Prelude
 
 import Data.Bits
 import Data.Word

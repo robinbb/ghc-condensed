@@ -21,10 +21,7 @@ This is a wrapper around two modules:
 
 module Text.Pandoc.Writers.Powerpoint (writePowerpoint) where
 
-import Control.Monad ((>>=), (>>))
-
-import Data.Function (($))
-import Control.Monad (Monad(return), mapM_)
+import Prelude
 
 import Codec.Archive.Zip
 import Text.Pandoc.Definition

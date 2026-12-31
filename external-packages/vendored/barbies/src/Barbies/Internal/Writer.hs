@@ -4,13 +4,7 @@ module Barbies.Internal.Writer
   , tell
   ) where
 
-import Data.Tuple (snd)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>=)))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Monoid (Monoid(mappend, mempty))
-import Prelude (seq)
+import Prelude
 
 -- ---------------------------------------------------------------------
 -- We roll our own State/efficient-Writer monad, not to add dependencies

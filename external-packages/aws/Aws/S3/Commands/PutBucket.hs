@@ -2,10 +2,7 @@ module Aws.S3.Commands.PutBucket where
 
 import Data.String (fromString)
 
-import Data.List (null)
-import Data.Bool (not)
-import Data.Function (($), (.))
-import Text.Show (Show)
+import Prelude
 
 import           Aws.Core
 import           Aws.S3.Core

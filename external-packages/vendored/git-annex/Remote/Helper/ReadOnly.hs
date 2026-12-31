@@ -14,8 +14,7 @@ module Remote.Helper.ReadOnly
         , readonlyWarning
         ) where
 
-import Data.Bool (otherwise)
-import Data.String (String)
+import Prelude
 
 import Annex.Common
 import Types.Remote

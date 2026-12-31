@@ -20,15 +20,7 @@ module Data.Vector.Generic.Base (
   Vector(..), Mutable
 ) where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Ord (Ord((<)))
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 import           Data.Vector.Generic.Mutable.Base ( MVector )
 import qualified Data.Vector.Generic.Mutable.Base as M

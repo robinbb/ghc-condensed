@@ -28,20 +28,7 @@ module Crypto.PubKey.ECC.ECDSA (
     deterministicNonce,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Tuple (fst)
-import Data.Bool (Bool(False), not, otherwise, (&&), (||))
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (<=), (>), (>=)))
-import Data.Semigroup (Semigroup((<>)))
-import Text.Read (Read)
-import Text.Show (Show(showsPrec), showChar, showParen, showString, shows)
-import Prelude (Integer, Integral(mod), Num(negate, (*), (+), (-)))
+import Prelude
 
 import Crypto.Debug (DebugShow (..))
 import Control.Monad

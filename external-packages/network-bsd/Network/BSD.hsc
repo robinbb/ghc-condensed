@@ -109,19 +109,7 @@ module Network.BSD
 
     ) where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool)
-import Data.Function (($), (.))
-import Control.Monad (Monad(return, (>>), (>>=)), mapM)
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Read (Read)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (error, fromIntegral, undefined)
+import Prelude
 
 import qualified Network.Socket as N
 

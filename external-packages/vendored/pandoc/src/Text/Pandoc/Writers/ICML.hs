@@ -14,25 +14,8 @@ InCopy is the companion word-processor to Adobe InDesign and ICML documents can 
 into InDesign with File -> Place.
 -}
 module Text.Pandoc.Writers.ICML (writeICML) where
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-import Data.List (all, elem, filter, foldr, length, lookup, map, null,
-                  reverse, zipWith, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right))
-import Data.Tuple (curry, fst, snd)
-import Data.Bool (Bool(False, True), not, otherwise, (&&))
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>=)), mapM, sequence)
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(max, (>)))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mconcat, mempty))
-import Text.Show (Show(show))
-import Prelude (Fractional((/)), Num((*), (+), (-)))
 import Control.Monad.Except (catchError)
 import Control.Monad (liftM2)
 import Control.Monad.State.Strict

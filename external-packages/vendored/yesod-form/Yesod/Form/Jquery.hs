@@ -14,21 +14,8 @@ module Yesod.Form.Jquery
     , Default (..)
     ) where
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (concat)
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (Bool(False, True))
-import Data.Function (flip, id, ($), (.))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Monoid (Monoid(mconcat))
-import Text.Read (Read, reads)
-import Text.Show (Show(show))
-import Prelude (type (~))
 
 import Yesod.Core
 import Yesod.Form

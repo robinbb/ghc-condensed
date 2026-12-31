@@ -11,15 +11,8 @@ module Text.Pandoc.Lua.SourcePos
   ( luaSourcePos
   ) where
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just))
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import Data.Int (Int)
 
 import HsLua
 import Text.Parsec.Pos (SourcePos, newPos)

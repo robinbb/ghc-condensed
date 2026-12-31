@@ -29,22 +29,7 @@ module Codec.Picture.Tiff.Internal.Types
     , predictorOfConstant
     ) where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.List (length, reverse, take, (++))
-import Data.Bool ((||))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>), (>>=)), MonadFail(fail), mapM,
-                      mapM_)
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Eq (Eq((/=)))
-import Data.Ord (Ord(compare, (>), (>=)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import Prelude (Num((*), (+), (-)), fromIntegral, odd)
-
+import Prelude
 
 import Control.DeepSeq( NFData(..) )
 import Control.Monad( forM_, when, replicateM, )

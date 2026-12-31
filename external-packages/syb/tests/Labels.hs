@@ -1,11 +1,7 @@
 
 module Labels (tests, YesLabels(..)) where
 
-import Prelude (fromInteger, fromRational)
-
-import Data.Function (($))
-import Data.Int (Int)
-import Prelude (Double)
+import Prelude
 
 -- This module tests availability of field labels.
 

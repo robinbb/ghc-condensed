@@ -10,15 +10,7 @@
 module Assistant.WebApp.Configurators.AWS where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False), not)
-import Data.Function (($), (.))
-import Data.Eq (Eq)
-import Data.Bounded (Bounded)
-import Data.Enum (Enum)
-import Text.Show (Show(show))
+import Prelude
 
 import Assistant.WebApp.Common
 import Assistant.WebApp.MakeRemote

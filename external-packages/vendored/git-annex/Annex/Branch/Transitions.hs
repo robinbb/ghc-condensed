@@ -10,10 +10,7 @@ module Annex.Branch.Transitions (
         filterBranch,
 ) where
 
-import Data.Tuple (fst)
-import Data.Bool (Bool(False), otherwise)
-import Data.Function (const, id, ($), (.))
-import Data.Eq (Eq((/=), (==)))
+import Prelude
 
 import Common
 import Logs

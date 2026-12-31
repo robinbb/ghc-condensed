@@ -5,8 +5,7 @@ module Network.Wai.Middleware.AddHeaders (
     addHeaders,
 ) where
 
-import Data.List (map, (++))
-import Data.Function (($))
+import Prelude
 
 import Control.Arrow (first)
 import Data.ByteString (ByteString)

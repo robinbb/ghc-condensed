@@ -2,9 +2,7 @@
 
 module Newtype (tests, T(..)) where
 
-import Data.Int (Int)
-import Text.Show (Show(show))
-import Prelude (undefined)
+import Prelude
 
 -- The type of a newtype should treat the newtype as opaque
 

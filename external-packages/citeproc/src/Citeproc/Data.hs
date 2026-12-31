@@ -2,8 +2,7 @@
 module Citeproc.Data
   (localeFiles)
 where
-import Prelude (fromInteger)
-import System.IO (FilePath)
+import Prelude
 import Data.ByteString (ByteString)
 import Data.FileEmbed
 

@@ -8,13 +8,7 @@ module Hakyll.Web.Pandoc.FileType
     ) where
 
 
-import Data.Tuple (uncurry)
-import Data.Function (($), (.))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Text.Read (Read)
-import Text.Show (Show)
-import System.IO (FilePath)
+import Prelude
 
 --------------------------------------------------------------------------------
 import           System.FilePath        (splitExtension)

@@ -31,7 +31,7 @@ module Data.Functor.Bind (
   , returning
   ) where
 
-import Data.Function (flip, ($))
+import Prelude
 
 import Data.Functor.Apply
 import Data.Functor.Bind.Class

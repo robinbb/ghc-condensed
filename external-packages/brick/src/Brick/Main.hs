@@ -51,21 +51,7 @@ module Brick.Main
   )
 where
 
-import Prelude (fromInteger)
-
-import Data.List (concat, elem, filter, foldr, null, reverse)
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (either)
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), not, (&&), (||))
-import Data.Function (const, id, ($), (.))
-import Data.Functor ((<$>))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (>=)))
-import Data.Int (Int)
-import Data.Monoid (Monoid(mempty))
-import System.IO (IO)
-import Prelude (Num((+), (-)))
+import Prelude
 
 import qualified Control.Exception as E
 import Lens.Micro ((^.), (&), (.~), (%~), _1, _2)

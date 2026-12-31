@@ -15,7 +15,7 @@
 --
 module Data.Char.Patterns where
 
-import Data.Char (Char)
+import Prelude
 
 -------------------------------------------------------------------------------
 -- * Control characters, x00-x1f

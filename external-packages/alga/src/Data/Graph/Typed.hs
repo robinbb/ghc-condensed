@@ -22,11 +22,7 @@ module Data.Graph.Typed (
     dfsForest, dfsForestFrom, dfs, topSort, scc
     ) where
 
-import Data.List (map)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Data.Ord (Ord)
-import Data.Int (Int)
+import Prelude
 
 import Data.Tree
 import Data.Maybe

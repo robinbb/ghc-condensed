@@ -13,16 +13,7 @@ module HIE.Bios.Cradle.Utils
   )
   where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool ((&&))
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Control.Monad (Monad((>>=)))
-import Control.Applicative (Applicative((<*>), pure))
-import Data.Eq (Eq((/=)))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import System.IO (FilePath, IO)
+import Prelude
 
 import HIE.Bios.Types (prettyCmdSpec)
 

@@ -13,8 +13,7 @@ module Data.ASN1.OID
   , OIDNameable (..)
   ) where
 
-import Data.Maybe (Maybe)
-import Prelude (Integer)
+import Prelude
 
 -- | Standard ASN.1 Object ID (OID).
 type OID = [Integer]

@@ -12,8 +12,7 @@ module Servant.Server.Internal.ErrorFormatter
   , mkContextWithErrorFormatter
   ) where
 
-import Data.Function (const)
-import Data.String (String)
+import Prelude
 
 import           Data.Kind (Type)
 import           Data.Typeable

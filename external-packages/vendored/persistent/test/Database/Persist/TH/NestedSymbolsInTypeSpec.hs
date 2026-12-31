@@ -8,13 +8,8 @@
 
 module Database.Persist.TH.NestedSymbolsInTypeSpec where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe)
-import Data.Bool (Bool(True))
-import Data.Function (($))
 
 import Data.Map
 import Database.Persist.TH.NestedSymbolsInTypeSpecImports

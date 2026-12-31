@@ -13,7 +13,7 @@ module Data.Csv.Types
     , HasHeader(..)
     ) where
 
-import Data.Function (($), (.))
+import Prelude
 
 import qualified Data.ByteString as S
 import qualified Data.HashMap.Strict as HM

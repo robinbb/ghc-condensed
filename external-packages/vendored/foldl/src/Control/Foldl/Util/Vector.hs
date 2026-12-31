@@ -3,11 +3,7 @@ General utilities for immutable vectors.
 -}
 module Control.Foldl.Util.Vector where
 
-import Control.Monad ((>>), (>>=))
-
-import Data.Function (($))
-import Data.Enum (Enum(pred))
-import Data.Int (Int)
+import Prelude
 
 import Data.Vector.Generic
 import Control.Monad.ST

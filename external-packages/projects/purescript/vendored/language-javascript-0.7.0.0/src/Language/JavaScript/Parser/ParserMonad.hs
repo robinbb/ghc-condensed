@@ -15,7 +15,7 @@ module Language.JavaScript.Parser.ParserMonad
     , alexInitUserState
     ) where
 
-import Data.Bool (Bool(False))
+import Prelude
 
 import Language.JavaScript.Parser.Token
 import Language.JavaScript.Parser.SrcLocation

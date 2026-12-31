@@ -7,13 +7,7 @@ module Data.UnixTime.Diff (
     microSecondsToUnixDiffTime,
 ) where
 
-import Data.Bool (otherwise, (&&), (||))
-import Data.Function ((.))
-import Data.Ord (Ord((<), (>)))
-import Prelude (Double, Fractional((/)), Integer,
-                Integral(divMod, quot, quotRem, toInteger),
-                Num(abs, fromInteger, negate, signum, (*), (+), (-)),
-                Real(toRational), fromIntegral, realToFrac)
+import Prelude
 
 import Data.Int
 import Data.UnixTime.Types

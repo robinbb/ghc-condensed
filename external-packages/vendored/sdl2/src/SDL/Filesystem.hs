@@ -7,11 +7,8 @@ module SDL.Filesystem
   , getPrefPath
 ) where
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-
-import Data.Function (($))
-import Data.Functor ((<$>))
 
 import Control.Exception
 import Control.Monad.IO.Class (MonadIO, liftIO)

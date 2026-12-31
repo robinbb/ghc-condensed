@@ -4,14 +4,7 @@ module Regex.KDE
   extractCapturingGroups, testRegex, isWordChar)
   where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst)
-import Data.Bool (Bool(False))
-import Data.Function (($))
-import Data.Int (Int)
-import Data.String (String)
-import Prelude (error)
+import Prelude
 
 import Regex.KDE.Regex
 import Regex.KDE.Compile

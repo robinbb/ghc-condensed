@@ -4,18 +4,8 @@
 
 module Build.TestConfig where
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-
-import Data.List (map, unlines, unzip, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True))
-import Data.Function (($), (.))
-import Control.Monad (Monad(return))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (error)
 
 import Utility.Path
 import Utility.Monad

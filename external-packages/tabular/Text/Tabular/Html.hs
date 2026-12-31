@@ -1,10 +1,6 @@
 module Text.Tabular.Html where
 
-import Data.List (map, unlines, zipWith)
-import Data.Tuple (fst)
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Data.String (String)
+import Prelude
 
 import Text.Tabular
 import Text.Html

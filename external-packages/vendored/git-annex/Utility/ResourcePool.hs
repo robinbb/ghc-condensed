@@ -15,12 +15,7 @@ module Utility.ResourcePool (
         freeResourcePool,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Function (($), (.))
-import Data.Ord (Ord((<)))
-import Data.Enum (Enum(succ))
-import Data.Int (Int)
+import Prelude
 
 import Common
 

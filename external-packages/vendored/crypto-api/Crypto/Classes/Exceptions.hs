@@ -34,13 +34,7 @@ module Crypto.Classes.Exceptions
     , C.publicKeyLength, C.privateKeyLength, C.buildKeyPairIO
     ) where
 
-import Data.Maybe (Maybe, maybe)
-import Data.Either (Either, either)
-import Data.Function (id, (.))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Text.Read (Read)
-import Text.Show (Show)
+import Prelude
 
 import qualified Crypto.Random     as R
 import           Crypto.Random     (CryptoRandomGen)

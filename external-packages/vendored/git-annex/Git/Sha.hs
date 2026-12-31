@@ -10,15 +10,7 @@
 module Git.Sha where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise, (&&))
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<=), (>=)))
-import Data.Int (Int)
-import Data.String (String)
-import Prelude (Num((-)), fromIntegral)
+import Prelude
 
 import Common
 import Git.Types

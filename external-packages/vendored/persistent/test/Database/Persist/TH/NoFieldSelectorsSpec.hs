@@ -10,10 +10,7 @@
 module Database.Persist.TH.NoFieldSelectorsSpec where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True))
-import Data.Function (const, id)
+import Prelude
 
 import TemplateTestImports
 

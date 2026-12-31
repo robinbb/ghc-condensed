@@ -44,26 +44,7 @@ module Text.Megaparsec.Error
   )
 where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.List (drop, foldl, length, lines, map, replicate, unlines, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Bool (otherwise, (&&))
-import Data.Char (Char)
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return))
-import Data.Traversable (Traversable(traverse))
-import Data.Eq (Eq)
-import Data.Ord (Ord(compare, max, (>)), Ordering(EQ, GT, LT))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mappend, mempty))
-import Text.Read (Read)
-import Text.Show (Show(show), ShowS)
-import Prelude (Num((+), (-)), seq)
+import Prelude
 
 import Control.Arrow ((>>>))
 import Control.DeepSeq

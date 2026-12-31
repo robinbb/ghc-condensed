@@ -22,15 +22,7 @@ module Annex.Transfer (
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Function (const, id, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.Enum (Enum(succ))
-import Text.Show (Show(show))
-import Prelude (Integer, Num((*), (+), (-)), (^))
+import Prelude
 
 import Annex.Common
 import qualified Annex

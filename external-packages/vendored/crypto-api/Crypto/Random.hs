@@ -34,21 +34,7 @@ module Crypto.Random
        , SystemRandom
        ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Either (Either(Left, Right))
-import Data.Function (($), (.))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord)
-import Data.Bounded (Bounded(maxBound))
-import Data.String (String)
-import Text.Read (Read)
-import Text.Show (Show)
-import System.IO (IO)
-import Prelude (Num((+), (-)), fromIntegral, (^))
+import Prelude
 
 import Control.Monad (liftM)
 import Control.Exception

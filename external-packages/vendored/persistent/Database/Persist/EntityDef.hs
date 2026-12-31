@@ -40,13 +40,7 @@ module Database.Persist.EntityDef
 
 import Data.String (fromString)
 
-import Data.List (filter)
-import Data.Maybe (Maybe(Nothing))
-import Data.Bool (Bool)
-import Data.Function (($), (.))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((/=)))
-import Data.Semigroup (Semigroup((<>)))
+import Prelude
 
 import Data.List.NonEmpty (NonEmpty)
 import Data.Map (Map)

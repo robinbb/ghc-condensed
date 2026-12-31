@@ -63,14 +63,7 @@ module Control.Lens.Wrapped
   , _GWrapped'
   ) where
 
-import Data.Maybe (Maybe)
-import Data.Either (Either)
-import Data.Bool (Bool)
-import Data.Function (($), (.))
-import Data.Eq (Eq)
-import Data.Ord (Ord, Ordering)
-import Data.String (String)
-import Prelude (Double, Float, type (~))
+import Prelude
 
 #include "HsBaseConfig.h"
 

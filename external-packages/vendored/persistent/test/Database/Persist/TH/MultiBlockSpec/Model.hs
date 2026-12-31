@@ -12,10 +12,7 @@
 module Database.Persist.TH.MultiBlockSpec.Model where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Eq (Eq)
-import Text.Show (Show)
+import Prelude
 
 import TemplateTestImports
 

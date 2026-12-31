@@ -8,15 +8,7 @@ module Zinza.Expr (
     instantiate1ret,
     ) where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad((>>=)))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Foldable (Foldable)
-import Data.Traversable (Traversable)
-import Data.Eq (Eq((==)))
-import Text.Show (Show)
+import Prelude
 
 import Control.Monad (ap)
 import Data.Maybe    (fromMaybe)

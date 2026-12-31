@@ -18,17 +18,8 @@
 
 module Database.Persist.TH.ForeignRefSpec where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True))
-import Data.Function (($), (.))
-import Data.Eq (Eq)
-import Data.Monoid (Monoid(mconcat))
-import Text.Show (Show(show))
-import Prelude (error)
 
 import Data.ByteString.Lazy.Char8 ()
 import Data.Proxy

@@ -23,21 +23,7 @@ module Hledger.Reports.AccountTransactionsReport (
 where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.List (concatMap, elem, filter, length, map, minimum, null,
-                  reverse, unwords, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool, not, otherwise, (&&), (||))
-import Data.Function (id, ($), (.))
-import Data.Functor ((<$>))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>)))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show(show))
+import Prelude
 
 import Data.List (mapAccumR, nub, partition, sortBy)
 import Data.List.Extra (nubSort)

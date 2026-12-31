@@ -47,18 +47,7 @@ module Utility.Metered (
         bandwidthMeter,
 ) where
 
-import Data.Bool (Bool(False, True), otherwise, (&&))
-import Data.Function (const, id, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(max, min, (<), (<=), (>), (>=)))
-import Data.Enum (Enum(toEnum))
-import Data.String (String)
-import Text.Read (Read)
-import Text.Show (Show(show))
-import System.IO (FilePath)
-import Prelude (Fractional((/)), Integer, Integral(div, toInteger),
-                Num(fromInteger, (*), (+), (-)), RealFrac(floor), error,
-                fromIntegral, ($!))
+import Prelude
 
 import Common
 import Author

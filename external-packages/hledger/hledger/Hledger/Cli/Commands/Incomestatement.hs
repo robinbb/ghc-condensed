@@ -14,11 +14,7 @@ module Hledger.Cli.Commands.Incomestatement (
 
 import Data.String (fromString)
 
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool(False, True))
-import Data.Function (id)
-import Data.Functor (Functor(fmap))
-import System.IO (IO)
+import Prelude
 
 import System.Console.CmdArgs.Explicit
 

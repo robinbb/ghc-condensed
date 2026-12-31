@@ -4,20 +4,7 @@
 {-# LANGUAGE Trustworthy #-}
 module Test.QuickCheck.Random where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.Tuple (fst, snd)
-import Data.Bool (otherwise)
-import Data.Function ((.))
-import Data.Functor (Functor(fmap))
-import Data.Ord (Ord((>=)))
-import Data.Bounded (Bounded(maxBound, minBound))
-import Data.Int (Int)
-import Text.Read (Read(readsPrec))
-import Text.Show (Show(showsPrec))
-import System.IO (IO)
-import Prelude (Integer, Integral(div), Num((+), (-)), fromIntegral, ($!))
+import Prelude
 
 import System.Random
 import System.Random.SplitMix

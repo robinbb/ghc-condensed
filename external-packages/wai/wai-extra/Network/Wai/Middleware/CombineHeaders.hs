@@ -32,14 +32,7 @@ module Network.Wai.Middleware.CombineHeaders (
 
 import Data.String (fromString)
 
-import Data.List (elem)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True), otherwise, (||))
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Data.Eq (Eq((==)))
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show)
+import Prelude
 
 import qualified Data.ByteString as B
 import qualified Data.List as L (foldl', reverse)

@@ -55,16 +55,7 @@ module Hakyll.Core.Routes
     ) where
 
 
-import Control.Monad ((>>=))
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False), (||))
-import Data.Function (const, ($), (.))
-import Control.Monad (Monad(return))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mappend, mempty))
-import System.IO (FilePath, IO)
+import Prelude
 
 --------------------------------------------------------------------------------
 import           System.FilePath                (replaceExtension, normalise)

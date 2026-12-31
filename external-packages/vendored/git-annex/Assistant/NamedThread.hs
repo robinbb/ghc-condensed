@@ -9,11 +9,7 @@
 
 module Assistant.NamedThread where
 
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (id, ($), (.))
-import Text.Show (Show(show))
+import Prelude
 
 import Annex.Common
 import Assistant.Types.NamedThread

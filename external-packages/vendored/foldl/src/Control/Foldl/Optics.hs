@@ -1,9 +1,6 @@
 module Control.Foldl.Optics where
 
-import Data.Either (Either(Left, Right), either)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Applicative (Applicative(pure))
+import Prelude
 
 import Data.Profunctor
 

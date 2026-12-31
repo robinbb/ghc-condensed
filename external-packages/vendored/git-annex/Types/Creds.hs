@@ -7,7 +7,7 @@
 
 module Types.Creds where
 
-import Data.String (String)
+import Prelude
 
 type Creds = String -- can be any data that contains credentials
 

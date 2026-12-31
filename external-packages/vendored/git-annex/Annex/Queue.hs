@@ -18,14 +18,7 @@ module Annex.Queue (
         mergeFrom,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Data.String (String)
-import System.IO (FilePath)
+import Prelude
 
 import Annex.Common
 import Annex hiding (new)

@@ -6,16 +6,7 @@ module Hakyll.Preview.Server
     ) where
 
 
-import Control.Monad ((>>))
-
-import Data.List ((++))
-import Data.Maybe (Maybe)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Integer)
+import Prelude
 
 --------------------------------------------------------------------------------
 import           Data.String

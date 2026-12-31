@@ -2,13 +2,8 @@
 
 module AmountParserSpec (spec) where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-
-import Data.Maybe (Maybe(Just))
-import Data.Either (Either(Right), either)
-import Data.Function (id, ($), (.))
-import Prelude (error)
 
 import           Test.Hspec
 

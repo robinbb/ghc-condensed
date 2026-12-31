@@ -17,22 +17,7 @@ module Text.Pandoc.Readers.AsciiDoc
 where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (elem, map, sum, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True), otherwise, (||))
-import Data.Function (flip, id, ($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<=)))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mconcat, mempty))
-import Text.Show (Show(show))
-import Prelude (Fractional((/)), Num((+), (-)), fromIntegral)
+import Prelude
 
 import Text.Pandoc.Class
 import Text.Pandoc.Options

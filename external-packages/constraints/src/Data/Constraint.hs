@@ -65,26 +65,7 @@ module Data.Constraint
   , Class(..)
   , (:=>)(..)
   ) where
-import Prelude (fromInteger)
-import Data.Maybe (Maybe)
-import Data.Either (Either)
-import Data.Bool (Bool(True))
-import Data.Char (Char)
-import Data.Function (const, ($))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare, (>)), Ordering(EQ))
-import Data.Bounded (Bounded(maxBound, minBound))
-import Data.Enum (Enum(fromEnum, toEnum))
-import Data.Int (Int)
-import Data.Word (Word)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Text.Read (Read)
-import Text.Show (Show(showsPrec), showParen, showString)
-import System.IO (IO)
-import Prelude (Double, Float, Floating, Fractional, Integer, Integral, Num,
-                Real, RealFloat, RealFrac, error, type (~))
-import qualified Prelude (id)
+import Prelude
 import Data.Kind (Type)
 import Control.Applicative
 import Control.Category

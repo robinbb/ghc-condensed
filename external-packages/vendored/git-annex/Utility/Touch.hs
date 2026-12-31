@@ -12,8 +12,7 @@ module Utility.Touch (
         touch
 ) where
 
-import Data.Bool (Bool, otherwise)
-import System.IO (IO)
+import Prelude
 
 #if ! defined(mingw32_HOST_OS)
 

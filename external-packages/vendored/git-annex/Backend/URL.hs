@@ -11,11 +11,7 @@ module Backend.URL (
         otherUrlKey,
 ) where
 
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (const, ($))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Prelude (Integer)
+import Prelude
 
 import Annex.Common
 import Types.Key

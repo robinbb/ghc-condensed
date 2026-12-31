@@ -7,15 +7,7 @@
 
 module Git.Log where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True))
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Enum (Enum(toEnum))
-import Data.String (String)
-import Text.Show (Show)
-import System.IO (FilePath)
+import Prelude
 
 import Common
 import Git

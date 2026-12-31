@@ -18,25 +18,8 @@ module Text.Collate.Collation
  )
 where
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (drop, elem, filter, foldl', foldr, map, (++))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Function (const, id, ($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import Data.Foldable (Foldable)
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(compare, (<=), (>), (>=)))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show(show))
-import Prelude (Num((+), (-)), fromIntegral)
 
 import qualified Data.Text as T
 import qualified Data.Text.Read as TR

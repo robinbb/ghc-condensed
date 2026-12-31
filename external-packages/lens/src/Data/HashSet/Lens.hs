@@ -14,7 +14,7 @@ module Data.HashSet.Lens
   , hashMap
   ) where
 
-import Data.Eq (Eq)
+import Prelude
 
 import Control.Lens.Getter (Getting, views)
 import Control.Lens.Iso (iso)

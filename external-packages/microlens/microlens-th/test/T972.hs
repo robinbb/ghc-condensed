@@ -3,7 +3,7 @@
 
 module T972 where
 
-import Data.Int (Int)
+import Prelude
 
 import Lens.Micro.TH
 import Data.Proxy

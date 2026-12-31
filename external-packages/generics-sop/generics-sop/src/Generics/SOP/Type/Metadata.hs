@@ -32,7 +32,7 @@ module Generics.SOP.Type.Metadata
   , Associativity(..)
   ) where
 
-import Prelude (Num(fromInteger))
+import Prelude
 
 import Data.Proxy (Proxy (..))
 import GHC.Generics

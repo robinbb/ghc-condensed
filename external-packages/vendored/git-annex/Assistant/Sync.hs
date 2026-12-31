@@ -11,11 +11,7 @@ module Assistant.Sync where
 
 import Data.String (fromString)
 
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), not, otherwise, (&&))
-import Data.Function (const, flip, ($), (.))
-import Data.Eq (Eq((==)))
-import Text.Show (Show(show))
+import Prelude
 
 import Assistant.Common
 import Assistant.Pushes

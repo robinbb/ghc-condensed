@@ -6,11 +6,7 @@
 
 module Utility.MD5 where
 
-import Prelude (fromInteger)
-
-import Data.List (map, take, (++), (!!))
-import Data.Function (($), (.))
-import Prelude (Num((*)), fromIntegral)
+import Prelude
 
 import Data.Bits
 import Data.Word

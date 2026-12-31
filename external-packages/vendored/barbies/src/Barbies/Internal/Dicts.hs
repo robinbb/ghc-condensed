@@ -10,9 +10,7 @@ module Barbies.Internal.Dicts
 
 where
 
-import Data.Bool (Bool(True))
-import Data.Eq (Eq((==)))
-import Text.Show (Show(showsPrec), showString)
+import Prelude
 
 import Data.Functor.Classes (Show1(..))
 

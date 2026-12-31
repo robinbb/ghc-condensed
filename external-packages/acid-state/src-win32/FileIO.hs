@@ -1,13 +1,6 @@
 module FileIO(FHandle,open,write,flush,close) where
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
-import Data.Maybe (Maybe(Just))
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>)))
-import Prelude (fromIntegral)
 import System.Win32(HANDLE,
                     createFile,
                     gENERIC_WRITE,

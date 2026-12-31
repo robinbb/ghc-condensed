@@ -13,10 +13,7 @@ module Test.QuickCheck.Classes.Bifunctor
 #endif
   ) where
 
-import Data.Function (id, ($), (.))
-import Data.Eq (Eq)
-import Text.Show (Show)
-import Prelude (Integer)
+import Prelude
 
 import Data.Bifunctor(Bifunctor(..))
 import Test.QuickCheck hiding ((.&.))

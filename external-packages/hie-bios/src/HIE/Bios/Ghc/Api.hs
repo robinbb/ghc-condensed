@@ -10,12 +10,7 @@ module HIE.Bios.Ghc.Api (
   , initSessionWithMessage'
   ) where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(True))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad((>>), (>>=), return))
-import System.IO (FilePath)
+import Prelude
 
 import GHC (LoadHowMuch(..), DynFlags, GhcMonad)
 import qualified GHC as G

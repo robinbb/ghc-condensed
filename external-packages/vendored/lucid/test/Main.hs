@@ -6,16 +6,7 @@
 module Main where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (elem, (++))
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Num((+)))
+import Prelude
 
 import Lucid
 import Lucid.Base
@@ -23,7 +14,6 @@ import Lucid.Bootstrap
 
 import Control.Monad
 import Control.Monad.Fix
-import Control.Applicative
 import Control.Monad.State.Strict
 
 import qualified Data.Text as T

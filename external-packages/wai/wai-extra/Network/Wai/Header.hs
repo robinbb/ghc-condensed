@@ -5,21 +5,8 @@ module Network.Wai.Header (
     replaceHeader,
 ) where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (elem, filter, lookup, replicate, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (fst)
-import Data.Bool (not, otherwise, (&&))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad((>>=)))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<=), (>)))
-import Data.Int (Int)
-import Prelude (Integer, Num((-)))
 
 import Control.Monad (guard)
 import qualified Data.ByteString as S

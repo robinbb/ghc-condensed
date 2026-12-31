@@ -8,12 +8,7 @@
 
 module Assistant.Types.TransferSlots where
 
-import Prelude (fromInteger)
-
-import Data.Eq (Eq)
-import Data.Int (Int)
-import Text.Show (Show)
-import System.IO (IO)
+import Prelude
 
 import qualified Control.Exception as E
 import qualified Control.Concurrent.MSemN as MSemN

@@ -13,9 +13,7 @@ Portability : POSIX
 module Text.Pretty.Simple.Internal.Expr
   where
 
-import Data.Eq (Eq)
-import Data.String (String)
-import Text.Show (Show)
+import Prelude
 
 
 import Data.Data (Data)
