@@ -91,6 +91,11 @@ foreign import ccall unsafe "hs_iconv"
     hs_iconv :: IConv -> Ptr CString -> Ptr CSize -> Ptr CString -> Ptr CSize
           -> IO CSize
 
+-- See Note [Substituting iconvs]
+foreign import ccall unsafe "hs_iconv_encode"
+    hs_iconv_encode :: IConv -> Ptr CString -> Ptr CSize -> Ptr CString -> Ptr CSize
+          -> IO CSize
+
 foreign import ccall unsafe "localeEncoding"
     c_localeEncoding :: IO CString
 
@@ -106,6 +111,33 @@ haskellChar | charSize == 2 = "UTF-16LE"
 char_shift :: Int
 char_shift | charSize == 2 = 1
            | otherwise     = 2
+
+{- Note [Substituting iconvs]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+POSIX lets iconv convert a character that the target encoding lacks to
+something else, and return the number of characters it did that to. glibc does
+not: it stops at the character with EILSEQ, which is what our CodingFailureMode
+machinery needs. musl does: it writes a '*', so
+
+  encoding "a\x2603z" to CP1252 gives "a*z", in every CodingFailureMode
+
+and the character was lost without a trace. Looking for a positive result is
+not enough to find out:
+
+  * The count is lost if the call ends in an error. When the output buffer is
+    full, or an invalid character follows, the result is -1, with the '*'
+    already written.
+
+  * The count does not say which character it was. The error message and the
+    recovery of //IGNORE and //TRANSLIT need the character.
+
+So hs_iconv_encode (cbits/iconv.c) gives an iconv other than glibc's one
+character at a time. If the result is positive it takes the output back and
+reports EILSEQ at that character. Every character is converted once, so the
+time stays linear, and an encoding with shift states sees the same input.
+
+Decoding needs none of this: its target is UTF-32, which has every character.
+-}
 
 iconvEncoding :: String -> IO (Maybe TextEncoding)
 iconvEncoding = mkIconvEncoding ErrorOnCodingFailure
@@ -158,14 +190,19 @@ newIConv from to rec fn =
       (# st', (ibuf', obuf') #) -> (# st', ibuf', obuf' #)
 
 iconvDecode :: IConv -> Buffer Word8 -> Buffer Char -> IO (CodingProgress, Buffer Word8, Buffer Char)
-iconvDecode iconv_t ibuf obuf = iconvRecode iconv_t ibuf 0 obuf char_shift
+iconvDecode iconv_t ibuf obuf = iconvRecode hs_iconv iconv_t ibuf 0 obuf char_shift
 
 iconvEncode :: IConv -> Buffer Char -> Buffer Word8 -> IO (CodingProgress, Buffer Char, Buffer Word8)
-iconvEncode iconv_t ibuf obuf = iconvRecode iconv_t ibuf char_shift obuf 0
+iconvEncode iconv_t ibuf obuf = iconvRecode convert iconv_t ibuf char_shift obuf 0
+  where
+    -- hs_iconv_encode reads four-byte characters
+    convert | charSize == 4 = hs_iconv_encode
+            | otherwise     = hs_iconv
 
-iconvRecode :: IConv -> Buffer a -> Int -> Buffer b -> Int
+iconvRecode :: (IConv -> Ptr CString -> Ptr CSize -> Ptr CString -> Ptr CSize -> IO CSize)
+            -> IConv -> Buffer a -> Int -> Buffer b -> Int
             -> IO (CodingProgress, Buffer a, Buffer b)
-iconvRecode iconv_t
+iconvRecode convert iconv_t
   input@Buffer{  bufRaw=iraw, bufL=ir, bufR=iw, bufSize=_  }  iscale
   output@Buffer{ bufRaw=oraw, bufL=_,  bufR=ow, bufSize=os }  oscale
   = do
@@ -178,7 +215,7 @@ iconvRecode iconv_t
           with (poraw `plusPtr` (ow `shiftL` oscale)) $ \ p_outbuf -> do
             with (fromIntegral ((iw-ir) `shiftL` iscale)) $ \ p_inleft -> do
               with (fromIntegral ((os-ow) `shiftL` oscale)) $ \ p_outleft -> do
-                res <- hs_iconv iconv_t p_inbuf p_inleft p_outbuf p_outleft
+                res <- convert iconv_t p_inbuf p_inleft p_outbuf p_outleft
                 new_inleft  <- peek p_inleft
                 new_outleft <- peek p_outleft
                 let

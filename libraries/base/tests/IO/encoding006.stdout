@@ -1,0 +1,19 @@
+CP1252: encoding006.out: commitBuffer: invalid argument (cannot encode character '\23383')
+CP1252//IGNORE: "a\128z"
+CP1252//TRANSLIT: "a\128??z"
+CP1252//ROUNDTRIP: encoding006.out: commitBuffer: invalid argument (cannot encode character '\23383')
+KOI8-R: encoding006.out: commitBuffer: invalid argument (cannot encode character '\8364')
+KOI8-R//IGNORE: "az"
+KOI8-R//TRANSLIT: "a???z"
+KOI8-R//ROUNDTRIP: encoding006.out: commitBuffer: invalid argument (cannot encode character '\8364')
+SHIFT_JIS: encoding006.out: commitBuffer: invalid argument (cannot encode character '\8364')
+SHIFT_JIS//IGNORE: "a\142\154z"
+SHIFT_JIS//TRANSLIT: "a?\142\154?z"
+SHIFT_JIS//ROUNDTRIP: encoding006.out: commitBuffer: invalid argument (cannot encode character '\8364')
+ISO-2022-JP: encoding006.out: commitBuffer: invalid argument (cannot encode character '\8364')
+ISO-2022-JP//IGNORE: "a\ESC$B;z\ESC(Bz"
+ISO-2022-JP//TRANSLIT: "a?\ESC$B;z\ESC(B?z"
+ISO-2022-JP//ROUNDTRIP: encoding006.out: commitBuffer: invalid argument (cannot encode character '\8364')
+Right "a\129z"
+CP1252, long: Right "" Right True
+SHIFT_JIS, long: Right "" Right True

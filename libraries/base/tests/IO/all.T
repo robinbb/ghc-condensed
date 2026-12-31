@@ -160,6 +160,7 @@ test('encoding004',
        when(opsys('freebsd'), expect_broken(22003))
      ], compile_and_run, [''])
 test('encoding005', normal, compile_and_run, [''])
+test('encoding006', js_broken(22374), compile_and_run, [''])
 
 test('environment001', [], makefile_test, ['environment001-test'])
 
