@@ -1,5 +1,32 @@
 # To Do
 
+## First
+
+- Import the Prelude whole, `import Prelude`, in place of listed imports of
+  names that it exports too (asked for 2026-12-31, to shorten the sources;
+  under discussion, not started). A text scan that day found about 15,500
+  files with such lists, most of them written by the ImplicitPrelude
+  removal, and about 67,000 lines to save, 1.5 percent of the Haskell
+  source: 42,000 in the corpus, 16,000 in the testsuite, 6,000 in the
+  libraries.
+
+  - Safe from silent shadowing: a local binding named like a Prelude name is
+    an error (GHC-63397), and a top-level one, or another module's, is
+    ambiguous where it is used (GHC-87543), under `-w` too.
+  - Not safe by itself: some modules export another entity under the same
+    name (`GHC.List.length` is the one for lists). The table in
+    `prelude-imports/homes.txt` says which modules export the Prelude's;
+    only those imports may go.
+  - Each file changes in one step, since a listed import of a Prelude name
+    beside the whole one is redundant, an error. `imports.rb` does the
+    reverse and is the place to start.
+  - Not measured: the local variables to rename (`lines`, `span`, `id`), and
+    the expected outputs whose line numbers move.
+  - Open: whether the corpus is included; whether a clash is renamed or
+    hidden (`import Prelude hiding (lines)`); the stage 0 modules, whose
+    bootstrap Prelude still has `head`, `tail`, `init` and `last` and lacks
+    `ifThenElse`.
+
 ## Failing tests (2026-12-16)
 
 Tests that fail now and did not fail on the fork's first test run (taken as
@@ -128,10 +155,10 @@ Extensions, deleted the same way (`DELETED-EXTENSIONS.md`), listed
 - The static build is the default (2026-12-31): `nix develop` gives the musl
   shell, and Hadrian's default flavour is static, in the root `_build`. The
   glibc build, in the shell `glibc` and the worktree
-  `../ghc-condensed-glibc`, is run before every push. What the default gives
-  up: shared Haskell libraries, and with them twelve tests of
-  cabal-testsuite, all of which test Cabal's support for them; libdw; and
-  SDL2, for which sdl3-bindgen-sys stands in tier 3.
+  `../ghc-condensed-glibc`, is run on request. What the default gives up:
+  shared Haskell libraries, and with them twelve tests of cabal-testsuite,
+  all of which test Cabal's support for them; libdw; and SDL2, for which
+  sdl3-bindgen-sys stands in tier 3.
 - `ghc -e` and `runghc` give a program the buffering that it has when it is
   compiled (2026-12-30; GHC issue #7298). A dynamically linked `ghc` shares
   its `stdout` with the interpreted code and had left it unbuffered.

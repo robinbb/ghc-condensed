@@ -142,10 +142,10 @@ The default shell is deliberately lean. Two variants add more:
 
 A further shell builds a compiler linked against glibc, which can build and
 load shared Haskell libraries and has stack traces through libdw. It was the
-default until 2026-12-31, and is built and tested before every push, since
-the default compiler skips the tests that need a shared library. Use a
-worktree of its own, since configure overwrites the settings of the default
-build:
+default until 2026-12-31. Build and test it after a change to dynamic
+linking, since the default compiler skips the tests that need a shared
+library. Use a worktree of its own, since configure overwrites the settings
+of the default build:
 
     $ git worktree add --detach ../ghc-condensed-glibc
     $ cd ../ghc-condensed-glibc

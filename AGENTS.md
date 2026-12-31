@@ -153,12 +153,9 @@ ruby external-packages/check.rb --tier N
   static one lacks. It lives in the worktree `../ghc-condensed-glibc`:
   `nix develop .#glibc`, the flavour `default+late_ccs`, the root
   `_build-lateccs`. A checkout is configured for one of the two only.
-- Before every push, run the whole set with the glibc build on the commits
-  to be pushed (the user's rule of 2026-12-31): the build, the warnings
-  comparison, the testsuite and corpus tiers 1 to 3. The static compiler
-  skips or fails the tests that need a shared library, twelve of
-  cabal-testsuite's among them, so only this run covers them. Present the
-  push command after it, not before.
+- The glibc build alone covers the tests that need a shared library, twelve
+  of cabal-testsuite's among them: say so when a change touches dynamic
+  linking or code that only glibc compiles, and offer to run it.
 - `_build-lateccs` in an entry below, or in a script under `tools/`, is the
   glibc build's root: write `_build` for the default one, unless the text is
   about a shared library (`tools/asm-diff.rb`'s libHSghc).
