@@ -183,14 +183,15 @@ userFlavour = defaultFlavour { name = "user" } -- Modify other settings here.
 ```
 Now `--flavour=user` will run Hadrian with `userFlavour` settings.
 
-When no `--flavour` argument is passed to hadrian, it will use the
-`default` one. You can however change this, and for example make
-the "fallback" flavour be `user`, by changing `userDefaultFlavour`:
+When no `--flavour` argument is passed to hadrian, it will use
+`default+late_ccs+fully_static`. You can however change this, and for
+example make the "fallback" flavour be `user`, by changing
+`userDefaultFlavour`:
 
 ``` haskell
 userDefaultFlavour :: String
 -- before:
--- userDefaultFlavour = "default"
+-- userDefaultFlavour = "default+late_ccs+fully_static"
 -- now:
 userDefaultFlavour = "user"
 ```

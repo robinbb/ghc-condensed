@@ -33,7 +33,7 @@ require 'open3'
 require 'fileutils'
 
 R = File.expand_path('..', __dir__)
-GHC = ENV['TYPECHECK_GHC'] || File.join(R, '_build-lateccs/stage1/bin/ghc')
+GHC = ENV['TYPECHECK_GHC'] || File.join(R, '_build/stage1/bin/ghc')
 dist, project, spec, *flags = ARGV
 abort 'typecheck.rb DIST PROJECT|- PKG[:COMP] FLAG...' unless dist && project && spec && !flags.empty?
 pkg, comp = spec.split(':', 2)

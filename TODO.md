@@ -61,14 +61,14 @@ Extensions, deleted the same way (`DELETED-EXTENSIONS.md`), listed
      delete it (`StgToJS`, `rts/js`, the `jsbits` of ghc-internal, process
      and unix, the test expectations, text's and bytestring's options).
 
-- The fully static compiler, linked against musl (built 2026-12-28, in the
-  worktree `../ghc-condensed-musl`, root `_build-musl`; README.md, "Nix").
+- The fully static compiler, linked against musl (built 2026-12-28, the
+  default since 2026-12-31, root `_build`; README.md, "Nix").
   Stage 0 is on glibc and stage 1 on musl. `ghc`, `cabal` and `haddock` need
   no shared library. From an empty tree on 2026-12-29 it built, its
   testsuite, without the performance tests, had no unexpected failure
-  (11,396 passes), and the three corpus tiers no unexpected result. The musl
-  shell sets `TEST_ENV`, so its performance metrics have references of their
-  own. What is left:
+  (11,396 passes), and the three corpus tiers no unexpected result. The
+  default shell sets `TEST_ENV`, so its performance metrics have references
+  of their own. What is left:
 
   1. A program linked to musl's shared C library, the default, cannot load a
      C object through the rts linker if the object was compiled without
@@ -108,20 +108,15 @@ Extensions, deleted the same way (`DELETED-EXTENSIONS.md`), listed
   it to, but the assertion allows only its own. A program without `-debug`
   has no such check. No test uses either NUMA flag.
 
-- Make the static build the default (asked for 2026-12-28): the musl shell
-  and `fully_static` in place of the glibc shell and `default+late_ccs`. To
-  settle first:
-
-  1. What is given up: the dynamic way, whose tests are then skipped. The
-     loss of libdw and of SDL2 is accepted (2026-12-30); sdl3-bindgen-sys,
-     in tier 3 since then, covers SDL3 with both compilers.
-  2. New references: the warnings baseline, the performance metrics (the
-     size metrics have theirs, the tests that `--skip-perf` leaves out do
-     not), the timings in CLAUDE.md, and the commands there and in
-     README.md.
-
 ## Done
 
+- The static build is the default (2026-12-31): `nix develop` gives the musl
+  shell, and Hadrian's default flavour is static, in the root `_build`. The
+  glibc build, in the shell `glibc` and the worktree
+  `../ghc-condensed-glibc`, is run before every push. What the default gives
+  up: shared Haskell libraries, and with them twelve tests of
+  cabal-testsuite, all of which test Cabal's support for them; libdw; and
+  SDL2, for which sdl3-bindgen-sys stands in tier 3.
 - `ghc -e` and `runghc` give a program the buffering that it has when it is
   compiled (2026-12-30; GHC issue #7298). A dynamically linked `ghc` shares
   its `stdout` with the interpreted code and had left it unbuffered.
@@ -136,7 +131,7 @@ Extensions, deleted the same way (`DELETED-EXTENSIONS.md`), listed
 - The output that interpreted code loses with the static compiler is no
   fault (2026-12-30). Its `runghc` and `ghc -e` buffer `stdout` as a compiled
   program does, which T2228 asks for, so a program that leaves through
-  `exitImmediately` must flush first. The usual compiler was the exception
+  `exitImmediately` must flush first. The glibc compiler was the exception
   (GHC issue #7298, repaired since; see above). T-signals-child relied on
   that; it sets line buffering itself now, no longer races with its own
   signal, and its failures count.

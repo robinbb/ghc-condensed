@@ -373,7 +373,6 @@ packages:
   vendored/quote-quot
   vendored/ram
   vendored/recv
-  vendored/sdl2
   vendored/sendfile
   vendored/serialise
   vendored/shakespeare

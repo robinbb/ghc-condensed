@@ -22,9 +22,11 @@ import {-# SOURCE #-} Settings.Default
 -- Please update doc/user-settings.md when committing changes to this file.
 
 -- | Name of the default flavour, i.e the one used when no --flavour=<name>
---   argument is passed to Hadrian.
+--   argument is passed to Hadrian: a fully static compiler, which needs the
+--   default Nix shell's musl, and late cost centres, which the testsuite
+--   expects. A compiler on glibc is @--flavour=default+late_ccs@ (README.md).
 userDefaultFlavour :: String
-userDefaultFlavour = "default"
+userDefaultFlavour = "default+late_ccs+fully_static"
 
 -- | User-defined build flavours. See 'userFlavour' as an example.
 userFlavours :: [Flavour]

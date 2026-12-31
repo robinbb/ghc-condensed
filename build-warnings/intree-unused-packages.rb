@@ -19,7 +19,7 @@
 #   ruby build-warnings/intree-unused-packages.rb [BUILD_ROOT]
 require 'set'
 R = File.expand_path('..', __dir__)
-root = File.expand_path(ARGV[0] || '_build-lateccs', R)
+root = File.expand_path(ARGV[0] || '_build', R)
 db = File.join(root, 'stage1', 'inplace', 'package.conf.d')
 pkgroot = File.dirname(db)
 

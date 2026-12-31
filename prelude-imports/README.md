@@ -18,7 +18,7 @@ uses, and replaces the preamble by the trimmed imports.
   import. Regenerate by hand when base changes:
 
       nix develop --command ruby prelude-imports/homes.rb \
-          --ghc _build-lateccs/stage1/bin/ghc --also ghc
+          --ghc _build/stage1/bin/ghc --also ghc
 
 - `homes.txt`: the generated table; checked in.
 - `imports.rb`: the tool. `preamble` prints the import block; `analyze`
@@ -196,16 +196,16 @@ included), dropping it where nothing was.
 
     ruby prelude-imports/imports.rb insert --json prelude-imports/measurements/insert-tree.json \
         libraries utils ghc linters
-    nix develop --command hadrian/build -j --flavour=default+late_ccs --build-root=_build-lateccs \
+    nix develop --command hadrian/build -j \
         "*.*.ghc.hs.opts += -ddump-minimal-imports -Wno-unused-imports"
     ruby prelude-imports/imports.rb insert --json prelude-imports/measurements/insert-testsuite.json testsuite
     TMPDIR=... EXTRA_HC_OPTS="-ddump-minimal-imports -Wno-unused-imports" \
-        nix develop --command hadrian/build test -j --flavour=default+late_ccs \
-        --build-root=_build-lateccs --keep-test-files
-    ruby prelude-imports/imports.rb collect --layout hadrian --dumps _build-lateccs/stage1 --dumps _build-lateccs/stage0 \
+        nix develop --command hadrian/build test -j \
+        --keep-test-files
+    ruby prelude-imports/imports.rb collect --layout hadrian --dumps _build/stage1 --dumps _build/stage0 \
         --missing revert --json prelude-imports/measurements/collect-tree.json libraries utils ghc linters
     ruby prelude-imports/imports.rb collect --layout testsuite --dumps "$TMPDIR" --json ... testsuite
-    ruby external-packages/check.rb --tier N --build-root _build-lateccs \
+    ruby external-packages/check.rb --tier N \
         --ghc-options "-ddump-minimal-imports -Wno-unused-imports"
     ruby prelude-imports/imports.rb collect --layout cabal --dumps external-packages/dist/<digest> \
         --json ... <manifest paths>

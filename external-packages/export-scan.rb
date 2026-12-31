@@ -22,7 +22,7 @@ require 'open3'
 require 'set'
 
 R = File.expand_path('..', __dir__)
-GHC = File.join(R, '_build-lateccs/stage1/bin/ghc')
+GHC = File.join(R, '_build/stage1/bin/ghc')
 dist, jobs = ARGV
 jobs = (jobs || 24).to_i
 dist = File.expand_path(dist)

@@ -6,7 +6,7 @@
 # from.
 #
 # Usage (inside `nix develop`, after `hadrian/build`):
-#   ruby prelude-imports/homes.rb --ghc _build-lateccs/stage1/bin/ghc \
+#   ruby prelude-imports/homes.rb --ghc _build/stage1/bin/ghc \
 #       --also ghc [-o prelude-imports/homes.txt]
 #
 # --ghc is the compiler whose Prelude defines the entities. --also names a

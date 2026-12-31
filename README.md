@@ -63,7 +63,7 @@ libraries GHC links against. You need Nix with the `nix-command` and
     $ nix develop                  # enter the build environment
     $ ./boot && configure_ghc      # runs ./configure $CONFIGURE_ARGS
     $ cabal update                 # Hadrian pins a recent index-state
-    $ hadrian/build -j --flavour=default+late_ccs   # builds into _build/
+    $ hadrian/build -j             # builds into _build/
 
 `configure_ghc` passes the `--with-gmp-*`, `--with-curses-*`, and similar
 flags that point `configure` at the Nix store paths of GHC's C
@@ -72,14 +72,19 @@ or call `./configure $CONFIGURE_ARGS ...` directly (in zsh, write
 `${=CONFIGURE_ARGS}`).
 
 The compiler you built is `_build/stage1/bin/ghc`. Run it from inside the
-shell, which supplies the C toolchain it needs for linking.
+shell, which supplies the C toolchain it needs for linking. It is fully
+static, linked against musl, and so are its programs with `-fully-static`;
+without that flag they need musl's shared C library. It cannot build or load
+shared Haskell libraries: see "The glibc build" below.
 
-The flavour matters for the testsuite. The default flavour builds the
-profiled libraries without `-fprof-late`, so thirteen profiling tests whose
-expected output contains late cost centres from `ghc-internal` fail. The
-`late_ccs` transformer adds that flag; the `perf` and `release` flavours
-include it too. Hadrian records the flavour in the build root, so later
-invocations can omit `--flavour`.
+Without `--flavour`, Hadrian uses `default+late_ccs+fully_static`.
+`fully_static` makes the compiler and the tools static. `late_ccs` matters
+for the testsuite: the plain `default` flavour builds the profiled libraries
+without `-fprof-late`, so thirteen profiling tests whose expected output
+contains late cost centres from `ghc-internal` fail. The `late_ccs`
+transformer adds that flag; the `perf` and `release` flavours include it
+too. Hadrian records the flavour in the build root, so later invocations can
+omit `--flavour`.
 
 To run the full testsuite:
 
@@ -89,7 +94,7 @@ To run the full testsuite:
 hadrian writes `testsuite_summary.txt` into the repository root.
 
 The testsuite finishes with no unexpected failures in this environment, in
-about 10 minutes on 28 cores, after a 20-minute build. To run a single test,
+about 9 minutes on 28 cores, after a 17-minute build. To run a single test,
 pass `--only=NAME`; `hadrian/doc/testsuite.md` lists the other options.
 
 The build log is worth keeping too. Hadrian prints every warning the
@@ -122,8 +127,8 @@ A second check builds and tests a corpus of real-world Haskell packages
 (aeson, lens, pandoc, hledger, and several hundred more, vendored as git
 submodules under `external-packages/`) with the compiler you just built:
 
-    $ ruby external-packages/check.rb          # tier 1, a few minutes
-    $ ruby external-packages/check.rb --all    # every tier, hours
+    $ ruby external-packages/check.rb          # tier 1
+    $ ruby external-packages/check.rb --all    # every tier
 
 `external-packages/README.md` explains the tiers, the policies, and how
 to add packages.
@@ -133,19 +138,25 @@ The default shell is deliberately lean. Two variants add more:
     $ nix develop .#ide            # + haskell-language-server and clangd
     $ nix develop .#docs           # + Sphinx and XeLaTeX for the docs
 
-A further shell builds a compiler that is itself fully static, linked
-against musl, and whose programs are too with `-fully-static`. Use a
-worktree of its own, since configure overwrites the settings of the usual
+### The glibc build
+
+A further shell builds a compiler linked against glibc, which can build and
+load shared Haskell libraries and has stack traces through libdw. It was the
+default until 2026-12-31, and is built and tested before every push, since
+the default compiler skips the tests that need a shared library. Use a
+worktree of its own, since configure overwrites the settings of the default
 build:
 
-    $ nix develop .#musl
+    $ git worktree add --detach ../ghc-condensed-glibc
+    $ cd ../ghc-condensed-glibc
+    $ git submodule update --init --recursive
+    $ nix develop .#glibc
     $ ./boot && configure_ghc
-    $ hadrian/build -j --flavour=default+late_ccs+fully_static \
-          --build-root=_build-musl
+    $ hadrian/build -j --flavour=default+late_ccs --build-root=_build-lateccs
 
-`external-packages/README.md` says how to run the corpus with it. The shell
-sets `TEST_ENV=musl`, under which the testsuite keeps its performance
-metrics apart from the usual build's.
+The testsuite and the corpus run as above, with the other build root. The
+default shell sets `TEST_ENV=musl`, under which the testsuite keeps its
+performance metrics apart from the glibc build's.
 
 With [direnv][15], `echo 'use flake' > .envrc && direnv allow` loads the
 default shell automatically on entering the directory (`.envrc` and

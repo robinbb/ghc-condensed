@@ -193,16 +193,17 @@ haddock-library 1.11.0 for pandoc while the tree ships 1.12.0).
   `flaky` describe a suite that compiles and then fails, and once covered a
   suite that stopped compiling, which hid three such breaks (2026-12-15).
 - **System libraries.** `flake.nix` adds zlib, SDL2, SDL3, OpenSSL, fcgi
-  and libmagic to the shell for the packages that need them, and static
-  musl builds of all but SDL2 to the `musl` shell. The static SDL3 has only
-  its dummy and offscreen drivers.
-- **The static compiler.** `check.rb --build-root _build-musl`, in the
-  `musl` shell, runs the tiers with the fully static compiler, and links
-  every program fully static too (`--enable-executable-static`). An entry's
-  `static` field then replaces its `expected` and `reason`, for what musl
-  or a static compiler cannot do. Such a run rewrites the tracked
-  `cabal.project.tier2` and `cabal.project.tier3` without sdl2;
-  `git checkout` restores them.
+  and libmagic to the `glibc` shell for the packages that need them, and
+  static musl builds of all but SDL2 to the default one. The static SDL3 has
+  only its dummy and offscreen drivers.
+- **The two compilers.** With the default compiler, a fully static one,
+  `check.rb` links every program fully static too
+  (`--enable-executable-static`), and an entry's `static` field replaces its
+  `expected` and `reason`, for what musl or a static compiler cannot do.
+  `check.rb --build-root _build-lateccs`, in the `glibc` shell, runs the
+  tiers with the glibc compiler. Such a run rewrites the tracked
+  `cabal.project.tier2` and `cabal.project.tier3` with sdl2, which only that
+  compiler builds; `git checkout` restores them.
 
 ## Files
 

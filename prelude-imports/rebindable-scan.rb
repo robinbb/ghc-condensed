@@ -81,7 +81,7 @@ GATED = {
 EXTS = %w[RebindableSyntax OverloadedStrings OverloadedLists OverloadedLabels
           OverloadedRecordDot OverloadedRecordUpdate MonadComprehensions].freeze
 
-opts = { build_root: '_build-lateccs', corpus: false, out: nil }
+opts = { build_root: '_build', corpus: false, out: nil }
 OptionParser.new do |o|
   o.on('--build-root DIR') { |v| opts[:build_root] = v }
   o.on('--corpus', 'Scan the manifest paths of external-packages too') { opts[:corpus] = true }

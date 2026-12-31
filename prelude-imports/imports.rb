@@ -424,7 +424,7 @@ module PreludeImports
   end
 
   def self.cmd_collect(args)
-    opts = { layout: nil, dumps: [], missing: 'keep', json: nil, build_root: '_build-lateccs',
+    opts = { layout: nil, dumps: [], missing: 'keep', json: nil, build_root: '_build',
              tests_root: ROOT, dry_run: false, skip: File.join(__dir__, 'skip.txt') }
     OptionParser.new do |o|
       o.on('--layout KIND', %w[hadrian testsuite cabal]) { |v| opts[:layout] = v }

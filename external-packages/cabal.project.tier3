@@ -409,7 +409,6 @@ packages:
   vendored/record-hasfield
   vendored/recv
   vendored/sandi
-  vendored/sdl2
   vendored/sdl3-bindgen-sys
   vendored/sendfile
   vendored/serialise

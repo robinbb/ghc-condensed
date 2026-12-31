@@ -135,28 +135,60 @@ Read first:
 
 ## Building and testing
 
-Inside `nix develop`; the build root in use is `_build-lateccs`:
+Inside `nix develop`; the build root in use is `_build`:
 
 ```
-hadrian/build -j --flavour=default+late_ccs --build-root=_build-lateccs \
-    > build.log 2>&1
+hadrian/build -j > build.log 2>&1
 ruby build-warnings/warnings.rb compare build-warnings/baseline.txt \
     build.log
-hadrian/build test -j --flavour=default+late_ccs \
-    --build-root=_build-lateccs \
-    --summary=_build-lateccs/testsuite_summary.txt
+hadrian/build test -j --summary=_build/testsuite_summary.txt
 hadrian/build test ... --test-accept --only="T1 T2"
-ruby external-packages/check.rb --tier N --build-root _build-lateccs
+ruby external-packages/check.rb --tier N
 ```
 
-- A clean build (`git clean -xdf`, `./boot && configure_ghc`, the build)
-  took 1,168 s on this 28-core machine on 2026-12-16: 11 s to boot and
-  configure, 1,157 s to build. The testsuite took 593 s (11,781 expected
-  passes, 107 expected failures, 36 fragile, nothing unexpected), and the
-  corpus tiers on the fresh dist 724 s, 960 s and 1,443 s with no unexpected
-  result; tier 2 is a rerun on the warm dist after a cabal-testsuite hang
-  (below, fixed 2026-12-18), its fresh builds took 631 s. These are the
-  reference for later runs. Hadrian exits 1 on any unexpected failure. Use
+- The default compiler is fully static, linked against musl, since
+  2026-12-31: Hadrian's default flavour is `default+late_ccs+fully_static`
+  (`userDefaultFlavour` in `hadrian/src/UserSettings.hs`). The glibc build,
+  the default before, has the shared libraries, libdw and SDL2 that the
+  static one lacks. It lives in the worktree `../ghc-condensed-glibc`:
+  `nix develop .#glibc`, the flavour `default+late_ccs`, the root
+  `_build-lateccs`. A checkout is configured for one of the two only.
+- Before every push, run the whole set with the glibc build on the commits
+  to be pushed (the user's rule of 2026-12-31): the build, the warnings
+  comparison, the testsuite and corpus tiers 1 to 3. The static compiler
+  skips or fails the tests that need a shared library, twelve of
+  cabal-testsuite's among them, so only this run covers them. Present the
+  push command after it, not before.
+- `_build-lateccs` in an entry below, or in a script under `tools/`, is the
+  glibc build's root: write `_build` for the default one, unless the text is
+  about a shared library (`tools/asm-diff.rb`'s libHSghc).
+- The reference times, on this 28-core machine, each build from an empty
+  root and each corpus on a fresh dist, with nothing unexpected:
+
+  | Step                        | Static    | glibc      |
+  | --------------------------- | --------- | ---------- |
+  | Date                        | see below | 2026-12-31 |
+  | Boot and configure          | 8 s       | 9 s        |
+  | Build                       | 1,015 s   | 1,275 s    |
+  | Testsuite                   | 548 s     | 606 s      |
+  | Expected passes             | 11,631    | 11,741     |
+  | Expected failures           | 108       | 104        |
+  | Fragile                     | 40        | 32         |
+  | Corpus tier 1               | 821 s     | 902 s      |
+  | Corpus tier 2               | 1,015 s   | 1,227 s    |
+  | Corpus tier 3               | 356 s     | 454 s      |
+
+  The static corpus ran on 2026-12-30, the other static steps on 2026-12-31.
+  A build from an empty root shows about 84 stage-0 warnings above the
+  baseline with either compiler; they are pre-existing.
+- A clean glibc build (`git clean -xdf`, `./boot && configure_ghc`, the
+  build) took 1,168 s on 2026-12-16: 11 s to boot and configure, 1,157 s to
+  build. The testsuite took 593 s (11,781 expected passes, 107 expected
+  failures, 36 fragile, nothing unexpected), and the corpus tiers on the
+  fresh dist 724 s, 960 s and 1,443 s with no unexpected result; tier 2 is a
+  rerun on the warm dist after a cabal-testsuite hang (below, fixed
+  2026-12-18), its fresh builds took 631 s. The table above replaces these
+  as the reference. Hadrian exits 1 on any unexpected failure. Use
   `--keep-going` after a typechecker change so every independent failure
   shows in one pass.
 - Spell `--skip-test=` out: `--skip=` is ambiguous with `--skip-perf` and
@@ -237,11 +269,11 @@ Copy the edited compiler modules into a scratch directory as a home unit and
 typecheck them against the built compiler's `ghc` package:
 
 ```
-_build-lateccs/stage1/bin/ghc --make -fno-code -package ghc -XGHC2024 \
+_build/stage1/bin/ghc --make -fno-code -package ghc -XGHC2024 \
     -Wall \
     -i<dir> -Icompiler -Irts/include \
-    -I_build-lateccs/stage1/compiler/build \
-    -I_build-lateccs/stage1/rts/build/include <dir>/*.hs
+    -I_build/stage1/compiler/build \
+    -I_build/stage1/rts/build/include <dir>/*.hs
 ```
 
 Rewrite `{-# SOURCE #-}` imports as plain imports unless the boot file is in
@@ -261,8 +293,8 @@ regenerate the parser and lexer for the same check.
   had rerun every lower tier's suites), so a tier 2 or 3 time from before
   then includes the lower tiers' tests.
 - Report the tier 1 to 3 build and test timings against the previous
-  fresh-dist run, recorded in the clean-build item of "Building and testing"
-  (2026-12-16) or in a later removal commit's message, whichever is newer. A
+  fresh-dist run, recorded in the table of "Building and testing"
+  (2026-12-31) or in a later removal commit's message, whichever is newer. A
   figure far off means a step did not run as expected. Test steps on a fresh
   dist are slower than on a warm one because each `cabal test` reconfigures.
 - Known failures are recorded in `manifest.yaml` (`expected:`). A "Failed to
@@ -325,7 +357,7 @@ regenerate the parser and lexer for the same check.
 - `dist/` grows by one directory per compiler build. `check.rb --clean`
   removes the other compilers' dists but then runs a tier; to clean alone,
   ask for the present one's name with
-  `ruby -Iexternal-packages/lib -rdist -e 'puts Dist.key("_build-lateccs")'`
+  `ruby -Iexternal-packages/lib -rdist -e 'puts Dist.key("_build")'`
   and remove the rest. The name covers the libraries as well as the compiler
   since 2026-12-27, so an rts-only change gets a fresh dist too.
 - The package sources are in the tree since 2026-11-30 (a pristine commit,

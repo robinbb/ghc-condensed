@@ -3,7 +3,9 @@
 # Everything comes from ghc.nix <https://gitlab.haskell.org/ghc/ghc.nix>,
 # the GHC project's own Nix setup: a bootstrap GHC, cabal-install, alex,
 # happy, autotools, and the C libraries GHC links against (gmp, ncurses,
-# libffi, libdw, libnuma). See README.md, section "Nix", for usage.
+# libffi, libnuma). The default shell is for a fully static compiler, linked
+# against musl; `glibc` is for one on glibc. See README.md, section "Nix",
+# for usage.
 #
 # ghc.nix pins its own nixpkgs and bootstrap GHC, but that nixpkgs
 # (nixos-25.11) has no GHC newer than 9.12.2, and the bootstrap compiler
@@ -109,7 +111,8 @@
           });
         };
 
-      mkShell = system: extra:
+      # The shell for a compiler linked against glibc, with shared libraries.
+      mkGlibcShell = system: extra:
         let
           elfutils = elfutilsFor system;
           linux = ghc-nix.inputs.nixpkgs.legacyPackages.${system}.stdenv.isLinux;
@@ -131,25 +134,18 @@
             nativeBuildInputs = (old.nativeBuildInputs or [ ])
               ++ (externalLibs system).nativeBuildInputs;
           });
-    in
-    {
-      devShells = ghc-nix.lib.perSystem (system: {
-        # Enough to boot, configure and build the compiler.
-        default = mkShell system { };
-        # Adds haskell-language-server and clangd.
-        ide = mkShell system { withIde = true; };
-        # Adds the tools needed to build the user's guide and haddocks.
-        docs = mkShell system { withDocs = true; };
-        # For a fully static compiler, linked against musl, whose programs
-        # can be fully static too (Hadrian's fully_static flavour). The
-        # bootstrap compiler is the usual one, on glibc, since nixpkgs caches
-        # no GHC that runs on musl: configure takes stage 0's C compiler from
-        # it, and musl's, which makes the later stages, from CC. That is no
-        # cross build, as the programs run on this machine, and Hadrian
-        # cannot tell linux from linux-musl, so --target is dropped again.
-        # The C libraries are static ones (pkgsStatic). libdw is left out:
-        # nixpkgs' elfutils does not evaluate for static musl.
-        musl = (ghc-nix.legacy ({ inherit system; } // common // {
+
+      # The shell for a fully static compiler, linked against musl, whose
+      # programs can be fully static too (Hadrian's fully_static flavour). The
+      # bootstrap compiler is the usual one, on glibc, since nixpkgs caches
+      # no GHC that runs on musl: configure takes stage 0's C compiler from
+      # it, and musl's, which makes the later stages, from CC. That is no
+      # cross build, as the programs run on this machine, and Hadrian
+      # cannot tell linux from linux-musl, so --target is dropped again.
+      # The C libraries are static ones (pkgsStatic). libdw is left out:
+      # nixpkgs' elfutils does not evaluate for static musl.
+      mkStaticShell = system: extra:
+        (ghc-nix.legacy ({ inherit system; } // common // {
           crossTarget = "x86_64-unknown-linux-musl";
           # clang, which only the LLVM backend uses, stays the host's: the
           # static one is not cached, and brings a build of GCC and LLVM.
@@ -159,7 +155,7 @@
           # ghc.nix would put the glibc libnuma into the shell, and look for
           # the static one's header in the wrong output.
           withNuma = false;
-        })).overrideAttrs (old: {
+        } // extra)).overrideAttrs (old: {
           CONFIGURE_ARGS = builtins.filter
             (a: builtins.match "--target=.*" a == null) old.CONFIGURE_ARGS
             ++ [
@@ -168,7 +164,7 @@
               "--with-libnuma-libraries=${(staticLibs system).numactl.out}/lib"
             ];
           # The testsuite's performance metrics are recorded and compared
-          # under this name, apart from the usual build's ("local").
+          # under this name, apart from the glibc build's ("local").
           TEST_ENV = "musl";
           # pkg-config would find a build tool's glibc libmagic first.
           buildInputs = (old.buildInputs or [ ])
@@ -186,6 +182,20 @@
             ++ builtins.filter (p: (p.pname or "") != "fsatrace")
               (externalLibs system).nativeBuildInputs;
         });
+    in
+    {
+      devShells = ghc-nix.lib.perSystem (system: {
+        # Enough to boot, configure and build the compiler, a fully static
+        # one.
+        default = mkStaticShell system { };
+        # Adds haskell-language-server and clangd.
+        ide = mkStaticShell system { withIde = true; };
+        # Adds the tools needed to build the user's guide and haddocks.
+        docs = mkStaticShell system { withDocs = true; };
+        # The same without musl, for a compiler linked against glibc, which
+        # can build and load shared Haskell libraries. Configure it in a
+        # worktree of its own.
+        glibc = mkGlibcShell system { };
       });
     };
 }
