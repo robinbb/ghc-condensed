@@ -41,7 +41,7 @@ module Tutorial
   # and this tree's ghc-condensed.
   DEFAULT_COMPILERS = {
     'ghc' => File.join(File.dirname(REPO), 'ghc-reference/_build/stage1/bin/ghc'),
-    'fork' => File.join(REPO, '_build-lateccs/stage1/bin/ghc')
+    'fork' => File.join(REPO, '_build/stage1/bin/ghc')
   }.freeze
 
   # The build tools of an example built with cabal (build=cabal), and the

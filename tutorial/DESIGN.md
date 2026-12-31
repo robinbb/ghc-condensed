@@ -104,7 +104,10 @@ records the decisions taken since 2026-12-20 and their reasons.
     records that they cite and the verdicts describe one state of the
     fork. `compiler` builds it and records the commit, and the other
     scripts refuse any other compiler (README.md, "Building"). A change on
-    `master` reaches the tutorial by a rebase.
+    `master` reaches the tutorial by a rebase. Since `master` made the
+    fully static compiler its default (2026-12-31), that is the one built.
+    The reference GHC stays on glibc, as GHC's users have it, so the
+    examples also show what differs because of the C library.
 
 ## Writing order
 

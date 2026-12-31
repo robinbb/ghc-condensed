@@ -31,7 +31,7 @@ force = false
 OptionParser.new do |o|
   o.banner = 'Usage: tools [--fork PATH] [--force]'
   o.on('--fork PATH', 'ghc-condensed (default: $TUTORIAL_FORK, else the ' \
-                      "tree's _build-lateccs/stage1/bin/ghc)") { |p| fork = p }
+                      "tree's _build/stage1/bin/ghc)") { |p| fork = p }
   o.on('--force', 'Build again even when the tools exist') { force = true }
 end.parse!
 

@@ -44,19 +44,21 @@ pagefind --site tutorial/_site --serve
 The fork that judges the examples is always built from this branch's merge
 base with `master`, never from the tip of `master`, which moves without this
 branch. `compiler` builds it from this tree, whose files outside `tutorial/`
-must be the merge base's, into `_build-lateccs`, and records the commit in
-`_build-lateccs/merge-base.json`. It deletes a `stage1` that was built from
-other sources first, resumes a build that was interrupted, and does nothing
-when the compiler is up to date. `check` and `tools` refuse a compiler
-without that record, of another commit, or rebuilt since by other means,
-wherever it comes from, and `build` counts the fork's verdicts as unchecked
-once a rebase has moved the merge base.
+must be the merge base's, into `_build`, and records the commit in
+`_build/merge-base.json`. It is the repository's default compiler, fully
+static and linked against musl, and the tree must be configured for it
+(`compiler` says how when it is not). `compiler` deletes a `stage1` that
+was built from other sources first, resumes a build that was interrupted,
+and does nothing when its result is up to date. `check` and `tools` refuse
+a compiler without that record, of another commit, or rebuilt since by
+other means, wherever it comes from, and `build` counts the fork's verdicts
+as unchecked once a rebase has moved the merge base.
 
 `check` takes the two compilers from `--ghc` and `--fork`, or from the
 environment variables `TUTORIAL_GHC` and `TUTORIAL_FORK`. Without either,
 it uses the reference compiler at `../ghc-reference/_build/stage1/bin/ghc`
 beside this tree's checkout (see "The reference compiler") and this tree's
-`_build-lateccs/stage1/bin/ghc`, each when it exists. A compiler that is
+`_build/stage1/bin/ghc`, each when it exists. A compiler that is
 not found is skipped: it keeps the verdicts recorded for it where the
 example has not changed since, and its other verdicts stay unchecked. With
 neither compiler, `check` refuses to run. Both compilers link outside the
@@ -87,15 +89,16 @@ The reference GHC is GHC built from the fork point, commit `3d326d7d28`,
 in a worktree of its own. It was built on 2026-12-20 into
 `../ghc-reference/_build` beside this repository's checkout (version
 10.1.20261018, `--flavour=default+late_ccs`, 19 minutes 31 seconds on 28
-cores), in the repository's default Nix shell, whose bootstrap compiler,
-GHC 9.14.1, the fork point accepts:
+cores), in the repository's Nix shell for glibc, whose bootstrap compiler,
+GHC 9.14.1, the fork point accepts. The default shell is for the fork's own
+compiler, which is linked against musl:
 
 ```
 git worktree add --detach ../ghc-reference 3d326d7d28
 cd ../ghc-reference                 # then fill the submodules (below)
-nix develop <repo>#default --command bash -c \
+nix develop <repo>#glibc --command bash -c \
     './boot && ./configure $CONFIGURE_ARGS'
-nix develop <repo>#default --command bash -c \
+nix develop <repo>#glibc --command bash -c \
     'hadrian/build -j --flavour=default+late_ccs --build-root=_build'
 ```
 

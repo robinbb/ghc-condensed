@@ -44,7 +44,7 @@ OptionParser.new do |o|
   o.on('--ghc PATH', 'The reference GHC (default: $TUTORIAL_GHC, else ' \
                      '../ghc-reference/_build/stage1/bin/ghc)') { |p| compilers['ghc'] = p }
   o.on('--fork PATH', 'ghc-condensed (default: $TUTORIAL_FORK, else the ' \
-                      "tree's _build-lateccs/stage1/bin/ghc)") { |p| compilers['fork'] = p }
+                      "tree's _build/stage1/bin/ghc)") { |p| compilers['fork'] = p }
   T::TOOL_SETS.each do |set|
     T::TOOLS.each do |tool|
       opt = set == 'stock' ? tool : "fork-#{tool}"

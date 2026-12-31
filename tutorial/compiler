@@ -3,7 +3,7 @@
 
 # Builds this tree's ghc-condensed, with which check and tools judge and
 # build, from the branch's merge base with master, and records that commit in
-# _build-lateccs/merge-base.json. check, tools and build accept no other
+# _build/merge-base.json. check, tools and build accept no other
 # ghc-condensed: master moves without this branch, and a compiler of
 # another commit gives verdicts about another language.
 #
@@ -12,6 +12,10 @@
 # it. A stage1 of other sources is deleted first, since Hadrian does not
 # recompile an unchanged library with a changed compiler. An interrupted
 # build is resumed. Does nothing when the compiler is up to date.
+#
+# The compiler is the repository's default one, fully static and linked
+# against musl (the repository's README.md), so that a reader who builds the
+# fork has the compiler that judged the examples.
 #
 # Run it outside the .#tutorial shell: it enters the default one itself.
 
@@ -22,7 +26,7 @@ T = Tutorial
 T.report_errors('compiler')
 abort 'Usage: compiler' unless ARGV.empty?
 
-BUILD_ROOT = '_build-lateccs'
+BUILD_ROOT = '_build'
 FORK = T::DEFAULT_COMPILERS['fork']
 STAGE1 = File.join(T::REPO, BUILD_ROOT, 'stage1')
 # What Hadrian compiles or runs to make the compiler and its libraries.
@@ -50,8 +54,12 @@ end
 
 config = File.join(T::REPO, 'hadrian/cfg/system.config')
 inputs = CONFIGURE_INPUTS.flat_map { |g| Dir.glob(File.join(T::REPO, g)) }
-unless File.exist?(config) && inputs.all? { |f| File.mtime(f) <= File.mtime(config) }
-  abort "compiler: the tree is not configured, or was before configure's inputs changed. Run, in #{T::REPO}:\n  " \
+# A tree is configured for one C library, and the glibc shell's C compiler
+# cannot make the static compiler.
+musl = File.exist?(config) && File.read(config)[/^cc\s*=.*/].to_s.include?('musl')
+unless musl && inputs.all? { |f| File.mtime(f) <= File.mtime(config) }
+  abort "compiler: the tree is not configured for musl, or was before configure's inputs changed. " \
+        "Run, in #{T::REPO}:\n  " \
         "nix develop --command bash -c './boot && ./configure $CONFIGURE_ARGS'"
 end
 
@@ -67,8 +75,8 @@ write_stamp(nil)
 FileUtils.mkdir_p(T::WORK)
 log = File.join(T::WORK, 'compiler.log')
 puts "compiler: building the merge base #{T.merge_base[0, 10]}; the log is #{log}"
-ok = system('nix', 'develop', '--command', 'hadrian/build', '-j', '--flavour=default+late_ccs',
-            "--build-root=#{BUILD_ROOT}", chdir: T::REPO, out: log, err: %i[child out])
+ok = system('nix', 'develop', '--command', 'hadrian/build', '-j', "--build-root=#{BUILD_ROOT}",
+            chdir: T::REPO, out: log, err: %i[child out])
 abort "compiler: the build failed; see #{log}" unless ok
 
 require_merge_base_sources
