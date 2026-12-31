@@ -244,6 +244,12 @@ GHC-47854:
     An export list names an entity twice, in two items or in one item and
     another that covers it.
 
+GHC-49917:
+  description: >-
+    The module of the names that the compiler itself needs could not be
+    loaded. In this tutorial, because `-dynamic` asks for shared Haskell
+    libraries, which ghc-condensed's default build does not have.
+
 GHC-50841:
   description: >-
     A `COMPLETE` pragma whose members, data constructors or pattern synonyms
@@ -426,6 +432,12 @@ GHC-88464:
     A variable or data constructor not in scope. In this tutorial, chiefly
     a use of `head`, `tail`, `init` or `last`, which ghc-condensed's
     libraries do not define.
+
+GHC-88719:
+  description: >-
+    A module could not be loaded because its package lacks the form of the
+    library that the options ask for. In this tutorial, the shared form,
+    which `-dynamic` needs and ghc-condensed's default build does not have.
 
 GHC-88747:
   description: >-

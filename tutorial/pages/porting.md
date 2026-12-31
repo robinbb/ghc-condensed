@@ -363,6 +363,15 @@ The fork reports nothing at these places, so the loop never leads to them.
   Makefiles and the files of a continuous integration service ([`runghc`
   buffers a script's
   output](transformations/library.md#runghc-buffers-a-scripts-output)).
+- **A character that an encoding lacks.** With an encoding that
+  `mkTextEncoding` takes from the C library, the fork's program writes `*`
+  where GHC's raises an exception. *Search:* `mkTextEncoding` ([A character
+  that the encoding
+  lacks](transformations/library.md#a-character-that-the-encoding-lacks)).
+- **A program that runs without a locale** uses UTF-8 where GHC's uses
+  ASCII. *Search:* programs that run in a container or as a service, and set
+  no encoding ([The encoding without a
+  locale](transformations/library.md#the-encoding-without-a-locale)).
 
 ### Code whose extension is gone
 

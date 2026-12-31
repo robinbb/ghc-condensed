@@ -5,16 +5,20 @@ summary: >-
   Prelude and Data.List; a use is rewritten with Data.List.NonEmpty, with
   a pattern match, or with drop. Files are opened close-on-exec, so a child
   process no longer inherits them. A script that runghc runs has its output
-  buffered, as a compiled program has.
+  buffered, as a compiled program has. The default build is linked against
+  musl, so it has no shared Haskell libraries, and some encodings differ.
 flags:
   - -Wx-partial
 codes:
   - GHC-61689
   - GHC-88464
+  - GHC-49917
+  - GHC-88719
 ---
 
 Most of the fork's changes are to the language, but a few are to the
-libraries that it ships, and one to `runghc`. This chapter treats those.
+libraries that it ships, one is to `runghc`, and one to the C library
+beneath them all. This chapter treats those.
 
 ## `head`, `tail`, `init` and `last`
 
@@ -725,3 +729,237 @@ compiled has met the buffering there already.
 No GHC option stages this change. Compile the script with GHC and run the
 program to see the behaviour that `runghc` has in the fork. The rewrites do
 no harm under GHC, so they can be made before the port.
+
+## The C library is musl
+
+GHC on Linux is usually linked against glibc, and so are its programs. Since
+2026-12-31, ghc-condensed's default build is linked against another C
+library, musl, and is itself a static program. The differences below come
+from that build. The fork can still be built against glibc, as its
+`README.md` says, and then has none of them.
+
+### No shared Haskell libraries
+
+The default build comes without the shared form of its libraries, so nothing
+can be compiled with `-dynamic`, as this program is:
+
+```{.haskell example=dynamic-linking variant=before ghc=ok ghc-options="-dynamic" fork=fail:GHC-49917,GHC-88719}
+module Main (main) where
+
+import Prelude (IO, putStrLn)
+
+main :: IO ()
+main = putStrLn "hello"
+```
+
+The messages speak of a package that is not installed properly, but nothing
+is missing that could be installed. The rewrite is to leave out `-dynamic`;
+the program itself does not change:
+
+```{.haskell example=dynamic-linking variant=after fork=ok run=yes}
+module Main (main) where
+
+import Prelude (IO, putStrLn)
+
+main :: IO ()
+main = putStrLn "hello"
+```
+
+In a package built with cabal-install, delete `executable-dynamic: True`
+from the project file and `--enable-executable-dynamic` from scripts.
+`--enable-shared` does no harm: cabal-install builds the library in its
+static form alone. A `foreign-library` stanza of the type `native-shared`
+cannot be built, so a package whose purpose is such a library needs the
+glibc build.
+
+A program links to musl's own shared library unless `-fully-static` (with
+cabal-install, `--enable-executable-static`) puts everything into the
+program. A fully static program cannot open a shared library while it runs:
+`dlopen` fails. A C library that a package names in `extra-libraries` has to
+be one that was built for musl.
+
+### A character that the encoding lacks
+
+base has encodings of its own for ASCII, ISO-8859-1 and the UTF encodings
+that `System.IO` exports. For any other character set, `mkTextEncoding` uses
+the C library's `iconv`. Where the set lacks a character of the text,
+glibc's `iconv` reports an error, which base raises as an exception. musl's
+writes an asterisk instead, and base takes that for success. So this program
+fails when it is built by GHC, and when it is built by the fork writes
+`caf*`:
+
+```{.haskell example=missing-character variant=before ghc=ok fork=ok}
+module Main (main) where
+
+import Prelude (IO, String, (>>), (>>=))
+import System.IO
+  ( IOMode (WriteMode), hPutStr, hSetEncoding, mkTextEncoding, withFile
+  )
+
+text :: String
+text = "café"
+
+main :: IO ()
+main = do
+  koi8 <- mkTextEncoding "KOI8-R"
+  withFile "menu.txt" WriteMode
+    (\h -> hSetEncoding h koi8 >> hPutStr h text)
+```
+
+No compiler reports this, and the text is lost without a message. Where the
+characters are not known to be in the set, convert the text and read it back
+before it is written:
+
+```{.haskell example=missing-character variant=after fork=ok run=yes}
+module Main (main) where
+
+import GHC.Foreign (peekCStringLen, withCStringLen)
+import Prelude (IO, String, putStrLn, (==), (>>), (>>=))
+import System.IO
+  ( IOMode (WriteMode), hPutStr, hSetEncoding, mkTextEncoding, withFile
+  )
+
+text :: String
+text = "café"
+
+main :: IO ()
+main = do
+  koi8 <- mkTextEncoding "KOI8-R"
+  converted <- withCStringLen koi8 text (peekCStringLen koi8)
+  if converted == text
+    then withFile "menu.txt" WriteMode
+      (\h -> hSetEncoding h koi8 >> hPutStr h text)
+    else putStrLn "KOI8-R lacks a character of the text"
+```
+
+```{.haskell .hidden example=missing-character variant=expected fork=ok run=yes}
+module Main (main) where
+
+import Prelude (IO, putStrLn)
+
+main :: IO ()
+main = putStrLn "KOI8-R lacks a character of the text"
+```
+
+```{.haskell .hidden example=missing-character-written variant=main fork=ok run=yes}
+module Main (main) where
+
+import Control.Exception (IOException, try)
+import Prelude
+import System.IO
+  ( IOMode (ReadMode, WriteMode), hGetLine, hPutStr, hSetEncoding, latin1
+  , mkTextEncoding, withFile
+  )
+
+probe :: String -> String -> IO ()
+probe name text = do
+  opened <- try (mkTextEncoding name)
+  case opened of
+    Left e -> const (putStrLn (name ++ ": unknown")) (e :: IOException)
+    Right encoding -> do
+      written <- try
+        (withFile "t.txt" WriteMode
+          (\h -> hSetEncoding h encoding >> hPutStr h text))
+      case written of
+        Left e -> const (putStrLn (name ++ ": exception")) (e :: IOException)
+        Right () -> do
+          line <- withFile "t.txt" ReadMode
+            (\h -> hSetEncoding h latin1 >> hGetLine h)
+          putStrLn (name ++ ": " ++ show line)
+
+main :: IO ()
+main = do
+  probe "KOI8-R" "caf\233"
+  probe "CP1252" "\1084"
+  probe "ASCII" "caf\233"
+  probe "ISO-8859-1" "\1084"
+  mapM_ (`probe` "x") ["UTF-7", "GB18030", "CP936", "BIG5", "IBM850"]
+```
+
+```{.haskell .hidden example=missing-character-written variant=expected fork=ok run=yes}
+module Main (main) where
+
+import Prelude (IO, mapM_, putStrLn)
+
+main :: IO ()
+main = mapM_ putStrLn
+  [ "KOI8-R: \"caf*\""
+  , "CP1252: \"*\""
+  , "ASCII: exception"
+  , "ISO-8859-1: exception"
+  , "UTF-7: unknown"
+  , "GB18030: unknown"
+  , "CP936: unknown"
+  , "BIG5: unknown"
+  , "IBM850: unknown"
+  ]
+```
+
+musl also knows fewer character sets. `mkTextEncoding` raises an exception
+for `UTF-7`, `GB18030`, `CP936`, `BIG5` and `IBM850`, among others, all of
+which glibc has. A program that needs one takes it from a package with
+tables of its own.
+
+### The encoding without a locale
+
+A program that sets no encoding uses that of the locale. With `LANG` and its
+relatives unset, as in many containers and services, glibc's answer is
+ASCII, and the output of `é` raises an exception; musl's is UTF-8, and the
+letter is written. With `LANG=C` both say ASCII. musl knows no other
+encoding of a locale than these two, so a locale such as
+`en_US.ISO-8859-1` means UTF-8 as well.
+
+```{.haskell .hidden example=encoding-without-locale variant=main fork=ok run=yes}
+module Main (main) where
+
+import GHC.IO.Encoding (getLocaleEncoding)
+import Prelude
+import System.Environment (getArgs, getExecutablePath)
+import System.Process
+  ( CreateProcess (env), proc, readCreateProcess
+  )
+
+main :: IO ()
+main = getArgs >>= \args -> case args of
+  [] -> do
+    probe "unset" []
+    probe "C" [("LANG", "C")]
+    probe "Latin-1" [("LANG", "en_US.ISO-8859-1")]
+    probe "UTF-8" [("LANG", "en_US.UTF-8")]
+  _ -> getLocaleEncoding >>= print
+
+probe :: String -> [(String, String)] -> IO ()
+probe name variables = do
+  self <- getExecutablePath
+  answer <- readCreateProcess
+    ((proc self ["child"]) { env = Just variables }) ""
+  putStr (name ++ ": " ++ answer)
+```
+
+```{.haskell .hidden example=encoding-without-locale variant=expected fork=ok run=yes}
+module Main (main) where
+
+import Prelude (IO, mapM_, putStrLn)
+
+main :: IO ()
+main = mapM_ putStrLn
+  [ "unset: UTF-8"
+  , "C: ASCII"
+  , "Latin-1: UTF-8"
+  , "UTF-8: UTF-8"
+  ]
+```
+
+A program whose files or output must have one encoding, wherever it runs,
+says so with `hSetEncoding`, or with `setLocaleEncoding` at its start.
+
+To find the places that these two parts concern, search for
+`mkTextEncoding` and `setLocaleEncoding`, and for a locale that a script, a
+service or a container's description sets.
+
+### Staging with GHC
+
+No GHC option stages these changes, as they come from the C library and not
+from the compiler. The rewrites work under GHC too, where the conversion in
+the second one raises the exception itself, so they can be made before the
+port.
