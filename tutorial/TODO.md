@@ -13,9 +13,9 @@ Both build with the fork, with no errors and no warnings. A driver for each,
 run against the port and against the GHC build, printed the same: 120 lines
 and 8 data files for dsp, 212 lines for uulib. The reports were kept only in
 a temporary directory, so what they met is recorded here, in the order in
-which to fix it. Seven gaps, three about negation and one each about local
-signatures, failure helpers, `otherwise ->` and the list of silent changes,
-are fixed.
+which to fix it. Eight gaps, three about negation and one each about local
+signatures, failure helpers, `otherwise ->`, the list of silent changes and
+`head` and `tail` in a pipeline or a loop, are fixed.
 
 1. **Imports, "A package without Prelude imports": details.**
    - `-fkeep-going` does not help while a module's head has a fault: a tab
@@ -31,7 +31,3 @@ are fixed.
      only.
    - A Prelude import that is already under CPP: a port for the fork alone
      can drop the conditional.
-
-2. **Library changes: `head` and `tail` in a pipeline or a loop.** Minor.
-   `map head . takeWhile (not . null)` became `mapMaybe listToMaybe`, which
-   needs no message. No example shows the shape.

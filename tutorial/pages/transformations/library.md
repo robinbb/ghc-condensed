@@ -256,6 +256,170 @@ Two inputs decide whether such a rewrite keeps what the program did:
   because its `error` call is inside the `Right`. A `case` on
   `NE.nonEmpty rest` outside the `Right` would fail earlier.
 
+### In a pipeline
+
+In `map head . group . sort`, no test stands beside `head`: an earlier stage
+of the pipeline is the reason that no list is empty. Where that stage has a
+version in `Data.List.NonEmpty`, the version says so in its type, and
+`NE.head` needs no error. `NE.group` and `NE.groupBy` are such versions.
+
+```{.haskell example=head-of-groups variant=before ghc=ok staging-options="-Werror=x-partial" ghc-staged=fail:GHC-63394 fork=fail:GHC-61689 run=yes}
+module Main (main) where
+
+import Data.List (group, sort)
+import Prelude (IO, String, head, map, putStrLn, (.))
+
+letters :: String -> String
+letters = map head . group . sort
+
+main :: IO ()
+main = putStrLn (letters "mississippi")
+```
+
+```{.haskell example=head-of-groups variant=after staging-options="-Werror=x-partial" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Data.List (sort)
+import qualified Data.List.NonEmpty as NE
+import Prelude (IO, String, map, putStrLn, (.))
+
+letters :: String -> String
+letters = map NE.head . NE.group . sort
+
+main :: IO ()
+main = putStrLn (letters "mississippi")
+```
+
+Where the earlier stage is a test, such as `takeWhile (not . null)`,
+`mapMaybe listToMaybe` does the work of `map head`. It takes the first
+element of each list that has one.
+
+```{.haskell example=head-after-filter variant=before ghc=ok staging-options="-Werror=x-partial" ghc-staged=fail:GHC-63394 fork=fail:GHC-61689 run=yes}
+module Main (main) where
+
+import Prelude
+  ( IO, Int, drop, fromInteger, head, iterate, map, not, null, print
+  , takeWhile, (.)
+  )
+
+everyNth :: Int -> [a] -> [a]
+everyNth n = map head . takeWhile (not . null) . iterate (drop n)
+
+main :: IO ()
+main = print (everyNth 3 [1, 2, 3, 4, 5, 6, 7 :: Int])
+```
+
+```{.haskell example=head-after-filter variant=after staging-options="-Werror=x-partial" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Data.Maybe (listToMaybe, mapMaybe)
+import Prelude
+  ( IO, Int, drop, fromInteger, iterate, not, null, print, takeWhile, (.)
+  )
+
+everyNth :: Int -> [a] -> [a]
+everyNth n =
+  mapMaybe listToMaybe . takeWhile (not . null) . iterate (drop n)
+
+main :: IO ()
+main = print (everyNth 3 [1, 2, 3, 4, 5, 6, 7 :: Int])
+```
+
+Two things need care:
+
+- **Keep the test.** `mapMaybe listToMaybe` passes over empty lists, so
+  `takeWhile (not . null)` can look superfluous. Here it is what ends the
+  list: `iterate` never stops, and without the test the program does not
+  either. A `filter (not . null)` in its place can go.
+- **Be sure that there is a test.** `map head` fails on an empty list, and
+  `mapMaybe listToMaybe` leaves it out, so the result is shorter and no
+  compiler reports the difference. If an empty list can arrive and must
+  fail, map the function with the written-out error instead.
+
+```{.haskell .hidden example=empty-list-in-pipeline fork=ok run=yes}
+module Main (main) where
+
+import Control.Exception (ErrorCall, displayException, handle)
+import qualified Data.List.NonEmpty as NE
+import Data.Maybe (listToMaybe, mapMaybe)
+import Prelude
+  ( IO, Int, error, filter, fromInteger, map, maybe, not, null, print
+  , putStrLn, sum, (.), (>>)
+  )
+
+lists :: [[Int]]
+lists = [[1, 2], [], [3]]
+
+headOf :: [a] -> a
+headOf = maybe (error "Prelude.head: empty list") NE.head . NE.nonEmpty
+
+main :: IO ()
+main = do
+  print (mapMaybe listToMaybe lists)
+  print (mapMaybe listToMaybe (filter (not . null) lists))
+  handle (\e -> putStrLn (displayException (e :: ErrorCall)))
+    (print (sum (map headOf lists)))
+```
+
+```{.haskell .hidden example=empty-list-in-pipeline variant=expected fork=ok run=yes}
+module Main (main) where
+
+import Prelude (IO, putStrLn, (>>))
+
+main :: IO ()
+main = do
+  putStrLn "[1,3]"
+  putStrLn "[1,3]"
+  putStrLn "Prelude.head: empty list"
+```
+
+### In a loop
+
+A loop that tests a list and then takes its `head` and `tail` is a `case` on
+the list. If the loop also takes the `head` of a list that it builds, which
+is never empty because of the value that it starts from, give that list the
+type `NonEmpty`. The type then holds what only the caller knew, and neither
+list needs an error.
+
+```{.haskell example=head-in-loop variant=before ghc=ok staging-options="-Werror=x-partial" ghc-staged=fail:GHC-63394 fork=fail:GHC-61689 run=yes}
+module Main (main) where
+
+import Prelude (IO, Int, fromInteger, head, null, print, tail, (+))
+
+-- | The running sums, the last one first. The second list is not empty.
+sums :: [Int] -> [Int] -> [Int]
+sums xs done =
+  if null xs
+    then done
+    else sums (tail xs) ((head xs + head done) : done)
+
+main :: IO ()
+main = print (sums [1, 2, 3] [0])
+```
+
+```{.haskell example=head-in-loop variant=after staging-options="-Werror=x-partial" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Data.List.NonEmpty (NonEmpty ((:|)), (<|))
+import qualified Data.List.NonEmpty as NE
+import Prelude (IO, Int, fromInteger, print, (+))
+
+-- | The running sums, the last one first.
+sums :: [Int] -> NonEmpty Int -> NonEmpty Int
+sums xs done = case xs of
+  [] -> done
+  x : rest -> sums rest ((x + NE.head done) <| done)
+
+main :: IO ()
+main = print (NE.toList (sums [1, 2, 3] (0 :| [])))
+```
+
+If other modules call the loop, its type may have to stay. Keep a function
+of the old name and type, which converts the list once with `NE.nonEmpty`
+and calls the new loop. The case of an empty list is then handled in that
+one place. The original failed there only if the first list had an element:
+`sums [] []` was the empty list.
+
 ### `drop 1` for `tail`
 
 `drop 1` is total: on an empty list it returns the empty list, where
