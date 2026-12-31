@@ -104,6 +104,15 @@ test('multipleHomeUnits_essentials_order',
     [['unitEssentialsHome', 'unitEssentialsOrderBase', 'unitEssentialsOrderUser'],
      '-v0'])
 
+# A unit from which base is hidden resolves its known entities through the
+# GHC.Essentials that the home units it depends on can see, transitively.
+test('multipleHomeUnits_essentials_dep',
+    [ extra_files(
+        [ 'essentials-dep-a/', 'essentials-dep-b/', 'essentials-dep-c/'
+        , 'unitEssentialsDepA', 'unitEssentialsDepB', 'unitEssentialsDepC'])
+    ], multiunit_compile,
+    [['unitEssentialsDepA', 'unitEssentialsDepB', 'unitEssentialsDepC'], '-v0'])
+
 test('multipleHomeUnits_shared', [extra_files([ 'A.hs', 'unitShared1', 'unitShared2'])], multiunit_compile, [['unitShared1', 'unitShared2'], '-fhide-source-paths'])
 
 test('multipleHomeUnits_shared_ghci', [extra_files([ 'shared.script', 'A.hs', 'unitShared1', 'unitShared2']), extra_run_opts('-unit @unitShared1 -unit @unitShared2')], ghci_script, ['shared.script'])

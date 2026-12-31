@@ -497,6 +497,33 @@ Only two bits of special logic are necessary:
     The scope is derived from the provenance of the import
     (`importDeclLookupScope`, `unresolvedImportLookupScope`), so a call site
     cannot pick the wrong one.
+
+  (Essentials3) The unit that provides GHC.Essentials may be hidden as well, if
+    a visible unit depends on it.
+
+    A library that depends on `p` alone, where `p` depends on `base`, is
+    compiled with `-hide-all-packages -package-id p` (cabal passes just the
+    direct dependencies). It may well import all it uses from `p`, which can
+    re-export modules of `base`, so requiring a dependency on `base` of it
+    would be wrong; cabal could not even tell why it is needed. So when no
+    visible unit provides GHC.Essentials, the `LookupSystem` lookup takes the
+    one from the units the visible units depend on, transitively:
+
+      - in the unit database: `hidden_deps` in
+        `GHC.Unit.State.lookupModuleWithSuggestions'`;
+
+      - for a dependency that is a home unit, by repeating the lookup from the
+        perspective of that home unit:
+        `GHC.Unit.Finder.findHomeOrRegularPackageModule`.
+
+    This is sound: the `base` found is the one `p` was compiled against, and
+    the closure of the library's dependencies already includes it, for linking
+    and for the ABI. We do not fall back to a `base` that no dependency
+    mentions, since the library's dependencies would not record it; that
+    remains an error (tests T27013e, T27013f). If the dependencies bring in two
+    units with a GHC.Essentials, the import is ambiguous, as for visible units.
+
+    No module of `base` becomes visible to the user this way.
 -}
 
 {-

@@ -1095,6 +1095,14 @@ lookupPluginModuleWithSuggestions :: UnitState
 lookupPluginModuleWithSuggestions pkgs
   = lookupModuleWithSuggestions' pkgs (pluginModuleNameProvidersMap pkgs)
 
+-- | The visible units and all the units they depend on, hidden ones included.
+visibleUnitsClosure :: UnitState -> [UnitId]
+visibleUnitsClosure pkgs =
+  case closeUnitDeps (unitInfoMap pkgs)
+                     [ (toUnitId u, Nothing) | (u, _) <- explicitUnits pkgs ] of
+    Succeeded uids -> uids
+    Failed _       -> []
+
 lookupModuleWithSuggestions' :: UnitState
                             -> ModuleNameProvidersMap
                             -> ModuleLookupScope
@@ -1109,9 +1117,23 @@ lookupModuleWithSuggestions' pkgs mod_map scope name mb_pn
             ([], [], [], []) -> LookupNotFound suggestions
             (_, _, _, [(m, o)])             -> LookupFound m (mod_unit m, o)
             (_, _, _, exposed@(_:_))        -> LookupMultiple exposed
+            _ | [(m, o)] <- hidden_deps     -> LookupFound m (mod_unit m, o)
+              | _:_ <- hidden_deps          -> LookupMultiple hidden_deps
             ([], [], unusable@(_:_), [])    -> LookupUnusable unusable
             (hidden_pkg, hidden_mod, _, []) ->
               LookupHidden hidden_pkg hidden_mod
+          where
+            -- A lookup GHC itself makes also resolves a hidden module of a
+            -- hidden unit, if a visible unit depends on that unit. Only
+            -- consulted when no visible unit provides the module.
+            -- See (Essentials3) in Note [Finding GHC.Essentials] in GHC.Builtin.
+            hidden_deps :: [(Module, ModuleOrigin)]
+            hidden_deps = case scope of
+              LookupUser   -> []
+              LookupSystem ->
+                [ (m, o)
+                | (m, o@(ModHidden HiddenModInHiddenUnit)) <- sortOn fst (nonDetUniqMapToList xs)
+                , toUnitId (moduleUnit m) `elem` visibleUnitsClosure pkgs ]
   where
     classify (hidden_pkg, hidden_mod, unusable, exposed) (m, origin0) =
       let origin = filterOrigin mb_pn (mod_unit m) origin0

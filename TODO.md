@@ -6,10 +6,13 @@ Tests that fail now and did not fail on the fork's first test run (taken as
 the fork point's state), or whose cause is open. Addressed one at a time,
 first.
 
-- cabal-testsuite, Backpack Indef2 and MultiRepl/ReexportedModule: a library
-  without `base` cannot load the implicitly imported `GHC.Essentials`,
-  upstream GHC's behaviour since before the fork point; acceptable unless
-  fixed upstream.
+- `ghc ... 2>&1 | head -1` can hang when `ghc` still has errors to print
+  (seen again 2026-12-31): every thread sleeps, so it is probably a
+  deadlock, not a loop. GHC 9.14.1 does the same. A module with a few scope
+  errors showed it five times in five, each run a background job of the
+  shell; a few runs in the foreground ended, but a script in the foreground
+  has hung too. An ordinary Haskell program whose reader goes away ends as
+  it should. Next: find what the main thread waits for.
 
 ## Removals
 
@@ -32,11 +35,16 @@ Extensions, deleted the same way (`DELETED-EXTENSIONS.md`), listed
 2026-12-23:
 
 - `MagicHash`: `#` after a name or literal (`x#`, `3#`, `"s"#`), needed by
-  ghc-internal and every library that uses primops, so off is out of
-  reach; on, `x#` is always one token, and code that writes the `#`
-  operator against a name (`a#b`) changes meaning. happy writes its
-  pragma into every parser (`dropRemovedPragmas` and the corpus happy-lib
-  copies). Measure the adjacent-`#` sites with the token stream first.
+  ghc-internal and every library that uses primops, so off is out of reach;
+  on, `x#` is always one token, and code that writes the `#` operator
+  against a name (`a#b`) changes meaning. happy writes its pragma into every
+  parser (`dropRemovedPragmas` and the corpus happy-lib copies). Counted
+  with the token stream on 2026-12-31: no file of the tree or the corpus
+  writes `a#b` for the operator. What changes is a name against `#)` or
+  `#-}`: 7 lines of scientific, one each of witherable, statistics and unix
+  (36 lines in 12 files with the corpus's copies), and in the testsuite
+  tcfail206, unboxedsums5 and readFail034, which goes. 1,842 files name the
+  extension.
 
 ## Build
 
@@ -110,6 +118,13 @@ Extensions, deleted the same way (`DELETED-EXTENSIONS.md`), listed
 
 ## Done
 
+- A library that reaches `base` only through another package compiles
+  (2026-12-31): the lookup of `GHC.Essentials` takes the hidden `base` that
+  a visible package or a home unit depends on ((Essentials3) in Note
+  [Finding GHC.Essentials]). cabal-testsuite's Indef2, ReexportedModule and
+  T11331 pass, which leaves the static compiler ForeignLibs alone. A package
+  with no dependency on `base` at all still needs one, as data-default-class
+  did.
 - The static build is the default (2026-12-31): `nix develop` gives the musl
   shell, and Hadrian's default flavour is static, in the root `_build`. The
   glibc build, in the shell `glibc` and the worktree
@@ -390,7 +405,7 @@ Extensions, deleted the same way (`DELETED-EXTENSIONS.md`), listed
   verified by a build, the testsuite and the tiers.
 - The failing tests listed 2026-12-16 were repaired that day
   (be7bf5b5e7, d714436686, 2070496623, 391e77e495): cabal-testsuite from
-  17 failures to the three `GHC.Essentials` ones under Failing tests
+  17 failures to the three `GHC.Essentials` ones, since repaired
   (SetupHooks goldens, `mfix` for `mdo`, clones of ekmett/void for
   repositories whose cabal files name removed extensions), T5634 by the
   loader fix, bytestring's lazy `breakEnd`, binary's prim TyCon

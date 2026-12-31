@@ -1668,7 +1668,9 @@ flags:
 
     This flag is off by default. It tells GHC to look for a known entity in
     the current top-level scope. When the flag is off, GHC looks for known
-    entities in the exports of module ``GHC.Essentials``.
+    entities in the exports of module ``GHC.Essentials``. That module comes
+    from the visible ``base`` package or, if ``base`` is hidden, from the
+    ``base`` that a visible package depends on.
 
     It is typically set when compiling modules in ``ghc-internal`` or ``base``,
     since ``GHC.Essentials`` does not yet exist when compiling those packages.

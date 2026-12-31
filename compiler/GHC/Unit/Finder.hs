@@ -436,8 +436,21 @@ findHomeOrRegularPackageModule fc fopts ue home_module_name_providers_map mb_hom
     findHomeModuleAmongDeps fc fopts ue home_module_name_providers_map
                             mb_home_unit scope mod_name
     `orIfNotFound`
-    findExposedPackageModule fc fopts unit_state scope mod_name NoPkgQual
+    foldr1 orIfNotFound (package_import :| home_deps_imports)
   where
+    package_import = findExposedPackageModule fc fopts unit_state scope mod_name NoPkgQual
+
+    -- A lookup GHC itself makes is repeated from the perspective of each home
+    -- unit this one depends on, as it may find what a dependency can see.
+    -- See (Essentials3) in Note [Finding GHC.Essentials] in GHC.Builtin.
+    home_deps_imports = case scope of
+        LookupUser   -> []
+        LookupSystem ->
+          [ findHomeOrRegularPackageModule fc opts ue home_module_name_providers_map
+              (Just $ DefiniteHomeUnit uid Nothing) scope mod_name
+          | (uid, opts) <- homeUnitDepsFinderOpts ue home_module_name_providers_map
+                                                  unit_state mod_name ]
+
     unit_state = case homeUnitId <$> mb_home_unit of
         Nothing           -> ue_homeUnitState ue
         Just home_unit_id -> HUG.homeUnitEnv_units $

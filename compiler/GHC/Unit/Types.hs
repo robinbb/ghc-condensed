@@ -148,7 +148,8 @@ data ModuleLookupScope
     -- Use this to resolve a user-written import declaration.
   | LookupSystem
     -- ^ A system lookup: allow looking up modules that are hidden, provided
-    -- that the unit providing them is itself visible.
+    -- that the unit providing them is itself visible, or else that a visible
+    -- unit depends on it.
     --
     -- Use this to resolve a dependency GHC itself introduced.
   deriving stock Eq

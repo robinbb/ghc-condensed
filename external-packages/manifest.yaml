@@ -4753,7 +4753,11 @@ packages:
   version: '3'
   tier: 2
   role: root
-  expected: test-failure
+  static:
+    expected: test-failure
+    reason: >-
+      ForeignLibs builds a shared library, which the static compiler cannot;
+      the ten other tests of shared libraries are skipped
   path: projects/cabal/cabal-testsuite
   project: cabal
   source:
@@ -4783,15 +4787,9 @@ packages:
     CI is set, as on upstream's runners, which makes its four flakyIfCI tests
     flaky: ConcurrentStorePackageDb asserts that ten concurrent builds contended
     for the store lock, which they did alone and not under the tier's load
-    (2026-12-20), and Terminate is upstream's #8416
-  reason: >-
-    3 of its 660 integration tests fail and 20 are skipped (2026-12-20, Cabal
-    3.18.2.0; under CI the two NewUpdate index-state tests, skipped for want of
-    hackage-repo-tool, report as flaky failures): Backpack/Indef2, MultiRepl/ReexportedModule and SetupHooks/T11331,
-    whose libraries depend on no base and so cannot load the implicitly imported
-    GHC.Essentials, upstream GHC's behaviour (the first two since 2026-11-28;
-    T11331, new in 3.18, builds its fancy-hooks package against a fake Cabal
-    without base)
+    (2026-12-20), and Terminate is upstream's #8416.
+    The two NewUpdate index-state tests, skipped for want of
+    hackage-repo-tool, report as flaky failures under CI
 
 - name: Cabal-tree-diff
   version: 3.16.0.0
