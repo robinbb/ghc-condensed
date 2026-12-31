@@ -4,12 +4,15 @@ summary: >-
   How to port a program in two stages: first with GHC under options that
   make it behave like the fork, while the code still builds with GHC, then
   with ghc-condensed; each stage a loop of compiling, looking up the first
-  error's diagnostic code, and applying its rewrite. A list of the changes
-  that no compiler reports, with a search for each.
+  error's diagnostic code, and applying its rewrite. The configurations of a
+  package that its build does not compile. A list of the changes that no
+  compiler reports, with a search for each.
 codes:
   - GHC-76037
   - GHC-62161
   - GHC-93741
+  - GHC-40910
+  - GHC-88464
 ---
 
 A port has two stages, and each runs the same loop.
@@ -178,6 +181,139 @@ Warning flags do not shorten the loop of the second stage. The errors
 that the fork adds are errors whatever the flags: `-w` does not silence
 them, and most of the flags that controlled them are deleted, so that
 naming one is an error of its own.
+
+## Code that the build does not compile
+
+A compiler judges only the code that it is given. CPP drops the branches of
+a conditional that are not taken, a Cabal flag can leave out whole modules,
+and `cabal build` leaves out test suites and benchmarks unless they are
+enabled. A build that succeeds says nothing about any of these, and the
+rewrites themselves can break them. Here only the checks use the parameter
+`limit`, and the checks are off:
+
+```{.haskell example=unbuilt-branch variant=before ghc=ok staging-options="-Werror=unused-matches" ghc-staged=fail:GHC-40910 fork=fail:GHC-40910 run=yes}
+{-# LANGUAGE CPP #-}
+module Main (main) where
+
+import Prelude (IO, Int, fromInteger, otherwise, print)
+#if defined(CHECKS)
+import Prelude (error, (>))
+#endif
+
+element :: Int -> Int -> Int
+element limit i
+#if defined(CHECKS)
+  | i > limit = error "element: too large"
+#endif
+  | otherwise = i
+
+main :: IO ()
+main = print (element 9 4)
+```
+
+With a wildcard for `limit`, the usual rewrite, the module compiles, but
+with `-DCHECKS` it no longer does:
+
+```{.haskell example=unbuilt-branch variant=wildcard ghc-options="-DCHECKS" fork=fail:GHC-88464}
+{-# LANGUAGE CPP #-}
+module Main (main) where
+
+import Prelude (IO, Int, fromInteger, otherwise, print)
+#if defined(CHECKS)
+import Prelude (error, (>))
+#endif
+
+element :: Int -> Int -> Int
+element _ i
+#if defined(CHECKS)
+  | i > limit = error "element: too large"
+#endif
+  | otherwise = i
+
+main :: IO ()
+main = print (element 9 4)
+```
+
+```{.haskell .hidden example=unbuilt-branch variant=wildcard-unchecked fork=ok run=yes}
+{-# LANGUAGE CPP #-}
+module Main (main) where
+
+import Prelude (IO, Int, fromInteger, otherwise, print)
+#if defined(CHECKS)
+import Prelude (error, (>))
+#endif
+
+element :: Int -> Int -> Int
+element _ i
+#if defined(CHECKS)
+  | i > limit = error "element: too large"
+#endif
+  | otherwise = i
+
+main :: IO ()
+main = print (element 9 4)
+```
+
+A name that begins with an underscore serves both configurations, since it
+is never reported as unused and can still be used:
+
+```{.haskell example=unbuilt-branch variant=after staging-options="-Werror=unused-matches" ghc-staged=ok fork=ok run=yes}
+{-# LANGUAGE CPP #-}
+module Main (main) where
+
+import Prelude (IO, Int, fromInteger, otherwise, print)
+#if defined(CHECKS)
+import Prelude (error, (>))
+#endif
+
+element :: Int -> Int -> Int
+element _limit i
+#if defined(CHECKS)
+  | i > _limit = error "element: too large"
+#endif
+  | otherwise = i
+
+main :: IO ()
+main = print (element 9 4)
+```
+
+```{.haskell .hidden example=unbuilt-branch variant=after-checked ghc-options="-DCHECKS" fork=ok run=yes}
+{-# LANGUAGE CPP #-}
+module Main (main) where
+
+import Prelude (IO, Int, fromInteger, otherwise, print)
+#if defined(CHECKS)
+import Prelude (error, (>))
+#endif
+
+element :: Int -> Int -> Int
+element _limit i
+#if defined(CHECKS)
+  | i > _limit = error "element: too large"
+#endif
+  | otherwise = i
+
+main :: IO ()
+main = print (element 9 4)
+```
+
+ghc-condensed's own copies of text and bytestring had this fault: three of
+their Cabal flags, which no build of the fork turned on, had stopped
+compiling. So build a package in each of its configurations before the port
+is called done:
+
+- **Test suites and benchmarks:** build with
+  `cabal build all --enable-tests --enable-benchmarks`.
+- **Cabal flags:** read the `flag` stanzas of the Cabal file, and build once
+  with each flag at the value that is not its default, as in
+  `cabal build all -f developer`.
+- **Macros:** search the sources for `#if`. A macro that neither GHC nor
+  Cabal defines is turned on with `--ghc-options=-DCHECKS`.
+- **Old compilers:** a branch for an earlier version of GHC or of a library
+  can go, since the port is for ghc-condensed alone.
+- **Other systems:** a branch for another operating system or processor
+  cannot be compiled here. Port it by reading, and record that it is
+  untested.
 
 ## Changes that no compiler reports
 
