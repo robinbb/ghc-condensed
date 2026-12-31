@@ -150,7 +150,7 @@ module Main (main) where
 | `staging-options` | The GHC options that stage the example's change, as one shell-quoted string; the same on every block of the example.                                                                           |
 | `ghc-staged`      | GHC's expected verdict under the staging options, on any variant; at least one variant of an example with `staging-options` has it.                                                            |
 | `file`            | The file that the block belongs to; by default the module's path from its `module` header, or `Main.hs`.                                                                                       |
-| `run`             | `yes` to link and run the variant; every run of an example must print the same output and exit the same way.                                                                                   |
+| `run`             | `yes` to link and run the variant, or `runghc` to interpret its `Main.hs`; every run of an example must print the same output and exit the same way.                                           |
 | `ghc-options`     | Options for every compiler that judges the variant, as one shell-quoted string.                                                                                                                |
 | `build`           | `cabal` to build the example with cabal-install (default `ghc`, `ghc --make`); the same on every block of the example.                                                                         |
 | `tools`           | For `build=cabal`: the set of build tools of the variant, `stock` or `fork` (default `stock` for `before`, `fork` for every other variant).                                                    |

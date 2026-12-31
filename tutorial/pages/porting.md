@@ -221,6 +221,12 @@ The fork reports nothing at these places, so the loop never leads to them.
   `/proc/self/fd`, in a program that starts others ([A file is closed in a
   child
   process](transformations/library.md#a-file-is-closed-in-a-child-process)).
+- **A script that `runghc` runs.** Its output to a file or a pipe is written
+  in blocks, so it can come after that of the programs that the script
+  starts. *Search:* `runghc`, `runhaskell` and `ghc -e`, in scripts,
+  Makefiles and the files of a continuous integration service ([`runghc`
+  buffers a script's
+  output](transformations/library.md#runghc-buffers-a-scripts-output)).
 
 ### Code whose extension is gone
 

@@ -4,7 +4,8 @@ summary: >-
   The partial list functions head, tail, init and last are gone from the
   Prelude and Data.List; a use is rewritten with Data.List.NonEmpty, with
   a pattern match, or with drop. Files are opened close-on-exec, so a child
-  process no longer inherits them.
+  process no longer inherits them. A script that runghc runs has its output
+  buffered, as a compiled program has.
 flags:
   - -Wx-partial
 codes:
@@ -12,8 +13,8 @@ codes:
   - GHC-88464
 ---
 
-Most of the fork's changes are to the compiler, but a few are to the
-libraries that it ships. This chapter treats those.
+Most of the fork's changes are to the language, but a few are to the
+libraries that it ships, and one to `runghc`. This chapter treats those.
 
 ## `head`, `tail`, `init` and `last`
 
@@ -602,3 +603,125 @@ keep a file open, or a lock on it, after its parent has closed it.
 
 No GHC option stages this change. The rewrite does the same under GHC,
 where the flag is clear already, so it can be made before the port.
+
+## `runghc` buffers a script's output
+
+A compiled program writes its standard output to a file or a pipe in
+blocks, and to a terminal in lines. A script that GHC's `runghc` runs does
+not: each character is written at once. ghc-condensed's `runghc` gives a
+script the buffering of a compiled program, and so does its `ghc -e`. The
+prompt of GHCi is as it was, without buffering.
+
+No compiler reports this change, and most scripts behave as before, since
+the output is written when a script ends, by an exception or `exitWith` too.
+A script that starts other programs can show it, because their output does
+not wait for the script's:
+
+```{.haskell example=script-buffering variant=before ghc=ok fork=ok}
+module Main (main) where
+
+import Prelude (IO, putStrLn, (>>))
+import System.Process (callCommand)
+
+main :: IO ()
+main = do
+  putStrLn "The files:"
+  callCommand "echo a.txt b.txt"
+```
+
+Under GHC's `runghc`, the title comes first. Under ghc-condensed's, if the
+output goes to a file or a pipe, as in a build's log, the title comes last.
+The rewrite sets the buffering at the start of the script. `hFlush stdout`
+before each `callCommand` does as well.
+
+```{.haskell example=script-buffering variant=after fork=ok run=runghc}
+module Main (main) where
+
+import Prelude (IO, putStrLn, (>>))
+import System.IO (BufferMode (LineBuffering), hSetBuffering, stdout)
+import System.Process (callCommand)
+
+main :: IO ()
+main = do
+  hSetBuffering stdout LineBuffering
+  putStrLn "The files:"
+  callCommand "echo a.txt b.txt"
+```
+
+```{.haskell .hidden example=script-buffering variant=expected fork=ok run=yes}
+module Main (main) where
+
+import Prelude (IO, putStrLn, (>>))
+
+main :: IO ()
+main = putStrLn "The files:" >> putStrLn "a.txt b.txt"
+```
+
+```{.haskell .hidden example=script-buffering-kept fork=ok run=runghc}
+module Main (main) where
+
+import Prelude (IO, putStrLn, (>>))
+import System.Process (callCommand)
+
+main :: IO ()
+main = do
+  putStrLn "The files:"
+  callCommand "echo a.txt b.txt"
+```
+
+```{.haskell .hidden example=script-buffering-kept variant=expected fork=ok run=yes}
+module Main (main) where
+
+import Prelude (IO, putStrLn, (>>))
+
+main :: IO ()
+main = putStrLn "a.txt b.txt" >> putStrLn "The files:"
+```
+
+A script needs the same care in these places:
+
+- **A question at a terminal.** After `putStr "Name? "`, which does not end
+  the line, `getLine` waits before the question appears. Write
+  `hFlush stdout` between them.
+- **An end that writes nothing out**: `exitImmediately`, or a signal that
+  kills the script. What is still in the buffer is lost.
+- **Standard error**, which has no buffer. In a log that takes both, its
+  lines come before output that was written earlier.
+- **A reader that waits**, such as a program at the other end of a pipe. It
+  sees nothing until a block is full or the script ends.
+
+```{.haskell .hidden example=script-exit-immediately fork=ok run=runghc}
+module Main (main) where
+
+import Prelude (IO, putStrLn, (>>))
+import System.Exit (ExitCode (ExitSuccess))
+import System.IO (hFlush, stdout)
+import System.Posix.Process (exitImmediately)
+
+main :: IO ()
+main = do
+  putStrLn "flushed"
+  hFlush stdout
+  putStrLn "lost"
+  exitImmediately ExitSuccess
+```
+
+```{.haskell .hidden example=script-exit-immediately variant=expected fork=ok run=yes}
+module Main (main) where
+
+import Prelude (IO, putStrLn)
+
+main :: IO ()
+main = putStrLn "flushed"
+```
+
+To find such scripts before a port, search the package for `runghc`,
+`runhaskell` and `ghc -e`: in the first lines of scripts, in Makefiles and
+in the files of a continuous integration service. A program that also runs
+compiled has met the buffering there already.
+
+### Staging with GHC
+
+No GHC option stages this change. Compile the script with GHC and run the
+program to see the behaviour that `runghc` has in the fork. The rewrites do
+no harm under GHC, so they can be made before the port.

@@ -461,7 +461,13 @@ module Tutorial
 
       ex.staging = opts
     end
-    v.run ||= attrs['run'] == 'yes'
+    if attrs.key?('run')
+      how = attrs['run']
+      raise Error, "#{where}: run= is yes or runghc, not #{how.inspect}" unless %w[yes runghc].include?(how)
+      raise Error, "#{where}: run=runghc in a package built with cabal" if how == 'runghc' && ex.build == 'cabal'
+
+      v.run = how == 'yes' ? true : how
+    end
     if attrs.key?('ghc-options')
       opts = Shellwords.split(attrs['ghc-options'])
       raise Error, "#{where}: two different ghc-options" if v.options && v.options != opts

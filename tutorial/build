@@ -334,11 +334,12 @@ def notes(ex, v, target)
   end
   run = v.judges.reverse.filter_map { |c| r.dig(c, 'run') }.first
   if run
-    status = run['exit'].zero? ? 'It' : "It exits with status #{run['exit']} and"
+    it = v.run == 'runghc' ? 'Under runghc, it' : 'It'
+    status = run['exit'].zero? ? it : "#{it} exits with status #{run['exit']} and"
     if run['stdout'].empty?
       out << T.para(T.text("#{status} prints nothing."))
     else
-      label = run['exit'].zero? ? 'It prints:' : "It exits with status #{run['exit']}, printing:"
+      label = run['exit'].zero? ? "#{it} prints:" : "#{it} exits with status #{run['exit']}, printing:"
       out.concat(output_blocks(label, run['stdout'], target))
     end
   end

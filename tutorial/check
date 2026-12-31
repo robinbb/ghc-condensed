@@ -5,8 +5,8 @@
 # _work/examples/NAME/VARIANT/src and compiled there with ghc-condensed, a
 # `before` variant also with the reference GHC, a variant with `ghc-staged`
 # also with the reference GHC under the example's staging options, and run
-# where the page says `run=yes`; each outcome is compared with the page's
-# expected verdict, and everything (verdicts, diagnostic codes, the
+# where the page says `run=yes` or `run=runghc`; each outcome is compared
+# with the page's expected verdict, and everything (verdicts, codes, the
 # compilers' messages, the programs' output) is recorded in
 # _work/results.json, which ./build reads.
 # Within one example, every run must print the same output and exit the
@@ -137,6 +137,13 @@ def verdict(expect, exit_code, codes)
   ok ? 'pass' : 'mismatch'
 end
 
+# The command that interprets a variant's Main.hs, with the runghc beside the
+# compiler. Its output goes to a pipe, as a program's does here.
+def runghc(ghc, options)
+  [File.join(File.dirname(ghc), 'runghc'), '-f', ghc,
+   *['-package-env=-', *options].map { |o| "--ghc-arg=#{o}" }, 'Main.hs']
+end
+
 # Compiles the variant in dir as one judge does, and runs it if asked.
 def compile(dir, judge, path, variant, timeout, tools)
   return { 'verdict' => 'unchecked' } unless path
@@ -148,14 +155,15 @@ def compile(dir, judge, path, variant, timeout, tools)
   sources = variant.files.keys.select { |f| f.end_with?('.hs', '.lhs') }
   args = [path, '--make', '-fdiagnostics-color=never', '-package-env', '-',
           '-outputdir', out, *variant.options_for(judge)]
-  args += variant.run ? ['-o', File.join(out, 'program')] : ['-no-link']
+  args += variant.run == true ? ['-o', File.join(out, 'program')] : ['-no-link']
   _, stderr, status = Open3.capture3(*args, *sources, chdir: File.join(dir, 'src'))
   codes = stderr.scan(T::CODE_IN_TEXT).flatten.uniq
   result = { 'verdict' => verdict(variant.expect[judge], status.exitstatus || 1, codes),
              'exit' => status.exitstatus, 'codes' => codes, 'diagnostics' => stderr }
   if variant.run && status.success?
-    stdout, err, run = Open3.capture3('timeout', timeout.to_s, File.join(out, 'program'),
-                                      chdir: File.join(dir, 'src'))
+    command = [File.join(out, 'program')]
+    command = runghc(path, variant.options_for(judge)) if variant.run == 'runghc'
+    stdout, err, run = Open3.capture3('timeout', timeout.to_s, *command, chdir: File.join(dir, 'src'))
     result['run'] = { 'stdout' => stdout, 'stderr' => err, 'exit' => run.exitstatus }
   end
   result
