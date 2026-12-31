@@ -88,7 +88,7 @@
               "opengl" "pipewire" "pulseaudio" "tray" "vulkan" "wayland" "x11"
             ]);
         in {
-          inherit (pkgs) zlib openssl fcgi;
+          inherit (pkgs) zlib openssl fcgi numactl;
           sdl3 = (pkgs.callPackage
             "${nixpkgs}/pkgs/by-name/sd/sdl3/package.nix" off).overrideAttrs
             (old: {
@@ -147,9 +147,8 @@
         # it, and musl's, which makes the later stages, from CC. That is no
         # cross build, as the programs run on this machine, and Hadrian
         # cannot tell linux from linux-musl, so --target is dropped again.
-        # The C libraries are static ones (pkgsStatic). libnuma and libdw
-        # are left out: the rts needs neither, and nixpkgs' elfutils does
-        # not evaluate for static musl.
+        # The C libraries are static ones (pkgsStatic). libdw is left out:
+        # nixpkgs' elfutils does not evaluate for static musl.
         musl = (ghc-nix.legacy ({ inherit system; } // common // {
           crossTarget = "x86_64-unknown-linux-musl";
           # clang, which only the LLVM backend uses, stays the host's: the
@@ -157,10 +156,17 @@
           crossPkgsFor = pkgs: pkgs.pkgsStatic // {
             inherit (pkgs) llvmPackages_20;
           };
+          # ghc.nix would put the glibc libnuma into the shell, and look for
+          # the static one's header in the wrong output.
           withNuma = false;
         })).overrideAttrs (old: {
           CONFIGURE_ARGS = builtins.filter
-            (a: builtins.match "--target=.*" a == null) old.CONFIGURE_ARGS;
+            (a: builtins.match "--target=.*" a == null) old.CONFIGURE_ARGS
+            ++ [
+              "--enable-numa"
+              "--with-libnuma-includes=${(staticLibs system).numactl.dev}/include"
+              "--with-libnuma-libraries=${(staticLibs system).numactl.out}/lib"
+            ];
           # The testsuite's performance metrics are recorded and compared
           # under this name, apart from the usual build's ("local").
           TEST_ENV = "musl";
@@ -169,8 +175,9 @@
             ++ builtins.attrValues (staticLibs system);
           shellHook = old.shellHook + ''
             export PKG_CONFIG_PATH="${(staticLibs system).file.dev}/lib/pkgconfig:$PKG_CONFIG_PATH"
-            # for a configure script, which does not ask pkg-config
-            export NIX_CFLAGS_COMPILE_x86_64_unknown_linux_musl="-isystem ${(staticLibs system).zlib.dev}/include"
+            # For a configure script, which does not ask pkg-config. The
+            # rts's own is not told where libnuma's headers are.
+            export NIX_CFLAGS_COMPILE_x86_64_unknown_linux_musl="-isystem ${(staticLibs system).zlib.dev}/include -isystem ${(staticLibs system).numactl.dev}/include"
             export NIX_LDFLAGS_x86_64_unknown_linux_musl="-L${(staticLibs system).zlib}/lib"
           '';
           # No fsatrace, whose library, preloaded into every process, is a
