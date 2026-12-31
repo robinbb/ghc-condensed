@@ -1,6 +1,6 @@
 :l T2950M.hs
 :br 5 19
 :br 5 26
-:br T2950S 5
+:br T2950S 4
 main
 :force _result

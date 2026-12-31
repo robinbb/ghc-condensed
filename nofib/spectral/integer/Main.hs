@@ -1,16 +1,6 @@
 module Main (main) where
 
-import Control.Monad (fail, (>>=), (>>))
-
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (<=), (>), (>=)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (read)
-import System.IO (IO)
-import Prelude (Integer, Integral(div, mod, quot, rem),
-                Num(fromInteger, (*), (+), (-)), gcd, lcm, seq)
+import Prelude
 
 import System.Environment
 

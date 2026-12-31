@@ -1,21 +1,12 @@
 module LatePlugin where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.List (map, (++))
-import Data.Tuple (uncurry)
-import Data.Function (($), (.))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
+import Prelude
 
 import Data.Bool
 import GHC.Core
 import GHC.Core.TyCo.Compare
 import GHC.Driver.Monad
 import GHC.Plugins
-import System.IO
 
 -- | Both a core plugin and a late plugin. The Core plugin edits the binding in
 -- the test file (testBinding) to be the integer "111111". The late plugin then

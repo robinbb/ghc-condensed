@@ -4,14 +4,7 @@
 
 module Main where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.Bool (Bool)
-import Data.Int (Int)
-import System.IO (print)
-import Prelude (Num((+)), undefined)
+import Prelude
 
 data T a where
   T1 :: { w :: !(Int, Int), x :: a, y :: b } -> T (a,b)

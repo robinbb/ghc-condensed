@@ -28,7 +28,7 @@ Then after canonicalising we get
 
 module ShouldCompile where
 
-import Data.Int (Int)
+import Prelude
 
 class Foo x y | x -> y where
  foo :: x -> y

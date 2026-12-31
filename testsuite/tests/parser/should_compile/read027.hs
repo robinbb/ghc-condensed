@@ -1,11 +1,6 @@
 module ShouldCompile where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False))
-import Data.Char (Char)
-import Data.Int (Int)
+import Prelude
 
 infix 5 |- 
 infix 9 :=

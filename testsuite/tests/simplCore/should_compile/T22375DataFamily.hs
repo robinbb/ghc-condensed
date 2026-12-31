@@ -2,12 +2,7 @@
 
 module T22375DataFamily where
 
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 import Data.Kind
 

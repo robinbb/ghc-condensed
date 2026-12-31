@@ -2,7 +2,7 @@
 
 module SDef where
 
-import Data.Bool (Bool(True))
+import Prelude
 
 {-# NOINLINE aValue #-}
 aValue = True

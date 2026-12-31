@@ -1,7 +1,6 @@
 module Main where
 
-import System.IO (IO, print)
-import Prelude (Num((+)))
+import Prelude
 
 import Data.Proxy (Proxy(Proxy))
 import GHC.TypeLits (natVal)

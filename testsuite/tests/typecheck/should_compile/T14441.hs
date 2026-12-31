@@ -1,7 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T14441 where
 
-import Control.Monad (Monad(return))
+import Prelude
 
 import Data.Kind
 

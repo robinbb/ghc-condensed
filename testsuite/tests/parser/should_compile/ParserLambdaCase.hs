@@ -1,8 +1,7 @@
 
 module ParserLambdaCase where
 
-import Prelude (fromInteger)
-import Prelude (error)
+import Prelude
 
 f1 = \case "1" -> 1
            _ -> error "f1: unexpected value"

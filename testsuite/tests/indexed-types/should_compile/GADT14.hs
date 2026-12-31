@@ -1,7 +1,7 @@
 {-# LANGUAGE TypeOperators #-}
 module Equality( (:=:), eq_elim, eq_refl ) where
 
-import Prelude (type (~))
+import Prelude
 
 data a:=: b where
   EQUAL :: a :=: a

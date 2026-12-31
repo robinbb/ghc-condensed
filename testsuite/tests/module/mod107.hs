@@ -1,7 +1,7 @@
 -- !!! Redefining and using Prelude entities
 module F where
 
-import Prelude (Float, Floating(sin))
+import Prelude
 
 sin :: Float -> Float
 sin x = (x::Float)

@@ -2,18 +2,7 @@
 --import StdLib
 module ShouldSucceed where
 
-import Prelude (fromInteger, maybe)
-import Prelude (($))
-import Prelude (error)
-
-import Data.List (all, dropWhile, length, map, null, (++))
-import Data.Bool (Bool(True))
-import Data.Function ((.))
-import Data.Eq (Eq((/=)))
-import Data.Ord (Ord((>=)))
-import Data.Int (Int)
-import Data.String (String)
-import Prelude (Num((*), (+), (-)), (^))
+import Prelude
 
 import Data.Char
 import qualified Data.List.NonEmpty as NE

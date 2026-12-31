@@ -1,7 +1,6 @@
 
 module ClassEqContext  where 
 
-import Text.Show (Show)
-import Prelude (type (~))
+import Prelude
 
 class (Show a,a ~ b) => C a b

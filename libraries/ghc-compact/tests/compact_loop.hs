@@ -1,19 +1,9 @@
 module Main where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Bool (Bool(False, True), (&&))
-import Data.Function (($), (.))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import System.IO (IO)
+import Prelude
 
 import Control.Exception
 import System.Mem
-import Text.Show
 
 import GHC.Compact
 

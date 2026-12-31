@@ -4,8 +4,7 @@
 
 module Temp where
 
-import Data.String (String)
-import Prelude (Num((+)))
+import Prelude
 
 import Data.List (mapAccumL)
 

@@ -1,19 +1,7 @@
 {-# LANGUAGE DeriveGeneric, StandaloneDeriving, BangPatterns #-}
 module Main where
 
-import Data.Eq ((==))
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.List (length)
-import Data.Function (($), (.))
-import Control.Monad (Monad(return), (=<<))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (read)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Num((-)), seq)
+import Prelude
 
 import qualified Data.ByteString.Lazy            as L
 import           Cabal24 (PackageDescription)

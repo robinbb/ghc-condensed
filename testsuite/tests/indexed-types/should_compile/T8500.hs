@@ -2,9 +2,7 @@
 
 module T8500 where
 
-import Data.Bool (Bool)
-import Data.Int (Int)
-import Prelude (Double)
+import Prelude
 
 import T8500a
 

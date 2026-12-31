@@ -3,10 +3,7 @@
 
 module T9090 where
 
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool)
-import Data.Eq (Eq((/=)))
-import Prelude (error)
+import Prelude
 
 import GHC.Exts (Constraint)
 

@@ -1,12 +1,6 @@
 module Main where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Text.Read (Read, read)
-import Text.Show (Show(show))
-import System.IO (print, putStrLn)
+import Prelude
 
 data Hash = Hash { (#) :: Int }
   deriving (Show,Read)

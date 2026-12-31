@@ -1,8 +1,4 @@
-import Prelude (fromInteger)
-import Data.Bool (otherwise)
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import System.IO (IO, print)
+import Prelude
 import Data.Bits ((.&.))
 
 flags :: Int -> Int

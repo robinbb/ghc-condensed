@@ -2,11 +2,7 @@
 
 module Main where
 
-import Data.Eq (Eq)
-import Text.Show (Show)
-import System.IO (print)
-import Prelude (Integer, Num(fromInteger, (+), (*), abs, signum, negate))
-import Prelude (error)
+import Prelude
 
 class Container a b | a -> b where
     make :: b -> a

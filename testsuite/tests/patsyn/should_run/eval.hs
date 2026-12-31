@@ -1,12 +1,7 @@
 {-# LANGUAGE PatternSynonyms #-}
 module Main where
 
-import Control.Monad ((>>))
-
-import Data.Bool (Bool(False, True))
-import Data.Function ((.))
-import Control.Monad (mapM_)
-import System.IO (print, putStrLn)
+import Prelude
 
 pattern P x y <- [x, y]
 

@@ -1,6 +1,6 @@
 module A where
 
-import Data.Bool (Bool)
+import Prelude
 
 data A
 

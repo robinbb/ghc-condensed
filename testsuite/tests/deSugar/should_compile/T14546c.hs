@@ -1,9 +1,7 @@
 {-# LANGUAGE OverloadedStrings #-}
 
-import Data.Eq ((==))
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import System.IO (IO, putStrLn)
 import qualified Data.ByteString as B
 
 main :: IO ()

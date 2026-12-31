@@ -1,8 +1,7 @@
 ExtraConstraintsWildcardInExpressionSignature.hs:7:20: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
     • Found extra-constraints wildcard standing for ‘Eq a’
       Where: ‘a’ is a rigid type variable bound by
-               the inferred type of
-                 <expression> :: Eq a => a -> a -> GHC.Internal.Types.Bool
+               the inferred type of <expression> :: Eq a => a -> a -> Bool
                at ExtraConstraintsWildcardInExpressionSignature.hs:7:20-25
     • In an expression type signature: _ => _
       In the expression: ((==) :: _ => _) x y
@@ -12,15 +11,13 @@ ExtraConstraintsWildcardInExpressionSignature.hs:7:20: warning: [GHC-88464] [-Wp
           (bound at ExtraConstraintsWildcardInExpressionSignature.hs:7:7)
         x :: p
           (bound at ExtraConstraintsWildcardInExpressionSignature.hs:7:5)
-        foo :: p -> p -> GHC.Internal.Types.Bool
+        foo :: p -> p -> Bool
           (bound at ExtraConstraintsWildcardInExpressionSignature.hs:7:1)
 
 ExtraConstraintsWildcardInExpressionSignature.hs:7:25: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
-    • Found type wildcard ‘_’
-        standing for ‘a -> a -> GHC.Internal.Types.Bool’
+    • Found type wildcard ‘_’ standing for ‘a -> a -> Bool’
       Where: ‘a’ is a rigid type variable bound by
-               the inferred type of
-                 <expression> :: Eq a => a -> a -> GHC.Internal.Types.Bool
+               the inferred type of <expression> :: Eq a => a -> a -> Bool
                at ExtraConstraintsWildcardInExpressionSignature.hs:7:20-25
     • In an expression type signature: _ => _
       In the expression: ((==) :: _ => _) x y
@@ -30,6 +27,6 @@ ExtraConstraintsWildcardInExpressionSignature.hs:7:25: warning: [GHC-88464] [-Wp
           (bound at ExtraConstraintsWildcardInExpressionSignature.hs:7:7)
         x :: p
           (bound at ExtraConstraintsWildcardInExpressionSignature.hs:7:5)
-        foo :: p -> p -> GHC.Internal.Types.Bool
+        foo :: p -> p -> Bool
           (bound at ExtraConstraintsWildcardInExpressionSignature.hs:7:1)
 

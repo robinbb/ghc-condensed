@@ -1,8 +1,4 @@
-import Prelude (fromInteger)
-import Data.Ord (Ord(max))
-import Data.Int (Int)
-import System.IO (print)
-import Prelude (Num((+)))
+import Prelude
 data Tree a = Leaf a | Branch (Tree a) (Tree a)
 
 main = print (height our_tree)

@@ -2,16 +2,12 @@ module Substitution   (Sub, applySub, lookupSub, emptySub, extendSub,
                        makeSub, thenSub, domSub, unifySub)
                       where
 
-import Data.List (elem, map)
-import Data.Maybe (Maybe)
-import Data.Bool (otherwise)
-import Data.Eq (Eq((==)))
+import Prelude
 
 import Type           (TVarId, MonoType (TVar, TCon), freeTVarMono)
 import FiniteMap      (FM, emptyFM, lookupElseFM, makeFM,
                        thenFM, mapFM, domFM)
 import MaybeM         (thenM, returnM, failM, guardM)
-import Prelude (error)
 data  Sub  =  MkSub (FM TVarId MonoType)
 rep                           ::  Sub -> FM TVarId MonoType
 rep (MkSub f)                 =   f

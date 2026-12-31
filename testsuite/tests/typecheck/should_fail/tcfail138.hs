@@ -28,7 +28,7 @@
 
 module ShouldFail where
 
-import Data.Maybe (Maybe)
+import Prelude
 
 class G a
 class L a b | a -> b

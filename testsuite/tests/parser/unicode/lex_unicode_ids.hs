@@ -4,7 +4,7 @@
 
 module ShouldCompile where
 
-import Prelude (fromInteger)
+import Prelude
 
 ƞ = 1
 eta = 'ƞ

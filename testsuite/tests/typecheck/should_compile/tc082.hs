@@ -2,8 +2,7 @@
 --
 module ShouldSucceed where
 
-import Data.Bool (Bool(True))
-import Data.Function (id)
+import Prelude
 
 class Normal a
         where

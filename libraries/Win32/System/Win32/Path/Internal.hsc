@@ -19,9 +19,7 @@
 
 module System.Win32.Path.Internal where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 import System.Win32.Types
 

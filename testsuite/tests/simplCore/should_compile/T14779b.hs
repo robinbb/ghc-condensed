@@ -9,17 +9,8 @@
 
 module T14779b where
 
-import Prelude (fromInteger, maybe, error)
+import Prelude
 
-import Data.List (zip, (++))
-import Data.Char (Char)
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Data.String (String)
-import Data.Ratio (Rational)
-import Prelude (Integer, errorWithoutStackTrace)
 import qualified Data.List.NonEmpty as NE
 
 data DataType = DataType

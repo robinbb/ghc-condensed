@@ -2,10 +2,7 @@
 
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import System.IO (IO)
+import Prelude
 
 import Foreign
 import Control.Monad

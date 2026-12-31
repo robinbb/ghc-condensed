@@ -7,14 +7,7 @@ module Main where
 
 -- The count monad
 
-import Prelude (fromInteger)
-import Data.List ((++))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (print)
-import Prelude (Integral(mod, quot), Num((*), (+), (-)))
+import Prelude
 type  M a               =  (a, Int)
 
 unit                    :: a -> M a

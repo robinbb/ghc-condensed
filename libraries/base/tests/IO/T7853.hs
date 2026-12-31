@@ -1,11 +1,4 @@
-import Prelude (fromInteger)
-import Prelude (error)
-import Data.List (length, map)
-import Data.Either (Either, either)
-import Data.Function (($))
-import Control.Monad (Monad((>>=)), mapM_)
-import Data.String (String)
-import Prelude (Num((+)), (^))
+import Prelude
 import qualified Data.ByteString as BS
 import System.IO
 import GHC.Foreign

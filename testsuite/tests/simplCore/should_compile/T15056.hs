@@ -1,6 +1,6 @@
 module T15056 where
 
-import Prelude (fromInteger)
+import Prelude
 
 import T15056a
 

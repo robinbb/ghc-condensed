@@ -1,14 +1,5 @@
 
-import GHC.Internal.Classes ((==))
-import GHC.Internal.Num (fromInteger)
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Control.Applicative (Applicative(pure))
-import Data.Ord (Ord((<=)))
-import Data.Int (Int)
-import System.IO (IO, print)
-import Prelude (Num((+), (-)))
-import Control.Monad
+import Prelude
 import Control.Exception
 import TestUtils
 

@@ -3,6 +3,6 @@ module DodgyExports03
   ( data MkR(..)  -- data constructors never have children ('fld' belongs to 'R')
   ) where
 
-import Data.Int (Int)
+import Prelude
 
 data R = MkR { fld :: Int }

@@ -1,8 +1,4 @@
-import GHC.Internal.Base ((>>))
-import Data.Function (($))
-import Control.Applicative (Applicative(pure))
-import System.IO (IO, putStrLn)
-import Prelude (error)
+import Prelude
 import Control.Exception
 import Control.Exception.Annotation
 import GHC.Internal.Exception.Backtrace

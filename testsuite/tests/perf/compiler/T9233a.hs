@@ -1,9 +1,7 @@
 module T9233a where
 
 
-import Data.Bool (Bool)
-import Control.Monad (Monad(return))
-import Data.String (String)
+import Prelude
 
 data X = X {
   f1 :: String,

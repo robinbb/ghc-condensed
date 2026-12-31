@@ -1,10 +1,6 @@
 {-# LANGUAGE MagicHash, UnboxedTuples, GHCForeignImportPrim, UnliftedFFITypes #-}
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-import Data.List (map, unwords, (++))
-import Data.Function (($))
-import Control.Monad (Monad(return), mapM)
+import Prelude
 import GHC.Exts
 import GHC.IO (IO(..))
 import Foreign.Marshal.Alloc (allocaBytes)

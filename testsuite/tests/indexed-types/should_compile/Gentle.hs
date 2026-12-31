@@ -7,9 +7,7 @@
 
 module FooModule where
 
-import Data.String (String)
-import Text.Show (Show)
-import Prelude (error)
+import Prelude
 
 class Concrete a b | a -> b where
         bar :: a -> String

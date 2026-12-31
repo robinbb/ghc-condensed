@@ -1,7 +1,7 @@
 {-# LANGUAGE TypeAbstractions #-}
 module T16391a where
 
-import Data.Int (Int)
+import Prelude
 
 import Data.Kind
 

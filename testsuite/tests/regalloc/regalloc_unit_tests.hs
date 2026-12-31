@@ -1,17 +1,6 @@
 module Main where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.List (foldr, length, null, take, zip, (++))
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), not, (&&))
-import Data.Function (flip, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Data.Monoid (Monoid(mconcat))
-import Text.Show (Show(show))
-import Prelude (Num((+)))
+import Prelude
 
 -- Register Allocator Unit Tests
 -- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -65,7 +54,6 @@ import GHC.Data.Stream as Stream (collect, yield)
 
 import Data.Maybe
 import Control.Monad
-import Control.Applicative
 import Control.Exception (throwIO)
 import System.Environment
 import System.IO

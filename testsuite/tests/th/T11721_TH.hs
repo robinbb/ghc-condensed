@@ -3,12 +3,7 @@
 module T11721_TH where
 
 
-import Control.Monad ((>>=))
-
-import Data.Bool (Bool(False), (&&))
-import Control.Monad (Monad(return), MonadFail(fail))
-import Data.Eq (Eq((==)))
-import System.IO (IO, print)
+import Prelude
 
 import qualified Data.Kind as K
 import Language.Haskell.TH

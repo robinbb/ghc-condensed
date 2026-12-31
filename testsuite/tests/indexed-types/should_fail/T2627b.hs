@@ -2,12 +2,7 @@
 
 module T2627b where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Int (Int)
-import Prelude (undefined, type (~))
+import Prelude
 
 data R a b
 data W a b

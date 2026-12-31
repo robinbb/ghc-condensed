@@ -2,13 +2,7 @@ module Test.Calendar.Year (
     testYear,
 ) where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False), (&&))
-import Data.Function (id, ($))
-import Data.Ord (Ord((>=)))
-import Data.Enum (Enum(succ))
+import Prelude
 
 import Data.Time.Calendar
 import Data.Time.Calendar.OrdinalDate

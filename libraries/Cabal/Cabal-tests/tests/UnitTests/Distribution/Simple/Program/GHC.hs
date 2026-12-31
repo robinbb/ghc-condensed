@@ -1,16 +1,6 @@
 module UnitTests.Distribution.Simple.Program.GHC (tests) where
 
-import Prelude (fromInteger)
-
-import Data.List (unlines, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show(show))
+import Prelude
 
 import qualified Data.Map as Map
 import Data.Algorithm.Diff (PolyDiff (..), getDiff)

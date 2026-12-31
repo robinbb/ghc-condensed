@@ -2,7 +2,7 @@
 
 module ASCII () where
 
-import Data.Bool (Bool)
+import Prelude
 
 import Tree ()
 import PatternGenerator

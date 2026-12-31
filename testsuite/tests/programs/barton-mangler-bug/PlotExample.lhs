@@ -3,8 +3,7 @@ from the signal modeling language.
 
 > module PlotExample where
 
-> import Data.String (String)
-> import Prelude (Float)
+> import Prelude
 > import Plot
 > import Physical
 > import Basic

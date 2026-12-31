@@ -1,7 +1,5 @@
 module T2846 where
 
-import Prelude (fromInteger)
-
-import Prelude (Num)
+import Prelude
 
 x = [1,2,3] :: [Num a => a]

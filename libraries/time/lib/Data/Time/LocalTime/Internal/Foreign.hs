@@ -7,13 +7,7 @@ module Data.Time.LocalTime.Internal.Foreign (
     getCurrentTimeZone,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Control.Monad (Monad(return, (>>=)), MonadFail(fail))
-import Data.Eq (Eq((==)))
-import System.IO (IO)
-import Prelude (Integral(div), RealFrac(floor), fromIntegral)
+import Prelude
 
 import Data.Time.Clock.Internal.UTCTime
 import Data.Time.Clock.POSIX

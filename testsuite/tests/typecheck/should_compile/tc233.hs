@@ -2,7 +2,7 @@
 
 module ShouldCompile where
 
-import Data.Ord (Ord)
+import Prelude
 
 newtype Swizzle = MkSwizzle (forall a. Ord a => [a] -> [a])
 

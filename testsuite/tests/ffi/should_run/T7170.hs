@@ -1,12 +1,5 @@
 {-# LANGUAGE ForeignFunctionInterface #-}
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-import Data.List ((++))
-import Data.Function (($))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
-import Prelude (fromIntegral)
+import Prelude
 import Control.Concurrent
 import Control.Exception    (bracket)
 import Foreign.Ptr          (Ptr, intPtrToPtr, ptrToIntPtr)

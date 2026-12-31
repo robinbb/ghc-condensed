@@ -1,7 +1,5 @@
 {-# LANGUAGE OverloadedLabels #-}
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
+import Prelude
 import GHC.OverloadedLabels (fromLabel)
-import Prelude (fromInteger, fromRational, negate)
 main = #oops

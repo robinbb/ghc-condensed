@@ -24,9 +24,7 @@ module System.Win32.Console.Internal where
 ##include "windows_cconv.h"
 #include "wincon_compat.h"
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 import System.Win32.Types
 import Graphics.Win32.GDI.Types (COLORREF)

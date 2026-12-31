@@ -3,13 +3,7 @@
 --
 module Main(main) where
 
-import Prelude (fromInteger)
-
-import Data.List (zip)
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad((>>)))
-import System.IO (print)
-import Prelude (Num((+)))
+import Prelude
 
 import Data.Array
 import Data.Char

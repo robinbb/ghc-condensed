@@ -1,7 +1,6 @@
 module Main where
 
-import System.IO (IO)
-import Prelude (undefined, type (~))
+import Prelude
 
 import ControlMonadClasses (MonadReader)
 --import ControlMonadPrimitive ()

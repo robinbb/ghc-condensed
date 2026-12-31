@@ -6,15 +6,7 @@
 --
 module Main(main) where
 
-import Prelude (fromInteger, maybe, error)
-
-import Data.List (concat, foldl, foldr1, lines, map, null, (++))
-import Data.Tuple (fst)
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO, getContents, print, putStr, readFile)
+import Prelude
 
 import PrologData
 import Parse

@@ -1,12 +1,7 @@
 
 module DfltProb2 where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True))
-import Data.Function (const)
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 {- NB: This program fails in GHC 7.4.1 but should be accepted with our new defaulting plan -} 
 

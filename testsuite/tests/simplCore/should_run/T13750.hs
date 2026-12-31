@@ -4,14 +4,11 @@
 {-# LANGUAGE UndecidableSuperClasses #-}
 module Main where
 
-import Data.Char (Char)
-import Data.String (String)
-import System.IO (IO, print)
+import Prelude
 
 import T13750a
 
 import GHC.Exts (Constraint)
-import Prelude (error)
 
 class MyShow a where
   myShow :: a -> String

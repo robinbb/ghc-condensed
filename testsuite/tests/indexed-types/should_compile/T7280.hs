@@ -1,10 +1,9 @@
 
 module T7280 where
 
-import Control.Monad (Monad)
+import Prelude
 
 import Data.Kind (Type)
-import Prelude (error)
 
 type family Mutable (v :: Type -> Type) :: Type -> Type -> Type
 class MVector (v :: Type -> Type -> Type) a

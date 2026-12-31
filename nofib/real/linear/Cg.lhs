@@ -20,13 +20,7 @@
 module Cg(cgiters,Cg_state (..),showcg_state)
         where
 
-import Prelude (fromInteger)
-
-import Data.List (iterate, (++))
-import Data.Char (Char)
-import Data.Int (Int)
-import Text.Show (Show(show))
-import Prelude (Fractional((/)), Num((+)))
+import Prelude
 
 import Matrix (Vector , Matrix ,
                vsub,vdot,svmult,vadd,mvmult,norm)

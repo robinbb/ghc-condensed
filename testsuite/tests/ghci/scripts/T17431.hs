@@ -1,7 +1,6 @@
 module T17431 (sort) where
 
-import Data.Bool (otherwise)
-import Data.Ord (Ord((<)))
+import Prelude
 
 sort :: Ord a => [a] -> [a]
 sort [] = []

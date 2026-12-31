@@ -2,10 +2,7 @@
 
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.Tuple (fst)
-import System.IO (print)
+import Prelude
 
 -- Infix type operator
 f1 :: forall m a b. (a `m` b) -> ((a `m` b) -> a) -> a

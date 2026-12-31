@@ -1,7 +1,7 @@
 {-# LANGUAGE PartialTypeSignatures #-}
 module ExpressionSig where
 
-import Data.Bool (Bool)
+import Prelude
 
 bar :: Bool -> Bool
 bar x = (x :: _)

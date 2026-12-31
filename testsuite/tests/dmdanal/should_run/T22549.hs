@@ -2,14 +2,7 @@
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE DeriveFunctor #-}
 
-import Data.List ((++))
-import Data.Function (($))
-import Data.Functor (Functor)
-import Control.Monad (Monad((>>=)))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import System.IO (IO, print)
+import Prelude
 import Data.Function (on)
 
 newtype Identity a = Identity a deriving (Eq, Functor)

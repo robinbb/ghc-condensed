@@ -3,12 +3,8 @@
 
 module Haddock.Backends.Hyperlinker.Types where
 
-import Data.Eq ((==))
+import Prelude
 import Data.String (fromString)
-
-import Data.Eq (Eq)
-import Text.Show (Show)
-import System.IO (FilePath)
 
 import Data.ByteString (ByteString)
 import Data.Map (Map)

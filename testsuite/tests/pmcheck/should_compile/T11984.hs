@@ -2,8 +2,7 @@
 
 module T11984 where
 
-import Data.Bool (Bool)
-import Prelude (undefined)
+import Prelude
 
 data family Sing (a :: k)
 

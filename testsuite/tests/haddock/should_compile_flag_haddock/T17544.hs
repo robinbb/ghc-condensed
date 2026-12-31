@@ -1,7 +1,7 @@
 
 module T17544 where
 
-import Data.Int (Int)
+import Prelude
 
 class C1 a where
   f1 :: a -> Int

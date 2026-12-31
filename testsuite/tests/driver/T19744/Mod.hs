@@ -1,7 +1,7 @@
 {-# LANGUAGE PatternSynonyms, ViewPatterns #-}
 module Mod where
 
-import Data.Bool (Bool(True))
+import Prelude
 
 data T = C
 

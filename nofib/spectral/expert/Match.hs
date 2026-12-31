@@ -13,10 +13,7 @@ the `match' function.
 ------------------------------------------------------------------------------}
 
 module Match where
-import Data.List (or, zip)
-import Data.Bool (Bool(False), not, otherwise)
-import Data.Eq (Eq((/=), (==)))
-import Data.String (String)
+import Prelude hiding (lookup)
 import Result
 import Table
 import Knowledge

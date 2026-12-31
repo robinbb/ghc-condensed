@@ -3,8 +3,7 @@
 
 module ShouldCompile where
 
-import Data.List (length)
-import Data.Int (Int)
+import Prelude
 
 data S
 data T a

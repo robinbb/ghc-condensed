@@ -3,9 +3,7 @@
 -- This module would usually infer safely, so it shouldn't be safe now.
 module UnsafeInfered10_A where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 f :: Int
 f = 1

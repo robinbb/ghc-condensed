@@ -1,11 +1,7 @@
 
 module Bug where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Prelude (undefined, type (~))
+import Prelude
 
 data Foo a b where
   Foo :: Bar a b c -> Foo as c -> Foo (a,as) b

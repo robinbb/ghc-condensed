@@ -1,9 +1,6 @@
 module T23612 where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Prelude (Num((*), (+)))
+import Prelude
 
 -- | This will be inlined into @f2@.
 -- Then @a@, @x@, and @y@ will be floated out as constants using @3@ for @a@.

@@ -20,18 +20,7 @@ module Data.Time.Clock.TAI (
     taiClock,
 ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Function (const, ($))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Integral(toInteger), Num((*), (+), (-)), realToFrac)
+import Prelude
 
 import Data.Fixed
 import Data.Maybe

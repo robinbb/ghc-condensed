@@ -1,7 +1,7 @@
 module T14320
 where
 
-import Data.Int (Int)
+import Prelude
 
 import Data.Kind (Type)
 

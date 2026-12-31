@@ -1,6 +1,6 @@
 module T15648a where
 
-import Data.Function (($))
+import Prelude
 
 import Language.Haskell.TH.Lib
 import Language.Haskell.TH.Syntax

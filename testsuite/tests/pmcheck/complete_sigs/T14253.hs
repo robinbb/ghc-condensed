@@ -4,8 +4,7 @@
 
 module T14253 where
 
-import Data.Maybe (Maybe(Nothing))
-import Prelude (undefined)
+import Prelude
 
 import GHC.Exts
 import Data.Kind

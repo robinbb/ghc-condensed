@@ -5,10 +5,7 @@
 
 module Main where
 
-import Control.Monad ((>>))
-
-import System.IO (IO, print, putStr)
-import Prelude (Integer)
+import Prelude
 
 import Definitions
   ( MyClass(methC) )

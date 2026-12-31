@@ -15,7 +15,9 @@
 # file (OUTDIR/failures.txt counts them), so the run finds the rest.
 #
 #   ruby build-warnings/sweep.rb --flag FLAG... --code NNNNN... \
-#       GHC REPO OUTDIR [--jobs N]
+#       GHC REPO OUTDIR [--jobs N] [--only REGEX]
+#
+# --only keeps the tasks whose label (a source's path) matches.
 #
 # For example, before deleting -Wdodgy-exports and -Wduplicate-exports:
 #   --flag dodgy-exports --flag duplicate-exports \
@@ -35,10 +37,12 @@ flags = []
 codes = []
 jobs = 24
 hie = false
+only = nil
 OptionParser.new do |o|
   o.on('--flag F') { |f| flags << f }
   o.on('--code C') { |c| codes << c }
   o.on('--jobs N', Integer) { |n| jobs = n }
+  o.on('--only R') { |r| only = Regexp.new(r) }
   o.on('--hie') { hie = true } # write a HIE file per module into the task directory
 end.parse!(ARGV)
 ghc, repo, out = ARGV.map { |a| File.expand_path(a) }
@@ -98,6 +102,9 @@ end
 
 def mirror_task(repo, out, src, rel, extra, tasks, i)
   mirror = File.join(out, 'mirror', i.to_s)
+  # a used output directory: its links lead to the sources, and the write
+  # below would follow one
+  FileUtils.rm_rf(mirror)
   FileUtils.mkdir_p(mirror)
   Dir.children(File.dirname(src)).each do |c|
     next if c == File.basename(src)
@@ -115,6 +122,7 @@ pragma_files.each_with_index do |rel, i|
 end
 File.write(File.join(out, 'pragma-files.txt'), pragma_files.join("\n") + "\n")
 
+tasks.select! { |_, _, label| label.match?(only) } if only
 $stderr.puts "#{tasks.size} tasks (#{pragma_files.size} mirrors)"
 queue = Queue.new
 tasks.each { |t| queue << t }

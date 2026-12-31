@@ -3,9 +3,7 @@
 
 module T22065 where
 
-import Data.List (length)
-import Data.Int (Int)
-import Data.Monoid (Monoid(mempty))
+import Prelude
 
 data Foo where
   Apply :: (x -> Int) -> x -> Foo

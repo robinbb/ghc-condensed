@@ -18,20 +18,7 @@ module Data.Text.Internal.Read
     , perhaps
     ) where
 
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right))
-import Data.Bool (otherwise)
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>=)))
-import Control.Applicative (Applicative)
-import Data.Ord (Ord((<)))
-import Data.Int (Int)
-import Data.Word (Word)
-import Data.String (String)
-import Prelude (Integer, Num((+), (-)), fromIntegral)
+import Prelude
 
 import Control.Applicative as App (Applicative(..))
 import Control.Arrow (first)

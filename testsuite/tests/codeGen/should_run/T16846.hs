@@ -1,15 +1,7 @@
 {-# LANGUAGE CPP  #-}
 module Main (main) where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.List (replicate)
-import Data.Function (($))
-import Control.Monad (Monad((>>=)), mapM)
-import Control.Applicative (Applicative(pure))
-import System.IO (IO)
-import Prelude (undefined)
+import Prelude
 
 import Control.Concurrent.STM
 

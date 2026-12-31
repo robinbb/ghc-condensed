@@ -3,15 +3,8 @@
 
 module Main where
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (map)
-import Data.Function (($))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show(show))
 
 import Test.Tasty
 import Test.Tasty.HUnit

@@ -1,7 +1,5 @@
 
-import Data.Maybe (Maybe)
-import Data.Bool (Bool(False, True))
-import Data.Function (const)
+import Prelude
 import GHC.Types (Type)
 
 type AppTreeT :: forall k. k -> Type

@@ -1,11 +1,7 @@
 {-# LANGUAGE OverloadedLabels #-}
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
+import Prelude
 import GHC.OverloadedLabels (fromLabel)
-import Prelude (fromInteger, fromRational, negate)
-import Control.Monad (Monad(return))
-import Data.Int (Int)
 import GHC.OverloadedLabels
 
 -- No instance for (OverloadedLabel "x" t0)

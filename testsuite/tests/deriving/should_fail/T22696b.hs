@@ -1,10 +1,6 @@
 module T22696b where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Int (Int)
+import Prelude
 
 class C a where
   m :: a

@@ -1,7 +1,7 @@
 
 module A where
 
-import Data.Char (Char)
+import Prelude
 
 a :: Char
 a = 'a'

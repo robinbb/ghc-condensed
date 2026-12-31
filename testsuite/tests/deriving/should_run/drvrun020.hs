@@ -4,10 +4,7 @@
 module Main where
 
 
-import Data.Int (Int)
-import Text.Read (Read, read)
-import Text.Show (Show)
-import System.IO (print)
+import Prelude
 
 infix 4 :%%
 data T = Int :%% T

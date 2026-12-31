@@ -4,12 +4,7 @@
 
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.List (product)
-import Data.Eq (Eq((==)))
-import Text.Show (Show(show))
-import System.IO (putStrLn)
+import Prelude
 
 import Data.List(groupBy)
 import GHC.Exts(the)

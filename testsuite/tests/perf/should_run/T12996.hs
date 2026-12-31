@@ -2,18 +2,7 @@
 
 module Main where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (elem, filter)
-import Data.Bool (Bool, otherwise)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Prelude (Num((-)))
-
-import System.IO
+import Prelude
 
 data AppState = AppState [Int]
 

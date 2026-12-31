@@ -3,9 +3,7 @@
 
 module T12950 where
 
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 class C a where
   type TF a; m :: a -> TF a

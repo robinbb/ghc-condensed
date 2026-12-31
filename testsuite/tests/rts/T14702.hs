@@ -1,16 +1,6 @@
 module Main where
 
-import Prelude (fromInteger, fromRational)
-
-import Data.List ((++))
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure))
-import Data.Ord (Ord((>)))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
-import Prelude (Fractional((/)), fromIntegral)
+import Prelude
 
 import Control.Monad
 import Data.Array.IO.Safe

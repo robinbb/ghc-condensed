@@ -2,8 +2,7 @@
 
 module FunNameTH where
 
-import Data.List (null)
-import Data.Bool (Bool)
+import Prelude
 
 import Language.Haskell.TH
 

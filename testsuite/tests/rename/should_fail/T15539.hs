@@ -1,13 +1,6 @@
 module T15539 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (putStrLn)
+import Prelude
 
 foo :: String
 foo = show a

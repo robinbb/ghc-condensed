@@ -1,8 +1,7 @@
 
 module T5798 where
 
-import Data.Bool (Bool)
-import Data.Int (Int)
+import Prelude
 
 data Proxy t = ProxyC
 

@@ -1,10 +1,6 @@
 module F4 where
 
-import Prelude (fromInteger)
-
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Prelude (Num((+), (-)))
+import Prelude
 
 f4h :: (Int -> Int) -> Int -> Int
 f4h f x = if x==0 then (f x)

@@ -2,11 +2,7 @@
 
 module Werror03 where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (show)
+import Prelude
 
 -- a defaulted literal: a -Wall warning, still a warning
 s :: String

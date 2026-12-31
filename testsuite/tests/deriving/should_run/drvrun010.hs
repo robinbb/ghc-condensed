@@ -1,13 +1,6 @@
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Text.Read (Read, read)
-import Text.Show (Show(show))
-import System.IO (putStrLn)
+import Prelude
 
 data Test = Test { field :: Int } deriving (Eq,Show,Read)
 

@@ -3,11 +3,7 @@
 {-# LANGUAGE StandaloneDeriving #-}
 module RedBlackTree where
 
-import Data.Bool (Bool(False, True), (&&))
-import Data.Function (flip, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare), Ordering(EQ, GT, LT))
-import Text.Show (Show)
+import Prelude
 
 import Data.Kind (Type)
 

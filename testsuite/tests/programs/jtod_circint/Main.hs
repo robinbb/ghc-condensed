@@ -1,8 +1,5 @@
 module Main where
-import Prelude (fromInteger)
-import Data.List (take)
-import Text.Show (shows)
-import System.IO (putStr)
+import Prelude
 import Signal
 import Bit
 

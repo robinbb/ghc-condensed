@@ -6,7 +6,7 @@ import GHC.Exts (dataToTag#, (+#), Int#)
 -- The constructor imports should not produce unused-imports warnings.
 -- They are required by dataToTag# in f.
 import qualified GHC.Int (data I#)
-import Prelude (Int, Maybe(Nothing, Just))
+import Prelude
 
 f :: (Int, Maybe t) -> Int#
 f (p, q) = dataToTag# p +# dataToTag# q

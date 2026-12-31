@@ -1,7 +1,5 @@
-import Data.Bool (Bool(True))
-import System.IO (print)
+import Prelude
 import T23146_liftedeqA
-import Prelude (error)
 
 fieldsSam :: NP xs -> NP xs -> Bool
 fieldsSam UNil UNil = True

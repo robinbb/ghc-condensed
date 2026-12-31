@@ -1,5 +1,5 @@
 module Prim where
-import Prelude (error)
+import Prelude
 
 map2 _f [] = []
 map2 f (x:xs) = f x : map2 f xs

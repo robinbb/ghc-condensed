@@ -3,7 +3,7 @@
 module T10592 where
 
 import Data.Kind (Type)
-import Prelude (Bool(True,False),Integer)
+import Prelude hiding (Bounded, Eq, maxBound, minBound, not, (==))
 import qualified Prelude
 
 --------------------

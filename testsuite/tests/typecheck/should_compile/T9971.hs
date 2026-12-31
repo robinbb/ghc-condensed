@@ -1,7 +1,7 @@
 {-# LANGUAGE FunctionalDependencies #-}
 module T9971 where
 
-import Prelude (Double, error)
+import Prelude
 
 type Vertex v = v Double
 

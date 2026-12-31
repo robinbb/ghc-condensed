@@ -1,7 +1,7 @@
 
 module T19682b where
 
-import Prelude (undefined, type (~))
+import Prelude
 
 type family Arg x where
   Arg (a -> _) = a

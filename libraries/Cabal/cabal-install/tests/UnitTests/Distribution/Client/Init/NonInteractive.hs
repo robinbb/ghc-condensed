@@ -4,22 +4,7 @@ module UnitTests.Distribution.Client.Init.NonInteractive
   ( tests
   ) where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.List (elem, foldl', map)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True), (&&))
-import Data.Function (flip, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((/=), (==)))
-import Data.String (String)
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show(show))
-import System.IO (IO)
+import Prelude
 
 import Test.Tasty
 import Test.Tasty.HUnit
@@ -29,9 +14,6 @@ import UnitTests.Distribution.Client.Init.Utils
 import qualified Data.List.NonEmpty as NEL
 import qualified Distribution.SPDX as SPDX
 
-#if !MIN_VERSION_base(4,20,0)
-import Data.List (foldl')
-#endif
 import qualified Data.Set as Set
 import Distribution.CabalSpecVersion
 import Distribution.Client.Init.Defaults

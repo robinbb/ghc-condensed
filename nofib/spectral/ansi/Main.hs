@@ -4,19 +4,7 @@
 -- People are often quite surprised the first time they see a program like
 -- this written in a functional language.
 
-import Control.Monad (fail, (>>=))
-import Prelude (fromInteger, maybe, error)
-import Data.List (concat, foldr, length, repeat, reverse, take, (++))
-import Data.Bool (otherwise)
-import Data.Char (Char)
-import Data.Function (id, (.))
-import Data.Ord (Ord((<), (>)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (read)
-import Text.Show (Show(show))
-import System.IO (interact)
-import Prelude (Integral(div), Num((+), (-)))
+import Prelude hiding (return)
 import System.Environment
 import qualified Data.List.NonEmpty as NE
 

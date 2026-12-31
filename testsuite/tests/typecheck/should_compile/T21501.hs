@@ -2,11 +2,7 @@
 
 module T21501 where
 
-import Data.Maybe (Maybe(Just))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (type (~))
-import Prelude (error)
+import Prelude
 
 import Data.Kind
 import Type.Reflection

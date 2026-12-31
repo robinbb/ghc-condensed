@@ -1,13 +1,6 @@
 module T18793 where
 
-import Prelude (fromInteger)
-
-import Data.List (foldr)
-import Data.Bool (otherwise)
-import Data.Function (id, (.))
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import Prelude (Num(negate, (+)))
+import Prelude
 
 stuff :: Int -> [Int]
 {-# NOINLINE stuff #-}

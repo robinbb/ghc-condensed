@@ -1,6 +1,6 @@
 module T23520 where
 
-import Data.Bool (Bool(False))
+import Prelude
 
 data T = T1 { x :: Bool } | T2
 

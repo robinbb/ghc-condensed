@@ -1,9 +1,6 @@
 module Test.Types () where
 
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Bounded (Bounded)
-import Data.Enum (Enum)
+import Prelude
 
 import Control.DeepSeq
 import Data.Data

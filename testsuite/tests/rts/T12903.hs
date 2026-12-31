@@ -1,10 +1,7 @@
-import Control.Monad (fail, (>>=), (>>))
-import Data.Function (($))
-import Control.Monad ((=<<))
+import Prelude
 import Control.Exception
 import System.IO
 import System.Posix
-import Prelude (error)
 
 main = do
   (pout1, pin1) <- createPipe

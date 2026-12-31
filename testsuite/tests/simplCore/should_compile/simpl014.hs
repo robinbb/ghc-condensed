@@ -7,9 +7,7 @@
 
 module ShouldCompile where
 
- import Data.Int (Int)
- import Data.String (String)
- import System.IO (IO)
+ import Prelude
 
  data IHandler st where
      IHandler :: forall st ev res.

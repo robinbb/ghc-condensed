@@ -1,4 +1,4 @@
-T2544.hs:25:12: error: [GHC-83865]
+T2544.hs:21:12: error: [GHC-83865]
     • Couldn't match type: IxMap i0
                      with: IxMap l
       Expected: IxMap (l :|: r) [Int]
@@ -9,5 +9,5 @@ T2544.hs:25:12: error: [GHC-83865]
       In an equation for ‘empty’: empty = BiApp empty empty
       In the instance declaration for ‘Ix (l :|: r)’
     • Relevant bindings include
-        empty :: IxMap (l :|: r) [Int] (bound at T2544.hs:25:4)
+        empty :: IxMap (l :|: r) [Int] (bound at T2544.hs:21:4)
 

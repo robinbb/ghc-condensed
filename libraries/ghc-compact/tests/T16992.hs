@@ -1,7 +1,6 @@
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Bifunctor
 import Foreign.Ptr
-import qualified Data.ByteString as BS
 import qualified Data.ByteString.Unsafe as BS
 import qualified GHC.Compact as Compact
 import qualified GHC.Compact.Serialized as CompactSerialize

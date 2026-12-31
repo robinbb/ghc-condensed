@@ -4,7 +4,7 @@
 
 module TD_TH_splice where
 
-import Data.Functor (Functor(fmap))
+import Prelude
 
 import Data.Kind (Type)
 

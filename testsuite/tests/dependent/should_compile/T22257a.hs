@@ -2,7 +2,7 @@
 
 module T22257a where
 
-import Control.Monad (Monad(return))
+import Prelude
 
 import Data.Kind (Type)
 

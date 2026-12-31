@@ -1,9 +1,4 @@
-import Prelude (fromInteger)
-import Data.List ((++))
-import Data.Function (($))
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
-import Prelude (fromIntegral)
+import Prelude
 import Data.Bits
 import Data.Word
 import Debug.Trace

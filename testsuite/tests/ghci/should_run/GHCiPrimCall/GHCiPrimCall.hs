@@ -2,14 +2,7 @@
 
 module Main where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Control.Monad ((=<<))
-import Data.Bounded (Bounded(maxBound, minBound))
-import System.IO (print, putStrLn)
-import Prelude (Fractional((/)), Integer)
+import Prelude
 
 import GHC.Int
 import GHC.Word

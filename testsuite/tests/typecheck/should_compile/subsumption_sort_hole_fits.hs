@@ -1,6 +1,4 @@
-import Control.Monad (Monad(return))
-import Data.String (String)
-import System.IO (IO)
+import Prelude
 _f :: [String]
 _f = _ "hello, world"
 

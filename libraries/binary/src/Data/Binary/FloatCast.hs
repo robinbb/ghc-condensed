@@ -13,7 +13,7 @@ module Data.Binary.FloatCast
 
   ) where
 
-import Prelude (Double, Float)
+import Prelude
 
 
 import Data.Word (Word32, Word64)

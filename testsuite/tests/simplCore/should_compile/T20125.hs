@@ -4,8 +4,7 @@
 
 module T20125 where
 
-import Data.Int (Int)
-import Prelude (seq)
+import Prelude
 
 data T = MkT Int Int
 

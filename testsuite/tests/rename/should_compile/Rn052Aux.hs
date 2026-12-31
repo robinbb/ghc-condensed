@@ -1,7 +1,7 @@
 
 module Rn052Aux where
 
-import Data.Bool (Bool)
+import Prelude
 
 class C a where
     f :: a -> Bool

@@ -1,14 +1,7 @@
 {-# OPTIONS_GHC -dcore-lint #-}
 module Main where
 
-import Data.Eq ((==))
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.Function (id, ($))
-import Data.Int (Int)
-import System.IO (IO, putStrLn)
-import Prelude (Num((-)))
+import Prelude
 
 import GHC.Stack
 

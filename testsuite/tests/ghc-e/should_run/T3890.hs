@@ -1,9 +1,8 @@
 module Main (main) where
 
-import Control.Monad ((>>))
+import Prelude
 
 import System.Exit
-import System.IO
 
 main :: IO ()
 main = do putStrLn "Q1"

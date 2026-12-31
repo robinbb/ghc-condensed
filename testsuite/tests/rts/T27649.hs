@@ -7,15 +7,7 @@
 -- bump-allocates constructors in the nursery and never hits this path.
 module Main where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.List (map, sum)
-import Data.Function (const, (.))
-import Control.Monad (Monad(return))
-import Data.Int (Int)
-import System.IO (IO, print)
-import Prelude (Num((+)))
+import Prelude
 
 import System.Mem (performMajorGC)
 import Control.Monad (forM, forM_)

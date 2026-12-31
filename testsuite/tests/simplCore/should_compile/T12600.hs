@@ -1,9 +1,6 @@
 module T12600 where
 
-import Data.Bool (Bool, (&&))
-import Data.Function (id, ($))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
+import Prelude
 
 -- We don't want to see any dictionary-passing in foo. Everything
 -- should be inlined or specialized away.

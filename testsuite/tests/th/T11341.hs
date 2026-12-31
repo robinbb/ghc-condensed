@@ -1,12 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T11341 where
 
-import Control.Monad (fail, (>>=))
-
-import Data.Char (Char)
-import Data.Function (($))
-import Control.Monad (Monad(return, (>>)))
-import Data.Int (Int)
+import Prelude
 
 import Language.Haskell.TH
 import System.IO

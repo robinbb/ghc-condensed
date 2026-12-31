@@ -1,8 +1,5 @@
 {-# LANGUAGE MagicHash, UnboxedTuples #-}
-import Prelude (fromInteger)
-import Data.Function (($))
-import System.IO (print)
-import Prelude (Num((-)))
+import Prelude
 import Control.Monad
 import Data.Array.Base
 import Foreign.Marshal.Array

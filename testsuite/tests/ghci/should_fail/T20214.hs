@@ -2,8 +2,7 @@
 
 module T20214 where
 
-import Data.Function (($))
-import System.IO (print)
+import Prelude
 
 import GHC.Exts
 

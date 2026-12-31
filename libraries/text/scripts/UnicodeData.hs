@@ -11,9 +11,7 @@ module UnicodeData
     , parseUD
     ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 import Debug.Trace
 import Arsec hiding (semi)

@@ -3,7 +3,7 @@
 
 module Foo where 
 
-import Data.List ((++))
+import Prelude
 
 x = ['x'] ++ "haskell"
 

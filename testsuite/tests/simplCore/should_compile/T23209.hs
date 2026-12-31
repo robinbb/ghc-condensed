@@ -6,7 +6,7 @@
 module T23209 where
 
 import T23209_Aux
-import Prelude (error)
+import Prelude
 
 f a = let w = if a then Allocator (ArrayWriter s)
                    else Allocator (ArrayWriter e)

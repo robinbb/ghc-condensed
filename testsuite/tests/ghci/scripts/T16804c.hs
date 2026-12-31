@@ -1,6 +1,6 @@
 module T16804c where
 
-import Data.Bool (Bool)
+import Prelude
 
 import T16804a
 

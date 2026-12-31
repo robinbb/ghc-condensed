@@ -6,16 +6,7 @@
 -- reason, this gives a speedup.
 {-# LANGUAGE BangPatterns #-}
 
-import Prelude (fromInteger, maybe, error)
-import Data.List (concat, replicate, splitAt, take, (++))
-import Data.Bool (Bool(True), (||))
-import Data.Function ((.))
-import Control.Monad ((=<<))
-import Data.Ord (Ord(min, (>), (>=)))
-import Text.Read (read)
-import Text.Show (Show(show))
-import System.IO (putStr)
-import Prelude (Integral(divMod, mod), Num((*), (+), (-)))
+import Prelude
 import System.Environment
 import qualified Data.List.NonEmpty as NE
 

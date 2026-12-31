@@ -1,12 +1,6 @@
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.List (map, sum)
-import Data.Function (($))
-import Data.Ord (Ord((>)))
-import System.IO (print)
-import Prelude (Integral(divMod), Num((+), (-)), (^))
+import Prelude
 
 import Data.Int
 

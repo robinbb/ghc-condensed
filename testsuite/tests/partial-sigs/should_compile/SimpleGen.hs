@@ -1,7 +1,7 @@
 {-# LANGUAGE PartialTypeSignatures #-}
 module SimpleGen where
 
-import Data.Bool (Bool(True))
+import Prelude
 
 bar :: _ -> Bool
 bar _ = True

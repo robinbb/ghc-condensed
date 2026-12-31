@@ -1,10 +1,10 @@
-DoParamM.hs:150:25: error: [GHC-83865]
+DoParamM.hs:144:25: error: [GHC-83865]
     • Couldn't match expected type ‘Int’ with actual type ‘Char’
     • In the second argument of ‘(==)’, namely ‘v'’
       In the first argument of ‘return’, namely ‘(v == v')’
       In a stmt of a 'do' block: return (v == v')
 
-DoParamM.hs:290:28: error: [GHC-83865]
+DoParamM.hs:284:28: error: [GHC-83865]
     • Couldn't match type ‘Unlocked’ with ‘Locked’
       Expected: LIO Locked Locked ()
         Actual: LIO Unlocked Locked ()
@@ -17,7 +17,7 @@ DoParamM.hs:290:28: error: [GHC-83865]
             = do tlock2_do
                  tlock2_do
 
-DoParamM.hs:306:37: error: [GHC-83865]
+DoParamM.hs:300:37: error: [GHC-83865]
     • Couldn't match type ‘Locked’ with ‘Unlocked’
       Expected: LIO Unlocked Unlocked ()
         Actual: LIO Locked Unlocked ()

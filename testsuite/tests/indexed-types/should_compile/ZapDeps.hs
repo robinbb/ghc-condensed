@@ -2,7 +2,7 @@
 
 module ZapDeps where
 
-import Prelude (undefined, type (~))
+import Prelude
 
 import Data.Kind ( Type )
 

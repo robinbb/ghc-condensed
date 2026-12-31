@@ -1,7 +1,6 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE BangPatterns #-}
-import Prelude (fromInteger)
-import System.IO (print, putStrLn)
+import Prelude
 import GHC.Exts
 import System.IO.Unsafe ( unsafePerformIO )
 

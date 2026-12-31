@@ -1,7 +1,7 @@
 {-# LANGUAGE Haskell2010 #-}
 module Bug613  where
 
-import Prelude (Either(Left, Right))
+import Prelude hiding (Functor)
 
 class Functor f where
   fmap :: (a -> b) -> f a -> f b

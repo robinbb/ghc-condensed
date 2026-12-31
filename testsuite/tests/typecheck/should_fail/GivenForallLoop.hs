@@ -1,11 +1,7 @@
 
 module GivenForallLoop where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Prelude (type (~))
+import Prelude
 
 type family F a b
 

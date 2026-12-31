@@ -2,11 +2,7 @@
 
 module Main(main) where
 
-import Prelude (fromInteger)
-
-import Data.Either (either)
-import Text.Show (Show(show))
-import Prelude (error)
+import Prelude
 
 import Control.Monad
 import System.Directory (removeFile, doesFileExist)

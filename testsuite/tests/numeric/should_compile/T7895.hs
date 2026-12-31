@@ -2,7 +2,7 @@
 
 module T7895 where
 
-import Prelude (fromInteger)
+import Prelude
 
 import Data.Int
 import Data.Word

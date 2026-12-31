@@ -1,18 +1,8 @@
 
 module Main(main) where
 
-import Data.Eq ((==))
-import Prelude (fromInteger, fromRational, maybe)
-import Prelude (error)
+import Prelude
 
-import Data.List (length, map)
-import Data.Bool (Bool(True))
-import Data.Ord (Ord((<), (<=)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (putStrLn)
-import Prelude (Floating(exp), Fractional((/)), Integral(div, mod),
-                Num((*), (+), (-)), RealFrac(truncate), fromIntegral)
 import qualified Data.List.NonEmpty as NE
 
 --import Int( Num(fromInt) )

@@ -1,9 +1,7 @@
 {-# LANGUAGE PatternSynonyms, RecordWildCards #-}
 module T11987a where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 pattern Point :: Int -> Int -> (Int, Int)
 pattern Point{x, y} = (x, y)

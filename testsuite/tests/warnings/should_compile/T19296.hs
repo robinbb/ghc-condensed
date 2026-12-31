@@ -2,11 +2,7 @@
 {-# LANGUAGE DefaultSignatures #-}
 module M ( f , g, h, Foo(..), bar) where
 
-import Data.Bool (otherwise)
-import Data.Eq (Eq)
-import Data.Ord (Ord((<=)))
-import Data.Int (Int)
-import Text.Show (Show)
+import Prelude
 
 -- Redundant constraint
 f :: Eq a => a -> ()

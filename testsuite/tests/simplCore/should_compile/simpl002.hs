@@ -3,9 +3,7 @@
 -- !!! class/instance mumble that failed Lint at one time
 --
 module ShouldCompile where
-import Data.Bool (Bool)
-import Data.Int (Int)
-import Prelude (error)
+import Prelude
 class Foo a where
    op :: Int -> a -> Bool
 

@@ -2,8 +2,7 @@
 {-# LANGUAGE ExtendedLiterals #-}
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnboxedTuples #-}
-import Control.Monad ((>>))
-import System.IO (IO, print)
+import Prelude
 import GHC.Exts
 import GHC.Prim
 import GHC.Int

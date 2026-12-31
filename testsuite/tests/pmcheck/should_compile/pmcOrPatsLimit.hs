@@ -4,11 +4,7 @@
 -- in this compiler a match over -fmax-pmcheck-models is an error.
 module PmcOrPatsLimit where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True))
-import Data.Ord (Ordering(EQ, GT, LT))
-import Data.Int (Int)
+import Prelude
 
 careful :: Ordering -> Ordering -> Ordering -> Ordering -> Ordering -> Ordering -> Ordering -> Ordering -> Ordering -> Ordering -> Ordering -> Ordering -> Ordering -> Bool -> Int
 careful (LT;GT) (LT;GT) (LT;GT) (LT;GT) (LT;GT) (LT;GT) (LT;GT) (LT;GT) (LT;GT) (LT;GT) (LT;GT) (LT;GT) (LT;GT) False = 1

@@ -1,13 +1,6 @@
 module T20103 where
 
-import Data.Eq ((==))
-import Prelude (fromInteger, maybe, error)
-
-import Data.List (length)
-import Data.Tuple (fst)
-import Data.Function (($), (.))
-import Data.Int (Int)
-import Prelude (Num((-)))
+import Prelude
 
 import GHC.Stack
 import qualified Data.List.NonEmpty as NE

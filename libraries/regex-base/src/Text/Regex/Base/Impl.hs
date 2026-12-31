@@ -40,15 +40,7 @@
 
 module Text.Regex.Base.Impl(polymatch,polymatchM) where
 
-import Control.Monad (fail)
-import Prelude (fromInteger)
-
 import Prelude
-  ( Maybe(Nothing,Just)
-  , ($)
-  , fst, return
-  )
-import Control.Monad.Fail (MonadFail)
 
 import Text.Regex.Base
 import Data.Array((!))

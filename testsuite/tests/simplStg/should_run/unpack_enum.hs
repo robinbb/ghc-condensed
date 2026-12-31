@@ -10,19 +10,7 @@
 
 module Main where
 
-import Control.Monad ((>>), (>>=))
-
-import Data.List ((++))
-import Data.Char (Char)
-import Data.Function (($))
-import Data.Eq (Eq)
-import Data.Ord (Ord((>)))
-import Data.Bounded (Bounded)
-import Data.Enum (Enum)
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO, print, putStrLn)
+import Prelude
 
 import GHC.Exts.Heap.Closures (closureSize, asBox)
 import Control.Exception (evaluate)

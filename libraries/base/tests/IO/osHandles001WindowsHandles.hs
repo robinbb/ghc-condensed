@@ -1,10 +1,6 @@
 {-# LANGUAGE TypeApplications #-}
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Data.Function (($))
-import System.IO (getLine, putStrLn)
-import Control.Monad (mapM_)
+import Prelude
 import Control.Exception (SomeException, try)
 import System.IO (stdin, stdout, stderr)
 import System.IO.OS

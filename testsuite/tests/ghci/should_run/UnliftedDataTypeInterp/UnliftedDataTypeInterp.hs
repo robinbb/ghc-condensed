@@ -2,15 +2,7 @@
 
 module Main where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (map, (++))
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Data.String (String)
-import System.IO (IO, print, putStrLn)
+import Prelude
 
 {-
   Test pattern matching on unlifted data types in ghci

@@ -4,19 +4,7 @@
 
 module Main (main) where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Bool (otherwise, (&&))
-import Data.Function (const, ($), (.))
-import Data.Eq (Eq)
-import Data.Ord (Ord((<), (<=), (>)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
-import Prelude (Num((-)), error)
+import Prelude
 
 import Control.Concurrent.MVar
 -- IUT

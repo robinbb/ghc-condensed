@@ -3,7 +3,7 @@
 {-# LANGUAGE PartialTypeSignatures #-}
 module TypedSplice where
 
-import Data.Bool (Bool, not)
+import Prelude
 
 import Language.Haskell.TH
 

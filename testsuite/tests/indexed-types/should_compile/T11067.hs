@@ -3,9 +3,8 @@
 
 module T11067 where
 
-import Prelude (type (~))
+import Prelude
 
-import Data.Monoid
 import GHC.Exts (Constraint)
 
 type family Skolem (p :: k -> Constraint) :: k

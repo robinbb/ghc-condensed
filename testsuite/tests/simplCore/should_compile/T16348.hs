@@ -1,6 +1,6 @@
 module T16348 where
 
-import Prelude (fromInteger)
+import Prelude
 
 data V2 a = V2 !a !a
 

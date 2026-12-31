@@ -2,12 +2,7 @@
 --
 module Main(main) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (map)
-import Data.Int (Int)
-import System.IO (print, putStrLn)
+import Prelude
 
 import Numeric
 

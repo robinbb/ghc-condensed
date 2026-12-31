@@ -1,4 +1,4 @@
-import System.IO (IO)
+import Prelude
 import HackageBenchmark
 
 main :: IO ()

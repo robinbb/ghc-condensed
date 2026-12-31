@@ -1,13 +1,7 @@
 
 module T6001 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Int (Int)
-import Prelude (Num(fromInteger, (+), (*), abs, signum), undefined)
-import Prelude (error)
+import Prelude
 
 data DayKind = Work | Rest
 

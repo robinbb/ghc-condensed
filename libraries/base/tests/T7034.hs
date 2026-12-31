@@ -1,9 +1,4 @@
-import Control.Monad ((>>))
-import Data.Function (($))
-import Data.String (String)
-import Text.Read (read)
-import System.IO (IO, print)
-import Prelude (Double)
+import Prelude
 main :: IO ()
 main = do
   print $ r "1E100000"

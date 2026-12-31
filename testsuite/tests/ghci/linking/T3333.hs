@@ -1,6 +1,6 @@
 module WeakTest where
 
-import System.IO (IO)
+import Prelude
 
 import Foreign.C.Types
 

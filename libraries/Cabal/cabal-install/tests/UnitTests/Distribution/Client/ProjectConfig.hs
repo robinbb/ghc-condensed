@@ -10,23 +10,7 @@
 
 module UnitTests.Distribution.Client.ProjectConfig (tests) where
 
-import Prelude (fromInteger)
-
-import Data.List (break, concat, elem, filter, map, null, span, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst)
-import Data.Bool (Bool(False), not)
-import Data.Function (id, ($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Eq (Eq((==)))
-import Data.Bounded (Bounded(maxBound, minBound))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show(show))
-import Prelude (type (~))
+import Prelude
 
 import Control.Monad
 import Data.Either (isRight)

@@ -3,13 +3,7 @@
 
 module Main (main) where
 
-import Prelude (fromInteger, fromRational)
-
-import Data.List (map, sum)
-import Data.Function (($))
-import Data.Int (Int)
-import System.IO (IO, print)
-import Prelude (Double, Fractional((/)), Num((*), (+), (-)), fromIntegral)
+import Prelude
 
 main :: IO ()
 main = let n = 1000000

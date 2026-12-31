@@ -1,11 +1,6 @@
 module BottomFromInnerLambda where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Text.Show (Show(show))
-import Prelude (error, seq)
+import Prelude
 
 expensive :: Int -> Int
 expensive 0 = 0

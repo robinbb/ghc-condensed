@@ -1,8 +1,7 @@
 {-# LANGUAGE PatternSynonyms #-}
 module BundleInternal (A(NewA,MkA, NoA)) where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Int (Int)
+import Prelude
 
 newtype A = NewA (Maybe Int)
 

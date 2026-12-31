@@ -1,7 +1,7 @@
 
 module T12127a where
 
-import Data.Int (Int)
+import Prelude
 
 class C a where
   data T a

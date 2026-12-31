@@ -8,15 +8,10 @@ module Main
     -- (main)
 where
 
-import Prelude (fromInteger)
-
-import Data.Function (id, ($))
-import Control.Applicative (Applicative(pure))
-import Data.Enum (Enum(succ))
+import Prelude
 
 import Control.Monad
 import Control.Concurrent
-import System.IO
 import GHC.Data.SmallArray
 import GHC.Exts
 import GHC.IO

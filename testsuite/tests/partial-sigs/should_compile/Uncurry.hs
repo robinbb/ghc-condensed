@@ -1,7 +1,7 @@
 {-# LANGUAGE PartialTypeSignatures #-}
 module Uncurry where
 
-import Data.Tuple (uncurry)
+import Prelude
 
 unc :: (_ -> _ -> _) -> (_, _) -> _
 unc = uncurry

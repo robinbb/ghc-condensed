@@ -2,10 +2,7 @@
 
 module Foo where
 
-import Control.Monad (fmap, return, (>>=))
-import Prelude (fromInteger)
-
-import Data.List (take)
+import Prelude
 
 import Data.List (inits)
 import GHC.Exts

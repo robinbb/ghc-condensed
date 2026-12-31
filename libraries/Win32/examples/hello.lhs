@@ -9,9 +9,7 @@ Demonstrates how the Win32 library can be put to use.
 {-# LANGUAGE ScopedTypeVariables #-}
 module Main(main) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 import Control.Monad (when, void)
 import Control.Exception (SomeException, bracket, try)

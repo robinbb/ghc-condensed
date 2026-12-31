@@ -11,11 +11,7 @@ module Parse
        useP)                                          --  using a parser
       where
 
-import Data.List (null, (++))
-import Data.Bool (Bool)
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Prelude (error, maybe)
+import Prelude
 
 import Data.Char -- 1.3
 import qualified Data.List.NonEmpty as NE

@@ -1,52 +1,52 @@
-T17340.hs:21:4: warning: [GHC-38520] [-Wredundant-bang-patterns]
+T17340.hs:17:4: warning: [GHC-38520] [-Wredundant-bang-patterns]
     Pattern match has redundant bang
     In an equation for ‘f’: f x = ...
 
-T17340.hs:25:4: warning: [GHC-38520] [-Wredundant-bang-patterns]
+T17340.hs:21:4: warning: [GHC-38520] [-Wredundant-bang-patterns]
     Pattern match has redundant bang
     In an equation for ‘g’: g _x = ...
 
-T17340.hs:29:9: warning: [GHC-38520] [-Wredundant-bang-patterns]
+T17340.hs:25:9: warning: [GHC-38520] [-Wredundant-bang-patterns]
     Pattern match has redundant bang
     In an equation for ‘h’: h _x = ...
 
-T17340.hs:33:4: warning: [GHC-38520] [-Wredundant-bang-patterns]
+T17340.hs:29:4: warning: [GHC-38520] [-Wredundant-bang-patterns]
     Pattern match has redundant bang
     In an equation for ‘k’: k _ = ...
 
-T17340.hs:37:1: error: [GHC-94210]
+T17340.hs:33:1: error: [GHC-94210]
     Pattern match has inaccessible right hand side
     In an equation for ‘t’: t !() True = ...
 
-T17340.hs:42:1: error: [GHC-53633]
+T17340.hs:38:1: error: [GHC-53633]
     Pattern match is redundant
     In an equation for ‘q’: q !True = ...
 
-T17340.hs:47:4: warning: [GHC-38520] [-Wredundant-bang-patterns]
+T17340.hs:43:4: warning: [GHC-38520] [-Wredundant-bang-patterns]
     Pattern match has redundant bang
     In an equation for ‘i’: i x = ...
 
-T17340.hs:47:8: error: [GHC-53633]
+T17340.hs:43:8: error: [GHC-53633]
     Pattern match is redundant
     In an equation for ‘i’: i !x | x = ...
 
-T17340.hs:54:1: error: [GHC-53633]
+T17340.hs:50:1: error: [GHC-53633]
     Pattern match is redundant
     In an equation for ‘w’: w (T2 _) True = ...
 
-T17340.hs:55:1: error: [GHC-94210]
+T17340.hs:51:1: error: [GHC-94210]
     Pattern match has inaccessible right hand side
     In an equation for ‘w’: w !_ True = ...
 
-T17340.hs:60:7: warning: [GHC-38520] [-Wredundant-bang-patterns]
+T17340.hs:56:7: warning: [GHC-38520] [-Wredundant-bang-patterns]
     Pattern match has redundant bang
     In an equation for ‘z’: z x = ...
 
-T17340.hs:60:11: error: [GHC-53633]
+T17340.hs:56:11: error: [GHC-53633]
     Pattern match is redundant
     In an equation for ‘z’: z t2 !x | T2 _ <- t2, x = ...
 
-T17340.hs:61:11: error: [GHC-94210]
+T17340.hs:57:11: error: [GHC-94210]
     Pattern match has inaccessible right hand side
     In an equation for ‘z’: z t2 !x | !_ <- t2, x = ...
 

@@ -1,7 +1,7 @@
 {-# LANGUAGE TypeOperators #-}
 module T19374 where
 
-import Data.List ((++))
+import Prelude
 
 (%%) :: [a] -> [a] -> [a]
 (%%) = (++)

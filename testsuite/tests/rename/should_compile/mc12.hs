@@ -7,10 +7,8 @@
 
 module ShouldCompile where
 
-import Control.Monad (return, (>>=))
+import Prelude
 import Control.Monad.Zip (mzip)
-
-import Data.Char (Char)
 
 t :: [(Char,Char)]
 t = [ (a,b) | a <- "foo" | b <- "bar" ]

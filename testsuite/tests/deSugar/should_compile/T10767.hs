@@ -1,12 +1,7 @@
 
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Text.Show (Show)
-import System.IO (IO, print)
-import Prelude (Num((+)))
+import Prelude
 
 {- ghc-7.8.4 and ghc-7.10.2 showed a confusing warning:
 

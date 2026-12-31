@@ -1,13 +1,6 @@
 {-# LANGUAGE MagicHash #-}
 
-import Control.Monad ((>>))
-import Data.List ((++))
-import Data.Maybe (Maybe(Just))
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Data.Eq (Eq((/=)))
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
+import Prelude
 import Type.Reflection
 import Data.Binary
 import GHCi.TH.Binary ()

@@ -24,9 +24,7 @@ where
 -- mapix.h does define MAPI_LOGOFF_SHARED, but the various flags
 -- clash with each other.
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 import Control.Exception    ( bracket, handle, finally, onException
                             , IOException )

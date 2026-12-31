@@ -3,12 +3,10 @@
 
 module Super where
 
-import Data.Function (const)
-import Prelude (undefined)
+import Prelude
 
 import Data.Kind
 import Data.Proxy
-import GHC.Exts
 
 class (a ~ b) => C a b
 data SameKind :: k -> k -> Type where

@@ -1,15 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module Main where
 
-import Control.Monad (fail, (>>=))
-
-import Data.List (all)
-import Data.Maybe (Maybe)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import System.IO (IO, print)
-import Prelude (error)
+import Prelude
 
 import Language.Haskell.TH
 import Language.Haskell.TH.Syntax (lift)

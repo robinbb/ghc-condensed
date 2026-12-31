@@ -1,11 +1,7 @@
 {-# LANGUAGE GHC2021 #-}
 {-# LANGUAGE OverloadedRecordDot #-}
 {-# LANGUAGE UndecidableInstances #-} module Main where
-import Prelude (fromInteger)
-import Data.Char (Char)
-import Data.Int (Int)
-import System.IO (IO, print)
-import Prelude (type (~))
+import Prelude
 import GHC.Records
 
 -- large-records mangles record definitions to look like below to 

@@ -3,7 +3,7 @@
 
 module T12844 where
 
-import Prelude (type (~))
+import Prelude
 
 barWraper :: ('(r,r') ~ Head rngs, Foo rngs) => FooData rngs
 barWraper = bar

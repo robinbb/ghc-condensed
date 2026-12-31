@@ -6,8 +6,7 @@ module TH_spliceDecl4_Lib(
   IncrSelf(..)
 )
 where
-import Data.Bool (Bool(True))
-import Data.Int (Int)
+import Prelude
 import Language.Haskell.TH
 
 class IncrSelf a where

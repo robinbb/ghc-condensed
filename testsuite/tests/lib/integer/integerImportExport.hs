@@ -2,11 +2,7 @@
 
 module Main (main, MBA(..), BA(..), indexByteArray, lengthByteArray, unpackByteArray) where
 
-import Prelude (fromInteger)
-
-import Data.List (take, zip)
-import System.IO (print)
-import Prelude (Num((*), (-)), fromIntegral, (^))
+import Prelude
 
 import Data.Bits
 import Data.Word
@@ -15,7 +11,6 @@ import Unsafe.Coerce (unsafeCoerce#)
 
 import GHC.Word
 import GHC.Base
-import GHC.Num.Integer
 import qualified GHC.Num.Integer as I
 
 exportInteger :: Integer -> MutableByteArray# RealWorld -> Word# -> Int# -> IO Word

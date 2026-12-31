@@ -4,19 +4,7 @@
 
 module Main (main, IBA(..)) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger, maybe)
-import Prelude (error)
-
-import Data.List (map, reverse, take)
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Show (Show(showsPrec))
-import System.IO (print)
-import Prelude (fromIntegral)
+import Prelude
 
 import Data.Word
 import GHC.Exts

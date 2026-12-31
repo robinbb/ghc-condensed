@@ -2,11 +2,7 @@
 
 module T20666b where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Eq (Eq)
+import Prelude
 
 type family F a
 

@@ -4,24 +4,7 @@ module Test.Format.Format (
     testFormat,
 ) where
 
-import Data.Eq ((==))
-import Control.Monad ((>>=))
-import Prelude (fromInteger, fromRational)
-
-import Data.List (dropWhile, elem, length, replicate, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True), (&&))
-import Data.Function (id, ($))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative(pure))
-import Data.Ord (Ord((<=)))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Integer, Integral(toInteger),
-                Num((*), (+), (-)), RealFrac(floor),
-                fromIntegral)
+import Prelude
 
 import Data.Char
 import Data.Fixed as F

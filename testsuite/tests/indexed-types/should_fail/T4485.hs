@@ -14,18 +14,7 @@
   #-}
 module XMLGenerator where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad)
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.String (String)
-import System.IO (IO)
-import Prelude (type (~))
-import Prelude (error)
+import Prelude
 
 newtype XMLGenT m a = XMLGenT (m a)
    deriving (Functor, Applicative, Monad)

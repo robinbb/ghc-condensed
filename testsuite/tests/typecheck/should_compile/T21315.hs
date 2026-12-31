@@ -1,7 +1,6 @@
 module T21315 where
 
-import Data.Eq (Eq)
-import Data.Ord (Ord)
+import Prelude
 
 data T a = MkT a deriving (Eq, Ord)
 

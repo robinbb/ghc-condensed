@@ -1,8 +1,7 @@
 
 module T9085 where
 
-import Data.Bool (Bool)
-import Data.Int (Int)
+import Prelude
 
 type family F a where
   F _ = Int

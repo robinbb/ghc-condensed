@@ -1,8 +1,7 @@
 
 module PList1 where
-import Data.List (reverse, (++))
+import Prelude
 import qualified Data.List.NonEmpty as NE
-import Prelude (maybe, error, (.))
 -- Polymorphic lists 1: requires smart-app-res
 
 type Sid = forall a . a -> a

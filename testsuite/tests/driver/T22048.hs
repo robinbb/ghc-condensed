@@ -1,7 +1,6 @@
 module T22048 where
 
-import Data.List (map)
-import Data.Bool (Bool(False, True), not)
+import Prelude
 
 {-# NOINLINE g #-}
 g :: Bool -> Bool

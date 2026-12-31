@@ -1,6 +1,6 @@
 module T5996 where
 
-import Prelude (undefined)
+import Prelude
 
 data C a b = C a b
 a = undefined

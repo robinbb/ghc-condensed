@@ -1,7 +1,6 @@
 module E (h) where
 
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 h :: Int -> Int
 h x = x + x + x + x + x + x + x + x

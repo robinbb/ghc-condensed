@@ -82,7 +82,7 @@
   (Nothing)
   [(L
     (EpAnn
-     (EpaSpan { T20718.hs:8:1-28 })
+     (EpaSpan { T20718.hs:8:1-14 })
      []
      (EpaComments
       []))
@@ -99,8 +99,8 @@
        ((,,,)
         (EpTok
          (EpaSpan { <no location info> }))
-        (EpTok (EpaSpan { T20718.hs:8:16 }))
-        (EpTok (EpaSpan { T20718.hs:8:28 }))
+        (EpTok (EpaSpan { <no location info> }))
+        (EpTok (EpaSpan { <no location info> }))
         []))
       (NoSourceText)
       (UserWrittenImport))
@@ -116,35 +116,7 @@
      (False)
      (NotQualified)
      (Nothing)
-     (Just
-      ((,)
-       (Exactly)
-       [(L
-         (EpAnn
-          (EpaSpan { T20718.hs:8:17-27 })
-          []
-          (EpaComments
-           []))
-         (IEVar
-          (Nothing)
-          (L
-           (EpAnn
-            (EpaSpan { T20718.hs:8:17-27 })
-            []
-            (EpaComments
-             []))
-           (IEName
-            (NoExtField)
-            (L
-             (EpAnn
-              (EpaSpan { T20718.hs:8:17-27 })
-              (NameAnnTrailing
-               [])
-              (EpaComments
-               []))
-             (Unqual
-              {OccName: fromInteger}))))
-          (Nothing)))]))))]
+     (Nothing)))]
   [(L
     (EpAnn
      (EpaSpan { T20718.hs:10:1-5 })

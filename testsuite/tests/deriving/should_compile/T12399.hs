@@ -1,7 +1,7 @@
 {-# LANGUAGE DeriveFunctor, MagicHash, UnboxedTuples #-}
 module T12399 where
 
-import Data.Functor (Functor)
+import Prelude
 
 import GHC.Exts
 

@@ -2,12 +2,7 @@
 -- !!! special handling of unboxed tuples in desugarer.
 module ShouldCompile where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import Prelude (Num((-)))
+import Prelude
 
 f :: Int -> (Int,Int)
 f x = 

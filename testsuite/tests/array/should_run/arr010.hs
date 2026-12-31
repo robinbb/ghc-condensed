@@ -3,12 +3,7 @@
 --
 module Main(main) where
 
-import Prelude (fromInteger)
-
-import Data.List (concat, repeat, take)
-import Data.Function (($))
-import System.IO (print)
-import Prelude (Num((+)))
+import Prelude
 
 import Data.Array
 

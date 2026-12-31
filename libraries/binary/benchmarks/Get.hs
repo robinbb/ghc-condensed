@@ -6,21 +6,8 @@
 
 module Main where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (concat, foldr, replicate, reverse, sum)
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False), otherwise)
-import Data.Function (($), (.))
-import Control.Monad (Monad(return))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Integer, Integral(div), Num((*), (+), (-)), error,
-                fromIntegral, seq, undefined, ($!))
 
 import Control.DeepSeq
 import Control.Exception (evaluate)
@@ -30,7 +17,6 @@ import qualified Data.ByteString.Char8 as C8
 import qualified Data.ByteString.Lazy as L
 import Data.Bits
 import Data.Char (ord)
-import Data.List (foldl')
 
 import Control.Applicative
 import Data.Binary

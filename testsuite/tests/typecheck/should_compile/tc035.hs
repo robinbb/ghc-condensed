@@ -1,7 +1,6 @@
 module ShouldSucceed where
 
-import Data.List ((++))
-import Data.Char (Char)
+import Prelude
 
 type AnnExpr a = (a,Expr a)
 

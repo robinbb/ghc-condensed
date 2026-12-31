@@ -1,8 +1,7 @@
 {-# LANGUAGE PartialTypeSignatures #-}
 module EqualityConstraint where
 
-import Data.Bool (Bool(False, True))
-import Prelude (type (~))
+import Prelude
 
 foo :: a ~ Bool => (a, _)
 foo = (True, False)

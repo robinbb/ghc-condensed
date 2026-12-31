@@ -1,11 +1,7 @@
 
 module TH_Depends_Dir_External where
 
-import Control.Monad ((>>=), (>>))
-
-import Data.List ((++))
-import Data.Function (($))
-import Control.Applicative (Applicative(pure))
+import Prelude
 
 import Language.Haskell.TH.Syntax
 import Language.Haskell.TH.Lib

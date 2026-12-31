@@ -6,10 +6,7 @@
 module Main (main)
 where
 
-import Data.Function (($))
-import Data.Int (Int)
-import Data.String (String)
-import System.IO (putStrLn)
+import Prelude
 
 data T a = C
 

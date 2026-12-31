@@ -1,9 +1,7 @@
 
 module Main where
 
-import Control.Monad ((>>))
-
-import System.IO (putStrLn)
+import Prelude
 
 main = do
   putStrLn "hello1"

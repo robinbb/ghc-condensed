@@ -1,8 +1,6 @@
 module T22985b where
 
-import Prelude (fromInteger)
-
-import Prelude (Num, asTypeOf)
+import Prelude
 
 type Phase n = n
 

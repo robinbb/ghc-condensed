@@ -1,14 +1,7 @@
 {-# LANGUAGE MagicHash #-}
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Tuple (snd)
-import Data.Function (($))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (putStrLn)
+import Prelude
 
 import GHC.Exts
 

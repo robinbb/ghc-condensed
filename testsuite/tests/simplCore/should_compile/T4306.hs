@@ -3,7 +3,7 @@
 
 module T4306 where
 
-import Prelude (Double, Floating(cos, sin, sqrt, tan), Num((*), (+)), ($!))
+import Prelude
 
 data D = D {-# UNPACK #-} !Double {-# UNPACK #-} !Double  
 data UPD = UPD {-# UNPACK #-} !Double D

@@ -1,6 +1,6 @@
 module ValidHoleFits where
 
 
-import Prelude (Integer)
+import Prelude
 
 data Moo = Moo Integer

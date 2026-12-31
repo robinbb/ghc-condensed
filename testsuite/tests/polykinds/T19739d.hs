@@ -1,6 +1,6 @@
 module Foo where
 
-import Data.Int (Int)
+import Prelude
 
 import Data.Kind
 import Data.Proxy

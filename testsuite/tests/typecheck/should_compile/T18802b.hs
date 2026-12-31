@@ -1,8 +1,7 @@
 
 module T18802b where
 
-import Data.Char (Char)
-import Prelude (Float)
+import Prelude
 
 data G a where
   MkG :: { fld :: Char } -> G Float

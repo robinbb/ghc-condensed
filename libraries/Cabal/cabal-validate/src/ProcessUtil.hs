@@ -4,19 +4,8 @@ module ProcessUtil
   , timedWithCwd
   ) where
 
-import Control.Monad ((>>), (>>=))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (drop, length, unwords)
-import Data.Function (($), (.))
-import Control.Applicative (Applicative(pure))
-import Data.Ord (Ord((<=), (>)))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show(show))
-import System.IO (FilePath, IO, putStrLn)
-import Prelude (Num((-)))
 
 import Control.Exception (throwIO)
 import Control.Monad (when)

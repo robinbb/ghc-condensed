@@ -1,5 +1,5 @@
 module T26480_aux2 where
 
-import Data.Int (Int)
+import Prelude
 
 data R2 = MkR2 { f2 :: Int }

@@ -2,7 +2,7 @@
 {-# LANGUAGE TemplateHaskell, QuasiQuotes #-}
 module B where
 
-import Control.Monad (Monad(return))
+import Prelude
 
 import QuasiQuotation
 

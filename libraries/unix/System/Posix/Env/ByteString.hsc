@@ -31,17 +31,7 @@ module System.Posix.Env.ByteString (
        , getArgs
 ) where
 
-import Prelude (fromInteger)
-
-import Data.List (map, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(True), otherwise)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Data.Eq (Eq((/=), (==)))
-import Data.Enum (Enum(fromEnum))
-import System.IO (IO)
-import Prelude (Num((+), (-)), error, fromIntegral)
+import Prelude
 
 #include "HsUnix.h"
 

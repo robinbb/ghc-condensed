@@ -4,9 +4,7 @@
 
 module T9117 where
 
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Int (Int)
+import Prelude
 
 import Data.Coerce
 

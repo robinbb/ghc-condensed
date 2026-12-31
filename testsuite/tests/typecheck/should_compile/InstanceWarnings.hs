@@ -1,10 +1,5 @@
 module InstanceWarnings where
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 import InstanceWarnings_aux
 
 data Sel a where

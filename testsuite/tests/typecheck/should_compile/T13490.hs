@@ -1,7 +1,7 @@
 
 module T13490 where
 
-import Prelude (undefined, type (~))
+import Prelude
 
 import Data.Typeable
 

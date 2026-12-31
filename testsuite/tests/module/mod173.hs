@@ -1,6 +1,6 @@
 module ShouldCompile where
 
-import Data.Bool (Bool(True))
+import Prelude
 
 import Mod173_Aux
 

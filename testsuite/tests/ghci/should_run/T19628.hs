@@ -5,14 +5,8 @@
 
 module Main (main) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
+import Prelude
 
-import Data.Maybe (Maybe)
-import System.IO (IO, print, putStrLn)
-import Prelude (Num((+)), undefined)
-
-import GHC.Exts
 import GHC.Arr
 
 import Control.Exception

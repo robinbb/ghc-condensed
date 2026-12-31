@@ -14,15 +14,7 @@ module Test.Cabal.Plan
   ) where
 
 import Data.String (fromString)
-import Data.List (concatMap, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(True))
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Show (Show)
-import System.IO (FilePath)
-import Prelude (error)
+import Prelude
 import Control.Monad
 import Data.Aeson
 import Data.Aeson.Types
@@ -32,9 +24,6 @@ import Distribution.Parsec (eitherParsec, simpleParsec)
 import Distribution.Pretty (prettyShow)
 import Distribution.Types.ComponentName
 import Distribution.Types.Version
-import Data.Int (Int)
-import Data.Either (either)
-import Control.Applicative (pure)
 
 -- TODO: index this
 data Plan = Plan {planInstallPlan :: [InstallItem]}

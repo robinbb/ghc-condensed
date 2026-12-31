@@ -13,20 +13,7 @@
 
 module Input_proc ( read_fs_cs, read_data , read_i_f_pair) where
 
-import Prelude (fromInteger, maybe)
-import Prelude (error, ($))
-
-import Data.List (drop, dropWhile, elem, length, map, null, take,
-                  takeWhile, words)
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function ((.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<=)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (reads)
-import Prelude (Num((+), (-)))
+import Prelude
 
 import Defs
 import S_Array  -- not needed w/ proper module handling

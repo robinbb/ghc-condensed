@@ -1,8 +1,6 @@
 module UnitTests.Distribution.PkgconfigVersion (pkgconfigVersionTests) where
 
-import Data.Either (Either(Right))
-import Data.Function (($))
-import Text.Show (Show(show))
+import Prelude
 
 import Test.Tasty
 import Test.Tasty.QuickCheck

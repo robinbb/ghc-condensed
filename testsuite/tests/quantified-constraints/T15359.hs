@@ -4,7 +4,7 @@
 module T15359 where
 
 
-import Prelude (type (~))
+import Prelude
 
 import Data.Kind (Type)
 class C (a :: Type) (b :: Type)

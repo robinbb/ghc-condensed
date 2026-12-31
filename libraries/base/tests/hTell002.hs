@@ -1,10 +1,7 @@
 -- !!! Testing hSeek
 module Main(main) where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Prelude (Num((-)))
+import Prelude
 
 import System.Directory
 import System.IO

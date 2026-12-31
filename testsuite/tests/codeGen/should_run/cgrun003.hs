@@ -1,6 +1,4 @@
-import Prelude (fromInteger)
-import Data.Int (Int)
-import System.IO (print)
+import Prelude
 main = print (id2 (id2 id2) (42::Int))
 --      where
 --      id2 = s k k

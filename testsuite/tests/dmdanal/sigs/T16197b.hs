@@ -9,7 +9,7 @@
 -- So instead of checking the strictness sig we now check if there is a seq in the worker.
 module T16197b where
 
-import Data.Bool (Bool)
+import Prelude
 
 data T = T !Bool
 data Box a = Box a

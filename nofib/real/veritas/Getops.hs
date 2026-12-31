@@ -1,7 +1,6 @@
 module Getops where
 
-import Data.Bool (Bool(False, True))
-import Data.Char (Char)
+import Prelude
 
 import Core_datatype ()
 
@@ -10,7 +9,6 @@ import Vtslib
 import Type_defs
 
 import Edlib
-import Prelude (error)
 
 
 

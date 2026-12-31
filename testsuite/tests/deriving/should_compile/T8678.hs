@@ -1,8 +1,7 @@
 {-# LANGUAGE DeriveFunctor, StandaloneDeriving #-}
 module T8678 where
 
-import Data.Functor (Functor)
-import Text.Show (Show)
+import Prelude
 
 import Data.Kind (Type)
 

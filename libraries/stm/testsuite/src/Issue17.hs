@@ -9,16 +9,7 @@
 
 module Issue17 (main) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad((>>=)))
-import Data.Int (Int)
-import System.IO (IO)
+import Prelude
 
 import           Control.Concurrent.STM
 import           Test.HUnit.Base        (assertBool, assertEqual)

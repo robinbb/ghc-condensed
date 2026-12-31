@@ -1,7 +1,6 @@
 module Main where
 
-import Data.Bool (Bool(True))
-import System.IO (IO)
+import Prelude
 
 import Data.IntSet as C
 import SetOperations

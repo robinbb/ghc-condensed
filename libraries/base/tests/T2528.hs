@@ -1,15 +1,6 @@
 module Main where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (filter)
-import Data.Bool (Bool(False, True), not)
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<)))
-import Text.Show (Show)
-import System.IO (IO, print)
+import Prelude
 
 import qualified Data.List as L
 

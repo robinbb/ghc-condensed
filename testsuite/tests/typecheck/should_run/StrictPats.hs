@@ -3,14 +3,7 @@
 
 module Main where
 
-import Control.Monad ((>>), (>>=))
-
-import Data.Either (Either(Left, Right))
-import Data.Function (($))
-import Data.Bool (not)
-import System.IO (IO, putStrLn)
-import Prelude (Num, undefined)
-import Prelude (error)
+import Prelude
 
 import Control.Exception
 import GHC.Exts

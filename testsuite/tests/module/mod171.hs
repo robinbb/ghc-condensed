@@ -3,7 +3,7 @@
 
 module M (module Mod171_A, h) where
 
-import Data.Int (Int)
+import Prelude
 
 import Mod171_A -- This isn't unused...
 import Mod171_B -- even though this imports all the same stuff

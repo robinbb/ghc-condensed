@@ -3,8 +3,7 @@
 module InstEqContext  where
 
 
-import Data.Int (Int)
-import Prelude (undefined, type (~))
+import Prelude
 
 {- encoding of
  -      class C a | -> a

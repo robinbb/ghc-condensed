@@ -1,10 +1,7 @@
 -- | A negative literal is one token, -0.0 included (see GHC #13211)
 
 
-import Control.Monad ((>>))
-import Prelude (fromInteger, fromRational, negate)
-import System.IO (print)
-import Prelude (Double, Float, RealFloat(isNegativeZero))
+import Prelude
 floatZero0 = 0 :: Float
 floatZero1 = 0.0 :: Float
 

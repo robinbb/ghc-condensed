@@ -1,15 +1,6 @@
 module X_interface where
 
-import Prelude (fromInteger, maybe)
-
-import Data.List (foldr, length, map)
-import Data.Bool (Bool(False, True), otherwise, (||))
-import Data.Eq (Eq((/=), (==)))
-import Data.Enum (Enum(fromEnum, toEnum))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Integral(div, mod), Num((-)), error)
+import Prelude hiding (exp)
 
 import Edlib
 

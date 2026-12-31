@@ -1,9 +1,7 @@
 
 module Unsatisfiable1 where
 
-import Prelude (fromInteger)
-
-import Data.Char (Char)
+import Prelude
 
 import GHC.TypeError ( Unsatisfiable, unsatisfiable, ErrorMessage(Text) )
 

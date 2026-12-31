@@ -1,8 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T16195 where
 
-import Control.Monad (Monad(return))
-import System.IO (IO, putStrLn)
+import Prelude
 
 import T16195A
 

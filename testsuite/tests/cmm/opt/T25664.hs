@@ -1,9 +1,7 @@
 {-# OPTIONS_GHC -O -fno-full-laziness #-}
 {-# LANGUAGE MagicHash #-}
 
-import Control.Monad (Monad((>>)))
-import Data.Bounded (Bounded(minBound))
-import System.IO (IO, print)
+import Prelude
 import GHC.Exts
 import GHC.Int
 

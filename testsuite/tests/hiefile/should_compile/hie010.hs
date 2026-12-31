@@ -1,9 +1,7 @@
 {-# LANGUAGE TypeApplications #-}
 module MoreExplicitForalls where
 
-import Data.Bool (Bool)
-import Data.Int (Int)
-import Prelude (Double)
+import Prelude
 
 import Data.Proxy
 

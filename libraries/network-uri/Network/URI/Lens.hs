@@ -12,9 +12,7 @@ module Network.URI.Lens
   , uriFragmentLens
   ) where
 
-import Data.Maybe (Maybe)
-import Data.Functor (Functor, (<$>))
-import Data.String (String)
+import Prelude
 
 import           Network.URI
 

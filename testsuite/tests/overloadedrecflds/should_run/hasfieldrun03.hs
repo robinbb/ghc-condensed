@@ -4,9 +4,7 @@
 {-# LANGUAGE UnliftedNewtypes #-}
 {-# LANGUAGE UnliftedDatatypes #-}
 
-import Control.Monad ((>>))
-import System.IO (print)
-import Prelude (type (~))
+import Prelude
 import GHC.Exts (Int#, Int(I#), RuntimeRep(..), UnliftedType, TYPE, (+#))
 import GHC.Records (HasField(..))
 

@@ -2,7 +2,7 @@
 
 module Main where
 
-import Prelude (undefined)
+import Prelude
 
 main :: () -> ()
 main = undefined

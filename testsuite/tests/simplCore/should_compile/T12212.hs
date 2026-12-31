@@ -1,11 +1,7 @@
 
 module T12212 where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Int (Int)
-import Prelude (Num((-)), undefined)
+import Prelude
 
 type family F a
 type instance F Int = Int

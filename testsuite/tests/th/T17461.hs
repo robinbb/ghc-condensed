@@ -2,7 +2,7 @@
 {-# LANGUAGE TypeOperators #-}
 module T17461 where
 
-import Data.Either (Either)
+import Prelude
 
 import Data.Kind
 

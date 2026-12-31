@@ -2,11 +2,7 @@
 
 module T12373 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Control.Monad (Monad(return, (>>)))
+import Prelude
 
 import GHC.MVar
 import GHC.Exts

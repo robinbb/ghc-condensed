@@ -4,12 +4,8 @@
 
 module SingletonsBug where
 
-import Data.Bool (Bool)
-import Data.Function (($))
-import Text.Show (Show)
-import Prelude (error, type (~))
+import Prelude
 
-import Control.Applicative
 import Data.Kind (Type, Constraint)
 
 -----------------------------------

@@ -2,7 +2,7 @@
 
 module TH_scope where
 
-import Data.Int (Int)
+import Prelude
 
 f _ = [d| f :: Int
           f = g

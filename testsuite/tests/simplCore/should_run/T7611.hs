@@ -2,10 +2,7 @@
 
 module Main (main, Age(..)) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Data.Function (id)
-import System.IO (IO, putStrLn)
+import Prelude
 import GHC.Exts
 
 newtype Age = Age Int

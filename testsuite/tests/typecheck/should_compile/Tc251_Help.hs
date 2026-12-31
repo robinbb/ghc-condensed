@@ -1,7 +1,7 @@
 {-# LANGUAGE Haskell2010 #-}
 module Tc251_Help where
 
-import Data.Maybe (Maybe)
+import Prelude
 
 import Data.Kind (Type)
 

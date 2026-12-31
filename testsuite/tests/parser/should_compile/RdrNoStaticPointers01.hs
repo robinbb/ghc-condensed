@@ -3,7 +3,7 @@
 -- identifier.
 module RdrNoStaticPointers01 where
 
-import Data.Int (Int)
+import Prelude
 
 f :: Int -> Int
 f static = static

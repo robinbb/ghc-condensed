@@ -1,13 +1,6 @@
 module Lib (f) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Control.Monad (Monad(return, (>>)))
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (seq)
+import Prelude
 
 import Control.Exception
 

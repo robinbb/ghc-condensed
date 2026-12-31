@@ -50,23 +50,7 @@ implementation of rewriting.
 - ----8<--------8<--------8<--------8<--------8<--------8<--------8<----
 
 > module Main where
-> import Control.Monad (fail, (>>=))
-> import Prelude (fromInteger, maybe)
-> import Data.List (all, any, concat, dropWhile, elem, filter, foldl, foldr,
->                   map, or, repeat, sum, take, takeWhile, zip, (++),
->                   (!!))
-> import Data.Maybe (Maybe(Just, Nothing))
-> import Data.Tuple (fst, snd)
-> import Data.Bool (Bool(False, True), not, (&&), (||))
-> import Data.Char (Char)
-> import Data.Function (const, id, (.))
-> import Data.Eq (Eq((/=), (==)))
-> import Data.Ord (Ord((<), (<=), (>), (>=)))
-> import Data.Int (Int)
-> import Data.String (String)
-> import Text.Read (read)
-> import System.IO (print)
-> import Prelude (Num((+), (-)), error)
+> import Prelude hiding (exp)
 > import System.Environment (getArgs)
 > import qualified Data.List.NonEmpty as NE
 

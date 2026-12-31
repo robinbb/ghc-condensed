@@ -1,14 +1,9 @@
 {-# Language DerivingStrategies       #-}
 {-# Language TypeApplications         #-}
 
-import Control.Monad ((>>))
-import Data.Maybe (Maybe(Just))
-import Data.Int (Int)
-import Text.Show (Show)
-import System.IO (IO, print)
+import Prelude
 import Data.Kind
 import Type.Reflection
-import Prelude (error)
 
 type Dict :: Constraint -> Type
 data Dict cls where

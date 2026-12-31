@@ -3,9 +3,6 @@
 
 module ShouldCompile where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True))
-import Data.Eq (Eq((==)))
+import Prelude
 
 foo = (1,True) == (2,False)

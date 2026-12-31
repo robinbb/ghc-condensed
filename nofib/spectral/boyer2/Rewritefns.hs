@@ -16,9 +16,7 @@ Haskell version:
 
 module Rewritefns (applysubst, rewrite) where
 
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Eq (Eq((==)))
-import Prelude (error)
+import Prelude
 
 import Lisplikefns
 

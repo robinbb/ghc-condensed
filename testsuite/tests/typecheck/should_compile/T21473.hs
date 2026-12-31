@@ -1,8 +1,7 @@
 {-# LANGUAGE ConstraintKinds, TypeOperators #-}
 module Reproducer where
 
-import Data.Int (Int)
-import Prelude (type (~))
+import Prelude
 
 import Data.Kind (Type, Constraint)
 

@@ -1,10 +1,6 @@
 {-# LANGUAGE UnliftedDatatypes #-}
 
-import Prelude (fromInteger)
-import Data.Bool ((||))
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import System.IO (IO, print)
+import Prelude
 import GHC.Exts
 
 type Tree :: forall l. TYPE (BoxedRep l)

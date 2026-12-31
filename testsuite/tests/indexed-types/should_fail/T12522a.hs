@@ -4,10 +4,7 @@
 
 module T12522a where
 
-import Data.List ((++))
-import Data.Function (($))
-import Text.Show (Show(show))
-import Prelude (undefined)
+import Prelude
 
 import Data.Kind (Type)
 

@@ -1,6 +1,6 @@
 module T14590 where
 
-import Data.Int (Int)
+import Prelude
 
 f1, f2, f3, f4 :: Int -> Int -> Int
 f1 x y = (x `_`)  y

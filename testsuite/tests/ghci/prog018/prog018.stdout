@@ -4,12 +4,12 @@
 A.hs:4:1: warning: [GHC-38417] [-Wmissing-signatures (in -Wall)]
     Top-level binding with no type signature: noSignature :: ()
 
-C.hs:10:7: error: [GHC-88464]
+C.hs:8:7: error: [GHC-88464]
     Variable not in scope: variableNotInScope :: ()
 
 Failed, two modules loaded.
 [3 of 3] Compiling C                ( C.hs, interpreted )[interactive-session]
-C.hs:10:7: error: [GHC-88464]
+C.hs:8:7: error: [GHC-88464]
     Variable not in scope: variableNotInScope :: ()
 
 Failed, two modules reloaded.

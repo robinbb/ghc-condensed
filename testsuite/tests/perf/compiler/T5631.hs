@@ -1,18 +1,5 @@
 {-# OPTIONS_GHC -w #-} module Main (main, HappyAbsSyn(..)) where
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Data.List (filter, map, null, reverse, zip, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (fst, snd)
-import Data.Bool (not)
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (putStrLn)
-import Prelude (Num((-)), error, seq)
+import Prelude
 import Control.Monad(when)
 import System.Exit
 

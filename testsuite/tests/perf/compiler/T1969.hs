@@ -1,7 +1,7 @@
 
 module T1969 where
 
-import Data.String (String)
+import Prelude
 
 class C a where
     c :: a -> String

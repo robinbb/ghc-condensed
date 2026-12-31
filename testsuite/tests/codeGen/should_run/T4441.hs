@@ -1,16 +1,6 @@
 module Main where
 
-import Control.Monad ((>>=), (>>))
-
-import Data.List ((++))
-import Data.Function (($), (.))
-import Control.Monad (Monad(return))
-import Data.String (String)
-import Text.Read (read)
-import Text.Show (Show(show))
-import Prelude (Double, Float, realToFrac)
-
-import System.IO
+import Prelude
 
 main = do
  let d = read "2.0e-2" :: Double

@@ -2,9 +2,7 @@
 
 module Lib where
 
-import Data.Bool (Bool)
-import Data.Int (Int)
-import Data.String (String)
+import Prelude
 
 -- No spaces needed in the type syntax
 type T = (#Int|Bool|String#)

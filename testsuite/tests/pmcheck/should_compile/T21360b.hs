@@ -1,8 +1,6 @@
 module T21360b where
 
-import Data.Maybe (Maybe(Just))
-import Data.Bool (otherwise)
-import Data.Char (Char)
+import Prelude
 
 foo :: Maybe Char -> Char
 foo x

@@ -2,8 +2,7 @@
 {-# LANGUAGE UnboxedTuples #-}
 -- !!! test broadcasting, packing and unpacking for vector types
 
-import Control.Monad ((>>))
-import System.IO (IO, print)
+import Prelude
 import GHC.Exts
 
 main :: IO ()

@@ -2,22 +2,7 @@ The Ray tracer algorithm taken from Paul Kelly's book, adapted by Greg
 Michaelson for SML, converted to (parallel) Haskell by Kevin Hammond!
 
 > {-# LANGUAGE BangPatterns,CPP #-}
-> import Control.Monad (fail, (>>=))
-> import Prelude (fromInteger, fromRational, negate)
-> import Prelude (error)
-> import Data.List (map, (++))
-> import Data.Bool (Bool(False, True), otherwise, (||), (&&))
-> import Data.Function (($))
-> import Data.Functor (Functor(fmap))
-> import Data.Eq (Eq((==)))
-> import Data.Ord (Ord((<), (<=), (>)))
-> import Data.Int (Int)
-> import Data.String (String)
-> import Text.Read (read)
-> import Text.Show (Show(show))
-> import System.IO (putStr)
-> import Prelude (Double, Fractional((/)), Num(abs, (*), (+), (-)),
->                 fromIntegral)
+> import Prelude
 > import Control.Parallel.Strategies (withStrategy, rseq, parBuffer)
 > import System.Environment
 

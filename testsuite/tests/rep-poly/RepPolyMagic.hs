@@ -2,9 +2,7 @@
 
 module RepPolyMagic where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 import GHC.Exts
 import GHC.Magic

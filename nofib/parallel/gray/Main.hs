@@ -7,9 +7,7 @@
 
 module Main where
 
-import Control.Monad ((>>), (>>=))
-
-import Data.Bool (Bool(True))
+import Prelude
 
 import System.IO
 

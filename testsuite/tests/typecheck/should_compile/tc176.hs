@@ -23,8 +23,7 @@
 
 module ShouldCompile  where
 
-import Data.String (String)
-import Prelude (error, undefined)
+import Prelude
 
 class FromStr a where
      fromStr :: String -> a

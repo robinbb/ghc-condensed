@@ -12,16 +12,7 @@
 -- registers reserved for parameters in your architecture.
 module Main where
 
-import Control.Monad ((>>))
-import Prelude (fromRational)
-
-import Data.List ((++))
-import Data.Function (($), (.))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Data.Bounded (Bounded(maxBound))
-import Text.Show (Show(show))
-import Prelude (Num(fromInteger, (*), (+)), error, fromIntegral)
+import Prelude
 
 import Data.Word
 import GHC.Exts

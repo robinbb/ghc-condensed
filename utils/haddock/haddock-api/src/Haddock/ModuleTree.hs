@@ -13,13 +13,7 @@
 -- Portability :  portable
 module Haddock.ModuleTree (ModuleTree (..), mkModuleTree) where
 
-import Data.List (break, foldr, null, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool, otherwise)
-import Data.Functor (Functor(fmap))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>)))
-import Data.String (String)
+import Prelude
 
 import qualified Control.Applicative as A
 import GHC (Name)

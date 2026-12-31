@@ -1,7 +1,4 @@
-import Control.Monad ((>>=))
-import Data.Function (($))
-import Control.Monad (Monad((>>)))
-import System.IO (putStrLn)
+import Prelude
 import Control.Concurrent
 main = do
   m <- newEmptyMVar

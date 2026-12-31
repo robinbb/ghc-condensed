@@ -3,15 +3,7 @@
 
 module Main (main, negateDoubleX32, recipDoubleX2#, recipDoubleX32) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger, fromRational)
-import Prelude (error)
-
-import Data.List (map)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import System.IO (IO, print, putStrLn)
-import Prelude (Fractional(recip))
+import Prelude
 
 import GHC.Exts
 

@@ -6,9 +6,7 @@
 
 module ShouldCompile where
 
-import Prelude (fromInteger)
-
-import Prelude (error)
+import Prelude
 
 class Foo a where
      foo :: a

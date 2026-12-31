@@ -1,12 +1,6 @@
 module T15907 where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (length, map, (++))
-import Text.Show (Show(show))
-import System.IO (IO, putStr)
-import Prelude (Num((-)))
+import Prelude
 
 import T15907A
 

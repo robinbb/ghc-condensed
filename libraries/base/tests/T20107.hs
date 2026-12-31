@@ -1,10 +1,6 @@
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.List (replicate)
-import Data.Function (($), (.))
-import Data.Foldable (Foldable(foldMap))
+import Prelude
 
 import Data.ByteString.Char8 (pack)
 import Data.ByteString.Builder

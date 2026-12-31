@@ -5,11 +5,7 @@
 --
 module Pair (pair) where
 
-import Prelude (fromInteger, fromRational)
-
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Ord (Ord((<=), (>)))
-import Prelude (Floating(sqrt), Fractional((/)), Num((*), (+), (-)))
+import Prelude
 
 import GamtebType
 import Consts

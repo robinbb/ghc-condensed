@@ -1,15 +1,7 @@
 {-# LANGUAGE BangPatterns #-}
 {-# OPTIONS -optc-O3 -fexcess-precision #-}
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger, fromRational)
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Ord (Ord((<)))
-import Data.Int (Int)
-import System.IO (print)
-import Prelude (Double, Num((+), (-)))
+import Prelude
 import Control.Monad.ST
 import Data.Array.ST
 import Data.Array.Base

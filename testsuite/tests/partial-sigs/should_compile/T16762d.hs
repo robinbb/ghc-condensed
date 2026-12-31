@@ -1,7 +1,7 @@
 
 module Foo where
 
-import Data.Int (Int)
+import Prelude
 
 
 type family F (a::k) (b::k)

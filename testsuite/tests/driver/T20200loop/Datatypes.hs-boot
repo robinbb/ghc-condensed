@@ -1,6 +1,6 @@
 module Datatypes where
 
-import Control.Monad (Monad)
+import Prelude
 
 import Base
 

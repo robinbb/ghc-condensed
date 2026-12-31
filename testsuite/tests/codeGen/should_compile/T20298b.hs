@@ -1,8 +1,6 @@
 module T20298b where
 
-import Prelude (fromInteger)
-
-import Prelude (Integer, Num((+)))
+import Prelude
 
 foo :: Integer
 foo = 10 + 20

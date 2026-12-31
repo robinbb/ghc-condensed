@@ -3,11 +3,7 @@ module T8227
     absoluteToParam
   ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Prelude (undefined)
+import Prelude
 
 import Data.Kind (Type)
 import T8227a

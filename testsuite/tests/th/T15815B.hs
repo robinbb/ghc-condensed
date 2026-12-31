@@ -1,7 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T15815B where
 
-import Data.Int (Int)
+import Prelude
 
 import T15815A
 

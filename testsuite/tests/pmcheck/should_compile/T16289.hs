@@ -1,11 +1,6 @@
 module Lib where
 
-import Data.Eq ((==))
-
-import Data.Bool (Bool(False, True))
-import Data.Eq (Eq)
-import Prelude (Integer, Num(abs, fromInteger, negate, signum, (*), (+)),
-                undefined)
+import Prelude
 
 data Value = Finite Integer | Infinity
   deriving (Eq)

@@ -2,13 +2,7 @@
 
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Data.Int (Int)
-import Text.Read (read)
-import System.IO (IO)
-import Prelude (Num((+)))
+import Prelude
 
 import System.Environment
 import Control.Concurrent

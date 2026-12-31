@@ -9,9 +9,7 @@
 
 module T3016 where
 
-import Prelude (fromInteger)
-
-import Prelude (Integer)
+import Prelude
 
 newtype F = F Integer
 data P = NZ !F !F | Z

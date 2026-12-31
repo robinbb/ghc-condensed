@@ -3,8 +3,7 @@
 module Main where
 
 
-  import Data.Function (id)
-  import System.IO (print)
+  import Prelude
 
   data TT  = TT
   data TTT = TTT

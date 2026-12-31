@@ -1,11 +1,6 @@
 module Main where
 
-import Control.Monad (fail, (>>=), (>>))
-
-import Data.List (unlines)
-import Data.Maybe (Maybe(Just))
-import Data.Function (($))
-import System.IO (IO, print)
+import Prelude
 
 import GHC.Driver.Session
 import GHC

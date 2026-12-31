@@ -1,8 +1,6 @@
 module T18999_FieldSelectors where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 data Foo = Foo { not :: Int }
 

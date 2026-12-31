@@ -1,8 +1,6 @@
 module B ( TypeClass(..) ) where
 
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (IO)
+import Prelude
 
 import A
 

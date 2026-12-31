@@ -1,10 +1,4 @@
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational)
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<)))
-import Text.Read (read)
-import System.IO (print)
-import Prelude (Double, Fractional((/)))
+import Prelude
 import System.Environment
 main = do [x] <- getArgs
           print (read x < (1e400 :: Double))

@@ -6,8 +6,7 @@
 module Main where
 
 
-import Data.Eq (Eq((==)))
-import System.IO (print)
+import Prelude
 
 newtype A = A [A] deriving (Eq)
 

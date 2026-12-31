@@ -1,6 +1,6 @@
 module DataFamDeriv where
 
-import Data.Eq (Eq)
+import Prelude
 
 data family Foo a
 data Bar = Bar

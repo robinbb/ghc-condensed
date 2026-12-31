@@ -5,11 +5,7 @@
 
 module T1735_Help.Instances () where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.Char (Char)
-import Prelude (error)
+import Prelude
 
 import T1735_Help.Basics
 

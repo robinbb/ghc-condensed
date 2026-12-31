@@ -1,7 +1,6 @@
 module PatternGenerator where
 
-import Data.Char (Char)
-import Control.Monad (Monad(return))
+import Prelude
 
 import Tree ()
 import Language.Haskell.TH

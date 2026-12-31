@@ -1,5 +1,5 @@
 module P where
 
-import Prelude (fromInteger)
+import Prelude
 
 p = 1

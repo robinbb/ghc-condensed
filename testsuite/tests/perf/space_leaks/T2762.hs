@@ -1,16 +1,7 @@
 
 module Main (main) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (concat, replicate, (++))
-import Data.Tuple (fst)
-import Data.Char (Char)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import System.IO (IO)
-import Prelude (seq)
+import Prelude
 
 import T2762A
 

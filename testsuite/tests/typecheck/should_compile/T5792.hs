@@ -3,7 +3,7 @@
 module T5792 where
 
 
-import Data.Ord (Ordering)
+import Prelude
 
 data T = TT
 type family Compare (m :: T) :: Ordering  

@@ -1,7 +1,6 @@
 module T24221 where
 
-import Data.Bool (Bool)
-import Data.Int (Int)
+import Prelude
 
 data Foo0
   -- | Docs for Foo1

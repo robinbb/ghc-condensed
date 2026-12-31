@@ -4,21 +4,11 @@ module Text.EditDistance.Bits (
         levenshteinDistance, levenshteinDistanceWithLengths, {-levenshteinDistanceCutoff,-} restrictedDamerauLevenshteinDistance, restrictedDamerauLevenshteinDistanceWithLengths
     ) where
 
-import Prelude (fromInteger)
-
-import Data.Tuple (snd)
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=)))
-import Data.Ord (Ord((<=)))
-import Data.Int (Int)
-import Data.String (String)
-import Prelude (Integer, Num((+), (-)), seq, undefined, (^))
+import Prelude
 
 import Data.Bits
 import Data.Char
 import Data.Word
-import Data.List
 import qualified Data.IntMap as IM
 
 --import Debug.Trace

@@ -8,12 +8,7 @@ module Haddock.Utils.Json.Types
   , object
   ) where
 
-import Data.Bool (Bool)
-import Data.Function ((.))
-import Data.Eq (Eq)
-import Text.Read (Read)
-import Text.Show (Show)
-import Prelude (Double)
+import Prelude
 
 import Data.String
 import Data.Text (Text)

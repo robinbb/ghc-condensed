@@ -1,10 +1,7 @@
 {-# LANGUAGE QuasiQuotes #-}
 module Test where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Prelude (Num((*)))
+import Prelude
 
 import QQ
 

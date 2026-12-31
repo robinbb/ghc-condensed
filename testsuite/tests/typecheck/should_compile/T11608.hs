@@ -3,9 +3,7 @@
 
 module T11608 where
 
-import Control.Applicative (Applicative)
-import Data.Traversable (Traversable(traverse))
-import Prelude (type (~))
+import Prelude
 
 type Traversal s t a b = forall f. Applicative f => (a -> f b) -> s -> f t
 

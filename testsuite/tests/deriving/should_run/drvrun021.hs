@@ -1,12 +1,6 @@
 module Main where
 
-import Control.Monad ((>>))
-
-import Data.Bool (Bool(False))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord)
-import Text.Show (Show(show))
-import System.IO (print, putStrLn)
+import Prelude
 
 class Show a => Foo a where
   op :: a -> a

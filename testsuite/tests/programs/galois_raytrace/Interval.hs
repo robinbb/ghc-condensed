@@ -14,11 +14,7 @@ module Interval
     , complementIntervals
     , isExit, arrange, bad, bad') where
 
-import Data.List (map)
-import Data.Bool (Bool(False, True), not, otherwise, (||))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<)), Ordering(EQ, GT, LT))
-import Prelude (Double, maybe, error)
+import Prelude
 
 import Geometry
 import qualified Data.List.NonEmpty as NE

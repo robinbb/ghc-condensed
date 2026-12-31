@@ -1,14 +1,7 @@
 
 module UnitTests.Distribution.Client.Get (tests) where
 
-import Prelude (fromInteger)
-import Data.List (reverse, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import Text.Show (Show(show))
-import System.IO (IO, writeFile)
+import Prelude
 import Distribution.Client.Get
 
 import Distribution.Client.Types.SourceRepo (SourceRepositoryPackage (..))
@@ -19,7 +12,6 @@ import Distribution.Verbosity as Verbosity
 import Distribution.Version
 
 import Control.Exception
-import Control.Monad
 import Data.Typeable
 import System.Directory
 import System.Exit

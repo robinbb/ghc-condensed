@@ -1,14 +1,7 @@
 {-# LANGUAGE RecordWildCards #-}
 module T15957_Fail where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (Num((+)))
+import Prelude
 
 data P = P { x :: Int, y :: Int }
 

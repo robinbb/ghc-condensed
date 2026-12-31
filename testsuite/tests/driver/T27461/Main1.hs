@@ -1,7 +1,6 @@
 module Main where
 
-import Control.Monad (Monad(return))
-import System.IO (IO)
+import Prelude
 
 import Bar () -- resolves to src/Bar.hs, which declares module Foo
 

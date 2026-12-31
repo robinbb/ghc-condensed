@@ -1,15 +1,6 @@
 module Spark(sparkGraph,Spark(..))  where
 
-import Prelude (fromInteger)
-
-import Data.List (concat, map, reverse, sum, (++))
-import Data.Bool (otherwise)
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(max))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Fractional((/)), Num((*), (+)), error)
+import Prelude
 
 import StdLib
 import GRIP

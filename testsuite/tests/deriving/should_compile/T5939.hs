@@ -2,8 +2,7 @@
 {-# LANGUAGE StandaloneDeriving #-}
 module T5939 where
 
-import Data.Bool (Bool)
-import Data.Int (Int)
+import Prelude
 
 import GHC.Generics
 

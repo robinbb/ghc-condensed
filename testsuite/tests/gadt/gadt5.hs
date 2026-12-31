@@ -1,12 +1,7 @@
 
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool)
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import System.IO (print)
+import Prelude
 
 data Term a where
    Lit    :: Int -> Term Int

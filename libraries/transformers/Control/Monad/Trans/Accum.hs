@@ -50,9 +50,7 @@ module Control.Monad.Trans.Accum (
     accumToStateT,
   ) where
 
-import Data.Tuple (fst, snd)
-import Data.Function (const, ($), (.))
-import Data.Monoid (Monoid(mappend, mempty))
+import Prelude
 
 import Control.Monad.IO.Class
 import Control.Monad.Trans.Class

@@ -3,8 +3,7 @@
 
 module Main where
 
-import Data.Bool (Bool(False, True))
-import System.IO (print)
+import Prelude
 
 -- Strictness: SS(AL) -> T
 f True p@(_,y) = (p,y)

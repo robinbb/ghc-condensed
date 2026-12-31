@@ -1,15 +1,6 @@
 module DumpSemis where
 
-import Data.Eq ((==))
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (undefined)
+import Prelude
 
 -- Make sure we get all the semicolons in statements
 ;;;;  ;;

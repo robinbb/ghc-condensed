@@ -1,9 +1,7 @@
 
 module T10534a where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 import Data.Coerce
 

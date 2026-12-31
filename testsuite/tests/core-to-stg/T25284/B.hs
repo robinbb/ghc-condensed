@@ -1,9 +1,7 @@
 {-# OPTIONS_GHC -fno-spec-eval-dictfun #-}
 module B (testX) where
 
-import Data.Int (Int)
-import Text.Show (Show)
-import System.IO (IO)
+import Prelude
 
 import qualified Cls
 

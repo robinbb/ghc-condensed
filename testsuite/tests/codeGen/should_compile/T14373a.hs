@@ -1,5 +1,5 @@
 module T14373a where
-import Prelude (error)
+import Prelude
 
 data BigFam = A | B | C | D | E | F | G | H | I | J | K | L | M | N | O | P
 

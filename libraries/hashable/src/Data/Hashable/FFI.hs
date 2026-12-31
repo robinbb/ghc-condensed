@@ -19,8 +19,7 @@ module Data.Hashable.FFI (
     unsafe_xxh3_64bit_update_u32,
 ) where
 
-import Data.Int (Int)
-import System.IO (IO)
+import Prelude
 
 import Data.Word       (Word32, Word64, Word8)
 import Foreign.C.Types (CSize (..))

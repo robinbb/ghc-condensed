@@ -5,7 +5,7 @@ module ArrayBoundedU
    , at
    ) where
 
-import Data.Bounded (Bounded(maxBound, minBound))
+import Prelude
 
 import Data.Ix
 import qualified Data.Array.Unboxed as Array

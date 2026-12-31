@@ -7,10 +7,7 @@ module GMap (
   ) where
 
 
-import Data.List (map)
-import Data.Maybe (Maybe)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
+import Prelude
 
 import GHC.Generics
 

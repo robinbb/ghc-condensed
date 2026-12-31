@@ -4,7 +4,7 @@ module T8848 where
 
 import qualified Control.Applicative as A
 import qualified Data.Functor as Fun
-import Prelude (error)
+import Prelude
 
 data Nat = S Nat  | Z
 

@@ -1,8 +1,7 @@
 {-# LANGUAGE GHC2021 #-}
 module Main where
 
-import Data.String (String)
-import System.IO (IO, putStrLn)
+import Prelude
 
 import Data.Kind
 

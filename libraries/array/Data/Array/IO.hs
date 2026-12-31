@@ -29,20 +29,7 @@ module Data.Array.IO (
     hPutArray,           -- :: Handle -> IOUArray Int Word8 -> Int -> IO ()
   ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (otherwise, (||))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (>)))
-import Data.String (String)
-import Text.Show (Show(showsPrec))
-import System.IO (IO)
-import Prelude (fromIntegral)
+import Prelude
 
 import Data.Array.Base
 import Data.Array.IO.Internals

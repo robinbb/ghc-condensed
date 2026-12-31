@@ -4,7 +4,7 @@ module System.Random.SplitMix.Init (
     initialSeed,
 ) where
 
-import System.IO (IO)
+import Prelude
 
 import Data.Word (Word64)
 

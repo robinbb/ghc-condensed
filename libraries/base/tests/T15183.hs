@@ -1,14 +1,6 @@
 module Main (main) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Char (Char)
-import Data.Function (($))
-import Data.String (String)
-import System.IO (IO, print)
-import Prelude (Integer)
+import Prelude
 
 import Control.Exception (ArithException(..), throw)
 import Data.Proxy (Proxy(..))

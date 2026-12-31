@@ -5,7 +5,6 @@
 
 module T3221( Foo ) where
 
-import Text.Read (Read)
-import Text.Show (Show)
+import Prelude
 
 data Foo = Bar | Baz  deriving (Show,Read)

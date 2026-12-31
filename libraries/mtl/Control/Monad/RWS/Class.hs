@@ -29,8 +29,7 @@ module Control.Monad.RWS.Class (
     module Control.Monad.Writer.Class,
   ) where
 
-import Control.Monad (Monad)
-import Data.Monoid (Monoid)
+import Prelude
 
 import Control.Monad.Reader.Class
 import Control.Monad.State.Class

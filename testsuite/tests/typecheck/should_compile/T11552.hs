@@ -1,11 +1,7 @@
 
 module T11552 where
 
-import Data.Maybe (Maybe)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Prelude (undefined)
+import Prelude
 
 newtype MaybeT m a =
   MaybeT { runMaybeT :: m (Maybe a) }

@@ -1,7 +1,7 @@
 {-# LANGUAGE LiberalTypeSynonyms #-}
 module T15057 where
 
-import Data.Int (Int)
+import Prelude
 
 type T f = f Int
 type S a = a -> a

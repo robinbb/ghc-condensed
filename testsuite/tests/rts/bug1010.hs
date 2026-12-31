@@ -1,12 +1,7 @@
 module Main where
 
-import Prelude (fromInteger, maybe, error)
+import Prelude
 
-import Data.List (length, (++))
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Text.Show (Show(show))
-import System.IO (print)
 import qualified Data.List.NonEmpty as NE
 
 break2 p (x:xs) = if p x then 

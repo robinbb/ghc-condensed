@@ -1,7 +1,6 @@
 module T15723B where
 
-import Data.Function (($))
-import Data.Int (Int)
+import Prelude
 
 import T15723A
 

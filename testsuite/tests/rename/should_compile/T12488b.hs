@@ -12,7 +12,7 @@ module T12488b
       ),
   ) where
 
-import Data.Int (Int)
+import Prelude
 
 data T = A { fld :: Int }
        | (:!!) { (///) :: Int -> Int  }

@@ -1,18 +1,7 @@
 module Encode (CodeEvent(..), encode, maxBits, csForced)
 where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.Bool (otherwise, (&&))
-import Data.Char (Char)
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (>), (>=)))
-import Data.Enum (Enum(toEnum))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show)
-import Prelude (Integral(div), Num((*), (+), (-)), (^))
+import Prelude
 
 --import GlaExts
 

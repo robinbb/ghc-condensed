@@ -2,8 +2,7 @@
 {-# LANGUAGE UnicodeSyntax #-}
 module Linear3 where
 
-import Data.Bool (Bool)
-import Data.Int (Int)
+import Prelude
 
 correctApp1 :: (a⊸b) ⊸ a ⊸ b
 correctApp1 f a = f a

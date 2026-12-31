@@ -1,10 +1,6 @@
 module T19843f where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Prelude (Int, map)
+import Prelude
 
 data A = A {mop :: ()}
 data Mup = Mup

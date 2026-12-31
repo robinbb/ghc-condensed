@@ -10,12 +10,7 @@ module Benchmarks.Equality
     , benchmark
     ) where
 
-import Data.Eq ((==))
-import Control.Monad ((>>=))
-
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import System.IO (FilePath, IO)
+import Prelude
 
 import Test.Tasty.Bench (Benchmark, bgroup, bench, whnf)
 import qualified Data.ByteString.Char8 as B

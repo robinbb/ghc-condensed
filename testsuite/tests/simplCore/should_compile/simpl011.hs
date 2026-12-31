@@ -6,12 +6,7 @@
 
 module MHashTable (STHashTable, new, update, readMHArray, writeMHArray, newMHRef, readMHRef, writeMHRef, HashTable(..), HT(..)) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False))
-import Control.Monad (Monad(return))
-import Prelude (undefined)
+import Prelude
 
 import Data.Kind            (Type)
 import Data.Int             (Int32)

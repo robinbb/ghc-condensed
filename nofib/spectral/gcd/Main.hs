@@ -14,18 +14,7 @@ Sergey Mechveliani
 mechvel@botik.ru
 -}
 
-import Control.Monad (fail, (>>=))
-import Prelude (fromInteger)
-import Prelude (error)
-import Data.List (map)
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<)))
-import Data.Int (Int)
-import Text.Read (read)
-import Text.Show (shows)
-import System.IO (putStr)
-import Prelude (Integer, Integral(quotRem), Num(abs, (*), (+), (-)),
-                fromIntegral)
+import Prelude
 import System.Environment
 
 --------------------------------------------------------------------

@@ -1,8 +1,4 @@
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Data.Function (($))
-import System.IO (print)
-import Prelude (Num((*), (+)))
+import Prelude
 import Data.Word
 
 -- #497: using -O should not make these == 1

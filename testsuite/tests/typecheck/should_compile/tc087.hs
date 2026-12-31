@@ -1,15 +1,7 @@
 
 module ShouldSucceed where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger, fromRational)
-
-import Data.List (foldr, sum)
-import Data.Bool (otherwise)
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord)
-import System.IO (IO, putStr)
-import Prelude (Num)
+import Prelude
 
 data SeqView t a              =  Null
                               |  Cons a (t a)

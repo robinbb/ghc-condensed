@@ -2,7 +2,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T13018 where
 
-import Data.Eq (Eq)
+import Prelude
 
 data T a where
   MkT :: Eq b => b -> T a

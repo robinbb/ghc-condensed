@@ -3,7 +3,7 @@
 
 module T15798c () where
 
-import Data.Eq (Eq)
+import Prelude
 
 data Foo a = Foo a
   deriving (Eq)

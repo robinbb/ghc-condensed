@@ -4,7 +4,7 @@
 
 module Bug where
 
-import Prelude (seq)
+import Prelude
 
 class C a b | a -> b where
   op :: a -> a

@@ -1,7 +1,7 @@
 {-# LANGUAGE StandaloneDeriving #-}
 module Foo( T(..) ) where
 
-import Data.Int (Int)
+import Prelude
 
 -- #2378
 

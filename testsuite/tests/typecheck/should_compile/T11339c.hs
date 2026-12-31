@@ -1,9 +1,7 @@
 
 module T11339c where
 
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Applicative (Applicative(pure, (<*>)))
+import Prelude
 
 import Control.Applicative ( Const(Const, getConst) )
 import Data.Functor.Identity ( Identity(Identity) )

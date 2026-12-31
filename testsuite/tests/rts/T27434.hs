@@ -4,14 +4,7 @@
 
 module Main where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.List (sum)
-import Data.Function (($))
-import Data.Int (Int)
-import System.IO (IO, print)
-import Prelude (Num((+)), seq)
+import Prelude
 
 import System.Mem (performMajorGC)
 import Control.Monad (forM_)

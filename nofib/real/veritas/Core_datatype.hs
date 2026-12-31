@@ -15,10 +15,7 @@ module Core_datatype where
 
 
 
-import Data.Bool (Bool)
-import Data.Eq (Eq)
-import Data.Int (Int)
-import Data.String (String)
+import Prelude
 
 type Share_map = [ Int ]
 

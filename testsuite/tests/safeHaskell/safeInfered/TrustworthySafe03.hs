@@ -7,9 +7,7 @@
 -- Warning enabled through `-W`.
 module TrustworthySafe03 where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 g :: Int
 g = 1

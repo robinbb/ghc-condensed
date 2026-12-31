@@ -1,17 +1,7 @@
 {-# LANGUAGE RecordWildCards #-}
 module Main where
 
-import Control.Monad (fail, (>>=))
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Right))
-import Data.Function (($))
-import Control.Monad (Monad(return, (>>)))
-import Data.Eq (Eq((/=), (==)))
-import Data.String (String)
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show(show))
-import System.IO (FilePath, IO, print, putStrLn)
+import Prelude
 
 import GHC
 import GHC.Driver.Monad
@@ -27,7 +17,6 @@ import Control.Exception.Context
 import GHC.Utils.Outputable
 import Data.List
 import Data.IORef (newIORef)
-import Prelude (error)
 
 -- | Convert a ModuleNodeCompile to a ModuleNodeFixed
 convertToFixed :: ModuleNodeInfo -> ModuleNodeInfo

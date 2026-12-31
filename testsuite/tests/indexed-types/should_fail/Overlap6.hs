@@ -1,11 +1,7 @@
 
 module Overlap6 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Bool (Bool(False, True))
+import Prelude
 
 type family And (a :: Bool) (b :: Bool) :: Bool where
   And False _ = False

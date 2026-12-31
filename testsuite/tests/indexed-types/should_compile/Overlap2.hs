@@ -1,12 +1,7 @@
 
 module Overlap2 where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False))
-import Data.Char (Char)
-import Data.Int (Int)
-import Prelude (Double)
+import Prelude
 
 type family F a b where
   F a a = Int

@@ -1,12 +1,7 @@
 
 module T23454 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Prelude (error)
+import Prelude
 
 import Data.Coerce (coerce)
 import Data.Kind (Type)

@@ -1,6 +1,6 @@
 module E where
 
-import Data.String (String)
+import Prelude
 
 bar :: String
 bar = "abc"

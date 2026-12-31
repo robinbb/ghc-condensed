@@ -7,7 +7,7 @@
 -- evaluate is believed.
 module TransparentPatSyn06 where
 
-import Prelude (Bool(..), Int, Integer, String, fromInteger, pure, (>>=), type (~))
+import Prelude
 import Data.Functor.Identity (Identity)
 import GHC.TypeNats (SNat, data SNat, natVal)
 import GHC.TypeLits (SSymbol, data SSymbol, symbolVal)

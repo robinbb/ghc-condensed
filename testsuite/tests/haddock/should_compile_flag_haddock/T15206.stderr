@@ -1,7 +1,7 @@
 
 ==================== Parser ====================
 module T15206 where
-import Data.Int ( Int )
+import Prelude
 data Point
   = -- | a 2D point
     Point -- | x coord

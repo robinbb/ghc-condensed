@@ -21,11 +21,10 @@ import GHC.IO.Encoding.Types
 import Data.Bits
 import Control.Exception (SomeException, Exception (displayException), evaluate)
 import qualified GHC.Foreign as GHC
-import Data.Either (Either)
+import Prelude hiding (foldr)
 import GHC.IO (unsafePerformIO)
 import Control.DeepSeq (force, NFData (rnf))
 import Data.Bifunctor (first)
-import GHC.Show (Show (show))
 import Numeric (showHex)
 import Foreign.C (CStringLen)
 import Data.Char (chr)

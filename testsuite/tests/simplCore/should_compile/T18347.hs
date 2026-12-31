@@ -1,7 +1,6 @@
 module T18347 (function) where
 
-import Data.Bool (Bool)
-import Data.Char (Char)
+import Prelude
 
 import Data.Coerce
 

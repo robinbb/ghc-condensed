@@ -3,12 +3,7 @@
 
 module T8851 where
 
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad((>>=)))
-import Text.Show (Show)
-import Prelude (undefined)
-
-import Control.Applicative
+import Prelude
 
 class Parsing m where
   notFollowedBy :: (Monad m, Show a) => m a -> m ()

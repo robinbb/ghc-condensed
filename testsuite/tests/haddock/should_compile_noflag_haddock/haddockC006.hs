@@ -2,6 +2,6 @@
 
 
 -}
-import Control.Monad (Monad(return))
+import Prelude
 main = return ()
 

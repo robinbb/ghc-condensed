@@ -2,11 +2,10 @@
 {-# LANGUAGE UndecidableInstances #-}
 module T16188 where
 
-import Data.Bool (Bool(False, True))
+import Prelude
 
 import Data.Kind (Type)
 import Data.Type.Bool (type (&&))
-import Prelude (error)
 
 data TyFun :: Type -> Type -> Type
 type a ~> b = TyFun a b -> Type

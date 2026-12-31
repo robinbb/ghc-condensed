@@ -2,6 +2,6 @@
 
 module ShouldCompile where
 
-import Data.Int (Int)
+import Prelude
 
 f x = (# x, x #) :: (# Int, Int #)

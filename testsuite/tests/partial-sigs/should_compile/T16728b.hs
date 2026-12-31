@@ -1,7 +1,7 @@
 {-# LANGUAGE PartialTypeSignatures #-}
 module Bug where
 
-import Data.Bool (Bool(True))
+import Prelude
 
 g,h:: forall a. a -> _
 

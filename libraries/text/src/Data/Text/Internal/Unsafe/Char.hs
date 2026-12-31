@@ -25,14 +25,7 @@ module Data.Text.Internal.Unsafe.Char
     , unsafeWrite
     ) where
 
-import Data.Eq ((==))
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.Char (Char)
-import Control.Monad (Monad(return))
-import Data.Int (Int)
-import Prelude (Num((+)), fromIntegral)
+import Prelude
 
 import Control.Monad.ST (ST)
 import Data.Text.Internal.Encoding.Utf8

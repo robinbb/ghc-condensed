@@ -1,10 +1,6 @@
 {-# LANGUAGE OverloadedRecordDot #-}
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Data.Function (($))
-import System.IO (print)
-import Prelude (Double, Num((+)))
+import Prelude
 import GHC.Records
 
 data Pair t = P { a, b :: t }

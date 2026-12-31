@@ -3,10 +3,7 @@
 
 module Vta2 where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True))
-import Data.Int (Int)
+import Prelude
 
 checkIf :: Bool -> (forall a. a -> a) -> (Bool, Int)
 checkIf _ = if True

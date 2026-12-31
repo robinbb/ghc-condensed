@@ -9,13 +9,7 @@ where
 
 import Data.String (fromString)
 
-import Data.List ((++))
-import Data.Bool (Bool)
-import Data.Function (($))
-import Control.Monad (MonadFail)
-import Data.Eq (Eq)
-import Text.Show (Show(show))
-import Prelude (Integer)
+import Prelude
 
 -- Defines observable events that can occur during a computation.
 -- Each event is either an action or an observation.  If two

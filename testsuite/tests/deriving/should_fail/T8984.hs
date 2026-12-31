@@ -1,11 +1,7 @@
 {-# LANGUAGE ConstraintKinds, GeneralizedNewtypeDeriving #-}
 module T8984 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Int (Int)
+import Prelude
 
 class C a where
     app :: a (a Int)

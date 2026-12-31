@@ -2,7 +2,7 @@
 
 module UbxSumLevPoly where
 
-import Data.Bool (Bool(True))
+import Prelude
 
 -- this failed thinking that (# Any | True #) :: TYPE (SumRep [LiftedRep, b])
 -- But of course that b should be Lifted!

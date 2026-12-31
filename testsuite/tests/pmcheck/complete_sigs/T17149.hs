@@ -3,8 +3,7 @@
 
 module Bug where
 
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool(True))
+import Prelude
 
 class Member a b where
   prj :: b -> Maybe a

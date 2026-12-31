@@ -1,4 +1,4 @@
-import Prelude (($))
+import Prelude
 import Test.Cabal.Prelude
 
 -- cabal-version <2.2, Paths_pkg *and* `default extensions` w/

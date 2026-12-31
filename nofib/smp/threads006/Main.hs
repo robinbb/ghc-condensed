@@ -1,6 +1,4 @@
-import Data.List (map)
-import Data.Function (($), (.))
-import Text.Read (read)
+import Prelude
 import System.IO
 import System.Environment
 import Control.Monad

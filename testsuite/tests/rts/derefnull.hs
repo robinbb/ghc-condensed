@@ -6,9 +6,7 @@ We want the RTS to catch it instead.
 
 module Main where
 
-import Control.Monad ((>>=))
-
-import System.IO (IO, print)
+import Prelude
 
 import Foreign
 

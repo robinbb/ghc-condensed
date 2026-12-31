@@ -1,9 +1,6 @@
 module Main (main) where
 
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import System.IO (IO)
+import Prelude
 
 import Data.Time.Clock
 import Language.Haskell.TH.Syntax qualified as TH

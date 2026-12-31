@@ -1,14 +1,6 @@
 module UnitTests.Distribution.Client.IndexUtils.Timestamp (tests) where
 
-import Data.Maybe (Maybe(Just), maybe)
-import Data.Bool (Bool)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Data.Eq (Eq((==)))
-import Data.Enum (Enum(toEnum))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import Prelude (fromIntegral, undefined)
+import Prelude
 
 import Data.Time
 import Data.Time.Clock.POSIX

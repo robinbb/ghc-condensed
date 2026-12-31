@@ -1,11 +1,7 @@
 
 module T4179 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Functor (Functor(fmap))
+import Prelude
 
 class DoC a where
      type A2 a

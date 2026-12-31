@@ -1,12 +1,6 @@
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.List (lookup)
-import Data.Function (($))
-import Data.Int (Int)
-import System.IO (IO, print)
-import Prelude (Num((+)), (^))
+import Prelude
 
 import Data.List (iterate')
 

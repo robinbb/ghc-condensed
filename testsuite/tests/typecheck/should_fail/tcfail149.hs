@@ -1,12 +1,6 @@
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (print)
+import Prelude
 
 class C a where
   op :: (Show a, Show b) => a -> b -> String

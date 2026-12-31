@@ -2,13 +2,7 @@
 
 module T23731 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Int (Int)
+import Prelude
 
 import Data.Monoid (Sum(..))
 import Data.Coerce (coerce)

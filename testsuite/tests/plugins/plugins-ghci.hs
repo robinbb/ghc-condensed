@@ -1,6 +1,6 @@
 {-# OPTIONS_GHC -fplugin=HomePackagePlugin #-}
 module Main where
 
-import System.IO (print)
+import Prelude
 
 main = print ()

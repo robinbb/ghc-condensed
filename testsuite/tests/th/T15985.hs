@@ -1,7 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T15985 where
 
-import Data.String (String)
+import Prelude
 
 import Language.Haskell.TH
 

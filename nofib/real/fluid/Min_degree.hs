@@ -8,15 +8,7 @@
 
 module Min_degree (min_degree, inter_sec) where
 
-import Prelude (fromInteger, maybe)
-import Prelude (error)
-
-import Data.List (elem, filter, foldl1, length, map, (++))
-import Data.Bool (Bool(False, True), otherwise, (||))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<)))
-import Data.Int (Int)
-import Prelude (Num((-)))
+import Prelude
 
 import Defs
 import S_Array  -- not needed w/ proper module handling

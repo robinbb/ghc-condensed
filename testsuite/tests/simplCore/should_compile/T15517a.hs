@@ -3,12 +3,10 @@
 {-# LANGUAGE TypeOperators           #-}
 module T15517a (sfrom') where
 
-import Data.Function (($))
-import Data.Int (Int)
+import Prelude
 
 import Data.Kind (Type)
 import Data.Proxy
-import Prelude (error)
 
 newtype Rep (ki :: kon -> Type) (phi :: Nat -> Type) (code :: [[Atom kon]])
   = Rep (NS (PoA ki phi) code)

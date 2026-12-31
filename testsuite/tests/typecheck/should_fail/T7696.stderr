@@ -1,4 +1,4 @@
-T7696.hs:16:6: error: [GHC-83865]
+T7696.hs:12:6: error: [GHC-83865]
     • Couldn't match kind ‘Type’ with ‘k0 -> Type’
       Expected kind ‘(k0 -> Type) -> Type’,
         but ‘w’ has kind ‘Type -> Type’

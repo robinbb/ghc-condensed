@@ -1,7 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module C where
 
-import Prelude (undefined)
+import Prelude
 
 import B
 

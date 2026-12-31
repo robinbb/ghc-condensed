@@ -1,10 +1,7 @@
 
 module ShouldCompile where
 
-import Prelude (fromInteger)
-
-import Data.Ord (Ord((>)))
-import Prelude (Num((+)))
+import Prelude
 
 -- Check that we can have a forall to the right of a double-arrow
 

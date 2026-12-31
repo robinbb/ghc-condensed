@@ -1,12 +1,6 @@
 module Main where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Data.Word (Word)
-import System.IO (IO, print)
-import Prelude (Integral(mod))
+import Prelude
 
 testfn :: Word -> IO ()
 testfn wseq = do

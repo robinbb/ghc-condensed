@@ -4,7 +4,7 @@
 
 module Main(main) where
 
-import Prelude (error)
+import Prelude
 
 main :: a
 main = error "not much luck"

@@ -1,7 +1,7 @@
 {-# LANGUAGE ConstraintKinds, UndecidableInstances #-}
 module Ctx where
 
-import Data.Int (Int)
+import Prelude
 
 import Data.Kind ( Type, Constraint )
 

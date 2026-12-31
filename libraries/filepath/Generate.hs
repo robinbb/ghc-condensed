@@ -2,8 +2,7 @@
 
 module Generate(main) where
 
-import Data.Eq ((==))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 import Control.Exception
 import Control.Monad

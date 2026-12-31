@@ -1,15 +1,7 @@
 
 module ShouldCompile where
 
-import Control.Monad ((>>=))
-
-import Data.Maybe (Maybe(Nothing))
-import Data.Either (Either)
-import Data.Char (Char)
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Data.String (String)
+import Prelude
 
 data Rep t where
   Rint :: Rep Int

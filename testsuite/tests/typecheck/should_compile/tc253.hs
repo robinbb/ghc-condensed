@@ -4,13 +4,7 @@
   -- this is needed because |FamHelper a x| /< |Fam a x|
 module ShouldCompile where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool)
-import Data.Int (Int)
-import Data.String (String)
-import Prelude (Num((+)), undefined, type (~))
+import Prelude
 
 import Data.Kind (Type)
 

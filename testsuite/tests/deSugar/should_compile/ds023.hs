@@ -2,8 +2,7 @@
 --
 module ShouldCompile where
 
-import Data.Eq (Eq((==)))
-import Prelude (Num(abs))
+import Prelude
 
 f x     = g (x == x) x
 g _ x   = abs (f x)

@@ -3,10 +3,7 @@
 
 module Foo ( B(P) ) where
 
-import Data.Bool (Bool(True))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Prelude (type (~))
+import Prelude
 
 class (f ~ A) => C f a where
   build :: a -> f a

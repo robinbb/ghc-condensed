@@ -12,10 +12,7 @@ module Language.Haskell.TH.QuasiQuoter
   , Dec
   ) where
 
-import Data.List ((++))
-import Data.Function (($))
-import Control.Monad (MonadFail(fail))
-import Data.String (String)
+import Prelude
 
 #if __GLASGOW_HASKELL__ >= 915
 import GHC.Internal.TH.Monad (QuasiQuoter(..), Q)

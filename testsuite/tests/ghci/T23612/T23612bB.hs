@@ -1,6 +1,6 @@
 module T23612bB where
 
-import Data.Bool (Bool)
+import Prelude
 
 import T23612bA
 

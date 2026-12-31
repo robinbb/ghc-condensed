@@ -2,7 +2,7 @@
 
 module Ambiguity where
 
-import Prelude (error)
+import Prelude
 
 class C1 a b | b -> a
 class (C1 a b) => C2 a b where

@@ -2,12 +2,11 @@
 
 module T4135a where
 
-import Data.String (String)
+import Prelude
 
 import Control.Monad
 import Language.Haskell.TH
 import qualified Data.List.NonEmpty as NE
-import Prelude (maybe, error, (.))
 
 class Foo a where
     type FooType a

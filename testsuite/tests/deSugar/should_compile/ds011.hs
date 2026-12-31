@@ -2,7 +2,7 @@
 
 module ShouldCompile where
 
-import Prelude (error)
+import Prelude
 
 f = error []
 

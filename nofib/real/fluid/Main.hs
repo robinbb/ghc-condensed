@@ -1,8 +1,6 @@
 module Main where
 
-import Data.Function (($))
-import Text.Read (read)
-import System.IO (getContents, readFile)
+import Prelude
 
 import Defs
 import Elefac

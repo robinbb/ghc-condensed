@@ -3,7 +3,7 @@
 
 module Main (main) where
 
-import Prelude (fromInteger)
+import Prelude
 
 import GHC.Base
 import GHC.Num.Integer

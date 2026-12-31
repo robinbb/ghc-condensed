@@ -14,14 +14,7 @@ This module gathers the others together to generate and print the program.
 >     main
 >     ) where
 
-> import Prelude (fromInteger, maybe, error)
-> import Data.List (map, span, unlines, (++))
-> import Data.Function (id, ($), (.))
-> import Data.Eq (Eq((/=), (==)))
-> import Data.Int (Int)
-> import Data.String (String)
-> import Text.Read (Read, ReadS, reads)
-> import Text.Show (Show(show), showString, shows)
+> import Prelude
 > import Config
 > import Types
 > import Env

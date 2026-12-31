@@ -1,4 +1,4 @@
-Linear17.hs:20:3: error: [GHC-18872]
+Linear17.hs:18:3: error: [GHC-18872]
     • Couldn't match type ‘Many’ with ‘One’
         arising from multiplicity of ‘_x’
     • In a stmt of a 'do' block: _x <- ()
@@ -16,7 +16,7 @@ Linear17.hs:20:3: error: [GHC-18872]
                  () <- z
                  ...
 
-Linear17.hs:28:6: error: [GHC-18872]
+Linear17.hs:26:6: error: [GHC-18872]
     • Couldn't match type ‘Many’ with ‘One’
         arising from multiplicity of ‘_z’
     • In the pattern: (y, _z)
@@ -27,7 +27,7 @@ Linear17.hs:28:6: error: [GHC-18872]
            () <- y
            ()
 
-Linear17.hs:33:3: error: [GHC-18872]
+Linear17.hs:31:3: error: [GHC-18872]
     • Couldn't match type ‘Many’ with ‘One’
         arising from multiplicity of ‘x’
     • In a stmt of a 'do' block: x <- ()

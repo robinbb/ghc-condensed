@@ -1,15 +1,7 @@
 
 module Expr0 where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Enum (Enum(succ))
-import Data.Int (Int)
-import Text.Show (Show(show, showsPrec), ShowS, shows)
-import Prelude (Num((+)))
+import Prelude
 
 -- See #301
 -- This one *does* use GADTs (Fct)

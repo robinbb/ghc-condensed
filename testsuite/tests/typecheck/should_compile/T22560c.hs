@@ -2,7 +2,7 @@
 
 module T22560c where
 
-import Data.Bool (Bool(False, True))
+import Prelude
 
 import Data.Kind
 import Data.Proxy

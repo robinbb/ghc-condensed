@@ -2,7 +2,7 @@
 
 module T7384 where
 
-import Data.Bool (Bool(False))
+import Prelude
 
 class Baz a b | a -> b where
    bar :: a -> ()

@@ -7,10 +7,7 @@
 module Main where
 
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import System.IO (print)
+import Prelude
 
 data Expr e = One e | Many [e]
 newtype PExpr a = InPE (Expr (PExpr a), Int)

@@ -1,7 +1,6 @@
 module T12088j where
 
-import Data.Bool (Bool(True))
-import Data.Int (Int)
+import Prelude
 
 type family Open a
 type instance Open Int = Bool

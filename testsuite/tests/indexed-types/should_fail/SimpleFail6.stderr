@@ -1,5 +1,5 @@
-SimpleFail6.hs:12:11: error: [GHC-10498]
+SimpleFail6.hs:10:11: error: [GHC-10498]
     Conflicting definitions for ‘a’
-    Bound at: SimpleFail6.hs:12:11
-              SimpleFail6.hs:12:13
+    Bound at: SimpleFail6.hs:10:11
+              SimpleFail6.hs:10:13
 

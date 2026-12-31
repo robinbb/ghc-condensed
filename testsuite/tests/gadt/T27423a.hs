@@ -1,9 +1,7 @@
 {-# LANGUAGE RequiredTypeArguments #-}
 module T27423a where
 
-import Data.Bool (Bool)
-import Data.Int (Int)
-import Text.Show (Show)
+import Prelude
 
 data G a where
   MkG1 :: a -> G a

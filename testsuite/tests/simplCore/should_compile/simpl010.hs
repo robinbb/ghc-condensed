@@ -7,8 +7,7 @@
 
 module ShouldCompile( h ) where
 
-import Data.List ((++))
-import Data.Bool (Bool(False, True))
+import Prelude
 
 data T a = forall b. T b [a] | T2
 

@@ -1,9 +1,7 @@
 {-# LANGUAGE QuantifiedConstraints #-}
 
 module T15244 where
-import Data.Bool (Bool)
-import Data.Eq (Eq((==)))
-import Prelude (type (~))
+import Prelude
 class (forall t . Eq (c t)) => Blah c
 
 -- Unquantified works

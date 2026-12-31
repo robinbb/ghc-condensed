@@ -1,10 +1,7 @@
 --IOArray with lists
 
 module Store2 where
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-import Data.Int (Int)
-import System.IO (IO)
+import Prelude
 import Data.Array.IO
 
 type Store = IOArray Int [Int]

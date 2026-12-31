@@ -1,15 +1,7 @@
 
 module Main (main) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger, maybe, error)
-
-import Data.Tuple (fst)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Data.Int (Int)
-import System.IO (IO, print)
-import Prelude (undefined)
+import Prelude
 
 import Data.List (unsnoc)
 import qualified Data.List.NonEmpty as NE

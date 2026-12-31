@@ -3,8 +3,7 @@
 
 module T1133 where
 
-import Data.Enum (Enum)
-import Data.Int (Int)
+import Prelude
 
 import T1133a ()
 newtype X = X Int deriving Enum

@@ -4,10 +4,7 @@
 
 module ShouldCompile where
 
-import Control.Monad (fmap, return, (>>=))
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 import Data.List(inits)
 

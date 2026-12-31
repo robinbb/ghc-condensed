@@ -1,8 +1,6 @@
 module A(foo, Bar(..)) where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 foo :: Bar
 foo = MkBar 42

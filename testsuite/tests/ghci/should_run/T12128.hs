@@ -5,9 +5,7 @@
 
 module ShouldCompile where
 
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (Read(readsPrec), ReadS)
+import Prelude
 
 import GHC.TypeLits (Symbol)
 import Unsafe.Coerce

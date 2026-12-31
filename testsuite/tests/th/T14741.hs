@@ -1,10 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE MagicHash #-}
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-import Data.Function (($))
-import System.IO (IO, putStrLn)
+import Prelude
 import Language.Haskell.TH.Lib
 import Data.Word
 import Foreign.ForeignPtr

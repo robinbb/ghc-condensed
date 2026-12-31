@@ -1,7 +1,7 @@
 
 module RebindNegate where
 
-import Prelude ( length )
+import Prelude hiding (negate)
 
 negate = length
 

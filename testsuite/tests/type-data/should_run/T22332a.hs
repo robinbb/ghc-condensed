@@ -1,14 +1,10 @@
 {-# LANGUAGE TypeData #-}
 module Main where
 
-import Data.Maybe (Maybe(Just))
-import Data.Function (id)
-import Data.Int (Int)
-import System.IO (IO, print)
+import Prelude
 
 import Type.Reflection
 import Data.Type.Equality
-import Prelude (error)
 
 data Proxy a
 type data X1 = T -- defines type constructor T

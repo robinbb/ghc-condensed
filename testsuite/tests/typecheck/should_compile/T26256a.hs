@@ -2,7 +2,7 @@
 
 module T26256 (go) where
 
-import Data.Function ((.))
+import Prelude
 
 import Data.Kind
 

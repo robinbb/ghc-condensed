@@ -24,19 +24,7 @@ Notes:
 \begin{code}
 module Matlib (scale, precond, uncondition, testmat, rowsnumbered, symmetric, sorted, sort, merge) where
 
-import Prelude (fromInteger, maybe)
-
-import Data.List (concat, drop, filter, foldl1, length, map,
-                  take, (++), (!!))
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), (&&))
-import Data.Char (Char)
-import Data.Function ((.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<), (<=), (>), (>=)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import Prelude (Integral(div), Num((-)), error)
+import Prelude hiding (elem)
 
 import Data.List (genericLength)
 import Matrix

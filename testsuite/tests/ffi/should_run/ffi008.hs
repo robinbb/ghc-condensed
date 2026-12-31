@@ -1,8 +1,6 @@
 -- !!! Test exceptions in a foreign import "wrapper"
 
-import Control.Monad ((>>=))
-import System.IO (IO)
-import Prelude (error)
+import Prelude
 import Foreign
 
 type IOF = IO ()

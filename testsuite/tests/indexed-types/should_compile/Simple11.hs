@@ -1,7 +1,7 @@
 
 module Simple11 where
 
-import Prelude (undefined)
+import Prelude
 
 type family F a
 

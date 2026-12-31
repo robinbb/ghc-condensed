@@ -1,9 +1,4 @@
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-import Data.List (length)
-import Data.Function (($))
-import Data.Int (Int)
-import System.IO (IO, print)
+import Prelude
 import Data.IORef
 
 main :: IO ()

@@ -5,9 +5,7 @@
 -- Warning enabled through `-W` but then disabled with `-fno-warn...`.
 module TrustworthySafe04 where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 g :: Int
 g = 1

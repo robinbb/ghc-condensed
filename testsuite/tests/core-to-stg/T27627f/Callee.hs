@@ -2,11 +2,7 @@
 {-# OPTIONS_GHC -fno-worker-wrapper #-}
 module Callee where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
+import Prelude
 
 -- Not unary: a superclass field and a method field, so (Eq a) can be
 -- speculatively selected out of a (TC a) dictionary.

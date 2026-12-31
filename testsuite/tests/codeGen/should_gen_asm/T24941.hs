@@ -1,8 +1,6 @@
 module T24941 where
 
-import Prelude (fromInteger)
-
-import Prelude (Float, Num((+)))
+import Prelude
 
 data F = F
             !Float !Float !Float !Float !Float !Float !Float !Float !Float !Float

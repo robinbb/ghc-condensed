@@ -2,7 +2,7 @@
 
 module Bug (Data.List.intercalate, x) where
 
-import Data.Bool (Bool(True))
+import Prelude
 
 import qualified Data.List
 

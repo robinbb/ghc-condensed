@@ -3,20 +3,8 @@
 {-# OPTIONS_GHC -Wno-x-internalDebugShowMessages #-}
 {-# OPTIONS_GHC -Wno-orphans #-}
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger)
-import Data.List (elem, lookup, map, unlines, (++))
+import Prelude
 import qualified Data.List.NonEmpty as NE
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst)
-import Data.Bool (Bool, not, (&&))
-import Data.Function (id, ($), (.))
-import Control.Monad (Monad(return))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (error, maybe)
 import Data.Data
 import Data.List (intercalate)
 -- import Language.Haskell.Syntax.Binds

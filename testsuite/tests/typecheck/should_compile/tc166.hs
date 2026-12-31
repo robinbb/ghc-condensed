@@ -8,8 +8,7 @@
 
 module ShouldCompile where
 
-    import Data.Bool (Bool(True))
-    import Data.Char (Char)
+    import Prelude
 
     class C t a b | t a -> b
     instance C Char a Bool

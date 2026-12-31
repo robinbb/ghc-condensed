@@ -1,7 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T23036 where
 
-import Prelude (undefined)
+import Prelude
 
 a, b, c :: ()
 a = $([|let _x = undefined in ()|])

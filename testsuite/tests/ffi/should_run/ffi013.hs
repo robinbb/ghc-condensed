@@ -1,10 +1,4 @@
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger, maybe, error)
-import Data.List (length)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import System.IO (IO, print)
-import Prelude (Num((-)), fromIntegral)
+import Prelude
 import Foreign
 import Foreign.C.Types
 import qualified Data.List.NonEmpty as NE

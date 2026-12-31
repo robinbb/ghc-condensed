@@ -1,5 +1,5 @@
 -- #hide
 module Hidden where
-import Data.Int (Int)
+import Prelude
 hidden :: Int -> Int
 hidden a = a

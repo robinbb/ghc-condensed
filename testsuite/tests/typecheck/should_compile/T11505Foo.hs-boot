@@ -1,5 +1,5 @@
 module T11505Foo where
 
-import Data.Int (Int)
+import Prelude
 
 data Foo = Foo { x :: {-# UNPACK #-} !Int }

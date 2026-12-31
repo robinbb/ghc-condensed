@@ -3,13 +3,7 @@
 
 module Main where
 
-import Prelude (fromRational)
-
-import Data.List ((++))
-import Data.Function (($))
-import Text.Show (Show(show))
-import System.IO (IO, print)
-import Prelude (Floating(cos, (**)))
+import Prelude
 
 import GHC.Exts
 

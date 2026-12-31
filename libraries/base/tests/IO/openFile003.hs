@@ -1,5 +1,4 @@
-import Control.Monad ((>>=), (>>))
-import Data.Bool (Bool(False))
+import Prelude
 import System.Directory
 import System.IO
 import System.IO.Error

@@ -2,9 +2,7 @@
 
 module Mod_fobject_code where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 d :: Int
 d = 7

@@ -2,8 +2,7 @@
 
 module Lib where
 
-import Data.Bool (Bool(True))
-import Data.Int (Int)
+import Prelude
 
 x :: ()
 x | let y = True, y = ()

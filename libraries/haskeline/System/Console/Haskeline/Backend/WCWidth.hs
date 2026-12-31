@@ -4,17 +4,7 @@ module System.Console.Haskeline.Backend.WCWidth(
                             takeWidth,
                             ) where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.List (map)
-import Data.Bool (otherwise)
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Data.Ord (Ord((>)))
-import Data.Enum (Enum(fromEnum, toEnum))
-import Data.Int (Int)
-import Prelude (Num((+), (-)), fromIntegral)
+import Prelude
 
 -- Certain characters are "wide", i.e. take up two spaces in the terminal.
 -- This module wraps the necessary foreign routines, and also provides some convenience
@@ -22,7 +12,6 @@ import Prelude (Num((+), (-)), fromIntegral)
 
 import System.Console.Haskeline.LineState
 
-import Data.List (foldl')
 import Foreign.C.Types
 
 foreign import ccall unsafe haskeline_mk_wcwidth :: CInt -> CInt

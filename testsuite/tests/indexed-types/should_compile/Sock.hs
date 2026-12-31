@@ -3,8 +3,7 @@
 {-# LANGUAGE ConstraintKinds #-}
 module Sock where
 
-import System.IO (IO)
-import Prelude (undefined)
+import Prelude
 
 import Data.Kind
 

@@ -1,9 +1,7 @@
 
 module T12973 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromRational, negate)
+import Prelude hiding (Num, fromInteger, (+))
 
 import qualified Prelude as P
 import GHC.Exts

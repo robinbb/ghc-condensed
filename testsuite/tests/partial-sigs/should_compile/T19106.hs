@@ -3,9 +3,7 @@
 
 module T19106 where
 
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (type (~))
+import Prelude
 
 -- This is a very subtle program:
 -- From the body of the function we get [W] Show a

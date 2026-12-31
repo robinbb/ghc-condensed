@@ -1,7 +1,7 @@
 
 module SAKS_029 where
 
-import Data.Bool (Bool(False, True))
+import Prelude
 
 import Data.Proxy
 import Data.Type.Bool

@@ -1,8 +1,7 @@
 
 module T5862 where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True))
+import Prelude
 
 import Data.Kind (Type)
 

@@ -9,18 +9,7 @@ module System.Semaphore.Internal.DomainSocket
   , fdShutdown
   ) where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Nothing))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Text.Show (Show(show))
-import System.IO (FilePath, IO)
-import Prelude (ioError)
+import Prelude
 
 -- base
 import Data.Word ( Word8 )

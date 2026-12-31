@@ -1,11 +1,7 @@
 -- !!! Re-exporting a subset of a alg. data type's constructors
 module Mod101 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Bool (Bool(False))
+import Prelude
 
 import Mod101_AuxB
 

@@ -25,13 +25,7 @@ module Data.Text.Encoding
     encodeUtf8BuilderEscaped
     ) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Control.Monad (Monad(return, (>>), (>>=)))
-import Data.Ord (Ord(max, min, (<), (>), (>=)))
-import Prelude (Integral(quot), Num((+), (-)))
+import Prelude
 
 import Data.Text.Internal (Text(..))
 import Data.Word (Word8)

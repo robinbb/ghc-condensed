@@ -1,7 +1,6 @@
 module T6091 where
 
-import Data.Int (Int)
-import Prelude (Num((*)))
+import Prelude
 
 infixr 4 `foo`
 foo :: Int -> Int -> Int

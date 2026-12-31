@@ -3,8 +3,7 @@
 
 module ShouldCompile where
 
-import Data.Eq (Eq)
-import Data.Int (Int)
+import Prelude
 
 newtype Bar = Bar Int deriving Eq
 data    Baz = Baz Bar deriving Eq

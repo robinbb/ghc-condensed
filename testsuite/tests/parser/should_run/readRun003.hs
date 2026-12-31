@@ -1,10 +1,8 @@
 {-# LANGUAGE MagicHash #-}
 -- !!! Negative unboxed literals, part 2
 
-import Control.Monad ((>>))
-import System.IO (print)
+import Prelude
 import GHC.Exts
-import Prelude (error)
 
 main = do
   --Newly implemented: don't parse this as subtraction (Prelude.-):

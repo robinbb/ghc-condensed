@@ -2,10 +2,7 @@
 
 module ShouldCompile where
 
-import Data.Bool (Bool(False))
-import Data.Char (Char)
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
+import Prelude
 
 data family T a
 

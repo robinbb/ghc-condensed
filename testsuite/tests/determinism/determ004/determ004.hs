@@ -211,7 +211,7 @@ $s$wsFoldr1_szbtK =
 
 module List (sFoldr1) where
 
-import Prelude (undefined, type (~))
+import Prelude
 
 import Data.Kind (Type)
 

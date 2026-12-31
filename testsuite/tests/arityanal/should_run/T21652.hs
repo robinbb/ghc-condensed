@@ -1,4 +1,4 @@
-import System.IO (putStrLn)
+import Prelude
 import GHC.Exts
 
 f, g :: a -> a

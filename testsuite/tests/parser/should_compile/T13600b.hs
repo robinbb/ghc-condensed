@@ -1,9 +1,7 @@
 module T13600b where
 
-import Prelude (fromInteger, maybe, error)
+import Prelude
 
-import Data.List ((!!))
-import Data.Maybe (Maybe(Just))
 import qualified Data.List.NonEmpty as NE
 
 f ! (Just x') = f !! x'

@@ -1,9 +1,6 @@
 module Test where
 
-import Prelude (fromRational)
-
-import Data.Int (Int)
-import Prelude (Double, Num((-)), RealFrac(round))
+import Prelude
 
 -- !!! caused compiler to generate bogus HC code, fixed in
 -- basicTypes/Literal.lhs rev. 1.36.

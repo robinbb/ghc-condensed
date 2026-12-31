@@ -1,12 +1,9 @@
 
 module T2767a where
 
-import Control.Monad ((>>), (>>=))
-
-import Control.Monad (Monad(return))
+import Prelude
 
 import Data.Kind (Type)
-import Prelude (error)
 
 main = return ()
 

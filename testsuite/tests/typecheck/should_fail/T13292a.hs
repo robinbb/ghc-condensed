@@ -1,6 +1,6 @@
 module T13292a( someFunc ) where
 
-import Control.Monad (Monad(return))
+import Prelude
 
 --someFunc :: IO ()
 someFunc = return ()

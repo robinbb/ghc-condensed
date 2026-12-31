@@ -6,9 +6,7 @@
 
 module Main where
 
-import Control.Applicative (Applicative(pure))
-import System.IO (IO)
-import Prelude (Double, Fractional, undefined)
+import Prelude
 
 -- declare class
 class Mode t where

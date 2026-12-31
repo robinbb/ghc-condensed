@@ -1,7 +1,6 @@
 module P13_A where
 
-import Data.Bool (Bool(True))
-import Data.Char (Char)
+import Prelude
 
 class Pos a where { res :: a -> Bool }
 

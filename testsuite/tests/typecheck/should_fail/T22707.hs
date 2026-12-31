@@ -1,15 +1,6 @@
 module T22707 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-import Prelude (error)
-
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>=)))
-import Control.Applicative (Applicative(pure, (<*>)))
-import System.IO (IO, putStrLn)
+import Prelude
 
 newtype Cont o i a = Cont {runCont ::(a -> i) -> o }
 

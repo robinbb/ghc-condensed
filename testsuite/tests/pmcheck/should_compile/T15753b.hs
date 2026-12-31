@@ -1,7 +1,7 @@
 {-# LANGUAGE PatternSynonyms #-}
 module Bug where
 
-import Data.Function (id)
+import Prelude
 
 pattern Id :: ()
 pattern Id = ()

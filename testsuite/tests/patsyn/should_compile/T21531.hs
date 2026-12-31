@@ -2,8 +2,7 @@
 
 module T21531 where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
+import Prelude
 
 import Foreign.C( CChar )
 

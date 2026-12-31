@@ -2,9 +2,7 @@
 
 module Foo where
 
-import Prelude (fromInteger)
-
-import Data.List (take)
+import Prelude
 
 import Data.List (inits)
 import GHC.Exts

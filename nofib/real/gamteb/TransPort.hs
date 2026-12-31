@@ -5,15 +5,7 @@
 --
 module TransPort (transPort) where
 
-import Prelude (fromInteger, negate)
-import Prelude (error)
-
-import Data.List ((++))
-import Data.Bool (Bool)
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<)))
-import Data.Int (Int)
-import Prelude (Floating(log), Fractional((/)), Num((*), (+), (-)))
+import Prelude
 
 import GamtebType
 import Consts

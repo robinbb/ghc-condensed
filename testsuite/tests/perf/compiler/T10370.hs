@@ -1,6 +1,5 @@
 module Out where
-import Data.Function (($))
-import System.IO (IO, putStrLn)
+import Prelude
 import Control.Monad (forever)
 a1 :: IO (); a1 = forever $ putStrLn "a1"
 a2 :: IO (); a2 = forever $ putStrLn "a2"

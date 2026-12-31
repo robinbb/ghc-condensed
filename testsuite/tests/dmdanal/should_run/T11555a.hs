@@ -1,9 +1,6 @@
 module Main(main) where
 
-import Data.Either (Either(Left, Right))
-import Data.Function (($), (.))
-import System.IO (IO, putStrLn)
-import Prelude (error)
+import Prelude
 
 import Control.Monad
 import Control.Exception

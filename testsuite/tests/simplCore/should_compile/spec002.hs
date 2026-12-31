@@ -4,12 +4,7 @@
 
 module Foo where
 
-import Data.Bool (otherwise)
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<)))
-import Data.Int (Int)
-import Data.String (String)
-import Prelude (error)
+import Prelude
 
 type Token = (Int, Int, Lex, String)
 

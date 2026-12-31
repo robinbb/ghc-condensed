@@ -1,11 +1,8 @@
 {-# LANGUAGE AllowAmbiguousTypes, TypeApplications, TypeOperators, UndecidableInstances #-}
 module Overlap where
 
-import Prelude (fromInteger)
+import Prelude
 import Data.Proxy (Proxy)
-
-import Data.Int (Int)
-import Prelude (Num((+)), type (~))
 
 import Data.Kind (Type)
 

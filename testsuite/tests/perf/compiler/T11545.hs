@@ -1,10 +1,6 @@
 module T11545 where
 
-import Data.List (foldr)
-import Data.Bool (otherwise)
-import Data.Eq (Eq)
-import Data.Ord (Ord((<=)))
-import Data.Int (Int)
+import Prelude
 
 data A = A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A deriving (Eq)
 

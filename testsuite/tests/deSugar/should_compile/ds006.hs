@@ -2,10 +2,7 @@
 --
 module ShouldCompile where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True))
-import Prelude (Num((+)))
+import Prelude
 
 v | True  = v + 1
   | False = v

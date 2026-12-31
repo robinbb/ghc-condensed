@@ -2,9 +2,7 @@
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE OverloadedStrings #-}
 import Data.String (fromString)
-import Prelude (fromInteger)
-import Data.Bounded (Bounded(maxBound))
-import Prelude (Num((+)), fromIntegral)
+import Prelude
 import Data.Word
 import GHC.Base
 import GHC.Ptr

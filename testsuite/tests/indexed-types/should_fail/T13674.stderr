@@ -1,11 +1,11 @@
-T13674.hs:57:21: error: [GHC-25897]
+T13674.hs:52:21: error: [GHC-25897]
     • Couldn't match type ‘m’ with ‘Lcm m m’
       Expected: GF m
         Actual: GF (Lcm m m)
       ‘m’ is a rigid type variable bound by
         the type signature for:
           bar :: forall (m :: Nat). KnownNat m => GF m -> GF m -> GF m
-        at T13674.hs:56:1-44
+        at T13674.hs:51:1-44
     • In the first argument of ‘(-)’, namely ‘foo u v’
       In the expression:
         foo u v - foo v u \\ lcmNat @m @m \\ Sub @() (lcmIsIdempotent @m)
@@ -13,7 +13,7 @@ T13674.hs:57:21: error: [GHC-25897]
           bar (u :: GF m) v
             = foo u v - foo v u \\ lcmNat @m @m \\ Sub @() (lcmIsIdempotent @m)
     • Relevant bindings include
-        v :: GF m (bound at T13674.hs:57:17)
-        u :: GF m (bound at T13674.hs:57:6)
-        bar :: GF m -> GF m -> GF m (bound at T13674.hs:57:1)
+        v :: GF m (bound at T13674.hs:52:17)
+        u :: GF m (bound at T13674.hs:52:6)
+        bar :: GF m -> GF m -> GF m (bound at T13674.hs:52:1)
 

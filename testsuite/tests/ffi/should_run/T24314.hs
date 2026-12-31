@@ -1,13 +1,7 @@
 
 module Main (main, one32) where
 
-import Control.Monad ((>>), (>>=))
-
-import Data.List ((++))
-import Data.Function (($))
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
-import Prelude (Double, Float)
+import Prelude
 
 import Data.Word
 import Foreign.Ptr

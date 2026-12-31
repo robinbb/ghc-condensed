@@ -6,7 +6,7 @@
 -- pkg trust requirements correctly.
 module Check06 ( main' ) where
 
-import Prelude (fromInteger)
+import Prelude
 
 import safe Check06_A
 

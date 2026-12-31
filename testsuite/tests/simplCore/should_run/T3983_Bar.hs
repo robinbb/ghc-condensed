@@ -1,11 +1,5 @@
 module T3983_Bar where
-import Control.Monad ((>>=))
-import Data.Bool (Bool(False, True))
-import Data.Function ((.))
-import Control.Monad (Monad(return))
-import Data.String (String)
-import Text.Show (Show)
-import System.IO (IO)
+import Prelude
 import Control.Exception
 
 type Assertion = IO ()

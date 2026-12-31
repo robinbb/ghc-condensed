@@ -3,7 +3,7 @@
 
 module T2448 where
 
-import Prelude (type (~))
+import Prelude
 
 import Data.Kind (Type)
 

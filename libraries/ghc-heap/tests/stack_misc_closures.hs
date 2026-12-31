@@ -7,19 +7,7 @@
 
 module Main where
 
-import Data.Eq ((==))
-import Control.Monad ((>>))
-import Prelude (fromInteger, maybe)
-
-import Data.List (length, map, null, (++))
-import Data.Function (($), (.))
-import Control.Monad (Monad((>>=)), mapM, (=<<))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((/=)))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Num((+), (-)), error, fromIntegral)
+import Prelude
 
 import Debug.Trace
 import GHC.Exts

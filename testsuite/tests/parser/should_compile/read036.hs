@@ -1,8 +1,6 @@
 module ShouldCompile where
 
-import Prelude (fromRational)
-
-import Prelude (Double)
+import Prelude
 
 f :: Double
 f = 42e42  -- this should be a float

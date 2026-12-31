@@ -2,8 +2,7 @@
 
 module ShouldCompile where
 
-import Data.Bool (Bool(False, True))
-import Data.Eq (Eq((==)))
+import Prelude hiding (all)
 
 f xs = [ x | x <- xs ]
 

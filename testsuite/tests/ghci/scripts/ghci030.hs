@@ -4,8 +4,7 @@
 
 module Foo where
 
-import Data.Char (Char)
-import Data.Int (Int)
+import Prelude
 
 data D = forall a . C (Int -> a) Char
 

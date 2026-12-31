@@ -1,10 +1,7 @@
 module DoExpansion1 where
 
 
-import Prelude (fromInteger)
-
-import Control.Monad (Monad((>>)))
-import System.IO (IO, putStrLn)
+import Prelude
 
 -- Ensure that >> expansions work okay
 

@@ -2,22 +2,11 @@
 
 -- This test is adapted from setnumcapabilities001.
 
-import Prelude (fromInteger)
-import Data.List (concat, cycle, iterate, length, map, zip, (++), (!!))
-import Data.Tuple (snd)
-import Data.Bool (otherwise, (&&))
-import Data.Function (flip, ($))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Traversable (Traversable(traverse))
-import Data.Eq (Eq((/=)))
-import Data.Ord (Ord((>=)))
-import Text.Read (read)
-import Prelude (Num((+), (-)), fromIntegral)
+import Prelude
 import GHC.Conc hiding (threadWaitRead, threadWaitWrite)
 import GHC.Exts
 import GHC.IO.Encoding
 import System.Environment
-import System.IO
 import Control.Monad
 import Text.Printf
 import Control.DeepSeq

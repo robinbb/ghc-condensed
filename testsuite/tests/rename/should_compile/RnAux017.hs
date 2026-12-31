@@ -1,6 +1,5 @@
 module RnAux017 where
-import Data.Int (Int)
-import Prelude (undefined)
+import Prelude
                 -- (avoid warning message)
 data Wibble = Wibble
 data Wobble = Wobble

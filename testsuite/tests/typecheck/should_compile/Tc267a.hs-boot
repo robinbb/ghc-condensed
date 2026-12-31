@@ -1,5 +1,5 @@
 module Tc267a where
-import Text.Show (Show)
+import Prelude
 data T
 data S
 instance Show T

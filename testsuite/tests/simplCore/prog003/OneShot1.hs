@@ -1,6 +1,6 @@
 module OneShot1 where
 
-import Prelude (Num((+)))
+import Prelude
 
 import GHC.Base
 

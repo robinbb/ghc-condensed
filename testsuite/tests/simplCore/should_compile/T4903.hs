@@ -1,6 +1,6 @@
 module T4903 where
 
-import Data.Bool (Bool)
+import Prelude
 
 import T4903a
 

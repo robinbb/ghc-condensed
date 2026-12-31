@@ -3,7 +3,7 @@
 -- | Basic test to see if no safe infer flag works
 module UnsafeInfered11 where
 
-import Data.Int (Int)
+import Prelude
 
 import UnsafeInfered11_A
 

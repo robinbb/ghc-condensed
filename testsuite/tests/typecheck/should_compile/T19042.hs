@@ -1,8 +1,7 @@
 {-# LANGUAGE TypeOperators       #-}
 module T19042 where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Control.Applicative (Applicative(pure))
+import Prelude
 
 import Data.Functor
 import Data.Typeable

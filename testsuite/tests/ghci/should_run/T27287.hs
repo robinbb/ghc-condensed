@@ -1,7 +1,6 @@
 module T27287 where
 
-import Data.List (reverse)
-import Data.String (String)
+import Prelude
 
 myfun :: String -> String
 myfun xs = case reverse xs of

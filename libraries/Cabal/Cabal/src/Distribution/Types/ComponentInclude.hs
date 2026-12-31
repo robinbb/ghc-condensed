@@ -5,8 +5,7 @@ module Distribution.Types.ComponentInclude
   , ci_cname
   ) where
 
-import Data.Bool (Bool)
-import Data.Function ((.))
+import Prelude hiding (id)
 
 import Distribution.Types.AnnotatedId
 import Distribution.Types.ComponentName

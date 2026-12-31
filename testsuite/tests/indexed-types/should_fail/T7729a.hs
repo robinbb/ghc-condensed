@@ -1,10 +1,5 @@
 module T7729a where
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-import Data.Maybe (Maybe)
-import Data.Function (const, ($), (.))
-import Control.Applicative (Applicative(pure, (<*>)))
+import Prelude
 import Data.Kind (Type)
 import Control.Monad
 

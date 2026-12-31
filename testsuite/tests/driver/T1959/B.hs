@@ -1,6 +1,6 @@
 module Main where
 
-import System.IO (print)
+import Prelude
 
 import C (x)
 import GHC.Exts (inline)

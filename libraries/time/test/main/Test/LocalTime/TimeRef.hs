@@ -1,12 +1,6 @@
 module Test.LocalTime.TimeRef where
 
-import Data.Eq ((==))
-
-import Data.List (unlines)
-import Data.Bool (Bool(False, True))
-import Data.Bounded (Bounded(maxBound))
-import Data.String (String)
-import Prelude (Integral(toInteger), error)
+import Prelude
 
 import Data.Int
 

@@ -1,7 +1,7 @@
 
 module T26246a ( Effect, Env(..), Eff(..), State(..) ) where
 
-import System.IO (IO)
+import Prelude
 
 import Data.Kind
 

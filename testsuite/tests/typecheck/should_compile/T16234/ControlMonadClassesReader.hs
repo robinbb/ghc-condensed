@@ -1,6 +1,6 @@
 module ControlMonadClassesReader where
 
-import Control.Monad (Monad)
+import Prelude
 
 import qualified Control.Monad.Trans.State.Lazy as SL
 import ControlMonadClassesCore

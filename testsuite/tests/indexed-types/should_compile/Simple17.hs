@@ -1,7 +1,6 @@
 module Simple17 where
 
-import Data.Int (Int)
-import Prelude (type (~))
+import Prelude
 
 foo :: Int -> Int
 foo n = bar n

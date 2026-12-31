@@ -9,13 +9,9 @@
 
 module Main ( main ) where
 
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import System.IO (print, putStrLn)
+import Prelude
 
 import GHC.Exts
-import Control.Monad
 import Foreign.Marshal.Alloc
 import Foreign.Storable
 

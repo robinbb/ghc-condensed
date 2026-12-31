@@ -18,10 +18,7 @@ module Benchmarks.Programs.Throughput
     ( benchmark
     ) where
 
-import Control.Monad ((>>=))
-
-import Data.Function (($), (.))
-import System.IO (FilePath)
+import Prelude
 
 import Test.Tasty.Bench (Benchmark, bgroup, bench, whnfIO)
 import System.IO (Handle)

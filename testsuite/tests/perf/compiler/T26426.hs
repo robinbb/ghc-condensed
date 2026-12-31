@@ -2,10 +2,7 @@ module T26426 (
   someTypes
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Prelude (type (~))
+import Prelude
 
 import Data.Kind (Type)
 import GHC.TypeLits (Symbol)

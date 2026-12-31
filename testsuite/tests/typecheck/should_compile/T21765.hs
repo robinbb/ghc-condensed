@@ -4,11 +4,7 @@
 
 module T21765 where
 
-import Prelude (fromInteger)
-
-import Data.Functor (Functor)
-import Control.Applicative (Applicative(pure))
-import Data.Int (Int)
+import Prelude
 
 class Functor f => C f where c :: f Int
 

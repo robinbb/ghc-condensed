@@ -2,9 +2,7 @@
 
 module Main where
 
-import Control.Monad ((>>))
-
-import System.IO (IO, print)
+import Prelude
 
 import T25858v2_helper
 

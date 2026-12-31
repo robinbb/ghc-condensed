@@ -4,25 +4,11 @@ module System.Console.Haskeline.Backend.Terminfo(
                             )
                              where
 
-import Prelude (fromInteger)
-
-import Data.List (map, null, replicate, (++))
-import Data.Maybe (Maybe)
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True), otherwise, (&&), (||))
-import Data.Function (const, flip, ($), (.))
-import Control.Applicative (Applicative)
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(max, (<), (<=), (>)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show)
-import Prelude (Num(negate, (+), (-)), seq)
+import Prelude
 
 import System.Console.Terminfo
 import Control.Monad
 import Control.Monad.Catch
-import Data.List(foldl')
 import System.IO
 import qualified Control.Exception as Exception
 import Data.Maybe (fromMaybe, mapMaybe)

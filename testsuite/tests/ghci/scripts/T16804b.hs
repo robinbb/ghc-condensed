@@ -1,9 +1,6 @@
 module T16804b where
 
-import Control.Monad ((>>))
-
-import Data.Bool (Bool(False, True))
-import System.IO (IO, print)
+import Prelude
 
 import T16804a
 

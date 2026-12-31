@@ -1,9 +1,6 @@
 module ShouldCompile where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 {-# SPECIALISE f :: Int -> Int #-}
 f n = n + 1

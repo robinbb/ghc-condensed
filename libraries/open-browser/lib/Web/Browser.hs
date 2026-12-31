@@ -13,9 +13,7 @@ module Web.Browser
   ( openBrowser
   ) where
 
-import Data.Bool (Bool)
-import Data.String (String)
-import System.IO (IO)
+import Prelude
 
 import qualified Web.Browser.OS as OS
 

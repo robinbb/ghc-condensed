@@ -1,11 +1,7 @@
 
 module Main (main) where
 
-import Data.Function (($), (.))
-import Control.Monad (Monad(return, (>>=)))
-import Control.Applicative (Applicative(pure))
-import System.IO (IO)
-import Prelude (error, seq)
+import Prelude
 
 import Control.Monad (join)
 import Control.Monad.Reader (ReaderT(..))

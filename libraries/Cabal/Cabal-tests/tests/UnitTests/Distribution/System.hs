@@ -3,9 +3,7 @@ module UnitTests.Distribution.System
     ( tests
     ) where
 
-import Data.Maybe (Maybe(Just))
-import Data.Eq (Eq)
-import Text.Show (Show)
+import Prelude
 
 import Distribution.Parsec
 import Distribution.Pretty

@@ -1,9 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module Main where
 
-import Prelude (fromInteger)
-
-import System.IO (print)
+import Prelude
 
 import T7919A
 

@@ -2,8 +2,7 @@
 {-# LANGUAGE UnicodeSyntax #-}
 module Linear8 where
 
-import Data.Bool (Bool(False, True))
-import Data.Int (Int)
+import Prelude
 
 correctLCase :: Int ⊸ Bool -> Int
 correctLCase n = \case

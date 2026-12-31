@@ -1,7 +1,7 @@
 {-# LANGUAGE DeriveFunctor #-}
 module T11416 where
 
-import Data.Functor (Functor)
+import Prelude
 
 import Data.Kind
 

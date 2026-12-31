@@ -4,12 +4,7 @@
 
 module T3108 where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool)
-import Data.Function (const)
-import Data.Int (Int)
-import Prelude (undefined)
+import Prelude
 
 -- Direct recursion terminates (typechecking-wise)
 

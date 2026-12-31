@@ -1,5 +1,5 @@
 module ShouldSucceed where
 
-import Data.Int (Int)
+import Prelude
 
 data Rec = Node Int Rec

@@ -1,6 +1,6 @@
 module T10504 where
 
-import Prelude (Double)
+import Prelude
 
 import T10504a
 

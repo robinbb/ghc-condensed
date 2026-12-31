@@ -1,11 +1,7 @@
 -- #3323
 module T3323 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Prelude (undefined)
+import Prelude
 
 import GHC.IO.Handle.Types
 import GHC.IO.Handle.Internals

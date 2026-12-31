@@ -3,9 +3,7 @@
 
 -- Test the function of the isPinnedByteArray# primop
 
-import Control.Monad ((>>=), (>>))
-import Data.Function (($))
-import System.IO (print)
+import Prelude
 import GHC.Exts
 import GHC.IO
 

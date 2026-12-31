@@ -3,8 +3,7 @@ module ExportWarnings_aux (
     {-# WARNING in "x-custom" ["is", "deprecated"] #-} S(S1), 
   ) where
 import ExportWarnings_base (x)
-import Data.Bool (Bool(True, False))
-import Data.Eq (Eq((==)))
+import Prelude
 
 data S = S1 | S2
 

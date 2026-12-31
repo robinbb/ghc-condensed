@@ -3,20 +3,7 @@
 
 module Main where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (length)
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True))
-import Data.Function (id)
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ordering(EQ, LT))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (print)
-import Prelude (error, undefined)
+import Prelude
 
 main = do
   print ((f1 3) == 1)

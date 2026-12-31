@@ -6,7 +6,7 @@ module Main where
 
 import Data.String (fromString)
 
-import System.IO (IO, putStrLn)
+import Prelude
 
 #if defined(mingw32_HOST_OS) || defined(__MINGW32__)
 

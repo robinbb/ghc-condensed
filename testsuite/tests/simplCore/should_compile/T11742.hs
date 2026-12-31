@@ -2,8 +2,7 @@
 
 module Foo where
 
-import Data.Bool (Bool(True))
-import Data.Eq (Eq((==)))
+import Prelude
 
 data Foo = Foo
 

@@ -2,7 +2,7 @@
 
 module T18932 where
 
-import Data.Int (Int)
+import Prelude
 
 import Data.Void
 

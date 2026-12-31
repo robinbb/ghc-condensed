@@ -2,13 +2,7 @@
 
 module T3950 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool)
-import Prelude (undefined)
+import Prelude
 
 -- Id :: (* -> * -> *) -> * -> * -> *
 data Id p x y = Id (p x y)

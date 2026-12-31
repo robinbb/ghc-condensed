@@ -2,8 +2,7 @@
 
 module ExPat where
 
-import Data.Int (Int)
-import Prelude (Integral(toInteger))
+import Prelude
 
 data T where
   MkT :: Integral a => a -> Int -> T

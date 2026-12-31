@@ -3,12 +3,7 @@
 
 module TH_reifyExplicitForAllFams where
 
-import Control.Monad ((>>), (>>=))
-
-import Data.Maybe (Maybe)
-import Data.Either (Either)
-import Data.Function (($))
-import Control.Monad (Monad(return))
+import Prelude
 
 import System.IO
 import Language.Haskell.TH

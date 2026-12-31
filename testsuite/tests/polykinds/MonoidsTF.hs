@@ -8,20 +8,10 @@
 
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.Tuple (curry)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Text.Show (Show)
-import System.IO (print)
-import Prelude (Num((*), (+)), type (~))
+import Prelude
 
 import Data.Kind
-import Control.Monad (Monad(..), join, ap)
-import Data.Monoid (Monoid(..))
-import Data.Semigroup (Semigroup(..))
+import Control.Monad (join, ap)
 
 -- First we define the type class Monoidy:
 

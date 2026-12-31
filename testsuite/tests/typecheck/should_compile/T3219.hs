@@ -1,7 +1,7 @@
 -- #3219.  Lint error in GHC 6.10
 
 module T3219 where
-import Prelude (error)
+import Prelude
 
 data T a = A{ m1 :: a } | B{ m1, m2 :: a } | C{ m2 :: a }
 

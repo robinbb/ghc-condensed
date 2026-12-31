@@ -3,7 +3,7 @@
 
 module Test2 where
 
-import Prelude (undefined, type (~))
+import Prelude
 
 class C a b | b -> a
 

@@ -22,8 +22,7 @@ module Data.Text.Internal.Unsafe
     , unsafeWithForeignPtr
     ) where
 
-import Data.Function (($))
-import System.IO (IO)
+import Prelude
 
 import Foreign.Ptr (Ptr)
 import Foreign.ForeignPtr (ForeignPtr)

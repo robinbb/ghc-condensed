@@ -1,6 +1,6 @@
 module T5298B where
 
-import Data.Int (Int)
+import Prelude
 
 import T5298A
 

@@ -1,6 +1,6 @@
 module A where
 
-import System.IO (print)
+import Prelude
 
 -- E source imports B
 -- In interface file see source module dependencies: B {-# SOURCE #-}

@@ -1,8 +1,4 @@
-import Prelude (fromInteger)
-import Data.List (length)
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (print)
+import Prelude
 import Control.Monad
 import GHC.Compact
 import qualified Data.Map as Map

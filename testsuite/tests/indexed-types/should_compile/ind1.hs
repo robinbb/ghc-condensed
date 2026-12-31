@@ -3,8 +3,7 @@
 
 module ShouldCompile where
 
-import Data.Bool (Bool, not)
-import Data.Function (($))
+import Prelude
 
 import Data.Kind (Type)
 

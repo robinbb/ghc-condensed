@@ -5,13 +5,8 @@ module Main
     ( main
     ) where
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative(pure))
 
 import Test.Tasty.Bench (defaultMain, bgroup, env)
 import System.FilePath ((</>))

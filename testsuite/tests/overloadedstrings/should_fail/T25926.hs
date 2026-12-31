@@ -1,8 +1,6 @@
 module T25926 where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-import Prelude (error)
+import Prelude
 
 f () 0 = ()
 f 'a' _ = ()

@@ -1,7 +1,7 @@
 
 module DkNameRes where
 
-import Data.Bool (Bool(True))
+import Prelude
 
 import Data.Proxy
 import Data.Kind

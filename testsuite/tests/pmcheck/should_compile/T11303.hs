@@ -1,7 +1,4 @@
-import Control.Monad ((>>=))
-import Data.Function (($))
-import System.IO (IO, print)
-import Prelude (error, maybe)
+import Prelude
 import System.Environment
 import qualified Data.List.NonEmpty as NE
 

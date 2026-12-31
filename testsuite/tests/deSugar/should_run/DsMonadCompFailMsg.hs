@@ -1,4 +1,3 @@
 {-# LANGUAGE MonadComprehensions #-}
-import Control.Monad (fail, (>>=))
-import Control.Monad (Monad(return))
+import Prelude
 main = [() | (_:_) <- return []]

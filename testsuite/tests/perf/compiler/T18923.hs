@@ -1,7 +1,6 @@
 module T18923 (mergeRec, Rec(..)) where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool)
+import Prelude
 
 mayMerge :: Maybe b -> Maybe b -> Maybe b
 mayMerge Nothing  y        = y

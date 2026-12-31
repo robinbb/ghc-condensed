@@ -22,7 +22,7 @@ module Distribution.Client.IndexUtils.Timestamp
 import Distribution.Client.Compat.Prelude
 
 -- read is needed for Text instance
-import Prelude (read)
+import Prelude
 
 import Data.Time (UTCTime (..), fromGregorianValid, makeTimeOfDayValid, showGregorian, timeOfDayToTime, timeToTimeOfDay)
 import Data.Time.Clock.POSIX (posixSecondsToUTCTime, utcTimeToPOSIXSeconds)

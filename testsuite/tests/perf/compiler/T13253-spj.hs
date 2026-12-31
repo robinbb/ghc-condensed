@@ -2,13 +2,7 @@
 
 module T13253 where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import Data.Ord (Ord((<), (>)))
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 f :: Int -> Bool -> Bool
 {-# INLINE f #-}

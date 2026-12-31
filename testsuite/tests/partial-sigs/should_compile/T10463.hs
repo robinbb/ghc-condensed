@@ -2,6 +2,6 @@
 
 module T10463 where
 
-import Data.List ((++))
+import Prelude
 
 f (x :: _) = x ++ ""

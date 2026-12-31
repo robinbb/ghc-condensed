@@ -3,9 +3,7 @@
 module TH_overloaded_constraints_no_instance where
 -- Test the error message when there is no instance
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 import Language.Haskell.TH
 import Language.Haskell.TH.Syntax

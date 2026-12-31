@@ -1,11 +1,6 @@
 module Main where
 
-import Data.List (unlines, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False))
-import Data.Function (($))
-import Data.String (String)
-import System.IO (IO)
+import Prelude
 
 -- base
 import Control.Monad

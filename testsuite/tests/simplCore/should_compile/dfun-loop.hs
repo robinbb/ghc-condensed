@@ -7,8 +7,7 @@
 
 module Roman where
 
-import Data.Int (Int)
-import Prelude (error)
+import Prelude
 
 data T a = T (T a)
 

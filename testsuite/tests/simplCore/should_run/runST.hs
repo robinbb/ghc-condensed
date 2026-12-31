@@ -1,9 +1,5 @@
 {-# LANGUAGE Haskell2010 #-}
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-import Data.Function (($))
-import System.IO (print)
-import Prelude (Num((+)))
+import Prelude
 import Control.Monad.ST
 import Data.STRef
 

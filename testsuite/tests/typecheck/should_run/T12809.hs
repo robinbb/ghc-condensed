@@ -2,13 +2,7 @@
 
 module Main where
 
-import Control.Monad ((>>))
-import Prelude (fromRational)
-
-import Data.List ((++))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO, print, putStrLn)
+import Prelude
 
 import GHC.Exts
 

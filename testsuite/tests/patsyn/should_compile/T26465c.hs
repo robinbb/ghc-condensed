@@ -5,11 +5,7 @@
 
 module T26465c where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.Ord (Ord((>=)))
-import Data.Int (Int)
+import Prelude
 
 -- Rep-poly variant of T26465b
 

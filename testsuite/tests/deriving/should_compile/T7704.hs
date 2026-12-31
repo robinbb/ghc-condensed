@@ -2,7 +2,7 @@
 
 module T7704 where
 
-import Data.Int (Int)
+import Prelude
 
 
 data A1 = A1

@@ -1,13 +1,6 @@
 module P where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.List (length)
-import Control.Monad (Monad(return))
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (Num((-)))
+import Prelude
 
 foreign export ccall foo :: Int -> IO Int
 

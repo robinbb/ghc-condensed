@@ -1,6 +1,5 @@
 
-import Data.Function (($))
-import System.IO (IO)
+import Prelude
 import Test.Tasty
 
 import Bugs ( bugs )

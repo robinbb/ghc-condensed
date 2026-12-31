@@ -1,12 +1,7 @@
 module ShouldSucceed where
 
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Eq (Eq)
-import Data.Int (Int)
-import Text.Show (Show)
+import Prelude
 
-import Control.Applicative (Applicative(..))
 import Control.Monad (liftM, ap)
 
 data State c a = State (c -> (a,c))

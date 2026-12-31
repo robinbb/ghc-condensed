@@ -20,7 +20,7 @@
 module Quad(quadoct) where
 
 import Types
-import Prelude (error)
+import Prelude
 
 quadoct o = qo o Q_Empty
 

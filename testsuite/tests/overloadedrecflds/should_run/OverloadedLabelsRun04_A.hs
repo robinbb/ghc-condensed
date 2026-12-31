@@ -1,7 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module OverloadedLabelsRun04_A where
 
-import System.IO (putStrLn)
+import Prelude
 
 import GHC.OverloadedLabels
 import Language.Haskell.TH

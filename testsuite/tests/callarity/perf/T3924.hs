@@ -1,8 +1,4 @@
-import Prelude (fromInteger)
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import System.IO (print)
-import Prelude (Num((+), (-)))
+import Prelude
 f2 :: Int -> Int -> Int
 f2 x1 = if x1 == 0 then (\x0 -> x0) else let
      y = x1 - 1

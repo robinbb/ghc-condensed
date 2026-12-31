@@ -2,12 +2,7 @@
 
 module T8598(fun) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Prelude (Double)
+import Prelude
 
 import GHC.Float (Double(..))
 import GHC.Num.Integer (integerDecodeDouble#, integerEncodeDouble#)

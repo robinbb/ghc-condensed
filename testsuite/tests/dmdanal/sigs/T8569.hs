@@ -1,7 +1,7 @@
 
 module T8569 where
 
-import Data.Int (Int)
+import Prelude
 
 data Rep t where
   Rint :: Rep Int

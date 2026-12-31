@@ -1,10 +1,6 @@
 module T10808 where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True))
-import Data.Char (Char)
-import Data.Int (Int)
+import Prelude
 
 type family F a
 type family G a

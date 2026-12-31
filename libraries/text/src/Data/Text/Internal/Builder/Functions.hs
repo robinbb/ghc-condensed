@@ -21,7 +21,7 @@ module Data.Text.Internal.Builder.Functions
     , i2d
     ) where
 
-import Data.Monoid (mappend)
+import Prelude hiding ((<>))
 import Data.Text.Lazy.Builder (Builder)
 import GHC.Base (chr#,ord#,(+#),Int(I#),Char(C#))
 

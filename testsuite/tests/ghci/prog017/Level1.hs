@@ -1,6 +1,6 @@
 module Level1 where
 
-import Prelude (undefined)
+import Prelude
 
 (..--) = undefined :: ()
 (..-+) = undefined :: ()

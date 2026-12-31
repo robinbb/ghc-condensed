@@ -2,10 +2,7 @@
 {-# OPTIONS_GHC -Wno-orphans #-}
 module Data.TreeDiff.Instances.Cabal () where
 
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Text.Show (Show)
+import Prelude
 
 import Data.TreeDiff
 import qualified Data.TreeDiff.OMap as OMap

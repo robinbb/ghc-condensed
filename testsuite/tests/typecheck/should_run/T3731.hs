@@ -5,19 +5,9 @@
 
 module Main (main) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate, maybe)
+import Prelude
 
-import Data.List (zip)
 import qualified Data.List.NonEmpty as NE
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
-import Prelude (error)
 
 -- June 2021: no longer compiles.
 -- See T3731_simple for a simpler test case which explains the situation.

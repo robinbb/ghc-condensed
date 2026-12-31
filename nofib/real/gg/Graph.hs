@@ -1,17 +1,6 @@
 module Graph  where
 
-import Prelude (fromRational, maybe)
-
-import Data.List (concat, elem, length, map, (++))
-import Data.Bool (Bool(True), otherwise)
-import Data.Function ((.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(max, min, (<), (<=), (>), (>=)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Float, Fractional((/)), Integral(div, toInteger),
-                Num(fromInteger, (*), (+), (-)), RealFrac(round), error)
+import Prelude
 
 import StdLib
 import PSlib

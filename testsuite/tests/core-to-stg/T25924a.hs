@@ -1,11 +1,7 @@
 {-# LANGUAGE TypeApplications, AllowAmbiguousTypes #-}
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import System.IO (IO, print)
-import Prelude (undefined)
+import Prelude
 
 class D a where
   m :: a -> Int

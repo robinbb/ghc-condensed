@@ -2,7 +2,7 @@
 
 module T18891 where
 
-import Data.Maybe (Maybe)
+import Prelude
 
 import GHC.Exts( TYPE )
 

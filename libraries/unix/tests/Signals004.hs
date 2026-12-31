@@ -2,10 +2,7 @@
 
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Nothing))
-import Data.Function (($))
+import Prelude
 
 import Control.Concurrent
 import System.Posix

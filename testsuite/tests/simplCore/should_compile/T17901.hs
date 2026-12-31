@@ -1,6 +1,6 @@
 module T17901 where
 
-import Data.Int (Int)
+import Prelude
 
 data T = A | B | C
 

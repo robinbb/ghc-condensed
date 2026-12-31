@@ -1,10 +1,6 @@
 module OpaqueNoRebox2 where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True))
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 {-# OPAQUE f #-}
 f :: Int -> Int -> (Int, Int)

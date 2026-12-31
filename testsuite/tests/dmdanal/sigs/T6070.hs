@@ -1,10 +1,6 @@
 module T6070 where
 
-import Prelude (fromInteger)
-
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 import qualified Data.Map as M
 

@@ -1,18 +1,7 @@
 -- !!! Testing Int and Word and specifically integer division by constants
 module Main(main) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Function (($))
-import Data.Traversable (Traversable(traverse))
-import Data.Eq (Eq((==)))
-import Data.Bounded (Bounded(maxBound, minBound))
-import Data.String (String)
-import Text.Show (Show)
-import System.IO (IO, print, putStrLn)
-import Prelude (Integral(quot, quotRem, rem), Num((*), (+), (-)), asTypeOf)
+import Prelude
 
 import Data.Int
 import Data.Word

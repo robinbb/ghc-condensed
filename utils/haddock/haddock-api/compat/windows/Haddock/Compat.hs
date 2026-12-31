@@ -3,11 +3,7 @@ module Haddock.Compat
   , setEncoding
   ) where
 
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure))
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (fromIntegral)
+import Prelude
 
 import GHC.IO.Encoding.CodePage (mkLocaleEncoding)
 import GHC.IO.Encoding.Failure (CodingFailureMode(TransliterateCodingFailure))

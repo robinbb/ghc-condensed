@@ -1,11 +1,7 @@
 {-# LANGUAGE TemplateHaskell, MagicHash #-}
 module T14681 where
 
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Control.Applicative (Applicative(pure))
-import Prelude (Num((+)))
+import Prelude
 
 import Data.Functor.Identity
 import Language.Haskell.TH

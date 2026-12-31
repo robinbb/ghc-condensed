@@ -1,7 +1,7 @@
 {-# LANGUAGE CApiFFI #-}
 module T7388 where
 
-import System.IO (IO)
+import Prelude
 
 import Foreign.C
 import Foreign.Ptr

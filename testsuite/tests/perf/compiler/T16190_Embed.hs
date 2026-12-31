@@ -1,6 +1,6 @@
 module T16190_Embed where
 
-import Control.Monad (Monad(return))
+import Prelude
 
 import Data.Word
 import Language.Haskell.TH

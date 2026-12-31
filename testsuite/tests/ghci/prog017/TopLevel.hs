@@ -1,6 +1,6 @@
 module TopLevel (module Level1, module Level2.Level2, module TopLevel) where
 
-import Prelude (undefined)
+import Prelude
 
 import Level1
 import Level2.Level2

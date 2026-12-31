@@ -2,7 +2,7 @@
 
 module Data.Time.Clock.Internal.UTCDiff where
 
-import Prelude (Num((+), (-)))
+import Prelude
 
 import Data.Time.Clock.Internal.NominalDiffTime
 import Data.Time.Clock.Internal.UTCTime

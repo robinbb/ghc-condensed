@@ -1,9 +1,6 @@
 module T22428 where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Prelude (Integer, Num((-)))
+import Prelude
 
 f :: Integer -> Integer -> Integer
 f x y = go y

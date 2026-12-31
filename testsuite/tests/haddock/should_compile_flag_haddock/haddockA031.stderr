@@ -1,7 +1,7 @@
 
 ==================== Parser ====================
 module ShouldCompile where
-import Prelude ( Num )
+import Prelude
 data A
   = A |
     {-| comment for B -}

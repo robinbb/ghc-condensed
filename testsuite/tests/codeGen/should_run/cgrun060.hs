@@ -5,14 +5,7 @@
 
 module Main where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.List (replicate)
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool(True))
-import Control.Monad (Monad(return))
-import System.IO (print)
+import Prelude
 
 import System.IO.Unsafe
 

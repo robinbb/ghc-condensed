@@ -1,9 +1,6 @@
 module OpaqueNoSpecialise where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Prelude (Num((-)))
+import Prelude
 
 f x = x : f (x-1)
 {-# OPAQUE f #-}

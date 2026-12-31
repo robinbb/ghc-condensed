@@ -2,14 +2,7 @@
 
 module Main where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.Bool (Bool(True), otherwise, (&&))
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<)))
-import System.IO (print)
+import Prelude
 
 x  = 10
 x1 = if | x < 10 -> "< 10" | otherwise -> ""

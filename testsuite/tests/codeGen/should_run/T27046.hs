@@ -3,14 +3,7 @@
 
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.List (unlines, (++))
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (error)
+import Prelude
 
 import Control.Monad
   ( unless )

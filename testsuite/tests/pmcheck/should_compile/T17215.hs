@@ -1,9 +1,6 @@
 module Lib where
 
-import Data.Bool (Bool(False, True))
-import Control.Applicative (Applicative((<*>)))
-import Data.Bounded (Bounded(maxBound, minBound))
-import Data.String (String)
+import Prelude
 
 foo :: Bool -> String
 foo True = "True"

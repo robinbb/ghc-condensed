@@ -1,9 +1,6 @@
 module T17722A (Validation(..)) where
 
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Semigroup (Semigroup((<>)))
+import Prelude
 
 data Validation e a
   = Failure e

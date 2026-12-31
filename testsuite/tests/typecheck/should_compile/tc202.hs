@@ -3,7 +3,7 @@
 
 module ShouldCompile where
 
-import Data.Function (($))
+import Prelude
 
 newtype StreamArrow a b c = Str (a [b] [c])
 

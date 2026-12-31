@@ -31,18 +31,7 @@ module Network.HTTP.Utils
        , fromUTF8BS
        ) where
 
-import Prelude (fromInteger)
-
-import Data.List (break, dropWhile, foldr, splitAt)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool, otherwise, (&&), (||))
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (<=), (>=)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (Read, reads)
-import Prelude (Num((-)), fromIntegral)
+import Prelude
 
 import Data.Bits
 import Data.Char

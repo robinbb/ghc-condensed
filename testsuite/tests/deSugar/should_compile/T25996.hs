@@ -1,8 +1,4 @@
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Control.Applicative (Applicative(pure))
-import System.IO (IO)
-import Prelude (Integer)
+import Prelude
 main :: IO ()
 main = do
   pure ()

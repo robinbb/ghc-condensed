@@ -4,11 +4,7 @@
 
 module T19577 where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True))
-import Data.Int (Int)
-import Prelude (type (~))
+import Prelude
 
 data SBool (b :: Bool) where
   STrue :: forall b. (b ~ 'True) => SBool b

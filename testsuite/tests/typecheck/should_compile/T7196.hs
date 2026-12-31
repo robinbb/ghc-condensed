@@ -2,9 +2,7 @@
 
 module Patch (qc_prim, WithState(..)) where
 
-import Data.List (concat)
-import Data.String (String)
-import Prelude (undefined, type (~))
+import Prelude
 
 import Data.Kind (Type)
 

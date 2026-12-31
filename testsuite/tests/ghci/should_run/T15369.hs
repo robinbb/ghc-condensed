@@ -1,5 +1,4 @@
 module T15369 where
-import Prelude (Num(..))
-import Data.Int (Int)
+import Prelude
 x :: Int
 x = 1

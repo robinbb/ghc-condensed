@@ -4,9 +4,7 @@ module T25901_exp_2_helper
     ( data ..     -- exports m, E, f, f2, D, D2, v
     , K, K1) where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 class C a where
   data D a

@@ -1,7 +1,7 @@
 
 module T22160 where
 
-import Prelude (fromInteger)
+import Prelude
 
 import T22160_A ()
 import T22160_B ()

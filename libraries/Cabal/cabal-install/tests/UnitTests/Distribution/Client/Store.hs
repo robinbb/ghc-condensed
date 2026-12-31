@@ -1,16 +1,6 @@
 module UnitTests.Distribution.Client.Store (tests) where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Nothing))
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.String (String)
-import Data.Monoid (Monoid(mempty))
-import System.IO (IO, readFile, writeFile)
+import Prelude
 
 -- import Control.Monad
 -- import Control.Concurrent (forkIO, threadDelay)

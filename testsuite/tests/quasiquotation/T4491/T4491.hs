@@ -2,14 +2,7 @@
 
 module Main where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger, fromRational)
-
-import Data.Maybe (Maybe(Nothing))
-import Data.Function (const)
-import Data.Int (Int)
-import Data.Ratio (Rational)
-import System.IO (IO, print)
+import Prelude
 
 import Language.Haskell.TH.Quote
 

@@ -3,11 +3,7 @@
 
 module T2239 where
 
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Function (id)
-import Data.String (String)
-import Prelude (undefined, type (~))
+import Prelude
 
 data A = A
 data B = B

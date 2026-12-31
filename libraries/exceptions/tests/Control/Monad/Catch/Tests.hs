@@ -6,23 +6,7 @@
 
 module Control.Monad.Catch.Tests (tests) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True))
-import Data.Function (flip, id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative((<*>)))
-import Data.Eq (Eq)
-import Data.String (String)
-import Text.Show (Show)
-import System.IO (IO)
-import Prelude (error, undefined)
+import Prelude
 
 import Control.Monad (unless)
 import Data.Data (Data)

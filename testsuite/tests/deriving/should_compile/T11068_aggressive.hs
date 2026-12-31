@@ -2,7 +2,7 @@
 {-# OPTIONS_GHC -finline-generics-aggressively #-}
 module T11068_aggressive where
 
-import Data.Int (Int)
+import Prelude
 
 import GHC.Generics
 

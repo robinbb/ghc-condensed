@@ -2,7 +2,7 @@
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE OverloadedLists #-}
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
 import GHC.IsList (fromListN)
 import System.IO

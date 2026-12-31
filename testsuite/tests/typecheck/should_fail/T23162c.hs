@@ -2,8 +2,7 @@
 
 module T23162c where
 
-import Data.Char (Char)
-import Data.Int (Int)
+import Prelude
 
 type family Bak a = r | r -> a where
      Bak Int  = Char

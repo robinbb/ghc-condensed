@@ -3,10 +3,7 @@
 
 module Main where
 
-import Control.Monad ((>>=), (>>))
-
-import Data.List ((++))
-import System.IO (print)
+import Prelude
 
 import Control.Concurrent.Chan
 

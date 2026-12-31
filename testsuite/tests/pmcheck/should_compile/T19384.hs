@@ -4,12 +4,7 @@
 module T15646a where
 
 
-import Data.Eq ((==))
-
-import Data.Eq (Eq)
-import Data.Ratio (Rational)
-import Prelude (Fractional(fromRational, recip), Num((+), (*), abs, signum, fromInteger, negate))
-import Prelude (error)
+import Prelude
 
 foo_small :: ()
 foo_small = case 2e2 :: Rational of

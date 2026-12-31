@@ -4,7 +4,7 @@
 {-# LANGUAGE PatternSynonyms #-}
 module ShouldCompile where
 
-import Data.Bool (Bool)
+import Prelude
 
 data T where
     MkT :: b -> (b -> Bool) -> T

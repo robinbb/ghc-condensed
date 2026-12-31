@@ -1,11 +1,6 @@
 module A where
 
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 -- Reproduces an issue where rules would abstract over typeclass dictionaries
 -- non-deterministically.

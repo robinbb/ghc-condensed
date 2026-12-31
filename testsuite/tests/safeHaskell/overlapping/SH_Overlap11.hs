@@ -7,10 +7,7 @@
 -- Testing that we are given correct reason.
 module SH_Overlap11 where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Data.String (String)
+import Prelude
 
 import SH_Overlap11_A
 

@@ -2,11 +2,7 @@
 
 module LinearIf where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Prelude (Bool(..), Char)
+import Prelude hiding (ifThenElse)
 
 ifThenElse :: Bool -> a -> a -> a
 ifThenElse True x _ = x

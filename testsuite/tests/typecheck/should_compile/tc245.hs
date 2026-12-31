@@ -3,8 +3,7 @@
 
 module Tc245 where
 
-import Data.Int (Int)
-import Data.String (String)
+import Prelude
 
 import Tc245_A
 

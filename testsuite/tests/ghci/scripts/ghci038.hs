@@ -1,3 +1,3 @@
 module Foo where
-import Data.List (map)
+import Prelude
 x = map

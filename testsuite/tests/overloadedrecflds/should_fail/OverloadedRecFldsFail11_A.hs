@@ -1,7 +1,6 @@
 module OverloadedRecFldsFail11_A where
 
-import Data.Bool (Bool)
-import Data.Int (Int)
+import Prelude
 
 {-# WARNING foo "Warning on a record field" #-}
 data S = MkS { foo :: Bool }

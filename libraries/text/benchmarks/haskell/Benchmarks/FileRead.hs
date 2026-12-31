@@ -11,9 +11,7 @@ module Benchmarks.FileRead
     ( benchmark
     ) where
 
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import System.IO (FilePath)
+import Prelude
 
 import Test.Tasty.Bench (Benchmark, bgroup, bench, whnfIO)
 import qualified Data.ByteString as SB

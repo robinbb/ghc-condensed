@@ -21,9 +21,7 @@ module System.Win32.Encoding
   , multiByteToWideChar
   ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 import Foreign.C.Types        (CInt(..))
 import Foreign.C.String       (peekCAStringLen, withCWStringLen)

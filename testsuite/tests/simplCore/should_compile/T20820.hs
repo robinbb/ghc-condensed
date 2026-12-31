@@ -1,7 +1,7 @@
 module T20820 ( ) where
 
 import Prelude hiding (concat)
-import Data.Semigroup           (Semigroup (sconcat, stimes))
+import Data.Semigroup (Semigroup(sconcat, stimes))
 import Data.List.NonEmpty       (NonEmpty ((:|)))
 
 data ByteString = BS

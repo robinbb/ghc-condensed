@@ -1,6 +1,6 @@
 module T8979 where
 
-import Data.Char (Char)
+import Prelude
 
 type family F a
 type family G a

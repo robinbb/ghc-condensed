@@ -3,9 +3,7 @@
 {-# OPTIONS_GHC -Wunsafe -Werror #-}
 module UnsafeInfered12 where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 a :: Int
 a = 1

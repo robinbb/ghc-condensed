@@ -2,10 +2,7 @@
 
 module Test where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 f :: Int -> Int
 f n = n+1

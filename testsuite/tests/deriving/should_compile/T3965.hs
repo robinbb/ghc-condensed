@@ -1,8 +1,7 @@
 {-# LANGUAGE StandaloneDeriving, TypeOperators, UndecidableInstances #-}
 module T3965 where
 
-import Data.Eq (Eq)
-import Data.String (String)
+import Prelude
 
 import Data.Data
 

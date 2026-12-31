@@ -1,10 +1,7 @@
 
 module T12668 where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Prelude (error)
+import Prelude
 
 import GHC.Exts
 

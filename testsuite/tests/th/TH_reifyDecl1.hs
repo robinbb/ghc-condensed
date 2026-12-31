@@ -3,12 +3,7 @@
 {-# LANGUAGE TypeApplications #-}
 module TH_reifyDecl1 where
 
-import Control.Monad ((>>), (>>=))
-
-import Data.Bool (Bool)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Int (Int)
+import Prelude
 
 import Data.Kind as K
 import System.IO

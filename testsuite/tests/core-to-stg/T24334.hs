@@ -1,10 +1,4 @@
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-import Control.Monad (Monad(return))
-import Data.Int (Int)
-import Text.Show (Show)
-import System.IO (IO, print)
-import Prelude (error, ($!))
+import Prelude
 import Control.Exception
 import Data.IORef
 

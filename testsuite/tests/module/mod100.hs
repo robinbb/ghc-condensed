@@ -1,10 +1,7 @@
 -- !!! Empty where declarations list
 module Mod100 where
 
-import Prelude (fromInteger)
-
-import Data.Char (Char)
-import Data.Int (Int)
+import Prelude
 
 y = 3
 

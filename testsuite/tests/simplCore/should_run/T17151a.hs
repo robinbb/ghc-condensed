@@ -15,18 +15,7 @@ module T17151a
   , Mutable(..)
   , ByteArray(..)) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Data.Function (id, ($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>=)))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq)
-import Data.Ord (Ord((<)))
-import Text.Show (Show)
-import Prelude (Integral(quot), Num((*), (+), (-)), undefined)
+import Prelude
 
 import Control.Monad.ST
 import Data.Functor.Identity

@@ -6,7 +6,6 @@ module T23738_fail_pun where
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Proxy (Proxy(Proxy))
 
-import Data.Function (id)
 import GHC.TypeLits
 
 vfun :: forall (a :: k) -> Proxy a -> ()

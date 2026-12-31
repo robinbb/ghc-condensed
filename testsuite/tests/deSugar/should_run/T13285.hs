@@ -1,12 +1,6 @@
 module Main where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (length)
-import Data.Function (($), (.))
-import Data.Int (Int)
-import System.IO (IO, print)
+import Prelude
 
 -- Main.hs
 import GHC.Stack

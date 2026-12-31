@@ -3,7 +3,7 @@
 {-# LANGUAGE TypeOperators #-}
 module T14932 where
 
-import Prelude (undefined, type (~))
+import Prelude
 
 import Data.Kind (Constraint, Type)
 

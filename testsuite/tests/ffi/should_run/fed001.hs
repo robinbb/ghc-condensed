@@ -1,7 +1,4 @@
-import Prelude (fromInteger, maybe, error)
-import Data.List (length)
-import System.IO (IO, print)
-import Prelude (Num((-)), fromIntegral)
+import Prelude
 import Control.Monad
 import Foreign
 import qualified Data.List.NonEmpty as NE

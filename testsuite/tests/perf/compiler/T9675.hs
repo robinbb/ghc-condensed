@@ -1,5 +1,5 @@
 module T9675 where
-import Data.Int (Int)
+import Prelude
 data Foo = Foo
   { field1 :: Int -> Int
   , field2 :: Int -> Int

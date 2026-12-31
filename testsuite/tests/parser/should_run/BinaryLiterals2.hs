@@ -4,10 +4,7 @@
 
 module Main where
 
-import Prelude (fromInteger, negate)
-
-import System.IO (print)
-import Prelude (Integer)
+import Prelude
 
 import GHC.Base
 import GHC.Int

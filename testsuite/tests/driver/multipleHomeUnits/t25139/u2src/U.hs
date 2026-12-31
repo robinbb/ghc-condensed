@@ -1,5 +1,5 @@
 module U where
 
-import Prelude (fromInteger)
+import Prelude
 
 u = 1

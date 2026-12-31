@@ -10,7 +10,7 @@ module Bug294 ( A, problemField, problemField', gadtField
               , TP(ProblemCtor), DP(ProblemCtor'), TO'(PolyCtor)) where
 
 import Data.Kind (Type)
-import Prelude (error)
+import Prelude
 
 data A
 

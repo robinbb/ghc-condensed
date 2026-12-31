@@ -22,9 +22,7 @@ module Network.Socket.ByteString.Internal
     , c_recvmsg
     ) where
 
-import Data.String (String)
-import System.IO (IO)
-import Prelude (IOError)
+import Prelude
 
 #include "HsNetDef.h"
 

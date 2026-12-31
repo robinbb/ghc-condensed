@@ -1,9 +1,7 @@
 {-# LANGUAGE PatternSynonyms, RecordWildCards #-}
 module T11987 where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 import T11987a
 

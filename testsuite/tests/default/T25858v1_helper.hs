@@ -5,14 +5,7 @@ module T25858v1_helper (
     Stringify(..),
   ) where
 
-import Data.List ((++))
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup)
-import Text.Show (Show(show))
-import Prelude (Integer)
+import Prelude
 
 import Data.Semigroup (Sum)
 

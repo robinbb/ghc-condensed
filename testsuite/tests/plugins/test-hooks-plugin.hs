@@ -2,7 +2,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module Main where
 
-import System.IO (IO, print)
+import Prelude
 
 main :: IO ()
 main = print $( [|1|] )

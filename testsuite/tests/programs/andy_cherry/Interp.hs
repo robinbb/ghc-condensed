@@ -2,17 +2,7 @@
 
  module Interp (runInterp, newGameP) where
 
- import Prelude (fromInteger, maybe)
-
- import Data.List (all, elem, length, map, reverse, take, unwords,
-                   (++))
- import Data.Bool (otherwise, (&&))
- import Data.Function (flip)
- import Data.Eq (Eq((==)))
- import Data.Ord (Ord((>)))
- import Data.Int (Int)
- import Data.String (String)
- import Prelude (Num((+), (-)), error)
+ import Prelude
 
  import GenUtils
  import DataTypes

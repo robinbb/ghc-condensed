@@ -2,7 +2,7 @@
 -- !!! a blackhole (as reported by P. Callaghan.)
 module ShouldCompile where
 
-import Data.Maybe (Maybe)
+import Prelude
 
 type C a = D a -> a
 newtype D a = DD (D_ a)

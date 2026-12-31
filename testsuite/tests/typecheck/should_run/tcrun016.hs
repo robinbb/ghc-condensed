@@ -7,14 +7,7 @@
 
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool)
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import System.IO (print)
-import Prelude (Integer, error)
+import Prelude
 
 main = print (get ((AttributeLeaf (MyLabel "x") 4)::Env1) (MyLabel "x"))
 

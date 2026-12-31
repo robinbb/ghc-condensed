@@ -1,15 +1,7 @@
 
 module Main (main) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool(True))
-import Data.Char (Char)
-import Data.Function (id, ($))
-import Data.Int (Int)
-import System.IO (IO, print)
+import Prelude
 
 main :: IO ()
 main = do print $ f True

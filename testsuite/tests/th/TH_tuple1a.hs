@@ -2,9 +2,7 @@
 -- Test the use of tupleDataName, tupleTypeName
 module TH_tuple1a where
 
-import Prelude (fromInteger)
-
-import Prelude (Integer)
+import Prelude
 
 import Language.Haskell.TH
 

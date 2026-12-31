@@ -1,7 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T2685a (th) where
 
-import Prelude (undefined)
+import Prelude
 
 import Language.Haskell.TH
 

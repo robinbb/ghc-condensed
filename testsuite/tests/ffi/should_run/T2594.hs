@@ -1,7 +1,6 @@
 {-# options -fffi #-}
 
-import Control.Monad ((>>=), (>>))
-import System.IO (IO, print)
+import Prelude
 import Foreign
 
 main = do

@@ -1,9 +1,6 @@
 module Main(main) where
 
-import Prelude (fromInteger)
-
-import System.IO (print)
-import Prelude (Double)
+import Prelude
 
 import Numeric
 import Data.Ratio

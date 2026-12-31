@@ -1,5 +1,5 @@
 module A where
-import Data.String (String)
+import Prelude
 import B
 
 foo :: String

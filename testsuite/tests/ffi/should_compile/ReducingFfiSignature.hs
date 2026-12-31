@@ -7,8 +7,7 @@ module ReducingFfiSignature
   , c_pow_3
   ) where
 
-import Data.Bool (Bool)
-import Data.Int (Int)
+import Prelude
 
 import Foreign.C.Types (CDouble(..))
 import Data.Kind (Type)

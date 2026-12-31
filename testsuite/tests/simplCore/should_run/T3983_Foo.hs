@@ -1,8 +1,6 @@
 module T3983_Foo where
 
-import Data.Bool (Bool)
-import Data.Function (($))
-import System.IO (IO)
+import Prelude
 
 import Control.Monad (unless)
 import T3983_Bar

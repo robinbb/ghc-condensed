@@ -2,9 +2,7 @@
 
 module T5404 where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 foobar :: Int
 foobar = $([|

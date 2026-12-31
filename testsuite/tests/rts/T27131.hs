@@ -3,15 +3,7 @@
 
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Bool (Bool, not)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Data.Eq (Eq((/=)))
-import Data.String (String)
-import System.IO (IO, print, putStrLn)
+import Prelude
 
 import Control.Concurrent
 import Control.Monad

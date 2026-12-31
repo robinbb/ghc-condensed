@@ -2,11 +2,7 @@
 
 module Main where
 
-import Control.Monad (fail, (>>=))
-import Data.Maybe (Maybe(Just, Nothing))
-import Control.Monad (Monad(return), mapM_)
-import Data.String (String)
-import System.IO (print)
+import Prelude
 import Language.Haskell.TH
 
 import qualified TH_lookupName_Lib

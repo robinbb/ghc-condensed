@@ -8,13 +8,7 @@ module Data.Time.Calendar.Easter (
     gregorianEaster,
 ) where
 
-import Prelude (fromInteger, negate)
-
-import Data.Bool ((&&), (||))
-import Data.Function ((.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (>)))
-import Prelude (Integral(div, mod), Num((*), (+), (-)))
+import Prelude
 
 -- formulae from Reingold & Dershowitz, _Calendrical Calculations_, ch. 8.
 import Data.Time.Calendar

@@ -62,15 +62,7 @@ module Geometry
     ) where
 
 
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.List (foldr)
-import Data.Bool (Bool(True), otherwise, (&&))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<), (>)))
-import Text.Show (Show)
-import Prelude (Double, Floating(sqrt), Fractional((/)),
-                Num(abs, (*), (+), (-)), error)
+import Prelude
 
 type Coords = (Double,Double,Double)
 

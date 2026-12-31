@@ -2,13 +2,7 @@
 
 module T10891 where
 
-import Control.Monad ((>>=))
-
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Function (id)
-import Control.Monad (Monad(return, (>>)))
-import Data.Int (Int)
+import Prelude
 
 import Language.Haskell.TH hiding (Type)
 import System.IO

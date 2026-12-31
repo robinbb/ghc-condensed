@@ -46,9 +46,7 @@ module Network.Socket.ByteString (
     recvMsgWith,
 ) where
 
-import Data.Either (Either)
-import Data.Int (Int)
-import System.IO (IO)
+import Prelude
 
 import Control.Concurrent.STM (STM)
 import Data.ByteString (ByteString)

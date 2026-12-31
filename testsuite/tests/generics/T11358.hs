@@ -2,10 +2,7 @@
 {-# LANGUAGE DeriveGeneric #-}
 module Main (main) where
 
-import Data.List ((++))
-import Data.Function (($), (.))
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
+import Prelude
 
 import GHC.Generics
 

@@ -1,8 +1,7 @@
 
 module ExprSig where
 
-import Data.Int (Int)
-import Prelude (error, undefined)
+import Prelude
 
 f :: [forall a. a->a] -> Int
 f _ = error "urk"

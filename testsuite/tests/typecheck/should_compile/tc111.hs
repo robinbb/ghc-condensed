@@ -7,9 +7,7 @@ module ShouldCompile where
 -- The reason was that foobar is monomorphic, so the RULE 
 -- should not generalise over it.
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-import Prelude (error)
+import Prelude
 
 {-# NOINLINE [1] foo #-}
 foo 1 = 2

@@ -2,9 +2,7 @@
 
 module T7022a where
 
-import Control.Monad ((>>=))
-
-import Control.Monad (Monad(return))
+import Prelude
 
 import Language.Haskell.TH
 

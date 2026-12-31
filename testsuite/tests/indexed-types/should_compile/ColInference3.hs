@@ -1,12 +1,7 @@
 
 module Main where
 
-import Data.List (null)
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (flip, ($))
-import Text.Show (Show)
-import System.IO (print)
-import Prelude (error)
+import Prelude
 
 type family Elem c
 

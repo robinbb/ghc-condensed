@@ -1,8 +1,7 @@
 
 module T24632 where
 
-import Prelude (type (~))
-import Prelude (error)
+import Prelude
 
 import GHC.TypeLits
 import Data.Proxy

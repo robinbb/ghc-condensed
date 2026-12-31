@@ -1,7 +1,7 @@
 
 module T5935 where
 
-import Data.Bool (Bool)
+import Prelude
 
 data SList a where
   SNil :: SList '[]

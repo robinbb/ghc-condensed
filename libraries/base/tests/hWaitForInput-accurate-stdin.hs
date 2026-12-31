@@ -1,13 +1,6 @@
 {-# LANGUAGE CPP #-}
 
-import Prelude (fromInteger)
-import Data.List ((++))
-import Data.Bool (Bool(True))
-import Data.Function (id, ($))
-import Data.Ord (Ord((>=)))
-import Text.Show (Show(show))
-import Prelude (Num((*), (-)), error, fromIntegral)
-import Control.Monad
+import Prelude
 import GHC.Clock
 import System.Environment
 import System.Exit

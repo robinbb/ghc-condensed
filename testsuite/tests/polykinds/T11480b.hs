@@ -15,7 +15,7 @@ import Data.Kind (Constraint, Type)
 import Data.Type.Equality as Equality
 import Data.Type.Coercion as Coercion
 import qualified Prelude
-import Prelude (Either(..))
+import Prelude hiding (Functor, fmap, id, (.))
 
 newtype Y (p :: i -> j -> Type) (a :: j) (b :: i) = Y { getY :: p b a }
 

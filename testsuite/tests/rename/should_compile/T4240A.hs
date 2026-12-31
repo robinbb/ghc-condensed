@@ -1,9 +1,7 @@
 
 module T4240A where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 class C a where
     m :: a

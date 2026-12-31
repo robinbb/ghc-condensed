@@ -2,9 +2,7 @@
 
 module T11728 where
 
-import Data.List (length)
-
-import Data.Int
+import Prelude
 
 data Ty ty where
   I  :: Ty Int

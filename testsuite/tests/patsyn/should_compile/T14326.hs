@@ -1,9 +1,7 @@
 {-# LANGUAGE PatternSynonyms #-}
 module T14326 where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 data E a b = L' a | R b
 pattern L :: forall b a. a -> E a b

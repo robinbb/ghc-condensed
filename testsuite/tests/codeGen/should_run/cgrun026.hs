@@ -4,15 +4,7 @@
 --
 module Main ( main ) where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Control.Monad (Monad(return, (>>), (>>=)))
-import Data.Ord (Ord((>)))
-import Data.String (String)
-import Text.Show (shows)
-import System.IO (putStr)
-import Prelude (Floating(pi), Num((*), (+), (-)), fromIntegral)
+import Prelude
 
 import GHC.Exts
 import Data.Char        ( chr )

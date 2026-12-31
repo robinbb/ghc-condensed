@@ -1,10 +1,4 @@
-import Prelude (fromInteger)
-import Data.List (map, sum)
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Data.Int (Int)
-import Text.Read (read)
-import System.IO (IO, print)
+import Prelude
 import Control.Concurrent
 import Control.Monad
 import GHC.Compact

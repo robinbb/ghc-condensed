@@ -4,7 +4,7 @@
 
 module ShouldCompile where
 
-import Data.Int (Int)
+import Prelude
 
 -- This pair will tickle the bug
 class Lookup c k a where

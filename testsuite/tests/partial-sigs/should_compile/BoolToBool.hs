@@ -1,7 +1,7 @@
 {-# LANGUAGE PartialTypeSignatures #-}
 module BoolToBool where
 
-import Data.Bool (not)
+import Prelude
 
 bar :: _ -> _
 bar x = not x

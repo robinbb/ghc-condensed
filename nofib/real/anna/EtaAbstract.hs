@@ -5,16 +5,7 @@
 -- ==========================================================--
 
 module EtaAbstract where
-import Prelude (fromInteger, maybe)
-import Prelude (error)
-import Data.List (drop, filter, length, map, null, takeWhile, (++))
-import Data.Bool (not, otherwise)
-import Data.Function (flip, (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (>)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import Prelude (Num((-)))
+import Prelude
 import BaseDefs
 import Utils
 import MyUtils

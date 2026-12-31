@@ -3,9 +3,7 @@
 
 module Main where
 
-import Data.List (reverse)
-import Data.String (String)
-import System.IO (print)
+import Prelude
 
 data Foo where
   MkFoo :: forall a. a -> (a -> String) -> Foo

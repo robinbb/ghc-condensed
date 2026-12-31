@@ -1,6 +1,6 @@
 module ShouldCompile where
 
-import Prelude (error)
+import Prelude
 
 -- should *not* produce an error about non-exhaustive patterns: the
 -- second list is matched lazily, by a binding in the equation's where

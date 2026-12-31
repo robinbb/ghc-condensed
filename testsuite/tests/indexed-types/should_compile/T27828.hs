@@ -2,7 +2,7 @@
 {-# LANGUAGE UndecidableInstances #-}
 module Bug where
 
-import Prelude (undefined)
+import Prelude
 
 import Data.Functor.Identity (Identity(..))
 import Data.Kind (Type)

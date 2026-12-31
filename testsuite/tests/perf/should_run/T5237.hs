@@ -1,12 +1,7 @@
 {-# LANGUAGE BangPatterns #-}
 module Main (main) where
 
-import Prelude (fromInteger, fromRational)
-
-import Data.Bool (otherwise)
-import Data.Ord (Ord((<)))
-import System.IO (IO, print)
-import Prelude (Double, Fractional((/)), Num((+)), (^))
+import Prelude
 
 -- Test that the rewrite rules for small exponents fire (#5237).
 -- If they don't fire, this will allocate much.

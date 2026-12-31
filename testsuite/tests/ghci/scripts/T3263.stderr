@@ -1,5 +1,4 @@
-T3263.hs:13:12: error: [GHC-81995]
-    A do-notation statement discarded a result of type
-      ‘GHC.Internal.Types.Char’
+T3263.hs:10:12: error: [GHC-81995]
+    A do-notation statement discarded a result of type ‘Char’
     Suggested fix: Discard it explicitly by saying ‘_ <- getChar’
 

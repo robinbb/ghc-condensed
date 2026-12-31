@@ -1,13 +1,10 @@
 
 module RepPolyDoBind where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude hiding (return, (>>=))
 
 import Data.Kind ( Type)
 import GHC.Exts
-import Prelude ( undefined )
 
 (>>=)
   :: forall

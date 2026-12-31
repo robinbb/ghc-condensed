@@ -1,17 +1,7 @@
 
  module PrintTEX (texPrinter) where
 
- import Prelude (fromInteger, maybe)
-
- import Data.List (concat, iterate, map, null, repeat, reverse,
-                   unlines, zip3, (++))
- import Data.Tuple (fst)
- import Data.Bool (Bool(False, True))
- import Data.Function ((.))
- import Data.Eq (Eq((==)))
- import Data.String (String)
- import Text.Show (Show(show))
- import Prelude (Integral(rem), Num((-)), error)
+ import Prelude
 
  import GenUtils
  import DataTypes

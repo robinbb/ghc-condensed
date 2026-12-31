@@ -7,12 +7,7 @@
 
 module Tol_cal (tol_cal) where
 
-import Prelude (fromInteger)
-
-import Data.List (map, maximum, sum)
-import Data.Bool (Bool(True), (||))
-import Data.Ord (Ord((<), (>=)))
-import Prelude (Floating(sqrt), Fractional((/)), Num(abs, (*)), error)
+import Prelude
 
 import Defs
 

@@ -1,7 +1,7 @@
 
 module T3927a where
 
-import Data.Int (Int)
+import Prelude
 
 type family F a
 type instance F _ = ()

@@ -2,14 +2,7 @@
 --
 module Main(main) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger, fromRational)
-
-import Data.List (map, unlines, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Text.Read (read)
-import System.IO (print, putStrLn)
-import Prelude (Double, Float)
+import Prelude
 
 import Numeric
 

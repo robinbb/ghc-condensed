@@ -1,12 +1,6 @@
 module System.Console.Haskeline.Emacs where
 
-import Data.List (reverse, span, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (not, otherwise)
-import Data.Function ((.))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Eq (Eq((==)))
-import Data.String (String)
+import Prelude
 
 import System.Console.Haskeline.Command
 import System.Console.Haskeline.Monads

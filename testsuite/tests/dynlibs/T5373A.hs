@@ -1,6 +1,5 @@
 
-import Control.Monad (Monad(return))
-import System.IO (IO)
+import Prelude
 main :: IO ()
 main = return ()
 

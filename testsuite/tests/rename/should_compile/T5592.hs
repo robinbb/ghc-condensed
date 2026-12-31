@@ -1,7 +1,7 @@
 {-# LANGUAGE RecordWildCards #-}
 module Main where
 
-import System.IO (print)
+import Prelude
 
 import qualified T5592a as MR (MyRecord(MyRecord, field))
 

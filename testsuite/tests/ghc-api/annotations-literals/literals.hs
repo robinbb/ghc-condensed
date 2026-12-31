@@ -2,18 +2,10 @@
 -- argument.
 module Main where
 
-import Control.Monad (fail, (>>=), (>>))
-
-import Data.List (map, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(True))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Text.Show (Show(show))
+import Prelude
 
 -- import Data.Generics
 import Data.List (intercalate)
-import System.IO
 import GHC
 import GHC.Driver.Ppr
 import GHC.Unit.Types (GenUnit(..), Definite(..))

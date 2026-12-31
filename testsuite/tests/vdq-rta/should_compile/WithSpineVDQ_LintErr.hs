@@ -2,7 +2,7 @@
 
 module WithSpineVDQ_LintErr (uSSZ) where
 
-import Prelude (type (~))
+import Prelude
 
 import Data.Kind
 

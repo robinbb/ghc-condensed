@@ -5,27 +5,8 @@
 
 module Linters.Common where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.List (all, elem, lookup, map, replicate, splitAt, zip3, (++))
-import Data.Tuple (fst, snd)
-import Data.Bool (otherwise, (&&))
-import Data.Char (Char)
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return), MonadFail(fail))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>)))
-import Data.Enum (Enum)
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Read (read)
-import Text.Show (Show(show))
-import System.IO (FilePath, IO)
-import Prelude (error)
 
 -- base
 import           Control.Monad

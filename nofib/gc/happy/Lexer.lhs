@@ -10,20 +10,8 @@ The lexer.
 >       Token(..),
 >       TokenId(..),
 >       lexer ) where
-> import Prelude (error)
+> import Prelude hiding (id)
 
-> import Prelude (fromInteger)
-> import Data.List (dropWhile, foldl, reverse, takeWhile, (++))
-> import Data.Bool (Bool, not, otherwise, (&&), (||))
-> import Data.Char (Char)
-> import Data.Function ((.))
-> import Control.Monad (Monad((>>=)), MonadFail(fail))
-> import Data.Eq (Eq((/=), (==)))
-> import Data.Ord (Ord((<=), (>=)))
-> import Data.Int (Int)
-> import Data.String (String)
-> import Text.Show (Show(show))
-> import Prelude (Num((*), (+), (-)))
 > import ParseMonad
 
 > import Data.Char ( isSpace, isAlphaNum, isDigit, digitToInt )

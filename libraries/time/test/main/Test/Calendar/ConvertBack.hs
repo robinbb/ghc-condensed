@@ -2,15 +2,7 @@ module Test.Calendar.ConvertBack (
     convertBack,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.List (concatMap, unwords, (++))
-import Data.Maybe (Maybe(Just))
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Data.Eq (Eq((/=)))
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 import Data.Time.Calendar
 import Data.Time.Calendar.Julian

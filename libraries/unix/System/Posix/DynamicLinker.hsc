@@ -46,11 +46,7 @@ module System.Posix.DynamicLinker (
 
 where
 
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>)))
-import Data.Eq (Eq((==)))
-import System.IO (FilePath, IO)
+import Prelude
 
 import System.Posix.DynamicLinker.Common
 import System.Posix.DynamicLinker.Prim

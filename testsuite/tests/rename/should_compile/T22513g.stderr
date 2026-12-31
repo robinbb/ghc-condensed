@@ -1,7 +1,7 @@
 T22513g.hs:6:1: warning: [GHC-54201] [-Wterm-variable-capture (in -Wall)]
     The type variable ‘length’ is implicitly quantified,
     even though another variable of the same name is in scope:
-      ‘length’ imported from ‘Prelude’ at T22513g.hs:4:17-22
+      ‘length’ imported from ‘Prelude’ at T22513g.hs:4:1-14
                (and originally defined in ‘GHC.Internal.Data.Foldable’)
     This is not compatible with the RequiredTypeArguments extension.
     Suggested fix: Consider renaming the type variable.

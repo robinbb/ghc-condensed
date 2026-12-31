@@ -22,13 +22,7 @@ module Lisplikefns (
 
 where
 
-import Data.Bool (Bool(False, True), otherwise, (||))
-import Data.Function ((.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<)))
-import Data.String (String)
-import Text.Show (Show)
-import Prelude (error)
+import Prelude
 
 type Token = String -- "(" or ")" or "Lisp Symbol"
 

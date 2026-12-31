@@ -1,5 +1,4 @@
 module T10110B (b) where
-import Prelude (fromInteger)
-import Data.Int (Int)
+import Prelude
 b :: Int
 b = 5

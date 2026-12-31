@@ -1,11 +1,7 @@
 {-# LANGUAGE BangPatterns #-}
 module T10482 where
 
-import Prelude (fromInteger)
-
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Prelude (Num((+), (-)), even)
+import Prelude
 
 data family Foo a
 data instance Foo (a, b) = FooPair !(Foo a) !(Foo b)

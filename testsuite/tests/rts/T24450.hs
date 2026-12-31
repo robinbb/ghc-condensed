@@ -13,16 +13,7 @@
 -- descriptor 0 or 1 means it was handed to the runtime.
 module Main (main) where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Either (Either(Left, Right))
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Control.Monad (Monad(return), mapM_, (=<<))
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 import Control.Exception (IOException, try)
 import System.IO

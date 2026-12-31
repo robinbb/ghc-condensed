@@ -3,9 +3,7 @@
 {-# LANGUAGE OverloadedLabels
   #-}
 
-import Control.Monad ((>>))
-import Data.Bool (Bool(False, True))
-import System.IO (print)
+import Prelude
 import GHC.OverloadedLabels
 
 instance IsLabel "true" Bool where

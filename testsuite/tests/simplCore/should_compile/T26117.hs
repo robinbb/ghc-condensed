@@ -7,12 +7,7 @@
 
 module T26117 where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.Bool (Bool, otherwise)
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
+import Prelude
 
 type family F a
 type instance F Int = Bool

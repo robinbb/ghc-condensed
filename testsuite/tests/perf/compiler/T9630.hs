@@ -1,9 +1,8 @@
 {-# LANGUAGE DeriveGeneric #-}
 module T9630 where
-import Data.Function ((.))
+import Prelude
 import T9630a
 import GHC.Generics
-import Control.Applicative
 
 data T = T () () () ()
           ()()()()()()()

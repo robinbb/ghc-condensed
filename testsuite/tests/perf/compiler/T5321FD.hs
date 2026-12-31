@@ -4,13 +4,7 @@
      TypeOperators, UndecidableInstances #-} 
 module T5321FD where
 
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show)
-import Prelude (Double, undefined)
+import Prelude
 
 -------- USES FUNCTIONAL DEPENDENCIES -------------
 

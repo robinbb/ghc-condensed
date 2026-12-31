@@ -2,18 +2,7 @@
 -- Colin Runciman (colin@cs.york.ac.uk); March 1996.
 -- See article "Lazy wheel sieves and spirals of primes" (to appear, JFP).
 
-import Control.Monad (fail, (>>=))
-import Prelude (fromInteger, maybe)
-import Prelude (error)
-import Data.List (dropWhile, foldr, span, zipWith3, (!!))
-import Data.Bool ((||))
-import Data.Function (const, ($))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(min, (<), (<=), (>)))
-import Data.Int (Int)
-import Text.Read (read)
-import System.IO (print)
-import Prelude (Integral(mod), Num((*), (+), (-)), (^))
+import Prelude
 import System.Environment
 import Control.Monad (forM_)
 import qualified Data.List.NonEmpty as NE

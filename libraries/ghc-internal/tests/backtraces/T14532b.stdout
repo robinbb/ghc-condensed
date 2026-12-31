@@ -8,12 +8,12 @@ While handling ghc-internal:GHC.Internal.Exception.ErrorCall:
   |
   | My custom Backtraces:
   | HasCallStack backtrace:
-  |   throwIO, called at T14532b.hs:32:6 in main:Main
+  |   throwIO, called at T14532b.hs:26:6 in main:Main
   |
 
 My custom Backtraces:
 HasCallStack backtrace:
-  throwIO, called at T14532b.hs:31:12 in main:Main
+  throwIO, called at T14532b.hs:25:12 in main:Main
 
 
 ghc-internal:GHC.Internal.Exception.ErrorCall:
@@ -26,11 +26,11 @@ While handling ghc-internal:GHC.Internal.Exception.ErrorCall:
   |
   | My custom Backtraces:
   | HasCallStack backtrace:
-  |   error, called at T14532b.hs:41:6 in main:Main
+  |   error, called at T14532b.hs:35:6 in main:Main
   |
 
 My custom Backtraces:
 HasCallStack backtrace:
-  error, called at T14532b.hs:40:12 in main:Main
+  error, called at T14532b.hs:34:12 in main:Main
 
 

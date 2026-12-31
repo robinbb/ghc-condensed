@@ -8,14 +8,12 @@
 
 
 module BarakiMeet where
-import Data.List (foldr, map)
-import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Prelude
 import BaseDefs
 import MyUtils
 import Utils
 import AbstractVals2
 import SuccsAndPreds2
-import Prelude (error)
 
 
 infix 9 %%

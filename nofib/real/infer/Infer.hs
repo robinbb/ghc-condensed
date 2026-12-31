@@ -1,7 +1,6 @@
 module Infer (inferTerm) where
 
-import Data.List (concat, elem, length, map, zip)
-import Data.Function ((.))
+import Prelude
 
 import Data.List(nub)
 

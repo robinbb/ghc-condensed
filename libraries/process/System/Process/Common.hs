@@ -39,19 +39,7 @@ module System.Process.Common
 #endif
     ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return), (=<<))
-import Data.Eq (Eq)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (FilePath, IO)
+import Prelude
 
 import Control.Concurrent
 import Control.Exception

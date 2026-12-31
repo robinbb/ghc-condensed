@@ -1,15 +1,10 @@
 {-# LANGUAGE MagicHash, BangPatterns #-}
 module Main where
 
-import Control.Monad ((>>))
-
-import Data.List (length, (++))
-import Data.String (String)
-import System.IO (putStrLn)
+import Prelude
 
 import GHC.Exts
 import qualified Data.List.NonEmpty as NE
-import Prelude (maybe, error)
 
 {-# NOINLINE f #-}
 f :: (Int# -> Float# -> Double# -> String) -> String

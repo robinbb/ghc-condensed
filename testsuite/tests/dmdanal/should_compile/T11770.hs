@@ -1,11 +1,7 @@
 module T11770 where
 
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 foo :: Int -> Int ->  Int
 foo 10 _c = 0

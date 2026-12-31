@@ -2,16 +2,7 @@ module Test.LocalTime.Time (
     testTime,
 ) where
 
-import Data.Eq ((==))
-import Prelude (fromInteger, fromRational)
-
-import Data.List (concat, concatMap, unlines, (++))
-import Data.Function (($), (.))
-import Data.Bounded (Bounded(minBound))
-import Data.String (String)
-import Data.Ratio (Rational)
-import Text.Show (Show(show))
-import Prelude (Integer)
+import Prelude
 
 import Data.Time
 import Data.Time.Calendar.OrdinalDate

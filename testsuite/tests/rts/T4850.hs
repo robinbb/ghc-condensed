@@ -1,12 +1,7 @@
 {-# LANGUAGE ForeignFunctionInterface #-}
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Control.Monad (Monad(return, (>>), (>>=)))
-import System.IO (IO, print)
-import Prelude (Num((+)))
+import Prelude
 
 import Foreign
 import Control.Concurrent

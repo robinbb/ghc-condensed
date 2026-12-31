@@ -1,6 +1,6 @@
 module T7321 where
 
-import Prelude (error)
+import Prelude
 
 import T7321a
 

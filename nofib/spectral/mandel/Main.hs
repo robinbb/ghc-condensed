@@ -1,14 +1,6 @@
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.List (foldr, map)
-import Data.Bool (Bool(True))
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Data.Int (Int)
-import Text.Read (read)
-import Prelude (Integer, seq)
+import Prelude
 
 import Mandel
 import PortablePixmap

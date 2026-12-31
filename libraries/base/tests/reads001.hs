@@ -2,15 +2,9 @@
 
 module Main(main) where
 
-import Control.Monad ((>>))
+import Prelude
 
-import Data.List (length)
-import Data.Tuple (fst)
-import Data.String (String)
-import Text.Read (reads)
-import System.IO (print)
 import qualified Data.List.NonEmpty as NE
-import Prelude (maybe, error)
 
 main = do { print soh ; print (length (fst (maybe (error "head: empty list") NE.head (NE.nonEmpty soh)))) ;
             print so  ; print (length (fst (maybe (error "head: empty list") NE.head (NE.nonEmpty so)))) }

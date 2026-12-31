@@ -11,8 +11,8 @@ module Data.Bifoldable1 where
 
 import Control.Applicative (Const (..))
 import Data.Bifoldable     (Bifoldable (..))
-import Data.Semigroup      (Arg (..), Semigroup (..))
-import Prelude             (Either (..), id)
+import Data.Semigroup      (Arg (..))
+import Prelude
 import qualified GHC.Essentials as Rebindable
 
 class Bifoldable t => Bifoldable1 t where

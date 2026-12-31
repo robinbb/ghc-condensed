@@ -2,8 +2,7 @@
 
 module T8950 where
 
-import Data.Bool (Bool(True))
-import Data.Eq (Eq)
+import Prelude
 
 import Data.Typeable
 

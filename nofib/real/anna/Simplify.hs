@@ -5,14 +5,12 @@
 -- ==========================================================--
 
 module Simplify where
-import Data.List (foldl, foldr1, map, null, (++))
-import Data.Eq (Eq((==)))
+import Prelude
 import BaseDefs
 import Utils
 import AbstractVals2
 import AbstractEval2
 import Apply
-import Prelude (error)
 
 -- ==========================================================--
 --

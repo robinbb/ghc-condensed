@@ -3,7 +3,7 @@
 
 module T14794b (testExported, data TestExported) where
 
-import Data.Bool (Bool(True))
+import Prelude
 
 -- These should generate warnings:
 

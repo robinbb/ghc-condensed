@@ -13,7 +13,7 @@ import Data.Type.Equality
   ( (:~:)(Refl) )
 import Unsafe.Coerce
   ( unsafeCoerce )
-import Prelude (error)
+import Prelude
 
 passGetterIndex
   :: forall (js :: [Type]) (jss :: [[Type]]) (s :: Type) (as :: [Type])

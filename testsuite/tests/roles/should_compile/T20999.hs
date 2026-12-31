@@ -1,7 +1,7 @@
 {-# LANGUAGE RoleAnnotations #-}
 module T20999 where
 
-import Data.Int (Int)
+import Prelude
 
 type T a = Int
 

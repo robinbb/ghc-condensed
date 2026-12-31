@@ -221,16 +221,7 @@ module Distribution.Simple.SetupHooks
 
   )
 where
-import Control.Monad ((>>=), (>>))
-import Data.List (concat,
-                  map,
-                  (++))
-import Data.Maybe (Maybe(Nothing))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return))
-import Data.String (String)
-import System.IO (IO)
+import Prelude
 import Distribution.Compat.Binary
   ( Binary )
 import Distribution.ModuleName

@@ -1,8 +1,7 @@
 
 module T5770 where
 
-import Data.Bool (Bool)
-import Data.Int (Int)
+import Prelude
 
 convert :: a -> b
 convert = convert

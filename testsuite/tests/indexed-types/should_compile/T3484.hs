@@ -2,8 +2,7 @@
 
 module Absurd where
 
-import Data.Function ((.))
-import Prelude (error, undefined, type (~))
+import Prelude
 
 data Z = Z
 newtype S n = S n

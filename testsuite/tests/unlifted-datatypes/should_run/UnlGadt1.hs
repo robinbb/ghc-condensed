@@ -1,9 +1,6 @@
 {-# LANGUAGE UnliftedDatatypes #-}
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import System.IO (print, putStrLn)
-import Prelude (error)
+import Prelude
 import GHC.Exts
 
 data T a :: UnliftedType where

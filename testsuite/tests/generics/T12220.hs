@@ -3,10 +3,7 @@
 {-# LANGUAGE DefaultSignatures #-}
 module T12220 where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Prelude (Num((*)))
+import Prelude
 
 -- | Type a is only used for
 -- type application.

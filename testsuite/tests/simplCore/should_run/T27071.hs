@@ -3,13 +3,7 @@
 {-# OPTIONS_GHC -O -fworker-wrapper-cbv #-}
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool)
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
+import Prelude
 
 class MyClass a where
   myVal :: Int

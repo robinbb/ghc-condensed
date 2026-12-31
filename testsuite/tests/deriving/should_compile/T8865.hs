@@ -1,8 +1,7 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 
 module T8865 where
-import Data.Either (Either)
-import Prelude (error)
+import Prelude
 import Control.Category
 
 instance Category Either where

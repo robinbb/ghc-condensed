@@ -1,5 +1,5 @@
 module HasFieldFail01_A where
 
-import Data.Int (Int)
+import Prelude
 
 data T = MkT { foo :: Int }

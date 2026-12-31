@@ -1,9 +1,6 @@
 {-# LANGUAGE MagicHash #-}
 
-import Control.Monad ((>>))
-import Data.List ((++))
-import Data.Function (($))
-import System.IO (IO, putStrLn)
+import Prelude
 import GHC.Exts
 import GHC.Word
 import Numeric

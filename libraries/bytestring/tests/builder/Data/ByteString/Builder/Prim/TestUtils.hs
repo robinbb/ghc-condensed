@@ -65,22 +65,7 @@ module Data.ByteString.Builder.Prim.TestUtils (
 
   ) where
 
-import Data.Eq ((==))
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.List (length, map, replicate, reverse, unlines, (++))
-import Data.Bool (Bool(True), otherwise)
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq)
-import Data.Ord (Ord((<), (<=)))
-import Data.Bounded (Bounded(maxBound, minBound))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Double, Float, Integral(mod), Num((*), (+), (-)), error,
-                fromIntegral)
+import Prelude
 
 import           Control.Arrow (first)
 

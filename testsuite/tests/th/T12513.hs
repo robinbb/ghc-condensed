@@ -2,11 +2,7 @@
 {-# LANGUAGE UnboxedTuples #-}
 module T12513 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Int (Int)
+import Prelude
 
 import Language.Haskell.TH.Lib
 import Language.Haskell.TH.Syntax

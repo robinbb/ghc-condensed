@@ -1,9 +1,7 @@
 -- a bit simpler than T24296
 module T24296b (r) where
 
-import Data.Maybe (Maybe(Just))
-import Data.Int (Int)
-import Prelude (error, seq)
+import Prelude
 
 f :: Int -> Int -> Int
 f _x = error "blah"

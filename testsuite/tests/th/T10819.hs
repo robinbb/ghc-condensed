@@ -3,10 +3,7 @@
 
 module T10819 where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Nothing))
-import Data.Int (Int)
+import Prelude
 
 import T10819_Lib
 

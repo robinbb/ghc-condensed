@@ -5,17 +5,7 @@ module Tilefuns(
 alistind, initalist, mark, unmark, sqid, sqas, btlocate, newas,
        pam, put, ineights, tpatformat, rot, inv, turn, squas, inbox) where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.List (drop, map, take, (++))
-import Data.Char (Char)
-import Data.Function ((.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import Prelude (Integral(div, mod), Num((*), (+), (-)))
+import Prelude
 
 import Layout
 import Drawfuns

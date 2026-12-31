@@ -1,7 +1,7 @@
 
 module Unsatisfiable2 where
 
-import Data.Bool (Bool(True))
+import Prelude
 
 import GHC.TypeError
 import Data.Type.Bool ( If )

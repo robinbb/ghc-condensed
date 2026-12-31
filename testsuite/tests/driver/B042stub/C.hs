@@ -1,8 +1,7 @@
 {-# LANGUAGE ForeignFunctionInterface #-}
 module B042stub.C where
 
-import Control.Monad (Monad(return))
-import System.IO (IO)
+import Prelude
 
 foreign export ccall foo :: IO ()
 foo :: IO ()

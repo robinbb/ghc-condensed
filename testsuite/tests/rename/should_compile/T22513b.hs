@@ -1,8 +1,6 @@
 module T22513b where 
 
-import Prelude (fromInteger)
-
-import Prelude (id, Int)
+import Prelude
 
 f :: id -> Int
 f _ = 10

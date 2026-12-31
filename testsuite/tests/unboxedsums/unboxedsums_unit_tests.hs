@@ -1,14 +1,6 @@
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.List (map, replicate)
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Prelude (Num((+)))
+import Prelude
 
 import GHC.Types.Basic
 import GHC
@@ -21,10 +13,8 @@ import GHC.Builtin.WiredIn.Types
 import GHC.Types.Unique.Set
 import GHC.Types.Unique
 
-import Control.Monad
 import Data.Foldable
 import System.Environment (getArgs)
-import System.IO
 
 assert :: Bool -> String -> SDoc -> IO ()
 assert False tn msg = pprPanic tn msg

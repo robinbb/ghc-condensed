@@ -1,6 +1,6 @@
 module A where
 
-import Prelude (Int, fromInteger)
+import Prelude
 import Data.Bits (bitSize)
 
 import O ()

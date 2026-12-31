@@ -1,13 +1,8 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T13782 where
 
-import Control.Monad (fail, (>>=))
+import Prelude
 import Data.Proxy (Proxy)
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe)
-import Control.Monad (Monad(return), mapM)
-import Data.Int (Int)
 
 import Language.Haskell.TH
 

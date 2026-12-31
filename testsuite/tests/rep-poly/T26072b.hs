@@ -7,12 +7,7 @@
 
 module T26072b where
 
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Data.Ord (Ord((>=)))
-import Data.Int (Int)
-import Prelude (Num((*), (+)), error, fromIntegral)
+import Prelude
 
 -- base
 import Data.Kind

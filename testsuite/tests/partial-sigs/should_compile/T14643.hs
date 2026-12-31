@@ -2,9 +2,7 @@
 
 module T14653 where
 
-import Prelude (fromInteger)
-
-import Prelude (Num((-)))
+import Prelude
 
 af, ag :: (Num a,_) => a -> a
 -- It's important that one signature covers both

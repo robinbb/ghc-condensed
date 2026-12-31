@@ -1,7 +1,7 @@
 
 module PMC003 where
 
-import Data.Bool (Bool(False, True))
+import Prelude
 
 f :: Bool -> Bool -> ()
 f _    False = ()

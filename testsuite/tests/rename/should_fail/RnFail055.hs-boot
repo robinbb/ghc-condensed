@@ -1,10 +1,7 @@
 {-# LANGUAGE Haskell2010 #-}
 module RnFail055 where
 
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Prelude (Float)
+import Prelude
 
 f1 :: Float -> Int
 

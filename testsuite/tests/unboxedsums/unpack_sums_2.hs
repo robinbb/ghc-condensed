@@ -1,7 +1,6 @@
 module Lib where
 
-import Data.Int (Int)
-import Prelude (Float)
+import Prelude
 
 data Number = F {-# UNPACK #-} !Float | I {-# UNPACK #-} !Int
 

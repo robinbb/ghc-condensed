@@ -1,11 +1,6 @@
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Text.Show (Show)
-import System.IO (print)
-import Prelude (Double)
+import Prelude
 
 data X = X
   {-# UNPACK #-} !Double

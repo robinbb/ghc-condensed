@@ -7,10 +7,7 @@ specific to any one module.
 \begin{code}
 module Utils where
 
-import Data.List (length, repeat, take, zip, (++))
-import Data.Char (Char)
-import Data.Int (Int)
-import Prelude (Num((-)))
+import Prelude
 
 --import LMLTrace
 {-

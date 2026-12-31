@@ -5,9 +5,7 @@
 
 module Foo2 where
 
-import Data.Char (Char)
-import Data.Int (Int)
-import Prelude (error)
+import Prelude
 
 data FooBar  = Foo | Bar
 

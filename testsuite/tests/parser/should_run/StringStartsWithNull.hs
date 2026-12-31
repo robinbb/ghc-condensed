@@ -1,6 +1,6 @@
 module Main where
 
-import System.IO (IO, print)
+import Prelude
 
 main :: IO ()
 main = print "\0a"

@@ -2,7 +2,7 @@
 
 ==================== Parser ====================
 module Hidden where
-import Data.Int ( Int )
+import Prelude
 hidden :: Int -> Int
 hidden a = a
 
@@ -11,7 +11,7 @@ hidden a = a
 
 ==================== Parser ====================
 module Visible where
-import Data.Int ( Int )
+import Prelude
 visible :: Int -> Int
 visible a = a
 
@@ -58,12 +58,7 @@ module Test (
         SinceType(..) {docstring:  @since 4.0},
         SinceClass {docstring:  @since 5.0}, c, ee, h, newn, newp
     ) where
-import Prelude ( fromInteger )
-import Data.Maybe ( Maybe )
-import Data.Bool ( Bool )
-import Data.Int ( Int )
-import System.IO ( IO )
-import Prelude ( Float, undefined )
+import Prelude
 import Hidden
 import Visible
 <document comment>

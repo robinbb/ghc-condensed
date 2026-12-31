@@ -2,11 +2,7 @@
 
 module T24264 where
 
-import Control.Monad ((>>=), (>>))
-
-import Control.Applicative (Applicative(pure))
-import System.IO (IO)
-import Prelude (($!))
+import Prelude
 
 import Control.Exception (evaluate)
 

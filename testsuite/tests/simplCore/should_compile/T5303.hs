@@ -1,12 +1,6 @@
 module T5303( showContextSeries , Tree(..), FL(..), apply, TreeState(..)) where
 
-import Data.Tuple (snd)
-import Data.Function ((.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>), (>>=)))
-import System.IO (IO)
-import Prelude (undefined, type (~))
-import Prelude (error)
+import Prelude
 
 import Control.Monad.State.Strict( StateT )  
 import Control.Monad.Trans ( lift )

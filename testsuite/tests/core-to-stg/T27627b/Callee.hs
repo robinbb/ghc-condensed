@@ -3,11 +3,7 @@
 {-# OPTIONS_GHC -fno-worker-wrapper #-}
 module Callee where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
+import Prelude
 
 -- Not unary, so a (TC a) dictionary terminates.
 class Eq a => TC a where

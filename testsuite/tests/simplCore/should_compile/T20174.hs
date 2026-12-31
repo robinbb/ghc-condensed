@@ -3,7 +3,7 @@
 
 module Test (foobar, foobar2, foobar3) where
 
-import Data.String (String)
+import Prelude
 
 import GHC.Exts
 

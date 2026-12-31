@@ -5,8 +5,7 @@ module Distribution.Compat.Semigroup
   , gmempty
   ) where
 
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
+import Prelude
 
 import GHC.Generics
 

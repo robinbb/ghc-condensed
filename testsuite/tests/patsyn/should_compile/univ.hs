@@ -4,7 +4,7 @@
 {-# LANGUAGE PatternSynonyms #-}
 module ShouldCompile where
 
-import Data.Maybe (Maybe(Just, Nothing))
+import Prelude
 
 pattern Single x <- [x]
 

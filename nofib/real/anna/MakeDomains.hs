@@ -4,16 +4,12 @@
 -- ==========================================================--
 
 module MakeDomains where
-import Data.List (concat, elem, map, zip, (++))
-import Data.Bool (Bool(True), otherwise)
-import Data.Function ((.))
-import Data.Eq (Eq((==)))
+import Prelude hiding (abs)
 import BaseDefs
 import Utils
 import Dependancy
 
 import Data.List(nub) -- 1.3
-import Prelude (error)
 
 -- ==========================================================--
 --

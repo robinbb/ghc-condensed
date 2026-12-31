@@ -1,9 +1,6 @@
 module T17810a where
 
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure, (<*), (<*>)))
-import Prelude (undefined)
+import Prelude
 
 import Control.Monad
 import Control.Monad.IO.Class

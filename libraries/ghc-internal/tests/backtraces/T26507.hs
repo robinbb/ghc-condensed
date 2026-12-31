@@ -1,7 +1,4 @@
-import GHC.Internal.Base ((>>))
-import Data.Bool (Bool(True))
-import Data.Function (($))
-import System.IO (IO)
+import Prelude
 import GHC.Internal.Control.Exception
 import GHC.Internal.Exception.Backtrace
 

@@ -2,7 +2,7 @@
 {-# LANGUAGE Safe #-}
 module UnsafeInfered02 where
 
-import Data.Int (Int)
+import Prelude
 
 import safe UnsafeInfered02_A
 

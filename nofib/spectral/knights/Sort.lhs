@@ -19,14 +19,7 @@ The following piece of code is taken from the Gofer manual.
 %
 \begin{code}
 
-import Prelude (fromInteger, fromRational)
-
-import Data.List (drop, foldr, length, map, take, (++))
-import Data.Bool (Bool, otherwise, (&&))
-import Data.Ord (Ord((<), (<=), (>=)))
-import Data.Int (Int)
-import Prelude (Double, Integral(div), Num((*), (+), (-)), error,
-                fromIntegral)
+import Prelude
 
 insertSort::(Ord a) => [a] -> [a]
 insertSort xs = foldr insertion [] xs

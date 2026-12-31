@@ -2,9 +2,7 @@
 
 module ShouldSucceed where
 
-import Data.Eq (Eq((==)))
-import Data.Ord (Ordering)
-import Prelude (error)
+import Prelude
 
 type Cp a =  a -> a -> Ordering
 

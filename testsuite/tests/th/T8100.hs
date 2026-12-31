@@ -2,13 +2,7 @@
 
 module T8100 where
 
-import Control.Monad ((>>=))
-
-import Data.Maybe (Maybe(Nothing))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq)
-import Data.Ord (Ord(compare), Ordering)
-import Data.Int (Int)
+import Prelude
 
 import Language.Haskell.TH
 

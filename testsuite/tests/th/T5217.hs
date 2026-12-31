@@ -1,7 +1,6 @@
 
 module T5217 where
-import Data.Char (Char)
-import Data.Int (Int)
+import Prelude
 
 $([d| data T a b where { T1 :: Int -> T Int Char
                        ; T2 :: a -> T a a

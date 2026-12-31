@@ -4,16 +4,7 @@
 -- TypeVal.hs: dependent types, here we come!
 module TypeVal where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.List ((++))
-import Data.Bool (Bool(False, True))
-import Data.Function (const)
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (>)))
-import Text.Show (Show(show))
-import Prelude (Integer, Integral(div), Num((*), (+), (-)), even, undefined)
+import Prelude
 
 -- The functional dependency is necessary to get ghc to accept
 -- some of the instances below.  Is this a bug?

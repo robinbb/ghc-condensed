@@ -1,8 +1,5 @@
 {-# LANGUAGE Haskell2010 #-}
-import Data.List (concatMap)
-import Data.Bool (Bool)
-import Data.Int (Int)
-import Data.String (String)
+import Prelude
 import Data.Kind (Type)
 
 class MyShow a where

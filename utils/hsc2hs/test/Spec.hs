@@ -1,12 +1,6 @@
 module Main where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.List (foldl)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($))
-import System.IO (IO)
+import Prelude
 
 import BDD
 import ATTParser

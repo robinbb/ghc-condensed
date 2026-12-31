@@ -2,6 +2,6 @@
 
 module T11342b where
 
-import Data.Char (Char)
+import Prelude
 
 type X = $( [t| 'x' :: Char |] )

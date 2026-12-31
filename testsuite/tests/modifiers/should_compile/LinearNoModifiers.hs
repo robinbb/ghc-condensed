@@ -2,7 +2,7 @@
 
 module LinearNoModifiers where
 
-import Prelude (undefined)
+import Prelude
 
 import GHC.Types (Multiplicity)
 

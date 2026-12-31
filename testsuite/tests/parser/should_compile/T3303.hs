@@ -1,7 +1,7 @@
 
 module T3303 where
 
-import Data.Int (Int)
+import Prelude
 
 import T3303A
 

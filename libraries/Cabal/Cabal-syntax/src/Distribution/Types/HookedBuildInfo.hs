@@ -3,7 +3,7 @@ module Distribution.Types.HookedBuildInfo
   , emptyHookedBuildInfo
   ) where
 
-import Data.Maybe (Maybe(Nothing))
+import Prelude
 
 -- import Distribution.Compat.Prelude
 import Distribution.Types.BuildInfo

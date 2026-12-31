@@ -5,9 +5,7 @@
 {-# LANGUAGE RoleAnnotations #-}
 
 module Bug where
-import Data.Maybe (Maybe)
-import Data.Functor (Functor)
-import Data.Foldable (Foldable)
+import Prelude
 
 data Condition v = Condition
     deriving (Functor, Foldable)

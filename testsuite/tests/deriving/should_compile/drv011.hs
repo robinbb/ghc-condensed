@@ -1,7 +1,7 @@
 -- !!! deriving Enum, but not Ord.
 module ShouldSucceed where
 
-import Data.Enum (Enum)
+import Prelude
 
 data ABC = A | B | C deriving Enum
 

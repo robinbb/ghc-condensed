@@ -4,7 +4,7 @@
 
 module Foo where
 
-import Data.Eq (Eq)
+import Prelude
 
 data Set a = Set a
 

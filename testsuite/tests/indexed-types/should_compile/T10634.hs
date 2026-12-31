@@ -1,8 +1,6 @@
 module T10634 where
 
-import Prelude (fromInteger)
-
-import Prelude (fromIntegral, type (~))
+import Prelude
 
 import Data.Int (Int8, Int16, Int32)
 

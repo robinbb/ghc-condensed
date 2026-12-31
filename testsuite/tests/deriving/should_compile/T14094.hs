@@ -3,7 +3,7 @@
 {-# OPTIONS_GHC -Wall #-}
 module Bug where
 
-import Data.Bool (Bool)
+import Prelude
 
 class C a where
   type T a

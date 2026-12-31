@@ -3,8 +3,7 @@
 
 module Class ( cleverNamedResolve , WithName(..), FL(..)) where
 
-import Data.Function (id, (.))
-import Prelude (undefined, type (~))
+import Prelude
 
 data FL p = FL p
 

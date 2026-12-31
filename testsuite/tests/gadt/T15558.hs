@@ -1,8 +1,6 @@
 module T15558 where
 
-import Data.Bool (Bool)
-import Data.Int (Int)
-import Prelude (type (~))
+import Prelude
 
 data T a where
   MkT :: T Int

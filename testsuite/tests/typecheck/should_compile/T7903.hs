@@ -2,9 +2,7 @@
 
 module T7903 where
 
-import Prelude (error)
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare))
+import Prelude
 
 import Data.Kind (Type)
 

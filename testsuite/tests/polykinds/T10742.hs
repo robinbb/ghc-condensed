@@ -3,9 +3,7 @@
 
 module T10742 where
 
-import Data.Bool (Bool(True))
-import Data.Int (Int)
-import Prelude (type (~))
+import Prelude
 
 import GHC.TypeLits
 

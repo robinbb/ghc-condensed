@@ -2,7 +2,7 @@
 {-# LANGUAGE PatternSynonyms #-}
 module T13394 where
 
-import Data.Eq ((==))
+import Prelude
 import Data.String (fromString)
 
 import Data.ByteString

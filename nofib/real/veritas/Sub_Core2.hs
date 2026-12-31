@@ -14,15 +14,7 @@
 
 module Sub_Core2 where
 
-import Prelude (fromInteger, maybe)
-import Prelude (error)
-
-import Data.List (length, map, (++), (!!))
-import Data.Bool (Bool(False, True), (&&))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<)))
-import Data.Int (Int)
-import Prelude (Num(negate, (+), (-)))
+import Prelude
 
 import Vtslib
 

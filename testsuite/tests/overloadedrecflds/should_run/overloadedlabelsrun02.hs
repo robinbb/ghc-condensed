@@ -6,10 +6,7 @@
            , TypeOperators
   #-}
 
-import Control.Monad ((>>))
-import Text.Show (Show)
-import System.IO (print)
-import Prelude (type (~))
+import Prelude
 import GHC.OverloadedLabels
 import Data.Proxy ( Proxy(..) )
 import GHC.TypeLits ( Symbol )

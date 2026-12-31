@@ -3,16 +3,7 @@
 
 module MonadFailWarnings where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Maybe (Maybe(Just))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad((>>=)))
-import Control.Applicative (Applicative(pure, (<*>)))
-import System.IO (IO)
-import Prelude (undefined)
+import Prelude
 
 import Control.Monad.Fail
 import Control.Monad.ST

@@ -1,16 +1,7 @@
 {-# LANGUAGE EmptyDataDecls, ForeignFunctionInterface #-}
 module Main(main) where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Ord (Ord((>)))
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
-import Prelude (Num((+)), ($!))
+import Prelude
 
 import Foreign.Ptr
 import Foreign.ForeignPtr

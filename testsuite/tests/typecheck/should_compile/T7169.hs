@@ -4,8 +4,7 @@
 
 module T7196 where
 
-import Data.Char (Char)
-import Data.Int (Int)
+import Prelude
 
 data T a = A
   { m1  :: a

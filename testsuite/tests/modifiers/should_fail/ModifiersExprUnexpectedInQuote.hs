@@ -2,8 +2,7 @@
 
 module ModifiersExprUnexpectedInQuote where
 
-import Data.Int (Int)
-import Prelude (undefined)
+import Prelude
 
 import Language.Haskell.TH
 

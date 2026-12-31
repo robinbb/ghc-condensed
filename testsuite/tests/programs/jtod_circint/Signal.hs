@@ -1,15 +1,6 @@
 module Signal where
 
-import Data.Eq ((==))
-
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function ((.))
-import Data.Eq (Eq)
-import Data.Ord (Ord((<)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show)
-import Prelude (Num(abs, fromInteger, negate, signum, (*), (+), (-)), error)
+import Prelude
 
 import LogFun
 

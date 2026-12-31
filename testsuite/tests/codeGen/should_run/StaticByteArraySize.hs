@@ -9,14 +9,7 @@
 -- symptom of the optimization not generating correct code.
 module Main where
 
-import Data.Eq ((==))
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import System.IO (putStrLn)
-import Prelude (Num((-)))
+import Prelude
 
 import GHC.Exts
 import GHC.IO

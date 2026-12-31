@@ -1,9 +1,4 @@
-import Prelude (fromInteger)
-import Control.Monad (Monad(return))
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import Prelude (Num((+)), seq)
-import Data.List (foldr)
+import Prelude
 
 {-
 This should get a worker that takes three arguments.

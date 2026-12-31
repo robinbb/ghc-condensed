@@ -1,7 +1,7 @@
 
 module ShouldCompile where
 
-import Data.Bool (Bool)
+import Prelude
 
 data X1 = X1
 

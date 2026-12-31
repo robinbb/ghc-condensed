@@ -3,7 +3,7 @@
 
 module Foo where
 
-import Data.Eq (Eq((==)))
+import Prelude
 
 data TValue t where
   TList :: [a] -> TValue [a]

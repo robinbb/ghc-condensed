@@ -4,11 +4,7 @@
 
 module ShouldCompile where
 
-import Prelude (fromInteger)
-
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Prelude (Num)
+import Prelude
 
 {-# SPECIALIZE delta' :: Num b => Int -> Int -> b -> b -> b #-}
 delta' :: Eq a => a -> a -> b -> b -> b

@@ -1,8 +1,4 @@
-import Data.Eq ((==))
-import Data.Eq (Eq)
-import System.IO (putStrLn)
-import Prelude (Num(fromInteger, (+), (*), abs, signum, negate))
-import Prelude (error)
+import Prelude
 data D = D deriving Eq
 
 instance Num D where

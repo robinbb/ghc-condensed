@@ -5,15 +5,7 @@ module Geomfuns(
 mapx, mapy, col, row, lrinvert, antirotate, place, rotatecw,
        tbinvert, tile, t4, xymax) where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.List (map, (++))
-import Data.Char (Char)
-import Data.Function ((.))
-import Data.Int (Int)
-import Prelude (Num((*), (+), (-)))
+import Prelude
 
 import Drawfuns
 

@@ -3,11 +3,7 @@ module T23019
   eexponent
   , List(..), TowerDouble(..)) where
 
-import Prelude (fromInteger)
-
-import Data.Function ((.))
-import Data.Int (Int)
-import Prelude (Double, RealFloat(exponent))
+import Prelude
 
 -- spine lazy, value strict list of doubles
 data List

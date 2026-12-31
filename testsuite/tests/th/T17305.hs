@@ -1,10 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T17305 where
 
-import Control.Monad ((>>), (>>=))
-
-import Data.Function (($))
-import Control.Applicative (Applicative(pure))
+import Prelude
 
 import Data.Kind
 import Language.Haskell.TH hiding (Type)

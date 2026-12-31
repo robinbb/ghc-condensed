@@ -4,20 +4,7 @@
 
 module Main where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (zip, (++), (!!))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool ((&&))
-import Data.Function (($))
-import Data.Eq (Eq((/=), (==)))
-import Data.Bounded (Bounded(maxBound, minBound))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
-import Prelude (Integral(quot, quotRem, rem), Num((*), (+), (-)), error,
-                fromIntegral)
+import Prelude
 
 import Data.Word
 import Data.Bits

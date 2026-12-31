@@ -1,16 +1,7 @@
 {-# LANGUAGE StandaloneDeriving #-}
 module Main where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (map)
-import Data.Bool (Bool(False, True))
-import Data.Eq (Eq((==)))
-import Data.Enum (Enum)
-import Data.Int (Int)
-import Text.Show (Show)
-import System.IO (print)
+import Prelude
 
 -- Deriving Enum with phantom type parameter
 data T a = R | S | T deriving( Enum, Show )

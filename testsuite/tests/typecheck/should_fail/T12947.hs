@@ -1,16 +1,7 @@
 {-# OPTIONS_GHC -dcore-lint -fdefer-typed-holes #-}
 module T12947 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-import Prelude (error)
-
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad, MonadFail(fail))
-import Control.Applicative (Applicative(pure, (<*>)))
-import System.IO (IO)
+import Prelude
 
 import qualified Control.Monad.Fail as Fail
 

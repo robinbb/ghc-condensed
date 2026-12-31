@@ -1,9 +1,7 @@
 
 module M where
 
-import Data.Bool (Bool(True))
-import Control.Monad (Monad(return))
-import System.IO (IO)
+import Prelude
 
 -- GHC's GHC.Parser.PostProcess had a piece of code like this
 

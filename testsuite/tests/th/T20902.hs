@@ -2,7 +2,7 @@
 
 module T20902 where
 
-import Text.Show (Show)
+import Prelude
 
 import Language.Haskell.TH
 

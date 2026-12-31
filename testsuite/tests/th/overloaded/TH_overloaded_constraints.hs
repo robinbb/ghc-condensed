@@ -1,9 +1,7 @@
 {-# OPTIONS_GHC -Wno-orphans #-}
 {-# LANGUAGE TemplateHaskell #-}
 module TH_overloaded_constraints where
-import Prelude (fromInteger)
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 -- Test that constraints are collected properly from nested splices
 
 import Language.Haskell.TH

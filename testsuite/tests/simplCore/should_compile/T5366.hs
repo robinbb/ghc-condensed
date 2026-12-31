@@ -1,7 +1,6 @@
 module T5366 where
 
-import Data.Int (Int)
-import Data.String (String)
+import Prelude
 
 newtype Id a = Id Int
 data Foo = Foo {-# UNPACK #-} !(Id Foo) String

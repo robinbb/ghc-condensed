@@ -1,7 +1,7 @@
 {-# OPTIONS_GHC -Worphans #-}
 module T4912 where
 
-import Data.Function (id)
+import Prelude
 
 import T4912a
 

@@ -8,10 +8,7 @@
 
 module Foo  where
 
-import Control.Monad (Monad)
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (error)
+import Prelude
 
 import Control.Monad.Trans
 

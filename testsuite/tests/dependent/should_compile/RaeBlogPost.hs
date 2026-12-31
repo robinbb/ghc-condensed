@@ -3,13 +3,7 @@
 
 module RaeBlogPost where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.Maybe (Maybe(Nothing))
-import Data.Bool (Bool(True))
-import Control.Monad (Monad)
-import Data.Int (Int)
+import Prelude
 
 import Data.Kind
 

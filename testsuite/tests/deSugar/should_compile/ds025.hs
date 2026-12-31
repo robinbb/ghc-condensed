@@ -2,12 +2,7 @@
 
 module ShouldCompile where
 
-import Data.List (null, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(True))
-import Data.Eq (Eq((==)))
-import Text.Show (Show(show))
-import Prelude (error, maybe)
+import Prelude
 import qualified Data.List.NonEmpty as NE
 
 ehead xs loc | null xs = error ("4"++loc)

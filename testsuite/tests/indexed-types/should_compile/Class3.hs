@@ -1,8 +1,7 @@
 
 module Class3 where
 
-import Prelude (type (~))
-import Prelude (error)
+import Prelude
 
 class C a where
   foo :: a -> a

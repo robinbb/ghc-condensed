@@ -1,9 +1,7 @@
 
 module T5001a (Comorphism(..)) where
 
-import Data.List ((++))
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 class Show a => Comorphism a b c d where
     map_sentence :: a -> b -> c -> Result d

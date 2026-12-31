@@ -1,8 +1,7 @@
 
 module Overlap14 where
 
-import Data.Bool (Bool(False))
-import Data.Int (Int)
+import Prelude
 
 import Data.Proxy
 

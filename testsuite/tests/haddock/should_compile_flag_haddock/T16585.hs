@@ -1,5 +1,5 @@
 module T16585 where
-import Data.Int (Int)
+import Prelude
 data F a where
   X :: !Int -- ^ comment
     -> F Int

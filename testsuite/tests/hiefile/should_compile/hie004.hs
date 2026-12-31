@@ -1,16 +1,7 @@
 module Identifiers where
 
 
-import Control.Monad ((>>))
-import Prelude (fromInteger, negate)
-
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
-import Data.Ord (Ord((<)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
-import Prelude (Num((*), (+), (-)))
+import Prelude
 
 foo, bar, baz :: Int -> Int -> Int
 foo x y = x + x * bar y x * y + y

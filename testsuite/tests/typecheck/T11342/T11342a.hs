@@ -2,7 +2,7 @@
 
 module T11342a where
 
-import Data.Char (Char)
+import Prelude
 
 import Data.Type.Equality
 

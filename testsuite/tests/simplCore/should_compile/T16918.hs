@@ -1,7 +1,6 @@
 module Bug where
 
-import Data.String (String)
-import Prelude (error)
+import Prelude
 
 pokeArray :: () -> ()
 pokeArray = pokeArray

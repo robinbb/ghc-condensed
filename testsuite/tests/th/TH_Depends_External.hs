@@ -1,10 +1,7 @@
 
 module TH_Depends_External where
 
-import Control.Monad ((>>=), (>>))
-
-import Data.Function (($))
-import System.IO (readFile)
+import Prelude
 
 import Language.Haskell.TH.Syntax
 import Language.Haskell.TH.Lib

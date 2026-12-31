@@ -1,7 +1,7 @@
 {-# OPTIONS_GHC -O0 #-}
 module OpaqueNoCastWW where
 
-import Prelude (Integer, Num((*)))
+import Prelude
 
 import GHC.TypeNats
 

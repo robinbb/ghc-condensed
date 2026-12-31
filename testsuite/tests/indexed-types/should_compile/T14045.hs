@@ -1,7 +1,7 @@
 
 module T14045 where
 
-import Data.Bool (Bool(False, True))
+import Prelude
 
 import Data.Kind
 

@@ -4,10 +4,7 @@
 {-# LANGUAGE MagicHash         #-}
 module T11174 where
 
-import Data.Functor (Functor)
-import Data.Foldable (Foldable)
-import Data.Traversable (Traversable)
-import Data.Int (Int)
+import Prelude
 
 import GHC.Exts (Int#)
 

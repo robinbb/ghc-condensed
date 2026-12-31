@@ -1,8 +1,6 @@
 module T5776 where
 
-import Data.Bool (Bool(False, True))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
+import Prelude
 
 -- The point about this test is that we should get a rule like this:
 -- "foo" [ALWAYS]

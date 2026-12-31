@@ -1,20 +1,7 @@
 -- The Game of Life
 -- (from John Launchbury)
 
-import Prelude (fromInteger, maybe)
-import Prelude (error)
-import Data.List (concat, foldr, iterate, length, map, 
-                  take, zip, zip3, zipWith3, (++))
-import Data.Bool (otherwise, (||))
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (>)))
-import Data.Int (Int)
-import Text.Read (read)
-import Text.Show (Show(show))
-import System.IO (print)
-import Prelude (Num((+), (-)))
+import Prelude
 import Control.Monad
 import System.Environment
 import qualified Data.List.NonEmpty as NE

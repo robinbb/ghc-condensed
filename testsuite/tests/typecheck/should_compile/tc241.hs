@@ -3,7 +3,7 @@
 
 module Bug1 where
 
- import Data.Maybe (Maybe(Just))
+ import Prelude
 
  data A a where
    MkA :: A ()

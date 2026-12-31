@@ -2,8 +2,7 @@
 
 module T14658 where
 
-import Data.Bool (Bool)
-import Data.Eq (Eq((==)))
+import Prelude
 
 import GHC.Stack
 

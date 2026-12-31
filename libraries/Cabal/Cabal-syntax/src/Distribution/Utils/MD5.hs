@@ -11,13 +11,7 @@ module Distribution.Utils.MD5
   , binaryGetMD5
   ) where
 
-import Control.Monad ((>>=), (>>))
-
-import Data.List (length, replicate, (++))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.String (String)
-import Prelude (Integer, Num(fromInteger, (-)))
+import Prelude
 
 import Data.Binary (Get, Put)
 import Data.Binary.Get (getWord64le)

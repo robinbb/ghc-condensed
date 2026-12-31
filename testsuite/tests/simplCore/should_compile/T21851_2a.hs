@@ -1,13 +1,6 @@
 module T21851_2a where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Num((-)))
+import Prelude
 
 f :: (Num a, Show b) => a -> b -> String
 {-# NOINLINE f #-}

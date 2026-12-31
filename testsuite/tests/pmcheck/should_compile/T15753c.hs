@@ -8,9 +8,7 @@
 
 module Bug where
 
-import Data.Bool (Bool(False, True))
-import Data.Char (Char)
-import Data.Int (Int)
+import Prelude
 
 import Data.Kind (Type)
 import Data.Type.Equality ((:~:)(..))

@@ -1,7 +1,6 @@
 module T14773b where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True))
+import Prelude
 
 b :: Bool
 (Just b) | False = Nothing

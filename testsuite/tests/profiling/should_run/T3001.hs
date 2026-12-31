@@ -4,11 +4,7 @@
 
 module Main (main) where
 
-import Prelude (fromInteger)
-
-import Data.List (replicate)
-import Data.Function (($))
-import System.IO (IO, print)
+import Prelude
 
 main :: IO ()
 main = print $ replicate 40000 'x'

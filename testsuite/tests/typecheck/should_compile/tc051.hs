@@ -2,8 +2,7 @@
 
 module ShouldSucceed where
 
-import Data.Bool (Bool(True))
-import Data.Int (Int)
+import Prelude
 
 class Eq' a where
  doubleeq :: a -> a -> Bool

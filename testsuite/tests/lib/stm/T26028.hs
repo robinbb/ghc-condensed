@@ -1,15 +1,6 @@
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.List (foldr1, replicate)
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Function (($), (.))
-import Control.Monad (Monad((>>), (>>=)), mapM)
-import Control.Applicative (Applicative(pure))
-import Data.String (String)
-import System.IO (IO, print)
-import Prelude (Num((*)))
+import Prelude
 
 import GHC.Conc
 

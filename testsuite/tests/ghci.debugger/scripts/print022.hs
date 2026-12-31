@@ -1,6 +1,5 @@
 {-# LANGUAGE MagicHash #-}
-import Prelude (fromInteger, fromRational)
-import Text.Show (Show)
+import Prelude
 import GHC.Exts
 data T = C Int# Word# Float# Double# Char# Int Float Double
 test = C 1# 32## 1.2# 1.23## 'x'# 1 1.2 1.23

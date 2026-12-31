@@ -2,13 +2,8 @@
 {-# LANGUAGE OverloadedRecordDot #-}
 module Main where
 
-import Control.Monad ((>>), (>>=))
+import Prelude
 import GHC.Records (getField)
-
-import Data.Function (id, (.))
-import Control.Monad ((=<<))
-import Data.Int (Int)
-import System.IO (IO, print, putStrLn)
 
 import Language.Haskell.TH
 import T20185a

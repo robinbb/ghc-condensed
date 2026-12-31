@@ -2,7 +2,7 @@
 
 module T2944 where
 
-import Prelude (type (~))
+import Prelude
 
 import Data.Kind (Type)
 

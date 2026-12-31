@@ -1,14 +1,6 @@
 module Main (main) where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Control.Monad (Monad((>>)))
-import Control.Applicative (Applicative(pure))
-import Data.Int (Int)
-import System.IO (putStrLn)
-import Prelude (Num((+), (-)))
+import Prelude
 
 import Control.Exception.Base
 import qualified Control.Monad.State.Strict as S

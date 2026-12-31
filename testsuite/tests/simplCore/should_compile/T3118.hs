@@ -22,10 +22,7 @@
 
 module T3118 where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True))
-import Data.Int (Int)
+import Prelude
 
 data Colour = Red | Green | Blue
 

@@ -1,9 +1,6 @@
 module Main (main) where
 
-import Control.Monad ((>>), (>>=))
-
-import Control.Applicative (Applicative(pure))
-import System.IO (IO)
+import Prelude
 
 import T26989a (WriterT (..), spec)
 

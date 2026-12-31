@@ -3,9 +3,7 @@
 {-# LANGUAGE DeriveGeneric #-}
 module T13272 where
 
-import Data.Function (($))
-import Data.String (String)
-import Prelude (undefined, type (~))
+import Prelude
 
 import GHC.Generics
 

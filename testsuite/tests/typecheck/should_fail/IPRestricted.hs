@@ -1,6 +1,6 @@
 module IPRestricted where
 
-import Data.Int (Int)
+import Prelude
 import GHC.Internal.Classes.IP (IP(ip))
 
 -- The IP class admits HasCallStack and HasExceptionContext only:

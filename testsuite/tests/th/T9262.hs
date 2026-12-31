@@ -2,11 +2,7 @@
 
 module T9262 where
 
-import Control.Monad ((>>), (>>=))
-
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq)
+import Prelude
 
 import Language.Haskell.TH
 import System.IO

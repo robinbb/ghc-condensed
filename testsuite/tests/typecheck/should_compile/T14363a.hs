@@ -1,6 +1,6 @@
 module T14363a where
 
-import Prelude (undefined)
+import Prelude
 
 import Data.Coerce
 

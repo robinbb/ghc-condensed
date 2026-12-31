@@ -12,14 +12,11 @@ part of the result, and answers are fed in as part of the argument.
 ------------------------------------------------------------------------------}
 
 module Search where
-import Data.List (concat, drop, length, null, take, zip, (++))
-import Data.Bool (not)
-import Data.String (String)
+import Prelude
 import Result
 import Table
 import Knowledge
 import Match
-import Prelude (error)
 
 -- A call to `solve' returns a list of solutions and questions of type
 -- `Solution'. Each solution will be preceded by the questions to which `solve'

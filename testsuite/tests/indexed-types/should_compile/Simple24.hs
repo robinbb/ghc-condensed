@@ -2,7 +2,7 @@
 
 module Simple24 where
 
-import Prelude (error)
+import Prelude
 
 import Data.Kind (Type)
 

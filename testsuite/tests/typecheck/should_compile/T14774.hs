@@ -2,12 +2,7 @@
 
 module T14774 where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.Bool (Bool)
-import Data.Int (Int)
-import Prelude (Num((-)))
+import Prelude
 
 class C a => D a where
   cop :: a -> Bool

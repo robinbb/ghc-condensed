@@ -2,8 +2,7 @@
 
 module T13032 where
 
-import Data.Bool (Bool(True))
-import Prelude (type (~))
+import Prelude
 
 f :: (a ~ b) => a -> b -> Bool
 f _x _y = True

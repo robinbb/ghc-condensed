@@ -1,17 +1,6 @@
 module Main (main) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger, maybe, error)
-
-import Data.List (length, lines, replicate, unlines)
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Control.Monad (mapM_)
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (read)
-import System.IO (IO, print)
-import Prelude (Num((+)))
+import Prelude
 
 import System.Environment (getArgs)
 import qualified Data.List.NonEmpty as NE

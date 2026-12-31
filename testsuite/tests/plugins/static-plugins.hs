@@ -1,13 +1,6 @@
 module Main where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False))
-import Data.Function (($))
-import Control.Applicative (Applicative(pure))
-import System.IO (putStrLn)
+import Prelude
 
 import GHC.Driver.Env
 import GHC.Driver.Session

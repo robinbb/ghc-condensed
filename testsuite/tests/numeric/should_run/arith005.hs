@@ -1,13 +1,6 @@
 -- !!! test RealFrac ops (ceiling/floor/etc.) on Floats/Doubles
 --
-import Prelude (fromRational, negate)
-import Data.List (map, unlines, (++))
-import Data.Function (($))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (putStr)
-import Prelude (Double, Float, Floating(pi), Integer,
-                RealFrac(ceiling, floor, properFraction, round, truncate))
+import Prelude
 main =
  putStr $
   unlines

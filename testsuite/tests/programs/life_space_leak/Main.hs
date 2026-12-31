@@ -4,17 +4,7 @@
 
 module Main (main, L(..)) where
 
-import Prelude (fromInteger)
-import Data.Bool (Bool, not, otherwise, (&&))
-import Data.Char (Char)
-import Data.Function ((.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (putStr)
-import Prelude (Num((+), (-)), error)
+import Prelude
 generations _ = 30
 
 data L a = N | C1 a (L a) | C2 a a (L a)

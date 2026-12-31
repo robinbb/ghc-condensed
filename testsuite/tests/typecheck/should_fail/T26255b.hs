@@ -3,15 +3,8 @@
 
 module T26255b where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate, maybe, error)
+import Prelude
 import qualified Data.List.NonEmpty as NE
-
-import Data.Function (($))
-import Data.String (String)
-import System.IO (IO, putStrLn)
-import Prelude (type (~))
 
 import Data.Proxy
 import GHC.TypeLits

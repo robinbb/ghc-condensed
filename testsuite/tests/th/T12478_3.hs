@@ -2,10 +2,7 @@
 {-# LANGUAGE UnboxedSums #-}
 module T12478_3 where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 import Language.Haskell.TH
 

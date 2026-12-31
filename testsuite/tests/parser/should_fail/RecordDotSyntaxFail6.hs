@@ -2,10 +2,8 @@
 
 module Main where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
+import Prelude
 import GHC.Records (getField)
-import Prelude (fromInteger, fromRational, negate)
 
 import qualified RecordDotSyntaxA as A
 

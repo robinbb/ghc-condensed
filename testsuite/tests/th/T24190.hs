@@ -1,10 +1,6 @@
 module Main (main) where
 
-import Control.Monad ((>>))
-
-import Data.Char (Char)
-import Data.Function (const)
-import System.IO (IO, print)
+import Prelude
 
 import Language.Haskell.TH
 

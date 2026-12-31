@@ -1,9 +1,5 @@
 {-# LANGUAGE MagicHash #-}
-import Control.Monad ((>>), (>>=))
-import Data.Function (($))
-import Data.Enum (Enum(fromEnum))
-import System.IO (IO, print, putStrLn, readLn)
-import Prelude (Num((+)))
+import Prelude
 import GHC.Base (unpackFoldrCString#, unpackCString#, eqString)
 main :: IO ()
 main = do

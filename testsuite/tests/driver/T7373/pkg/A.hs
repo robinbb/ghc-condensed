@@ -1,5 +1,5 @@
 module A where
 
-import Prelude (fromInteger)
+import Prelude
 
 data Fingerprint = Fingerprint

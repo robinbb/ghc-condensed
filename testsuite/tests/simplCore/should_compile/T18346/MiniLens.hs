@@ -1,8 +1,7 @@
 
 module MiniLens ((^.), Getting, Lens', lens, view) where
 
-import Data.Function ((.))
-import Data.Functor (Functor, (<$>))
+import Prelude
 
 import Data.Functor.Const (Const(..))
 

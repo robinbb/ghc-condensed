@@ -1,8 +1,7 @@
 
 module T9730 where
 
-import Data.Function ((.))
-import Prelude (undefined)
+import Prelude
 
 class A a where
 

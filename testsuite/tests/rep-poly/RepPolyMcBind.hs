@@ -2,14 +2,12 @@
 
 module RepPolyMcBind where
 
-import Data.Eq ((==))
-import Control.Monad (fail, fmap, guard, (>>))
+import Prelude hiding (return, (>>=))
+import Control.Monad (guard)
 import Control.Monad.Zip (mzip)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.Kind ( Type )
 import GHC.Exts
-import Prelude ( undefined )
 
 (>>=)
   :: forall

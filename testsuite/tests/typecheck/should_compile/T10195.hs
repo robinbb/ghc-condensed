@@ -3,9 +3,7 @@
 
 module T10195 where
 
-import Data.Bool (Bool(True))
-import Data.Function (($))
-import Prelude (Num((*)), undefined, type (~))
+import Prelude
 
 import Data.Kind
 

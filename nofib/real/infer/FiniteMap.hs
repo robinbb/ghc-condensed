@@ -2,10 +2,7 @@ module FiniteMap
       (FM, emptyFM, unitFM, extendFM, makeFM, unmakeFM, thenFM, plusFM,
        lookupFM, lookupElseFM, mapFM, domFM, ranFM, disjointFM) where
 
-import Data.List (and, elem, (++))
-import Data.Bool (Bool, not)
-import Data.Eq (Eq((==)))
-import Prelude (error, maybe)
+import Prelude hiding (abs)
 import qualified Data.List.NonEmpty as NE
 
 data  FM a b  =  MkFM [(a,b)]

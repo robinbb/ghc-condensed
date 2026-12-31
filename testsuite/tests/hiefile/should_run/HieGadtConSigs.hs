@@ -2,17 +2,7 @@
 
 module Main where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (maybe)
-import Data.Function (id, ($), (.))
-import Data.Eq (Eq)
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (putStr, putStrLn)
-import Prelude (error)
+import Prelude
 
 import GHC.Types.Name (nameSrcSpan)
 import TestUtils

@@ -1,10 +1,6 @@
 module T8616 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Prelude (undefined)
+import Prelude
 
 import Data.Proxy
 import GHC.Exts

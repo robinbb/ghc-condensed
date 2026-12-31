@@ -2,10 +2,7 @@
 
 module Main (main, T(MkT)) where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import System.IO (print)
+import Prelude
 
 data S = MkS { foo :: Int }
 data T = MkT { foo :: Int }

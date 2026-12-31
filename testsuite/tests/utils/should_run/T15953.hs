@@ -4,11 +4,7 @@
 
 module T15953 where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Prelude (Num((-)))
+import Prelude
 
 foo :: Int -> Int
 foo 0 = 0

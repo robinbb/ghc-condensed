@@ -1,7 +1,7 @@
 
 module Main (main) where
 
-import System.IO (IO, putStrLn)
+import Prelude
 
 main :: IO ()
 main = putStrLn "Hello World"

@@ -21,17 +21,7 @@ module Network.StreamDebugger
    , debugByteStream
    ) where
 
-import Control.Monad ((>>), (>>=))
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just))
-import Data.Either (Either(Left, Right), either)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (FilePath, IO)
+import Prelude
 
 import Network.Stream (Stream(..))
 import System.IO

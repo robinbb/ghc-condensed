@@ -1,7 +1,6 @@
 module System.Console.Haskeline.Recover where
 
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
+import Prelude
 
 import GHC.IO.Encoding
 import GHC.IO.Encoding.Failure

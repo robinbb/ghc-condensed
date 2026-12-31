@@ -7,15 +7,7 @@ contributed by Louis Wasserman
 {-# LANGUAGE BangPatterns, MagicHash, UnboxedTuples #-}
 {-# OPTIONS_GHC -funfolding-use-threshold=32 #-}
 
-import Prelude (fromInteger)
-import Data.Tuple (uncurry)
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (<=), (>)))
-import Data.Enum (Enum(fromEnum))
-import Prelude (Num((*), (+), (-)), fromIntegral, undefined, ($!))
-import qualified Prelude (zipWith)
+import Prelude
 import Control.Monad
 import Foreign
 import Data.ByteString.Internal

@@ -1,9 +1,7 @@
 
 module QualifiedRecordUpdate where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False))
+import Prelude
 
 import qualified QualifiedRecordUpdate_aux as B ( R(fld1, fld2) )
 

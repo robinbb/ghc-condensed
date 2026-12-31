@@ -4,13 +4,7 @@
 --
 module Test.Codec.Compression.Zlib.Internal where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Nothing))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Int (Int)
+import Prelude
 
 import Codec.Compression.Zlib.Internal
 import Test.Codec.Compression.Zlib.Stream ()

@@ -2,12 +2,7 @@
 
 module TH_PprStar where
 
-import Control.Monad ((>>), (>>=))
-
-import Data.Either (Either)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.String (String)
+import Prelude
 
 import qualified Data.Kind as K
 import Data.Proxy

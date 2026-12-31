@@ -1,9 +1,4 @@
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Data.List (length, take)
-import Data.Function (($))
-import Data.Int (Int)
-import System.IO (IO, print, putStrLn)
+import Prelude
 import Debug.Trace
 
 main :: IO ()

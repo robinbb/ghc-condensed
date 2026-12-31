@@ -1,11 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module Main where
 
-import Control.Monad ((>>))
-
-import Data.Function ((.))
-import Control.Monad (Monad((>>=)))
-import System.IO (IO, putStrLn)
+import Prelude
 
 import Data.Proxy
 import GHC.Generics

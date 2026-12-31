@@ -58,20 +58,7 @@ module System.Posix.IO.Common (
 
   ) where
 
-import Data.Eq ((==))
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Bool (Bool(False), otherwise)
-import Data.Function (($))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((/=)))
-import Data.Ord (Ord)
-import Text.Read (Read)
-import Text.Show (Show)
-import Prelude (error, fromIntegral)
+import Prelude
 
 import System.IO
 import System.IO.Error

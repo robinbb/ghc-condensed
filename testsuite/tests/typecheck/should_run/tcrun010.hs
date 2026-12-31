@@ -5,13 +5,7 @@
 
 module Main (main, acatch, (>>>)) where
 
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Data.Eq (Eq)
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (print)
+import Prelude
 
 data ERR a b = EOK a | ERR b deriving (Show)
 data Error   = No | Notatall deriving (Show, Eq)

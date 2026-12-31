@@ -2,11 +2,7 @@
 
 module Main where
 
-import Control.Monad ((>>=))
-
-import Control.Monad (Monad(return))
-import System.IO (print)
-import Prelude (error)
+import Prelude
 
 main = do
   ~_ <- return (error "don't error here!")

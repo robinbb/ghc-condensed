@@ -7,27 +7,8 @@ module LintCodes.Coverage
   ( getCoveredCodes )
   where
 
-import Data.Eq ((==))
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (concatMap, elem, notElem)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(True), not, otherwise, (||), (&&))
-import Data.Char (Char)
-import Data.Function (id, ($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import Data.Foldable (Foldable(foldMap))
-import Data.Eq (Eq((/=)))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Monoid (Monoid(mempty))
-import Text.Read (read)
-import System.IO (FilePath, IO)
-import Prelude (Num((+), (-)))
 
 -- base
 import Data.Char

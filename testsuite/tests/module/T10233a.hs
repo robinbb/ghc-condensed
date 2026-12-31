@@ -1,4 +1,4 @@
 module T10233a ( module GHC.Exts ) where
-import Data.Int (Int)
+import Prelude
 import GHC.Exts ( Constraint, Int )
 

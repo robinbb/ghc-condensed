@@ -1,9 +1,6 @@
 module F2 where
 
-import Prelude (fromInteger)
-
-import Data.Ord (Ord((>)))
-import Prelude (Num((+), (-)))
+import Prelude
 
 f2f = \h -> \x -> h x 0
 f2 = let g = \x -> \y -> if (x > 0)

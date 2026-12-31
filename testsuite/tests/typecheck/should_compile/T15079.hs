@@ -1,8 +1,7 @@
 {-# LANGUAGE TypeOperators #-}
 module T15079 where
 
-import Data.Function (($), (.))
-import Data.Int (Int)
+import Prelude
 
 import           Data.Kind
 import qualified Data.Type.Equality as Eq

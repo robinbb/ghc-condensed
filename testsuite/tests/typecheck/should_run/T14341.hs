@@ -1,9 +1,6 @@
 {-# LANGUAGE TypeApplications #-}
 
-import Control.Monad ((>>))
-import Data.Function (($))
-import Data.Int (Int)
-import System.IO (IO, print)
+import Prelude
 import Type.Reflection
 
 main :: IO ()

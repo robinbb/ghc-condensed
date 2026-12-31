@@ -6,10 +6,7 @@ module Main (
     main,
   ) where
 
-import Data.Function ((.))
-import Text.Read (Read(readsPrec), read)
-import Text.Show (Show(show))
-import System.IO (print)
+import Prelude
 
 data Foo = Foo
 instance Show Foo where

@@ -1,6 +1,6 @@
 module Inst where
 
-import Prelude (fromInteger)
+import Prelude
 
 import Callee
 

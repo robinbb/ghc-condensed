@@ -2,9 +2,7 @@
 -- | Only uses deriving of Typeable so should be considered safe
 module SafeInfered02_A where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 
 data G = G Int

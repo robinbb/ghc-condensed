@@ -3,7 +3,7 @@
 
 module Main where
 
-import System.IO (IO, print)
+import Prelude
 
 import TH_Depends_Dir_External (checkDirectoryContent)
 

@@ -8,18 +8,7 @@ module UnitTests.Distribution.Client.Init.Utils
   , (@!?)
   ) where
 
-import Prelude (fromInteger)
-
-import Data.List (null, (++))
-import Data.Maybe (Maybe(Nothing))
-import Data.Either (Either(Left))
-import Data.Bool (Bool(True))
-import Data.Function (flip, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show(show))
+import Prelude
 
 import Distribution.Client.Init.Types
 

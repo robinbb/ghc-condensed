@@ -4,18 +4,7 @@
 
 module Data.Time.Calendar.Gregorian where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (Maybe)
-import Data.Function (($))
-import Data.Ord (Ord((<=), (>=)))
-import Data.Enum (Enum(pred, succ))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Integer, Integral(div, mod, toInteger), Num((*), (+), (-)),
-                fromIntegral)
+import Prelude
 
 import Data.Time.Calendar.CalendarDiffDays
 import Data.Time.Calendar.Days

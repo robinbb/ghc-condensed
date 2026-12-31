@@ -132,20 +132,7 @@ module System.Random.Stateful
   -- $references
   ) where
 
-import Control.Monad ((>>))
-
-import Data.Tuple (fst)
-import Data.Bool (Bool(True))
-import Data.Function (flip, ($), (.))
-import Data.Functor (Functor(fmap, (<$)), (<$>))
-import Control.Monad (Monad((>>=)))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Text.Show (Show)
-import System.IO (IO)
-import Prelude (seq)
+import Prelude
 
 import Control.DeepSeq
 import Control.Monad.IO.Class

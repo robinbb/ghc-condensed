@@ -1,17 +1,8 @@
 module Main where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.List (cycle, take)
-import Control.Applicative (Applicative(pure))
-import Data.Int (Int)
-import Data.String (String)
-import System.IO (IO, putStrLn)
-import Prelude (Num((-)))
+import Prelude
 
 import System.IO.Unsafe
-import Control.Monad
 
 main :: IO ()
 main = do

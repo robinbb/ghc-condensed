@@ -1,10 +1,7 @@
 
 module T18802 where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False))
-import Data.Int (Int)
+import Prelude
 
 -- Check that we handle higher-rank types properly.
 data R b = MkR { f :: (forall a. a -> a) -> (Int,b), c :: Int }

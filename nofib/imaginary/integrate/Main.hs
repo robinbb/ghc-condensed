@@ -1,14 +1,6 @@
 module Main (integrate1D, main, rtotal, itotal) where
 
-import Control.Monad (fail, (>>=))
-import Prelude (fromInteger, fromRational, maybe, error)
-
-import Data.List (map, sum, take, zipWith, (!!))
-import Data.Function (($))
-import Text.Read (read)
-import Text.Show (Show(show))
-import System.IO (putStrLn)
-import Prelude (Double, Fractional((/)), Num((*), (+), (-)), seq, (^))
+import Prelude
 
 import System.Environment
 import qualified Data.List.NonEmpty as NE

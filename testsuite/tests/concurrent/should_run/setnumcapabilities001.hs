@@ -1,15 +1,6 @@
 {-# LANGUAGE MagicHash, UnboxedTuples #-}
 
-import Prelude (fromInteger)
-import Data.List (concat, cycle, iterate, length, map, (++), (!!))
-import Data.Bool (otherwise, (&&))
-import Data.Function (($))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Traversable (Traversable(traverse))
-import Data.Eq (Eq((/=)))
-import Data.Ord (Ord((>=)))
-import Text.Read (read)
-import Prelude (Num((+), (-)))
+import Prelude
 import GHC.Conc
 import GHC.Exts
 import System.Environment

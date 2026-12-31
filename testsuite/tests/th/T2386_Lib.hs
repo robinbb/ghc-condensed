@@ -2,8 +2,7 @@
 
 module T2386_Lib(ExportedAbstract(..), makeOne) where
 
-import Data.Bool (Bool)
-import Data.String (String)
+import Prelude
 
 data ExportedAbstract = Yay String | NonYay Bool
 

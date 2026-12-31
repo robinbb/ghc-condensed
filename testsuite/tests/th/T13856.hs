@@ -2,9 +2,7 @@
 {-# OPTIONS_GHC -ddump-splices #-}
 module T13856 where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 import Language.Haskell.TH
 

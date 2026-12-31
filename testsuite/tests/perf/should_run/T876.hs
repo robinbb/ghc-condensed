@@ -2,12 +2,7 @@
 -- not a good consumer
 
 module Main where
-import Control.Monad (fail, (>>=))
-import Prelude (fromInteger)
-import Data.List (length, sum)
-import Data.Int (Int)
-import Text.Read (read)
-import System.IO (print)
+import Prelude
 import System.Environment (getArgs)
 
 foo :: Int -> Int

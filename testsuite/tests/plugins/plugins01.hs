@@ -3,9 +3,7 @@
 --  * Get to see command line options
 module Main where
 
-import Control.Monad ((>>))
-
-import System.IO (putStrLn)
+import Prelude
 
 import Simple.DataStructures
 

@@ -2,11 +2,7 @@
 
 module T19843e where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Prelude (undefined, map, Maybe(Just))
+import Prelude
 
 pattern Mup k = Just k
 

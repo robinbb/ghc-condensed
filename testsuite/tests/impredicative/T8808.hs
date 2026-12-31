@@ -1,14 +1,7 @@
 
 module Test where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.List (reverse)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Char (Char)
-import Data.Function ((.))
-import Data.Int (Int)
+import Prelude
 
 f1 :: Maybe (forall a. [a] -> [a]) -> Maybe ([Int], [Char])
 f1 (Just g) = Just (g [3], g "hello")

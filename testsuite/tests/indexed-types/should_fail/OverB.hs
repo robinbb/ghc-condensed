@@ -1,7 +1,7 @@
 
 module OverB
 where
-import Data.Int (Int)
+import Prelude
 import OverA (C, D)
 
 data instance C [Int] [_] = CListList2

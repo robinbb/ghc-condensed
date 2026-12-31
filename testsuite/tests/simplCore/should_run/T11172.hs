@@ -1,13 +1,7 @@
 {-# LANGUAGE UnboxedTuples #-}
 module Main where
 
-import Data.Either (Either(Left, Right))
-import Data.Function (($))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show)
-import System.IO (IO, print)
-import Prelude (error)
+import Prelude
 
 data JSONState = JSONState [()] () () deriving Show
 

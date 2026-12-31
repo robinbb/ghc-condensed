@@ -10,15 +10,7 @@
 
 module Data.ByteString.Builder.Prim.Tests (tests) where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.List (concat, concatMap, filter, (++))
-import Data.Maybe (Maybe, maybe)
-import Data.Either (Either(Left, Right))
-import Data.Function (($), (.))
-import Data.Ord (Ord((<)))
-import Prelude (undefined)
+import Prelude
 
 import           Data.Char  (ord)
 import qualified Data.ByteString.Lazy                  as L

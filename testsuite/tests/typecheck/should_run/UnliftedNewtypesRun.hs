@@ -1,9 +1,7 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnliftedNewtypes #-}
 
-import Control.Monad ((>>))
-import Text.Show (Show)
-import System.IO (print)
+import Prelude
 import GHC.Exts (Int#,Word#)
 import GHC.Types
 

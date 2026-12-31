@@ -2,20 +2,9 @@
 
 module Main ( main , slowPext32, mask) where
 
-import Prelude (fromInteger)
-
-import Data.List (dropWhile, map, (++))
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative((<*>)))
-import Data.Eq (Eq((/=), (==)))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (putStr)
-import Prelude (Num((+), (-)), fromIntegral, (^))
+import Prelude
 
 import Data.Bits
-import GHC.Int
 import GHC.Exts
 import GHC.Word
 

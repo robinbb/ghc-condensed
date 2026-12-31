@@ -3,8 +3,7 @@
 
 module T8507 where
 
-import Text.Read (Read)
-import Text.Show (Show)
+import Prelude
 
 type Stringy1 a = (Read a, Show a)
 

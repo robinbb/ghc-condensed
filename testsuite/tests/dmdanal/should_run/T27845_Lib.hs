@@ -1,10 +1,6 @@
 module T27845_Lib where
 
-import Prelude (fromInteger)
-
-import Data.List (replicate, (++))
-import Data.Int (Int)
-import Prelude (Num((+)), seq)
+import Prelude
 
 {-# INLINABLE [2] f #-}
 f :: a -> Int -> [a]

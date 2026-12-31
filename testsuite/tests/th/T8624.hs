@@ -2,8 +2,7 @@
 {-# OPTIONS_GHC -dth-dec-file #-}
 module T8624 (THDec(..)) where
 
-import Data.Maybe (Maybe(Nothing))
-import Control.Monad (Monad(return))
+import Prelude
 
 import Language.Haskell.TH
 

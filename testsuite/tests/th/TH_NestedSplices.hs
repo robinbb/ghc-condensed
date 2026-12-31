@@ -1,7 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module TH_NestedSplices where
 
-import Prelude (fromInteger)
+import Prelude
 
 import Language.Haskell.TH
 

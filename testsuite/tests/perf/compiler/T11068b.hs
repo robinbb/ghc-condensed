@@ -6,14 +6,9 @@
 {-# LANGUAGE UndecidableInstances #-}
 module T11068b (Lens', GField(..), lmap, rmap, second', lens) where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (fst, snd)
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor, (<$>))
-import Prelude (error)
+import Prelude
 
 import Data.Kind
-import Data.Type.Equality
 import GHC.Generics
 import GHC.TypeLits
 

@@ -1,5 +1,4 @@
-import Prelude (fromInteger)
-import Text.Read (read)
+import Prelude
 import Control.Monad
 import Data.IORef
 import System.Environment

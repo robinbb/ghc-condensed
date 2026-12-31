@@ -1,10 +1,5 @@
 module T27005_aux (T(..), S(..), f) where
-import Control.Monad ((>>=))
-import Control.Monad (Monad)
-import Control.Applicative (Applicative(pure))
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (($!))
+import Prelude
 import GHC.Stack
 
 class Monad m => C m

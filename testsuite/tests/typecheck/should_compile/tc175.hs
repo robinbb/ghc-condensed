@@ -10,9 +10,7 @@
 
 module ShouldCompile where
 
-import Prelude (error)
-import Data.Bool (Bool(True))
-import Text.Show (Show(show, showsPrec))
+import Prelude
 
 instance Show (a->b) where
   showsPrec = error "showsPrec: not implemented"

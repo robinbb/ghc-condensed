@@ -1,11 +1,6 @@
 module Main where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.Function (const, (.))
-import Data.Int (Int)
-import System.IO (IO, print)
+import Prelude
 
 import T17151a
 

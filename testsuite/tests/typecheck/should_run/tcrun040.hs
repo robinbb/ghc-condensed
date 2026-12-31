@@ -4,13 +4,7 @@
 
 module Main where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import System.IO (IO, print, putStrLn)
-import Prelude (Num((*)))
+import Prelude
 
 import Foreign
 

@@ -1,6 +1,6 @@
 module T17140 where
 
-import Data.Int (Int)
+import Prelude
 
 data B
 

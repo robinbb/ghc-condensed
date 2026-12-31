@@ -4,12 +4,9 @@
 
 module Main where
 
-import Control.Monad (guard, return, (>>), (>>=))
+import Prelude
+import Control.Monad (guard)
 import Control.Monad.Zip (mzip)
-import Prelude (fromInteger)
-
-import Data.Ord (Ord((>)))
-import System.IO (print)
 
 f xs = [ (x,y) | x <- xs, x>3 | y <- xs ]
 

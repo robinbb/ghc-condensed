@@ -1,8 +1,7 @@
 
 module T7776 where
 
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 f :: Int -> Int -> Int
 f x y = let a ~# b = a + b

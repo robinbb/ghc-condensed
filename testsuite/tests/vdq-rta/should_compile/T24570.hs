@@ -3,7 +3,7 @@
 
 module T24570 where
 
-import Data.Bool (Bool)
+import Prelude
 
 idee :: forall a -> a -> a
 idee _ x = x

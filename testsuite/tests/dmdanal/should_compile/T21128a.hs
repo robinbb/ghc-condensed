@@ -1,11 +1,6 @@
 module T21128a where
 
-import Data.List ((++))
-import Data.Bool (otherwise, (&&))
-import Data.Ord (Ord((<), (<=)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import Prelude (Num((-)), error)
+import Prelude
 
 indexError :: Show a => a -> a -> a ->  b
 indexError a b c = error (show a ++ show b ++ show c)

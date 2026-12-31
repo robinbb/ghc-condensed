@@ -1,7 +1,7 @@
 {-# LANGUAGE UndecidableSuperClasses #-}
 module Ty where
 
-import Data.Int (Int)
+import Prelude
 
 data T a = MkT a
 

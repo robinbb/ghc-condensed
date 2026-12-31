@@ -1,8 +1,7 @@
 {-# LANGUAGE PatternSynonyms #-}
 {-# LANGUAGE QuasiQuotes #-}
 
-import Control.Monad ((>>))
-import System.IO (IO, print, putStrLn)
+import Prelude
 import T13688Quasi
 
 pattern A = [aQuoter|hello world|]

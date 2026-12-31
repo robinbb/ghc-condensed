@@ -3,10 +3,7 @@
 
 module T13587A where
 
-import Control.Monad ((>>), (>>=))
-
-import Data.String (String)
-import Prelude (Double)
+import Prelude
 
 import Language.Haskell.TH
 import Language.Haskell.TH.Syntax

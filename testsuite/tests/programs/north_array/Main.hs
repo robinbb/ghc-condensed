@@ -1,9 +1,4 @@
-import Prelude (fromInteger)
-import Data.Bool ((&&))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import System.IO (print)
-import Prelude (Double, Integer)
+import Prelude
 import Data.Array -- 1.3
 
 val1, val2 :: Array (Int,Int) Int

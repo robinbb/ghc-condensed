@@ -151,29 +151,7 @@ module System.Posix.Files.Common (
 #endif
   ) where
 
-import Control.Monad ((>>), (>>=))
-
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just), maybe)
-import Data.Bool (Bool(..))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-#ifdef STATX_ATTR_COMPRESSED
-import Data.Eq (Eq((/=)))
-#endif
-import Data.Ord (Ord((<)))
-import Data.Enum (Enum)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mappend, mempty))
-import Text.Read (Read)
-import Text.Show (Show)
-import System.IO (IO)
-import Prelude (Fractional(fromRational), Integral(toInteger),
-                Num((*), (+), (-)), Real(toRational),
-                RealFrac(properFraction, truncate), error, fromIntegral,
-                undefined, (^))
+import Prelude
 
 import System.Posix.Types
 import System.IO.Unsafe

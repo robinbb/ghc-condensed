@@ -8,16 +8,7 @@
 
 module Main where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger, maybe, error)
-
-import Data.List (null, (!!))
-import Data.Bool (Bool, (&&))
-import Control.Monad (Monad(return, (>>)))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Text.Read (read)
-import System.IO (print, putStrLn)
+import Prelude
 
 import System.Environment
 import System.Exit

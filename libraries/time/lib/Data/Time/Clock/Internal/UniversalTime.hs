@@ -2,9 +2,7 @@
 
 module Data.Time.Clock.Internal.UniversalTime where
 
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Ratio (Rational)
+import Prelude
 
 import Control.DeepSeq
 import Data.Data

@@ -1,6 +1,6 @@
 module Proposal229b ((~), (@), r) where
 
-import Data.Bool (Bool(False, True))
+import Prelude
 
 (~) :: a -> b -> (a, b)
 x ~ y = (x, y)

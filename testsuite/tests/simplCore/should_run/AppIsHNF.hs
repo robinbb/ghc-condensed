@@ -1,11 +1,6 @@
 {-# LANGUAGE MagicHash #-}
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-import Data.List ((++))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Text.Show (Show(show))
+import Prelude
 import GHC.Exts
 import Debug.Trace
 import Control.Exception

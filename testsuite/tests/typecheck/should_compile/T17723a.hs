@@ -3,7 +3,7 @@
 
 module T17723a (C(..)) where
 
-import Data.Function (const)
+import Prelude
 
 import GHC.Exts
 

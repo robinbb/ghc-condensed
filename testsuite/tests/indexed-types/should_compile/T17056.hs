@@ -10,7 +10,7 @@
 {-# LANGUAGE TypeOperators #-}
 module Bug where
 
-import Data.Int (Int)
+import Prelude
 
 import Data.Kind (Type)
 import Data.Type.Equality ((:~:)(..))

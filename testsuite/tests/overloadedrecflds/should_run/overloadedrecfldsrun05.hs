@@ -3,11 +3,7 @@
 
 {-# LANGUAGE RecordWildCards #-}
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Data.Int (Int)
-import Text.Show (Show)
-import System.IO (print)
+import Prelude
 data S = MkS { foo :: Int }
   deriving Show
 data T = MkT { foo :: Int }

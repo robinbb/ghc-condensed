@@ -16,16 +16,7 @@ Haskell and here is the result using hbc.
 -}
 
 ----------------------------------------------------------
-import Control.Monad (fail, (>>=))
-import Data.Function (($))
-import Data.Eq (Eq)
-import Data.Ord (Ord((<)))
-import Data.Int (Int)
-import Text.Read (read)
-import Text.Show (Show)
-import System.IO (print)
-import Prelude (Num(fromInteger, (*), (+), (-), abs, signum, negate))
-import Prelude (error)
+import Prelude
 import System.Environment
 
 infix 8 ^^^

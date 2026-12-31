@@ -1,7 +1,4 @@
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-import Data.Function (($))
-import System.IO (getLine, putStrLn)
+import Prelude
 import Control.Concurrent
 
 main = do

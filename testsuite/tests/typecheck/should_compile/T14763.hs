@@ -2,7 +2,7 @@
 {-# LANGUAGE FunctionalDependencies #-}
 module T14763 where
 
-import Prelude (undefined)
+import Prelude
 
 import Data.Kind (Type)
 

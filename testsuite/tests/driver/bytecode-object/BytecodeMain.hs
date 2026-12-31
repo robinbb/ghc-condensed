@@ -1,6 +1,6 @@
 module Main where
 
-import System.IO (IO, putStrLn)
+import Prelude
 
 main :: IO ()
 main = putStrLn "Hello from BytecodeMain!"

@@ -1,9 +1,8 @@
 module T7944 where
 
-import Data.Function (($))
+import Prelude
 
 import GHC.Exts
-import Prelude (error)
 
 -- Force specialisation of "go"
 

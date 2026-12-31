@@ -1,13 +1,7 @@
 {-# LANGUAGE ConstraintKinds #-}
 module T5655 where
 
-import Prelude (fromInteger)
-
-import Data.Function ((.))
-import Data.Int (Int)
-import Text.Show (Show)
-import System.IO (IO, print)
-import Prelude (Num((*)), type (~))
+import Prelude
 
 import Data.Kind (Type, Constraint)
 

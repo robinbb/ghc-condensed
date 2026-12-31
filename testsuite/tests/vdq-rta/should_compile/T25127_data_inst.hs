@@ -1,13 +1,7 @@
 {-# LANGUAGE RequiredTypeArguments #-}
 module T25127_data_inst where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool, not)
-import Data.Function ((.))
-import Data.Int (Int)
-import Data.String (String)
-import Prelude (Num((*)), even)
+import Prelude
 
 data family T a
 data instance T _ where

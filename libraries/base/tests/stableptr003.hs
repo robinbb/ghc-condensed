@@ -1,12 +1,6 @@
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.List (map, zip)
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import System.IO (print)
-import Prelude (Integer)
+import Prelude
 
 import Control.Monad
 import System.Mem.StableName

@@ -4,15 +4,8 @@
 
 module Main (main) where
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 
-import Data.List ((++))
-import Data.Function (($))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import Prelude (Num((+)))
-
-import System.IO
 import System.Mem
 
 main :: IO ()

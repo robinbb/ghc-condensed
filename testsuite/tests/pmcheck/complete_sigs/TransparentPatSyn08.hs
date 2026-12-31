@@ -8,7 +8,7 @@
 -- through different functions is believed.
 module TransparentPatSyn08 where
 
-import Prelude (Bool(..), Int, Maybe(..), error, even, fromInteger, (+), type (~))
+import Prelude
 import Type.Reflection (TypeRep, data App, data Con, data Con')
 
 -- Typeable's App and Con view through splitApp, and App binds the

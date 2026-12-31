@@ -3,10 +3,7 @@
 
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.Eq (Eq((==)))
-import System.IO (IO)
+import Prelude
 
 import GHC.Exts
 import Control.Monad

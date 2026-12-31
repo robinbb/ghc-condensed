@@ -15,21 +15,8 @@
 -- Portability :  portable
 module Haddock.Interface.ParseModuleHeader (parseModuleHeader) where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (concat, dropWhile, lookup, zipWith, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Tuple (snd)
-import Data.Bool (Bool, otherwise, (||))
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>=)))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
 
 import Control.Applicative (Alternative (..))
 import Control.Monad (ap)

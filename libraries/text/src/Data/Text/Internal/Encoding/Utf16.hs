@@ -25,10 +25,7 @@ module Data.Text.Internal.Encoding.Utf16
     , validate2
     ) where
 
-import Prelude (fromInteger)
-
-import Data.Bool ((&&), (||))
-import Data.Ord (Ord((<), (<=), (>), (>=)))
+import Prelude
 
 import GHC.Exts
 import GHC.Word (Word16(..))

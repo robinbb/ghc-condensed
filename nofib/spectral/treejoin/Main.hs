@@ -4,20 +4,7 @@
     ordered, but not necessarily balanced.
 -}
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-import Data.List (dropWhile, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (otherwise, (&&))
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (<=), (>)))
-import Data.Enum (Enum(fromEnum))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (print, readFile)
-import Prelude (Num((*), (+), (-)), error)
+import Prelude
 import Control.Monad (replicateM_)
 import System.Environment
 import Data.Char(isSpace,isDigit)

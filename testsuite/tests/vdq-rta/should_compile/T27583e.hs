@@ -1,8 +1,7 @@
 {-# LANGUAGE RequiredTypeArguments, PatternSynonyms #-}
 module T27583e where
 
-import Data.Maybe (Maybe)
-import Data.Int (Int)
+import Prelude
 
 data T a where
   MkT :: forall a -> a -> T a

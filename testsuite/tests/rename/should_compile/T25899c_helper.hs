@@ -4,7 +4,7 @@ module T25899c_helper
   ( type T (data P, data f)
   ) where
 
-import Data.Int (Int)
+import Prelude
 
 data T = MkT Int
 

@@ -1,12 +1,5 @@
 module Sort where
-import Prelude (fromInteger)
-import Data.List (foldr, reverse, (++))
-import Data.Bool (Bool(True), (&&))
-import Data.Function ((.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (<=), (>), (>=)))
-import Data.Int (Int)
-import Prelude (Integral(div), Num((+)), odd)
+import Prelude
 import Data.List (partition)
 -- trying various sorts
 

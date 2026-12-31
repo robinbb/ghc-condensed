@@ -1,5 +1,5 @@
 {-# LANGUAGE ForeignFunctionInterface #-}
 
-import System.IO (IO)
+import Prelude
 foreign import ccall unsafe "hello_a" helloA :: IO ()
 

@@ -1,10 +1,7 @@
 {-# LANGUAGE PatternSynonyms, ViewPatterns #-}
 module RecompCompletePragmaA where
 
-import Data.Bool (Bool)
-import Data.Int (Int)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.String (String)
+import Prelude
 
 data T = MkT Int | MkU Bool
 

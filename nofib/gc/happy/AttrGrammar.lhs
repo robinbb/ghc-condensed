@@ -7,17 +7,8 @@
 > , selfRefVal
 > , rightRefVal
 > ) where
-> import Prelude (error)
+> import Prelude hiding (id)
 
-> import Data.List (dropWhile, elem, null, reverse, span)
-> import Data.Bool (not, otherwise, (&&), (||))
-> import Data.Function (($))
-> import Data.Eq (Eq((/=), (==)))
-> import Data.Ord (Ord)
-> import Data.Int (Int)
-> import Data.String (String)
-> import Text.Read (read)
-> import Text.Show (Show)
 > import Data.Char
 > import ParseMonad
 

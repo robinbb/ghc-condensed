@@ -1,12 +1,7 @@
 
 module T25266a where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.List (length)
-import Data.Int (Int)
+import Prelude
 
 data T a where { T1 :: T Int; T2 :: a -> T a }
 

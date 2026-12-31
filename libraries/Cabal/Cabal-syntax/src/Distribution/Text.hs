@@ -1,8 +1,7 @@
 -- Since @3.0@ this is a compat module.
 module Distribution.Text (display, simpleParse) where
 
-import Data.Maybe (Maybe)
-import Data.String (String)
+import Prelude
 
 {- {-# DEPRECATED "Use Distribution.Parsec or Distribution.Pretty" #-} -}
 

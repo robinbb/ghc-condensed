@@ -1,16 +1,6 @@
 module Main(main, scs) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger, maybe)
-
-import Data.List (length, map, take, unlines, (++))
-import Data.Bool (otherwise, (||))
-import Data.Function (($), (.))
-import Data.Ord (Ord((<), (<=), (>)))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO, print, putStr, readFile)
-import Prelude (error, seq)
+import Prelude
 
 import Data.Array
 import System.Environment

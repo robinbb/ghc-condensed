@@ -5,8 +5,7 @@
 
 module T11503 where
 
-import Data.Bool (Bool(True))
-import Data.Int (Int)
+import Prelude
 
 import GHC.TypeLits
   ( TypeError, ErrorMessage(..) )

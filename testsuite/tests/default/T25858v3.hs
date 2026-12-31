@@ -2,10 +2,7 @@
 
 module Main where
 
-import Data.Function ((.))
-import Text.Read (read)
-import Text.Show (Show(show))
-import System.IO (print)
+import Prelude
 
 import T25858v3_helper ()
 main = print (pf "Foo")

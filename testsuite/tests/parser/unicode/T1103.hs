@@ -5,9 +5,7 @@
 
 module UniTest where
 
-import Data.Function (($))
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
+import Prelude
 
 -- Non working Japanese Unicode test.
 

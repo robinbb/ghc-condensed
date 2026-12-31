@@ -3,13 +3,7 @@
 
 module T18730 where
 
-import Prelude (fromInteger)
-
-import Data.Functor ((<$>))
-import Control.Monad (mapM)
-import Control.Applicative (Applicative(pure))
-import Data.Int (Int)
-import Data.String (String)
+import Prelude
 
 import T18730_A (Gen)
 

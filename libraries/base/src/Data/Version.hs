@@ -38,17 +38,13 @@ module Data.Version (
         makeVersion
       ) where
 
-import GHC.Internal.Control.Monad ((>>=))
-
 import GHC.Internal.Data.Version
 
 
 import qualified GHC.Essentials as Rebindable
-import Control.Applicative (pure, (*>))
-import Data.Functor (fmap)
+import Prelude
 import Data.Char (isDigit, isAlphaNum)
 import Text.ParserCombinators.ReadP (ReadP, char, munch1, sepBy1, many)
-import Text.Read (Read, read)
 
 {-NOTE:
     The following instance is technically an orphan, but practically it is not,

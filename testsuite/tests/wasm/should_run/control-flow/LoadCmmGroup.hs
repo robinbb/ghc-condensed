@@ -6,16 +6,7 @@ module LoadCmmGroup
   )
 where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (concat, (++))
-import Data.Maybe (Maybe(Nothing))
-import Data.Tuple (fst)
-import Data.Bool (Bool(False))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>=)), mapM)
+import Prelude
 
 -- Read a .hs or .cmm file and convert it to a list of `CmmGroup`s.
 

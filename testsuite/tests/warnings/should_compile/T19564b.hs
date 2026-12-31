@@ -2,9 +2,7 @@
 -- with kind signatures: no warnings
 module T19564b where
 
-import Data.Bool (Bool)
-import Data.Functor (Functor)
-import Data.Int (Int)
+import Prelude
 
 import Data.Kind (Type, Constraint)
 

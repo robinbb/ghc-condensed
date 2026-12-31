@@ -1,8 +1,7 @@
 {-# LANGUAGE TypeApplications #-}
 module T11068 where
 
-import Data.Function ((.))
-import Prelude (Integer)
+import Prelude
 
 import Control.DeepSeq
 import GHC.Generics

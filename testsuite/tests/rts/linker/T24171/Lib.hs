@@ -1,13 +1,6 @@
 module Lib (globalInt, chooseInt) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Bool (Bool)
-import Data.Function (($))
-import Control.Applicative (Applicative(pure))
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 import Data.IORef
 import System.IO.Unsafe (unsafePerformIO)

@@ -1,9 +1,5 @@
 module Bug where
-import Data.Eq ((==))
-import Prelude (fromInteger)
-import Data.Word (Word)
-import Data.String (String)
-import Prelude (Num((+)))
+import Prelude
 -- This ugly cascading case reduces to:
 --    case x of
 --       0 -> "0"

@@ -5,15 +5,7 @@
 
 module Main where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.Bool (Bool(True))
-import Data.Function (($))
-import Data.Int (Int)
-import System.IO (print)
-import Prelude (Num((*), (+)))
+import Prelude
 
 data T = C { x :: Int, y :: Int }
        | D { x :: Int, b :: Bool }

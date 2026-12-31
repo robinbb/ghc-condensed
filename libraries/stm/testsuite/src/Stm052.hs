@@ -2,17 +2,10 @@
 
 module Stm052 (main) where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Control.Monad (Monad(return), MonadFail(fail), mapM, sequence)
-import Data.Eq (Eq((/=), (==)))
-import Text.Show (Show(show))
-import Prelude (Num((+), (-)))
+import Prelude
 
 import           Control.Concurrent
-import           Control.Monad      (mapM_, when)
+import Control.Monad (when)
 import           Data.Array
 import           Data.List
 import           Foreign

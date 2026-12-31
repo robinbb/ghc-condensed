@@ -1,9 +1,6 @@
 module T23426 where
 
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Function (const)
-import Prelude (type (~))
+import Prelude
 
 class (Char ~ a) => ListLike a where
     mnull :: a -> b

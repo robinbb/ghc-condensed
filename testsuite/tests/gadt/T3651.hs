@@ -1,8 +1,7 @@
 
 module T3651 where
 
-import Data.Bool (Bool(True))
-import Prelude (type (~))
+import Prelude
 
 data Z a where
   U :: Z ()

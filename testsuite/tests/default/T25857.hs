@@ -4,7 +4,7 @@ module T25857 (
     IsString, default IsString, default IsString
   ) where
 
-import Data.Maybe (Maybe(Just))
+import Prelude
 
 import Data.String
 

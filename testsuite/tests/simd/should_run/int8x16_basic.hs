@@ -1,11 +1,5 @@
 {-# LANGUAGE MagicHash, UnboxedTuples, ExtendedLiterals #-}
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-import Data.Function (($))
-import Control.Monad ((=<<))
-import Data.Eq (Eq((==)))
-import System.IO (print)
-import Prelude (Num((-)))
+import Prelude
 import Data.Array.Base
 import Data.Array.IO.Internals
 import GHC.Exts

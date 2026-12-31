@@ -1,11 +1,6 @@
 module T7264 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.String (String)
+import Prelude
 
 data Foo = Foo (forall r . r -> String)
 

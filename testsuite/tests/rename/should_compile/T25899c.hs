@@ -1,7 +1,7 @@
 
 module T25899c where
 
-import Data.Int (Int)
+import Prelude
 
 import T25899c_helper (T(..))   -- imports T, P and f
 

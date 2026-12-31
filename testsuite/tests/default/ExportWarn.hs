@@ -4,6 +4,6 @@ module ExportWarn ({-# WARNING "Product is also a Monoid" #-} default Monoid) wh
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 
-import Data.Monoid (Monoid, Sum)
+import Data.Monoid (Sum)
 
 default Monoid (Sum Integer)

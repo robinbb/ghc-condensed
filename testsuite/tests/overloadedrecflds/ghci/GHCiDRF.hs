@@ -1,5 +1,4 @@
 module GHCiDRF where
-import Data.Bool (Bool)
-import Data.Int (Int)
+import Prelude
 data T = MkT { foo :: Int, bar :: Int }
 data U = MkU { bar :: Bool }

@@ -4,13 +4,7 @@
 
 module Main where
 
-import Control.Monad (return, (>>=))
-import Prelude (fromInteger)
-
-import Data.List (filter, take)
-import Data.Ord (Ord((>)))
-import Text.Show (Show(show))
-import System.IO (putStrLn)
+import Prelude
 
 import GHC.Exts(sortWith)
 

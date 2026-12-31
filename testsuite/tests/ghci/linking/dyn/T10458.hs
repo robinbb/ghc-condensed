@@ -1,6 +1,6 @@
 module T10458 (callSO) where
 
-import System.IO (IO)
+import Prelude
 
 import Foreign.C.Types
 foreign import ccall "foo" dle :: IO CInt

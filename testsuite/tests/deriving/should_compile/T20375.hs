@@ -3,15 +3,7 @@
 {-# LANGUAGE UnliftedNewtypes #-}
 module T20375 where
 
-import Data.Functor (Functor)
-import Data.Foldable (Foldable)
-import Data.Traversable (Traversable)
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Bounded (Bounded)
-import Data.Int (Int)
-import Text.Read (Read)
-import Text.Show (Show)
+import Prelude
 
 import Data.Data (Data)
 import Data.Ix (Ix)

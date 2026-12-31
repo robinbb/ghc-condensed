@@ -1,3 +1,3 @@
 -- | Comment on the first declaration
-import Control.Monad (Monad(return))
+import Prelude
 main = return ()

@@ -2,8 +2,7 @@
 
 module LinearDataConSections where
 
-import Data.Bool (Bool(True))
-import Data.Char (Char)
+import Prelude
 
 import GHC.Types ( Multiplicity(..) )
 

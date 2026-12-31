@@ -1,4 +1,4 @@
 
-T13990.hs:17:1: error: [GHC-94210]
+T13990.hs:16:1: error: [GHC-94210]
     Pattern match has inaccessible right hand side
     In an equation for ‘absurdFoo’: absurdFoo (Foo x) = ...

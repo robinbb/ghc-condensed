@@ -1,7 +1,7 @@
 {-# LANGUAGE PartialTypeSignatures, NamedWildCards #-}
 module EveryNamed where
 
-import Data.Bool (Bool(True), (&&))
+import Prelude
 
 every :: (_a -> Bool) -> [_a] -> Bool
 every _ [] = True

@@ -2,21 +2,11 @@
 module Main (main) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (length, map, zip, (++))
-import Data.Bool (Bool)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Data.String (String)
-import System.IO (IO)
-import Prelude (error, fromIntegral)
+import Prelude
 
 import Control.Monad (unless)
 import qualified Data.ByteString.Short as SBS
 import Data.Char (ord)
-import Data.List (foldl')
 import GHC.Core.Map.Type (TypeMap, emptyTypeMap, extendTypeMap, foldTypeMap)
 import GHC.Core.Type (Type, mkStrLitTy)
 import GHC.Data.FastString (FastString (..))

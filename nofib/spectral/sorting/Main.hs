@@ -1,12 +1,6 @@
 module Main where
 
-import Control.Monad (fail, (>>=))
-
-import Data.List (foldr, lines, reverse, unlines)
-import Data.Function (id, ($), (.))
-import Data.String (String)
-import Text.Read (read)
-import System.IO (print, readFile)
+import Prelude
 
 import Sort
 

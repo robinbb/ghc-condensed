@@ -1,7 +1,6 @@
 module T14151 where
 
-import Data.Bool (Bool)
-import Data.Eq (Eq((==)))
+import Prelude
 
 newtype HFix h a = HFix (h (HFix h) a)
 

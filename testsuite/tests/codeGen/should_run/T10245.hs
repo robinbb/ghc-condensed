@@ -2,14 +2,7 @@
 
 #include "MachDeps.h"
 
-import Data.Eq ((==))
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (read)
-import System.IO (print)
-import Prelude (Integer, fromIntegral)
+import Prelude
 f :: Int -> String
 f n = case n of
 #if WORD_SIZE_IN_BITS == 64

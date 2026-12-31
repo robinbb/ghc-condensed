@@ -1,6 +1,6 @@
 module T16127Helper where
 
-import Prelude (undefined)
+import Prelude
 
 import {-# SOURCE #-} T16127
 

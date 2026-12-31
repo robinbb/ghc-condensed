@@ -4,9 +4,7 @@
 module IndTypesPerfMerge where
 
 
-import Data.Eq (Eq)
-import Text.Show (Show)
-import Prelude (undefined, type (~))
+import Prelude
 
 import Data.Kind (Type)
 data a :* b = a :* b

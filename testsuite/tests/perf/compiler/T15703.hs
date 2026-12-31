@@ -6,7 +6,7 @@
 {-# LANGUAGE UndecidableInstances #-}
 module T15703 where
 
-import Data.Function ((.))
+import Prelude
 
 import Data.Kind
 import Data.Type.Equality

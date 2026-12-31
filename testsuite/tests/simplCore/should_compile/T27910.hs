@@ -1,6 +1,6 @@
 {-# LANGUAGE UnboxedTuples, MagicHash #-}
 module T27910 where
-import Prelude (fromInteger)
+import Prelude
 import GHC.Exts
 
 k1 :: (# Int, Bool #) -> (# Int, Bool #) -> Int

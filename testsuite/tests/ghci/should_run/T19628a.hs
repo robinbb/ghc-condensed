@@ -5,7 +5,7 @@
 
 module T19628a where
 
-import Prelude (Num((+)))
+import Prelude
 
 import GHC.Exts
 

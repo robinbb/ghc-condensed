@@ -5,11 +5,7 @@
 -- that affects call demands.
 module T18957 where
 
-import Prelude (fromInteger)
-
-import Data.Ord (Ord((<)))
-import Data.Int (Int)
-import Prelude (Num((+)), seq)
+import Prelude
 
 -- | Should put its first argument under head demand
 -- Note that seq' is like seq, but NOINLINE, so the calling code will not have

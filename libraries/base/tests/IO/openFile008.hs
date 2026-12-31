@@ -1,6 +1,4 @@
-import Prelude (fromInteger)
-import Data.Function (($))
-import Data.Int (Int)
+import Prelude
 import System.IO
 import System.FilePath
 import Text.Printf

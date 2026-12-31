@@ -19,9 +19,7 @@
 
 module Graphics.Win32.Dialogue where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational)
+import Prelude
 
 import Graphics.Win32.GDI.Types
 import Graphics.Win32.Control

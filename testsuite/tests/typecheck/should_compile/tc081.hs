@@ -3,11 +3,7 @@
 --
 module ShouldSucceed where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True))
-import Data.Ord (Ord((<), (>)))
-import Prelude (Num((+)))
+import Prelude
 
 f x = (x+1, x<3, g True, g 'c')
         where

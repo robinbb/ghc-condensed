@@ -1,9 +1,7 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 module T15290d where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 class C a where
   c :: Int -> forall b. b -> a

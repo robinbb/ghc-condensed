@@ -1,11 +1,6 @@
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.List (map)
-import Data.Function ((.))
-import Control.Monad (mapM_)
-import System.IO (print)
+import Prelude
 
 import GHC.Data.Graph.Directed
 

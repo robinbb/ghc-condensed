@@ -7,11 +7,7 @@
 -- *                                                                    *
 -- **********************************************************************
 
-import Data.List ((++))
-import Data.Function (($), (.))
-import Data.String (String)
-import Text.Read (read)
-import System.IO (getContents)
+import Prelude
 import Database
 import Displacement
 import Elemforce

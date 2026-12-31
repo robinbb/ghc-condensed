@@ -1,10 +1,6 @@
 module T23630 where
 
-import Data.List (elem, foldr)
-import Data.Bool (otherwise)
-import Data.Function ((.))
-import Data.Eq (Eq)
-import Prelude (undefined)
+import Prelude
 
 data HOLType = UTypeIn !HOLType deriving Eq
 

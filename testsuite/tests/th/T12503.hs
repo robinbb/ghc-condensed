@@ -1,9 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T12503 where
 
-import Control.Monad (fail, (>>=))
-
-import Control.Monad (Monad(return))
+import Prelude
 
 import Language.Haskell.TH
 

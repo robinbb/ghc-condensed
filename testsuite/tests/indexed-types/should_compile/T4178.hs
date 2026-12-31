@@ -3,9 +3,7 @@
 
 module T4178 where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 data True = T
 data False = F

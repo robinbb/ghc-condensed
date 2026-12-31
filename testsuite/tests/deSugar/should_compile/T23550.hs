@@ -7,8 +7,7 @@
 
 module T23550 where
 
-import Data.Int (Int)
-import Prelude (undefined)
+import Prelude
 
 emptyGraph :: Int -> ()
 emptyGraph stms = undefined

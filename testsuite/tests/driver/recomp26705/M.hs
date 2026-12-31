@@ -1,6 +1,5 @@
 module M where
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 import M2
 
 x :: TD () -> String

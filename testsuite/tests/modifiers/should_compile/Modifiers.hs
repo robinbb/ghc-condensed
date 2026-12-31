@@ -2,13 +2,7 @@
 
 module Modifiers where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True))
-import Data.Int (Int)
-import Data.String (String)
-import Prelude (Num((+)), undefined)
+import Prelude
 
 import GHC.Types (Multiplicity(..))
 

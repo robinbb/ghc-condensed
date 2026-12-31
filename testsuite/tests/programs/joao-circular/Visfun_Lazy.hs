@@ -1,11 +1,5 @@
 module Visfun_Lazy where
-import Prelude (fromInteger)
-import Prelude (error)
-import Data.List (length, (++))
-import Data.Bool (Bool(False, True), (&&), (||))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(max, min, (<), (<=), (>), (>=)))
-import Prelude (Integer, Num((+), (-)), fromIntegral)
+import Prelude hiding (exp, id)
 import Data_Lazy
 import LrcPrelude
 --

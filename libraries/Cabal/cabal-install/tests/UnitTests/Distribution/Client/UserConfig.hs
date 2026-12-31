@@ -4,17 +4,7 @@ module UnitTests.Distribution.Client.UserConfig
   ( tests
   ) where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-import Data.List (map, null, unlines, (++))
-import Data.Bool (Bool)
-import Data.Function (($), (.))
-import Control.Monad (mapM_)
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord)
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show(show))
-import System.IO (FilePath, IO, appendFile, writeFile)
+import Prelude
 import Data.List (sort)
 import Control.Exception (bracket)
 import Control.Monad (replicateM_)
@@ -35,7 +25,6 @@ import Distribution.Simple.Setup (ConfigFlags (..), fromFlag, data Flag)
 import Distribution.Simple.Utils (ordNub, removeFileForcibly, withTempDirectory)
 import Distribution.Utils.NubList (fromNubList)
 import Distribution.Verbosity
-import Control.Applicative (pure)
 
 tests :: [TestTree]
 tests =

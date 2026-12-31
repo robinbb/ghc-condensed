@@ -3,12 +3,7 @@
 
 module HasFieldFail02 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Bool (Bool(True))
-import Data.Function (id)
+import Prelude
 
 import GHC.Records (HasField(..))
 

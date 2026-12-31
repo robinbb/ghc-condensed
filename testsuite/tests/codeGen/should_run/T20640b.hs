@@ -1,8 +1,4 @@
-import Prelude (fromInteger)
-import Data.Bool (otherwise)
-import Data.Char (Char)
-import Data.Ord (Ord((<=)))
-import System.IO (print)
+import Prelude
 import Data.Word
 
 foo :: Word8 -> Char

@@ -1,11 +1,6 @@
 module T14137 where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.List (length)
-import Data.Maybe (Maybe(Just))
-import Prelude (Num((-)))
+import Prelude
 
 -- The point of this test is that we should inline 'thunk'
 -- into j's RHS, and we can do so quite aggressively, even

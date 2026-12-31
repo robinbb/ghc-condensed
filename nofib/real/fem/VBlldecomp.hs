@@ -9,13 +9,7 @@
 
 module VBlldecomp(vblldecomp, vbllsolution, vbllsolution') where
 
-import Prelude (fromInteger)
-
-import Data.List (map, sum)
-import Data.Tuple (fst)
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>=)))
-import Prelude (Float, Floating(sqrt), Fractional((/)), Num((*), (+), (-)))
+import Prelude
 
 import Vector
 

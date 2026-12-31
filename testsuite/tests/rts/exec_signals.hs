@@ -1,12 +1,4 @@
-import Control.Monad ((>>), (>>=))
-import Data.List (null, (++))
-import Data.Bool (Bool(True), not)
-import Data.Function (($))
-import Data.Eq (Eq)
-import Data.Int (Int)
-import Text.Read (Read, read)
-import Text.Show (Show(show))
-import System.IO (putStrLn)
+import Prelude
 import System.Process
 import Control.Monad(when)
 

@@ -1,9 +1,5 @@
 module Comparing (above,cmp) where
-import Data.List (concat, or, (++))
-import Data.Bool (Bool, not, (&&))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<=), (>)))
-import Prelude (Num((-)), maybe, error)
+import Prelude
 import Vectors
 import EdgePlate
 import Preds

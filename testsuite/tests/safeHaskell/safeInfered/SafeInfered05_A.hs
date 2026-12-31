@@ -2,8 +2,7 @@
 {-# OPTIONS_GHC -Wsafe #-}
 module SafeInfered05_A where
 
-import Data.Int (Int)
-import Data.String (String)
+import Prelude
 
 class C a where
   f :: a -> String

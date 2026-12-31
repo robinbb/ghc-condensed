@@ -2,11 +2,7 @@
 
 module RepPolyRule2 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Prelude (undefined)
+import Prelude
 
 import GHC.Exts
 

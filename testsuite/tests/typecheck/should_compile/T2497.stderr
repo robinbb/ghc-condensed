@@ -1,2 +1,2 @@
-T2497.hs:24:1: error: [GHC-40910] Defined but not used: ‘beq’
+T2497.hs:23:1: error: [GHC-40910] Defined but not used: ‘beq’
 

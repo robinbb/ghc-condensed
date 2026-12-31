@@ -2,9 +2,7 @@
 -- without standalone kind signatures: warnings
 module T19564a where
 
-import Data.Bool (Bool)
-import Data.Functor (Functor)
-import Data.Int (Int)
+import Prelude
 
 -- type family
 type family Id x where

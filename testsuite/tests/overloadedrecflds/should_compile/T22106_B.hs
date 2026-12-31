@@ -1,6 +1,6 @@
 module T22106_B where
 
-import Prelude (fromInteger)
+import Prelude
 
 import T22106_aux ( T(foo) )
 

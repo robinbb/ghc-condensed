@@ -2,7 +2,7 @@
 
 module T18870 where
 
-import Data.Function (id)
+import Prelude
 
 import GHC.Exts
 

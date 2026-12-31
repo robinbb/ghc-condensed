@@ -6,11 +6,7 @@
 
 module Main where
 
-import Control.Monad ((>>=))
-
-import Data.List (unwords)
-import Data.String (String)
-import System.IO (putStrLn)
+import Prelude
 
 import GHC.Exts
 import GHC.IO

@@ -16,9 +16,7 @@ module System.Win32.WindowsString.Time
     , module System.Win32.Time
     ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 import System.Win32.Time.Internal
 import System.Win32.Time hiding (getTimeFormatEx, getTimeFormat)

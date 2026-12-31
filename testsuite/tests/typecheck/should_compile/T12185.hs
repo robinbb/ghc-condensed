@@ -1,11 +1,7 @@
 
 module T12185 where
 
-import Data.Function (($))
-import Data.Eq (Eq)
-import Data.Int (Int)
-import System.IO (IO, print)
-import Prelude (undefined)
+import Prelude
 
 class Foo a
 

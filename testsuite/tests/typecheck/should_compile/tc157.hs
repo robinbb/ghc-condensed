@@ -3,7 +3,7 @@
 
 module ShouldCompile where
 
-import Prelude (Num((+)), undefined)
+import Prelude
 
 type C u a = u  -- Note 'a' unused
 

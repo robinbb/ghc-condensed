@@ -104,11 +104,7 @@ module Control.Monad.Accum
   )
 where
 
-import Data.Function (const, ($), (.))
-import Data.Functor (Functor, (<$>))
-import Control.Monad (Monad((>>=)))
-import Control.Applicative (Applicative)
-import Data.Monoid (Monoid(mempty))
+import Prelude
 
 import Control.Monad.Trans.Accum (AccumT)
 import qualified Control.Monad.Trans.Accum as Accum

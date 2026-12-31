@@ -1,15 +1,15 @@
 
-EmptyCase001.hs:12:6: error: [GHC-62161]
+EmptyCase001.hs:10:6: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In a \case alternative: Patterns of type ‘Int’ not matched: _
 
-EmptyCase001.hs:17:8: error: [GHC-62161]
+EmptyCase001.hs:15:8: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In a case alternative:
         Patterns of type ‘String’ not matched:
             []
             (_:_)
 
-EmptyCase001.hs:21:8: error: [GHC-62161]
+EmptyCase001.hs:19:8: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In a case alternative: Patterns of type ‘Char’ not matched: _

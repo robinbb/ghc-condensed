@@ -4,7 +4,7 @@
 -- that an earlier synonym's definition covers is redundant.
 module TransparentPatSyn02 where
 
-import Prelude (Int, Bool(..))
+import Prelude
 
 data Choice a = Choice Bool a
 

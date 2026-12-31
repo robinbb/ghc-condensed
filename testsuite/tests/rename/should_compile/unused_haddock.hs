@@ -1,6 +1,6 @@
 module UnusedHaddock (qux) where
 
-import Data.String (String)
+import Prelude
 
 foo :: String
 foo = "abc"

@@ -2,15 +2,7 @@
 --
 module Main(main) where
 
-import Control.Monad ((>>))
-
-import Data.List (map, (++))
-import Control.Monad (sequence_)
-import Data.Int (Int)
-import Text.Read (ReadS)
-import Text.Show (Show(show))
-import System.IO (putStr, putStrLn)
-import Prelude (Integer)
+import Prelude
 
 import Numeric
 

@@ -2,13 +2,7 @@
 
 module ExtraTcsUntch where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Int (Int)
-import Prelude (undefined)
-import Prelude (error)
+import Prelude
 
 import Data.Kind (Type)
 

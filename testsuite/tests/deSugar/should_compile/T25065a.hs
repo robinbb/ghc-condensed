@@ -1,8 +1,7 @@
 {-# LANGUAGE OverloadedLabels, TransformListComp, MonadComprehensions, MagicHash #-}
 
 module T25065a where
-import Control.Monad (fmap, return, (>>=))
-import Prelude (fromInteger)
+import Prelude
 import GHC.OverloadedLabels (IsLabel (..))
 import GHC.Exts
 

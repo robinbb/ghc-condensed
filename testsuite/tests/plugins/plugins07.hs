@@ -1,7 +1,6 @@
 module Main where
 
-import Text.Show (Show(show))
-import System.IO (putStrLn)
+import Prelude
 
 {-# NOINLINE x #-}
 x = "foo"

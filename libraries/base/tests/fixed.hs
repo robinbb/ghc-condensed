@@ -2,16 +2,7 @@
 
 module Main where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger, fromRational)
-
-import Data.Bool (Bool(True))
-import Data.Function (id, ($))
-import Control.Monad (mapM_)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
-import Prelude (Fractional, Num(negate, (*), (+), (-)))
+import Prelude
 
 import Data.Fixed
 

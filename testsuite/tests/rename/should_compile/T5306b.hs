@@ -1,6 +1,6 @@
 module T5306b where
 
-import Data.Int (Int)
+import Prelude
 
 data family F a
 data instance F Int = FInt

@@ -1,6 +1,6 @@
 module T9725 where
 
-import Data.Bool (Bool)
+import Prelude
 
 import Data.Kind (Type)
 

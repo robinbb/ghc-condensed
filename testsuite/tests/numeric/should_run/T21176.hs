@@ -1,17 +1,6 @@
 module Main where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (concatMap, (++))
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.Bounded (Bounded(maxBound, minBound))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
-import Prelude (Integer, Integral(toInteger), Num((+), (-)))
+import Prelude
 
 import Data.Bits
 import Data.Int (Int32, Int64)

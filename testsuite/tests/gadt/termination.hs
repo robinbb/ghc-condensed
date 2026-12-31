@@ -1,8 +1,7 @@
 
 module Termination where
 
-import Data.Either (Either(Left))
-import Prelude (error)
+import Prelude
 
 {- Message from Jim Apple to Haskell-Cafe, 7/1/07
 

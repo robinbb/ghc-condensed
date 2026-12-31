@@ -5,8 +5,7 @@
 
 module ShouldCompile where
 
-import Control.Applicative (Applicative(pure, (<*>)))
-import Prelude (undefined)
+import Prelude
 
 import Control.Monad
 

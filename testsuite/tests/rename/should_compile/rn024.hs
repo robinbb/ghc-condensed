@@ -2,7 +2,7 @@
 --
 module Foo ( Baz(..) , Bar(..), X(..)) where 
 
-import Data.Int (Int)
+import Prelude
 
 class Baz a where
     opx :: Int -> Bar -> a -> a

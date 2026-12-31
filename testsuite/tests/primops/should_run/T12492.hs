@@ -2,7 +2,7 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnboxedTuples #-}
 
-import Data.Function (($))
+import Prelude
 import GHC.Exts
 import GHC.IO
 

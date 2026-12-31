@@ -1,11 +1,7 @@
 {-# LANGUAGE CPP #-}
 module Main where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.List (sum)
-import System.IO (print)
+import Prelude
 
 import Control.Concurrent
 

@@ -6,7 +6,7 @@
 
 module T11248 where
 
-import Prelude (undefined, type (~))
+import Prelude
 
 import GHC.TypeLits
 

@@ -2,8 +2,7 @@
 
 module Test2 where
 
-import Data.Bool (Bool)
-import Data.Eq (Eq((==)))
+import Prelude
 
 import GHC.TypeLits
 import Data.Proxy

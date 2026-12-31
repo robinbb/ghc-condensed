@@ -1,15 +1,7 @@
 module DoExpansion2 where
 
 
-import Control.Monad (fail, (>>=))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just))
-import Control.Monad (Monad(return))
-import Data.Int (Int)
-import Data.String (String)
-import System.IO (IO, getChar)
-import Prelude (Num((+)))
+import Prelude
 
 -- make sure all the (>>=) expansion works okay
 

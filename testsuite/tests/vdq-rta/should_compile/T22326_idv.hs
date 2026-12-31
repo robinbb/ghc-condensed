@@ -4,15 +4,7 @@
 
 module T22326_idv where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Nothing))
-import Data.Either (Either(Left))
-import Data.Bool (Bool(False, True))
-import Data.Char (Char)
-import Data.Function (id)
-import Data.Int (Int)
-import Prelude (Double)
+import Prelude
 
 -- Definition:
 idv :: forall a -> a -> a

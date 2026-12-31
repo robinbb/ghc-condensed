@@ -5,14 +5,7 @@
 
 module T21719 where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Control.Monad (Monad)
-import Control.Applicative (Applicative(pure))
-import Data.Int (Int)
-import Text.Show (Show)
-import Prelude (undefined)
+import Prelude
 
 import Control.Exception
 

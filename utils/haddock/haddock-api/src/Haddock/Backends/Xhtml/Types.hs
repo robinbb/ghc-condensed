@@ -22,10 +22,7 @@ module Haddock.Backends.Xhtml.Types
   , Unicode
   ) where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool)
-import Data.String (String)
-import System.IO (FilePath)
+import Prelude
 
 import Data.Map
 import GHC

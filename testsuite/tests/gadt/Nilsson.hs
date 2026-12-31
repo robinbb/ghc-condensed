@@ -3,10 +3,7 @@
 
 module Nilsson where
 
-import Data.Function (const, id, (.))
-import Data.String (String)
-import Prelude (Double, undefined)
-import Prelude (error)
+import Prelude
 
 data Event a = NoEvent | Event a
 

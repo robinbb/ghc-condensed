@@ -3,10 +3,7 @@
 
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.Ord (Ord((>)))
-import System.IO (print)
+import Prelude
 
 f xs = [ (x,y) | x <- xs, x>3 | y <- xs ]
 

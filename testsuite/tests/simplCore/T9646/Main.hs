@@ -3,17 +3,7 @@
 #include "MachDeps.h"
 
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-import Data.List (filter, length, words, (++))
-import Data.Function (($), (.))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>)))
-import Data.Word (Word)
-import Text.Show (Show(show))
-import System.IO (IO, print, putStrLn, readFile)
-import Prelude (error)
+import Prelude
 import StrictPrim
 import Type
 import Natural

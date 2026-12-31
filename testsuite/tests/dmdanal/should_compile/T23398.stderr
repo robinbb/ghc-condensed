@@ -19,12 +19,12 @@ foo
              eta
              eta1
       of {
-        GHC.Internal.Types.False ->
+        False ->
           show
             @a
             (GHC.Internal.Classes.$p1CTuple2 @(Eq a) @(Show a) $dCTuple2)
             eta1;
-        GHC.Internal.Types.True ->
+        True ->
           show
             @a
             (GHC.Internal.Classes.$p1CTuple2 @(Eq a) @(Show a) $dCTuple2)

@@ -1,23 +1,11 @@
 {-# LANGUAGE PatternSynonyms #-}
 module Main where
 
-import Data.Eq ((==))
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.List (concatMap, filter, map)
-import Data.Bool (Bool(True), not)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (mapM_)
-import Data.Int (Int)
-import System.IO (print)
-import Prelude (error)
+import Prelude
 
 import TestUtils
 import qualified Data.Map.Strict as M
 import qualified Data.Set as S
-import Data.Either
 import Data.Maybe
 import GHC.Plugins (nameOccName, occNameString, isDerivedOccName)
 import Language.Haskell.Syntax.Module.Name (hsModuleNameString)
@@ -48,7 +36,7 @@ type TypeSynonymFoo = Int
 data RecordFoo = RecordFoo { recordFoo :: Int }
 
 points :: [(Int,Int)]
-points = [(27,1), (29,9), (31,1), (33,6), (35,6), (37,7), (39,2), (41,9), (43,13), (44,13), (46,6), (48,30)]
+points = [(15,1), (17,9), (19,1), (21,6), (23,6), (25,7), (27,2), (29,9), (31,13), (32,13), (34,6), (36,30)]
 
 getIdentifierEntityInfo :: HieFile -> Identifier -> S.Set EntityInfo
 getIdentifierEntityInfo hf (Right ident) = M.findWithDefault S.empty ident (hie_entity_infos hf)

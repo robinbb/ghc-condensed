@@ -3,16 +3,7 @@
 
 module Main where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.List (length, (++))
-import Data.Bool (Bool)
-import Data.Eq (Eq((==)))
-import Data.Enum (Enum(succ))
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
-import Prelude (undefined)
+import Prelude
 
 import System.Environment (getArgs)
 

@@ -3,7 +3,7 @@
 
 module T11948 where
 
-import Prelude (error)
+import Prelude
 
 type family F b
 

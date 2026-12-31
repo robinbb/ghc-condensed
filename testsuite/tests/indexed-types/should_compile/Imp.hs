@@ -2,9 +2,7 @@
 module Imp
 where
 
-import Prelude (error)
-import Data.Bool (Bool)
-import Data.Int (Int)
+import Prelude
 
 import Exp (C(foo), T, S)
 

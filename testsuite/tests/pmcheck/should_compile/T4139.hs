@@ -1,8 +1,7 @@
 
 module T4139 where
 
-import Data.Bool (Bool)
-import Data.Int (Int)
+import Prelude
 
 data F a where
   FInt :: F Int

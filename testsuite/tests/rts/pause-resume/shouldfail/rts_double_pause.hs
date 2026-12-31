@@ -1,9 +1,6 @@
 {-# LANGUAGE ForeignFunctionInterface #-}
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-import Data.Function (($))
-import System.IO (IO)
+import Prelude
 import Control.Concurrent
 import Foreign
 import Foreign.C

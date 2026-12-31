@@ -1,9 +1,7 @@
 
 module T14066h where
 
-import Data.Maybe (Maybe)
-import Data.Tuple (fst)
-import Data.Int (Int)
+import Prelude
 
 import Data.Proxy
 

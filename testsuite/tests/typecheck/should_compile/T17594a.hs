@@ -1,8 +1,7 @@
 {-# LANGUAGE TemplateHaskell, TypeAbstractions, BlockArguments #-}
 module T17594a where
 
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True))
+import Prelude
 
 import qualified Language.Haskell.TH as TH
 

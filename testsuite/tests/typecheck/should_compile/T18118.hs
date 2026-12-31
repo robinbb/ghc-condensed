@@ -1,6 +1,6 @@
 module T18118 (myfun) where
 
-import Prelude (Double)
+import Prelude
 
 import T18118A
 

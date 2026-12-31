@@ -2,14 +2,7 @@
 
 module T7148a where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.List (drop)
-import Data.Bool (Bool(True))
-import Data.Function (($), (.))
-import System.IO (IO)
+import Prelude
 
 import Control.Monad.ST
 data Proxy a = Proxy

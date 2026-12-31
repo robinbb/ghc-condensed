@@ -1,5 +1,4 @@
-import Prelude (fromInteger)
-import System.IO (print)
+import Prelude
 main = print nⅯⅯⅩⅩ
     where nⅯⅯⅩⅩ = 11
 

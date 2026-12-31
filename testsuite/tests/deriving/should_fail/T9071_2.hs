@@ -1,11 +1,7 @@
 {-# LANGUAGE DeriveFunctor #-}
 module T9071_2 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Functor (Functor)
+import Prelude
 
 newtype Mu f = Mu (f (Mu f))
 

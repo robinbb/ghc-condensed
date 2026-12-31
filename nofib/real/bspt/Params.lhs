@@ -7,11 +7,7 @@
 	Command is a data type that enumerates the possible actions
 	the user may select (along with the Null command)
 
-> import Prelude (fromInteger)
-> import Data.Eq (Eq)
-> import Data.Int (Int)
-> import Data.String (String)
-> import Prelude (Num((+), (-)))
+> import Prelude
 > data Command = Polygon | Union | Intersect | Subtract | Complement | Partition
 >                 | Render | Classify | Area | Quit | Null deriving (Eq)
 

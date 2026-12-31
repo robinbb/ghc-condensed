@@ -2,7 +2,7 @@
 
 module T25510B where
 
-import Prelude (fromInteger)
+import Prelude
 
 import T25510A
 

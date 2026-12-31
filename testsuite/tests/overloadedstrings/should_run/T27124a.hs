@@ -2,15 +2,7 @@
 
 module T27124a where
 
-import Data.Eq ((==))
-import Control.Monad ((>>))
-
-import Data.Bool (Bool(False, True))
-import Data.Function ((.))
-import Data.Eq (Eq)
-import Data.String (String)
-import Text.Show (Show)
-import System.IO (IO, print)
+import Prelude
 
 import Data.String (IsString(..))
 

@@ -1,11 +1,4 @@
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Data.List (map, sum)
-import Data.Function ((.))
-import Control.Monad (Monad((>>=)), mapM)
-import Data.Int (Int)
-import System.IO (IO, print)
-import Prelude (Integer, fromIntegral)
+import Prelude
 import Data.IORef
 import GHC.IORef
 

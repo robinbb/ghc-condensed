@@ -3,9 +3,7 @@
 
 module M where
 
-import Data.Maybe (Maybe(Just))
-import Prelude (undefined)
-import Data.Bool (otherwise)
+import Prelude
 
 f | Just x <- undefined,
     let y = x,

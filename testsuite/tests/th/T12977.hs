@@ -2,9 +2,7 @@
 {-# LANGUAGE UnboxedTuples #-}
 module T12977 where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 import Language.Haskell.TH.Lib
 import Language.Haskell.TH.Syntax

@@ -1,9 +1,7 @@
 {-# LANGUAGE NoFieldSelectors #-}
 module T18999_NoFieldSelectors where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 data Foo = Foo { bar :: Int, baz :: Int }
 baz = 42

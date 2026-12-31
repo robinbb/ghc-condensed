@@ -10,21 +10,10 @@
 
 module Main where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (all, (++))
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO, print, putStrLn)
-import Prelude (Integer, error)
+import Prelude
 
 import qualified Obj      as O
 import qualified ByteCode as B
-
-import GHC.Exts
 
 main :: IO ()
 main = do

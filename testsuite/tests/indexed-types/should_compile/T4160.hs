@@ -3,8 +3,7 @@
 
 module Foo where
 
-import Data.Int (Int)
-import Prelude (error, type (~))
+import Prelude
 
 import Data.Kind (Type)
 

@@ -1,11 +1,7 @@
 
 module T26400b where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool)
-import Data.Int (Int)
-import Prelude (Float, type (~))
+import Prelude
 
 import Data.Kind
 import GHC.TypeLits ( TypeError, ErrorMessage(..) )

@@ -26,12 +26,7 @@ module Data.Containers.ListUtils (
        nubIntOn
        ) where
 
-import Data.List (foldr)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(True), otherwise)
-import Data.Function (id)
-import Data.Ord (Ord)
-import Data.Int (Int)
+import Prelude
 
 import Data.Set (Set)
 import qualified Data.Set as Set

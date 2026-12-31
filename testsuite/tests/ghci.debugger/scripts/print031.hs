@@ -1,10 +1,6 @@
 module Print031 where
 
-import Data.Maybe (Maybe)
-import Data.Bool (Bool(False))
-import Data.Function (const)
-import Data.Int (Int)
-import Text.Show (Show)
+import Prelude
 
 newtype MkT2 a = MkT2 [Maybe a] deriving Show
 data Phantom a = Phantom Int deriving Show

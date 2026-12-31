@@ -1,9 +1,7 @@
 {-# LANGUAGE RecordWildCards #-}
 module T5892b where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 import Data.Tree ( Tree( Node, rootLabel ))
 -- Not importing field 'subForest'

@@ -1,16 +1,7 @@
 module Main where
 
 
-import Control.Monad (fail, (>>=))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just))
-import Data.Function (($), (.))
-import Control.Monad (Monad(return))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
-import Prelude (Num((+)))
+import Prelude
 
 main :: IO ()
 main = putStrLn . show $ qqq ['c']

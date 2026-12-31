@@ -1,12 +1,7 @@
 
 module T7010 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import System.IO (IO)
-import Prelude (Float, undefined)
+import Prelude
 
 import Data.Kind (Type)
 

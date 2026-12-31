@@ -1,8 +1,7 @@
 module FloatEq where 
 
 
-import Data.Int (Int)
-import Prelude (undefined)
+import Prelude
 
 data T a where 
   T1 :: T Int

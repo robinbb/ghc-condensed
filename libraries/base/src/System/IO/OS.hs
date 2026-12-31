@@ -23,24 +23,12 @@ module System.IO.OS
 where
 
 
-import GHC.Internal.Control.Monad ((>>=), (>>))
-
 import qualified GHC.Essentials as Rebindable
 
-import Control.Monad (return)
+import Prelude
 import Control.Concurrent.MVar (MVar)
 import Control.Exception (mask)
-import Data.Function (const, (.), ($))
-import Data.Functor (fmap)
-import Data.Maybe (Maybe (Nothing), maybe)
-#if defined(mingw32_HOST_OS)
-import Data.Bool (otherwise)
-import Data.Maybe (Maybe (Just))
-#endif
-import Data.List ((++))
-import Data.String (String)
 import Data.Typeable (Typeable, cast)
-import System.IO (IO)
 import GHC.IO.FD (fdFD)
 #if defined(mingw32_HOST_OS)
 import GHC.IO.Windows.Handle

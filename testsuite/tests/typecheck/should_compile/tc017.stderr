@@ -1,4 +1,4 @@
 
-tc017.hs:9:5: error: [GHC-53633]
+tc017.hs:6:5: error: [GHC-53633]
     Pattern match is redundant
     In an equation for ‘v’: v | False = ...

@@ -1,7 +1,7 @@
 {-# OPTIONS_GHC -Wall #-}
 module M where
 
-import Data.Bool (Bool(True))
+import Prelude
 
 import Data.Proxy
 import GHC.TypeLits

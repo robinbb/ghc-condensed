@@ -1,8 +1,6 @@
 module Tcfail186_Help where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 type PhantomSyn a  = Int
 

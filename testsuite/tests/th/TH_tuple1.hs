@@ -1,8 +1,6 @@
 module Main where
 
-import Data.Function (($))
-import Control.Monad (Monad((>>), (>>=)), mapM_)
-import System.IO (IO, print, putStrLn)
+import Prelude
 
 import Language.Haskell.TH
 import TH_tuple1a

@@ -4,8 +4,7 @@
 
 -- bitwise instructions on signed integer vectors
 
-import Control.Monad ((>>))
-import System.IO (IO, print, putStrLn)
+import Prelude
 import GHC.Exts
 import GHC.Int
 import GHC.Prim

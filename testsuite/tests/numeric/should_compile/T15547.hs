@@ -4,7 +4,7 @@
 
 module T15547 where
 
-import Prelude (fromIntegral)
+import Prelude
 
 import GHC.TypeNats
 import Data.Proxy

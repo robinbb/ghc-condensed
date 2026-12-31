@@ -5,14 +5,7 @@
 -- ==========================================================--
 
 module Apply where
-import Prelude (fromInteger)
-import Prelude (error)
-import Data.List (drop, length, map, null, take)
-import Data.Bool (not, otherwise, (&&))
-import Data.Function (flip)
-import Data.Ord (Ord((<=), (>)))
-import Data.Int (Int)
-import Prelude (Num((-)))
+import Prelude
 import BaseDefs
 import Utils
 import MyUtils

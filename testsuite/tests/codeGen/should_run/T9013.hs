@@ -1,7 +1,6 @@
 {-# LANGUAGE MagicHash, UnboxedTuples #-}
 
-import Data.Bounded (Bounded(maxBound))
-import System.IO (print)
+import Prelude
 import GHC.Exts
 
 big :: Word

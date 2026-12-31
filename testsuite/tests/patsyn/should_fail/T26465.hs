@@ -2,8 +2,7 @@
 
 module T26465 where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Eq (Eq)
+import Prelude
 
 f :: Eq a => a -> Maybe a
 f _ = Nothing

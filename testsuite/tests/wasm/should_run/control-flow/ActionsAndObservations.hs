@@ -5,11 +5,7 @@ module ActionsAndObservations
   )
 where
 
-import Data.Bool ((||))
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 -- used to represent computations (in translation testing)
 --

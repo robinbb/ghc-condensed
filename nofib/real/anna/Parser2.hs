@@ -4,20 +4,7 @@
 -- ==========================================================--
 
 module Parser2 where
-import Prelude (fromInteger, maybe)
-import Prelude (error)
-import Data.List (and, concat, dropWhile, elem, foldl, length, map,
-                  reverse, sum, takeWhile, (++))
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Char (Char)
-import Data.Function (const, (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<=)))
-import Data.Enum (Enum(fromEnum))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Num((*), (+), (-)))
+import Prelude hiding (pred)
 import BaseDefs
 import Utils
 import MyUtils

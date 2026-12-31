@@ -2,12 +2,7 @@
 
 module UnitTests.Distribution.Client.Configure (tests) where
 
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (snd)
-import Data.Bool (Bool(True))
-import Data.Function (($), (.))
-import Data.Monoid (Monoid(mempty))
+import Prelude
 
 import Distribution.Client.CmdConfigure
 
@@ -24,7 +19,6 @@ import System.Directory
 import System.FilePath
 import Test.Tasty
 import Test.Tasty.HUnit
-import Control.Monad ((>>=), (>>))
 
 tests :: [TestTree]
 tests =

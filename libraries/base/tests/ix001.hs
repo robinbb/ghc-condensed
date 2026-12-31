@@ -1,5 +1,4 @@
-import Data.Bounded (Bounded(maxBound, minBound))
-import System.IO (print)
+import Prelude
 import Data.Ix
 import Data.Int
 

@@ -1,7 +1,7 @@
 
 module OverIndirectThisModB
 where
-import Data.Int (Int)
+import Prelude
 import OverIndirectThisModA (C, D)
 
 data instance C [Int] [_] = CListList2

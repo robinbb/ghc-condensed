@@ -1,9 +1,7 @@
 {-# LANGUAGE FunctionalDependencies #-}
 module T4254b where
 
-import Data.Bool (Bool)
-import Data.Int (Int)
-import Prelude (undefined, type (~))
+import Prelude
 
 class FD a b | a -> b where
   op :: a -> b;

@@ -2,11 +2,7 @@ module UnitTests.Distribution.Simple.Command
     ( tests
     ) where
 
-import Data.List ((++))
-import Data.Maybe (Maybe(Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(True))
-import Data.Function (const, id, ($))
+import Prelude
 
 import Distribution.Simple.Command
 import qualified Distribution.Simple.Flag as Flag

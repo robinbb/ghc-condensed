@@ -2,10 +2,7 @@
 
 module TH_Promoted1Tuple where
 
-import Prelude (fromInteger)
-
-import Control.Monad (sequence)
-import Data.Int (Int)
+import Prelude
 
 import Language.Haskell.TH
 

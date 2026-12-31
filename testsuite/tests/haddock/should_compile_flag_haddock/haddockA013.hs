@@ -1,6 +1,6 @@
 module ShouldCompile where
 
-import Prelude (undefined)
+import Prelude
 
 -- ^ bla
 main=undefined

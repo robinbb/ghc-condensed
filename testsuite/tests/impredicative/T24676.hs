@@ -1,11 +1,7 @@
 
 module T24676 where
 
-import Prelude (fromInteger)
-
-import Data.List (repeat, take, (++))
-import Data.Maybe (Maybe(Just))
-import Data.Function (id)
+import Prelude
 
 ids :: [forall a. a -> a]
 ids = take 5 (repeat id)

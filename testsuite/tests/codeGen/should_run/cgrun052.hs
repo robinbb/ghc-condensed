@@ -2,11 +2,7 @@
 
 module Main (main, T2(..)) where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-import Prelude (error)
-import Data.Int (Int)
-import System.IO (putStrLn)
+import Prelude
 data T1 = T1
 data T2 = C1 !T1 | C2
 data T3 = C3 !T2 Int

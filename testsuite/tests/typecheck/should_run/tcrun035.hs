@@ -12,9 +12,7 @@
 
 module Main(main) where
 
-import Data.Function (id, (.))
-import Control.Monad (Monad(return))
-import System.IO (IO)
+import Prelude
 
 foo :: (forall m. Monad m => m a) -> IO a
 foo x = (id . id) x

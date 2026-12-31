@@ -3,7 +3,7 @@
 
 module T11249 where
 
-import Prelude (undefined, type (~))
+import Prelude
 
 import GHC.TypeLits
 

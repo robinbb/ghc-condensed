@@ -1,8 +1,7 @@
 {-# LANGUAGE CPP #-}
 module Main where
 
-import Control.Monad (Monad(return))
-import System.IO (IO)
+import Prelude
 
 -- The build-depends of this executable are runtime dependencies of the
 -- cabal testsuite, present so that the plan installs them; an unused

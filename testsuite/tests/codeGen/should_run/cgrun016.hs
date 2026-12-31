@@ -1,7 +1,6 @@
 -- !!! tests calls of `error' (that make calls of `error'...)
 --
-import Data.List ((++))
-import Prelude (error)
+import Prelude
 main = error ("1st call to error\n"++(
        error ("2nd call to error\n"++(
        error ("3rd call to error\n"++(

@@ -1,13 +1,6 @@
 module Main where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True))
-import Control.Monad (Monad(return))
-import Data.Int (Int)
-import System.IO (IO, print)
-import Prelude (Num((*), (+)), undefined)
+import Prelude
 
 main :: IO ()
 main = do

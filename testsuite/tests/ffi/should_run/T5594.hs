@@ -1,6 +1,6 @@
 module Lib (hello) where
 
-import System.IO (IO, putStrLn)
+import Prelude
 
 foreign export ccall "hello" hello :: IO ()
 

@@ -36,18 +36,7 @@ David
 
 module Main(main) where
 
-import Control.Monad (fail, (>>=))
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.List (concat, elem, foldr, map, repeat, take, (++))
-import Data.Bool (Bool(False, True), (||))
-import Data.Char (Char)
-import Data.Function (const, ($), (.))
-import Data.Eq (Eq((/=)))
-import Data.Ord (Ord((<), (>)))
-import Text.Read (read)
-import System.IO (putStr)
+import Prelude
 
 import Data.Ix
 import System.Environment

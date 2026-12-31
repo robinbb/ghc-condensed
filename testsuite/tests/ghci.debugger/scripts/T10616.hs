@@ -1,6 +1,5 @@
 
-import Data.Bool (Bool(False, True))
-import Data.Function (const)
+import Prelude
 data D a = A | B
 
 f d@A = const True d

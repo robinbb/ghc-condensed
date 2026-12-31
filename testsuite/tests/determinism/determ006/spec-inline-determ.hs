@@ -1,13 +1,6 @@
 module Roman where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (otherwise)
-import Data.Ord (Ord((<=)))
-import Data.Int (Int)
-import Prelude (Num((-)))
+import Prelude
 
 -- This is a simplified version of simplCore/should_compile/spec-inline.hs
 --

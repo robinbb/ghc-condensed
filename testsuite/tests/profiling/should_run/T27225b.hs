@@ -3,11 +3,7 @@
 
 module Main (main) where
 
-import Control.Monad ((>>), (>>=))
-
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import System.IO (IO, putStrLn)
+import Prelude
 
 import Control.Exception.Backtrace
 

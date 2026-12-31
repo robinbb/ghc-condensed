@@ -1,8 +1,7 @@
 {-# LANGUAGE MagicHash #-}
 module DataToTagFamilyScrut where
 
-import Data.Bool (Bool)
-import Data.Int (Int)
+import Prelude
 
 import GHC.Exts (dataToTag#, Int#, Int(I#))
 

@@ -2,7 +2,7 @@
 
 module T3078 where
 
-import Data.Int (Int)
+import Prelude
 
 data T = A Int | B Int
 

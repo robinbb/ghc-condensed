@@ -6,10 +6,7 @@
 -- see Note [No unboxed tuple for single, unlifted transit var]
 module T18109 where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Prelude (Num((+)), seq)
+import Prelude
 
 data F = F (Int -> Int)
 

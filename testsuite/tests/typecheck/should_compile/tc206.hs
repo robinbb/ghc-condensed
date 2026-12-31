@@ -4,9 +4,7 @@
 
 module ShouldCompile where
 
-import Data.List ((++))
-import Data.Bool (Bool)
-import Prelude (error)
+import Prelude
 
 class Data a where {}
 

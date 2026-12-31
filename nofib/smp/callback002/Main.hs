@@ -3,14 +3,11 @@
 
 module Main where
 
-import Text.Read (read)
-import Prelude (fromIntegral)
+import Prelude
 
-import Control.Monad
 import Foreign
 import Foreign.C
 import System.Environment
-import System.IO
 
 main = do
   [s] <- getArgs

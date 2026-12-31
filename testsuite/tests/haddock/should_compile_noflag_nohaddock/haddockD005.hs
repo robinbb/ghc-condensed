@@ -1,6 +1,6 @@
 module F where
 
-import Data.Int (Int)
+import Prelude
 
 type F = (Int -- | x
             )

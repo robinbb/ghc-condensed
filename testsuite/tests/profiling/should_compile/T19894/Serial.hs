@@ -1,7 +1,6 @@
 module Serial (unfoldrM) where
 
-import Data.Maybe (Maybe)
-import Control.Monad (Monad)
+import Prelude
 
 import StreamK (IsStream)
 import qualified StreamD as D

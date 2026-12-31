@@ -4,15 +4,7 @@ module EntropyTransducer
   )
 where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<)))
-import Data.Enum (Enum(pred))
-import Prelude (Integer, Integral(div), Num((+)))
+import Prelude
 
 -- Convert a sequence of events to a sequence of bits.
 -- Also provide an inverse function that converts

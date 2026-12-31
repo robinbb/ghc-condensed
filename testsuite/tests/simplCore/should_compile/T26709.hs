@@ -1,6 +1,6 @@
 module T26709 where
 
-import Data.Bool (Bool(False, True), not, (&&))
+import Prelude
 
 data T = A | B | C
 

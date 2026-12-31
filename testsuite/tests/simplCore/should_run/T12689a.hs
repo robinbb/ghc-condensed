@@ -1,9 +1,4 @@
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Data.Function (id)
-import Data.Int (Int)
-import Text.Show (Show)
-import System.IO (print)
+import Prelude
 data T1 = MkT1Bad                     | MkT1Good                     deriving Show
 data T2 = MkT2Bad Int                 | MkT2Good Int                 deriving Show
 data T3 = MkT3Bad {-# UNPACK #-} !Int | MkT3Good {-# UNPACK #-} !Int deriving Show

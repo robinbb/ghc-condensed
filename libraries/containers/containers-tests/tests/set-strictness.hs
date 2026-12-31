@@ -1,10 +1,6 @@
 {-# OPTIONS_GHC -Wno-orphans #-}
 
-import Control.Monad (Monad((>>=)))
-import Data.Ord (Ord)
-import System.IO (IO)
-import Prelude (
-                seq)
+import Prelude
 import Data.Coerce (coerce)
 import qualified Data.Foldable as F
 

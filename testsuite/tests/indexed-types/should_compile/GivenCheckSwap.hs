@@ -1,9 +1,7 @@
 
 module GivenCheckSwapMain where
 
-import Data.Bool (Bool(False), otherwise)
-import Data.Char (Char)
-import Prelude (undefined, type (~))
+import Prelude
 
 type family S x
 

@@ -18,14 +18,7 @@ XZ, 24/10/91
 
 module Chl_decomp ( chl_factor ) where
 
-import Prelude (fromInteger, maybe, error)
-
-import Data.List (drop, filter, foldl, zipWith, (++))
-import Data.Tuple (fst, snd)
-import Data.Bool (otherwise, (&&))
-import Data.Ord (Ord(max, (<), (<=)))
-import Data.Int (Int)
-import Prelude (Float, Floating(sqrt), Fractional((/)), Num((+), (-)))
+import Prelude
 
 import S_Array  -- not needed w/ proper module handling
 import Asb_routs

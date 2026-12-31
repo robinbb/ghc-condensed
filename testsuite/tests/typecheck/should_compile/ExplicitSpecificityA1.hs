@@ -4,13 +4,7 @@
 
 module ExplicitSpecificityA1 where
 
-import Prelude (fromInteger)
-
-import Data.List (map)
-import Data.Either (Either)
-import Data.Bool (Bool(True))
-import Data.Function (id)
-import Data.Int (Int)
+import Prelude
 
 import Data.Proxy
 import Data.Kind

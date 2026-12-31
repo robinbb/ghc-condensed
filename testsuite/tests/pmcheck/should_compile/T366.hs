@@ -1,8 +1,7 @@
 
 module T366 where
 
-import Data.Char (Char)
-import Prelude (Float)
+import Prelude
 
 data T a where
   C1 :: T Char

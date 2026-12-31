@@ -2,7 +2,7 @@
 
 module Foo where
 
-import Control.Applicative (Applicative(pure))
+import Prelude
 
 class Foo x where
   foo :: x

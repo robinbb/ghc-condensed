@@ -3,11 +3,7 @@
 
 module T14723 (newIterator, qqMarker) where
 
-import Control.Monad ((>>=))
-
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (undefined, type (~))
+import Prelude
 
 import Data.Kind (Type)
 import Data.Proxy (Proxy(..))

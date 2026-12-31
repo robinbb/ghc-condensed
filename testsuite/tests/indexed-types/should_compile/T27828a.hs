@@ -1,10 +1,7 @@
 
 module T27828a where
 
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Int (Int)
-import Prelude (error, type (~))
+import Prelude
 
 import Data.Proxy
 

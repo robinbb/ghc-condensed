@@ -2,20 +2,7 @@
 
 module Main where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.List (drop, filter, reverse)
-import Data.Bool ((&&), (||))
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<=)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (read)
-import System.IO (IO, putStr)
-import Prelude (error)
+import Prelude
 
 import GHC.Conc (getNumProcessors, getNumCapabilities)
 import GHC.Environment

@@ -8,8 +8,8 @@ module MinimizeNameConflicts
   , module System.Posix
 #endif
   ) where
-import Data.String (fromString)
 import Prelude ()
+import Data.String (fromString)
 import System.Directory.Internal.Prelude
 import System.Directory.OsPath
 import TestUtils ()

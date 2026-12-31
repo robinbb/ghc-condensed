@@ -10,13 +10,7 @@ module ANSI
   ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (concatMap)
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show(show))
+import Prelude
 
 -- | Render a single numeric SGR sequence.
 rawSGR :: Int -> String

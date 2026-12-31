@@ -1,8 +1,4 @@
-import Prelude (fromInteger)
-import Data.Function (($))
-import Data.Eq (Eq((/=)))
-import Data.Ord (Ord((<)))
-import Prelude (Num((+), (-)), seq)
+import Prelude
 import Control.Exception
 import Control.Concurrent
 import GHC.Conc

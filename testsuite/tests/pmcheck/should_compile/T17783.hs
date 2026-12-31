@@ -1,9 +1,6 @@
 module Bug where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False))
-import Data.Int (Int)
+import Prelude
 
 data PartialRec = No
                 | Yes { a :: Int, b :: Bool }

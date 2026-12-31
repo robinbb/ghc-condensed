@@ -5,21 +5,7 @@
 
 module T13253 where
 
-import Control.Monad ((>>=), (>>))
-
-import Data.List (lookup, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (fst)
-import Data.Bool (Bool(True))
-import Data.Function (($))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Monoid (Monoid(mappend, mempty))
-import Text.Show (Show)
-import System.IO (IO)
+import Prelude
 
 import Control.Monad (liftM)
 import Control.Monad.Trans.RWS.Lazy -- check how strict behaves
@@ -27,7 +13,6 @@ import Control.Monad.Trans.Reader (ReaderT)
 import Control.Monad.IO.Class (MonadIO (..))
 import Data.ByteString (ByteString)
 import Data.Monoid (Any (..))
-import Data.Semigroup (Semigroup (..))
 import Data.String (IsString (..))
 
 type Handler = ReaderT () IO

@@ -1,8 +1,6 @@
 module T20278 where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe)
+import Prelude
 
 import Data.Kind
 import GHC.Exts

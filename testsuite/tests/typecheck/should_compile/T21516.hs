@@ -1,6 +1,6 @@
 module T where
 
-import Prelude (error)
+import Prelude
 
 import GHC.Exts
 

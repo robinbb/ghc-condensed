@@ -4,15 +4,7 @@
 
 module CtIdPlugin where
 
-import Control.Monad ((>>=))
-
-import Data.List (null, zip)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Data.String (String)
+import Prelude hiding (pred, succ)
 
 -- base
 import Data.Maybe

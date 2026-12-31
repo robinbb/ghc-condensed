@@ -1,6 +1,6 @@
 module These where
 
-import Prelude (undefined)
+import Prelude
 
 tuc :: t (k, a)
 tuc = undefined

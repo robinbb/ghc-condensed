@@ -101,13 +101,7 @@ module Test (
       , SinceClass -- ^ @since 5.0
    , c, ee, h, newn, newp) where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe)
-import Data.Bool (Bool)
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (Float, undefined)
+import Prelude
 
 import Hidden
 import Visible

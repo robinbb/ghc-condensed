@@ -2,14 +2,7 @@
 
 module Main (main) where
 
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Data.Monoid (Monoid(mempty))
-import Text.Read (Read)
-import Text.Show (Show(show))
-import System.IO (IO, print)
-import Prelude (error)
+import Prelude
 
 import Data.Kind
 import GHC.Exts

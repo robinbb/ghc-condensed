@@ -1,6 +1,6 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T22807B where
-import Control.Applicative (Applicative(pure))
+import Prelude
 import T22807A
 
 $(pure xs)

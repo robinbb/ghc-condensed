@@ -8,16 +8,7 @@
 
 module T22611 where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either)
-import Data.Char (Char)
-import Data.Function ((.))
-import Data.Functor (Functor(fmap))
-import Data.Enum (Enum(fromEnum, toEnum))
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 import Data.Map.Strict (Map)
 import T22611a (alterF)

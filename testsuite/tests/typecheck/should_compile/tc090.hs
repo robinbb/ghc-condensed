@@ -13,7 +13,7 @@
 
 module ShouldSucceed where
 
-import Data.Ord (Ord)
+import Prelude
 
 a :: (Ord f) => f
 a = b

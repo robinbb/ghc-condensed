@@ -1,3 +1,3 @@
 
-import Data.Bool (Bool(True))
+import Prelude
 loaded = True

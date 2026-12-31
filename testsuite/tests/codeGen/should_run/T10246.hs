@@ -1,10 +1,4 @@
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (read)
-import System.IO (print)
+import Prelude
 f1 :: Int -> String
 f1 n = case n of
   0 -> "bar"

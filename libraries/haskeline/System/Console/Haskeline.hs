@@ -78,17 +78,7 @@ module System.Console.Haskeline(
                     module System.Console.Haskeline.Completion)
                      where
 
-import Control.Monad ((>>=))
-
-import Data.List (all, break, elem, null, reverse, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True), not, (&&))
-import Data.Char (Char)
-import Data.Function (const, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>)))
-import Data.String (String)
+import Prelude
 
 import System.Console.Haskeline.LineState
 import System.Console.Haskeline.Command

@@ -3,11 +3,7 @@ module TestUtils (
     simpleMatch
   ) where
 
-import Data.List ((++))
-import Data.Function (($))
-import Data.Eq (Eq((/=)))
-import Data.String (String)
-import System.IO (IO, putStrLn)
+import Prelude
 
 import Control.Monad
 import System.Exit

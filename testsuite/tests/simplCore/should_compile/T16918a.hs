@@ -1,13 +1,7 @@
 {-# LANGUAGE ForeignFunctionInterface #-}
 module Bug where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (map)
-import Control.Monad (Monad(return))
-import Data.String (String)
-import System.IO (IO)
+import Prelude
 
 import Data.Word
 import Foreign

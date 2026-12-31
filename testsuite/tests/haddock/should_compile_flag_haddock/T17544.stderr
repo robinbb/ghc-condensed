@@ -42,7 +42,7 @@
   (Nothing)
   [(L
     (EpAnn
-     (EpaSpan { T17544.hs:4:1-21 })
+     (EpaSpan { T17544.hs:4:1-14 })
      []
      (EpaComments
       []))
@@ -59,52 +59,24 @@
        ((,,,)
         (EpTok
          (EpaSpan { <no location info> }))
-        (EpTok (EpaSpan { T17544.hs:4:17 }))
-        (EpTok (EpaSpan { T17544.hs:4:21 }))
+        (EpTok (EpaSpan { <no location info> }))
+        (EpTok (EpaSpan { <no location info> }))
         []))
       (NoSourceText)
       (UserWrittenImport))
      (L
       (EpAnn
-       (EpaSpan { T17544.hs:4:8-15 })
+       (EpaSpan { T17544.hs:4:8-14 })
        []
        (EpaComments
         []))
-      {HsModuleName: Data.Int})
+      {HsModuleName: Prelude})
      (NoRawPkgQual)
      (NotBoot)
      (False)
      (NotQualified)
      (Nothing)
-     (Just
-      ((,)
-       (Exactly)
-       [(L
-         (EpAnn
-          (EpaSpan { T17544.hs:4:18-20 })
-          []
-          (EpaComments
-           []))
-         (IEThingAbs
-          (Nothing)
-          (L
-           (EpAnn
-            (EpaSpan { T17544.hs:4:18-20 })
-            []
-            (EpaComments
-             []))
-           (IEName
-            (NoExtField)
-            (L
-             (EpAnn
-              (EpaSpan { T17544.hs:4:18-20 })
-              (NameAnnTrailing
-               [])
-              (EpaComments
-               []))
-             (Unqual
-              {OccName: Int}))))
-          (Nothing)))]))))]
+     (Nothing)))]
   [(L
     (EpAnn
      (EpaSpan { T17544.hs:(6,1)-(7,16) })

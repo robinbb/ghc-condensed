@@ -3,9 +3,7 @@
 -- Check interaction between Newtypes and DataFamilies
 module EmptyCase008 where
 
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Int (Int)
+import Prelude
 
 import Data.Kind (Type)
 

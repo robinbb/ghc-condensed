@@ -1,10 +1,7 @@
 {-# LANGUAGE BangPatterns #-}
 module Main where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.List (length)
+import Prelude
 
 import GHC.Profiling
 import Control.Exception

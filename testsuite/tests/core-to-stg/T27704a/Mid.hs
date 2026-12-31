@@ -1,10 +1,6 @@
 module Mid where
 
-import Prelude (fromInteger)
-
-import Data.List (length)
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 import {-# SOURCE #-} Callee
 

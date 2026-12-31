@@ -1,10 +1,7 @@
 -- !!! do & where interaction
 module ShouldCompile where
 
-import Control.Monad ((>>=))
-
-import Control.Monad (Monad(return))
-import System.IO (IO)
+import Prelude
 
 f1 :: IO a -> IO [a]
 f1 x = do

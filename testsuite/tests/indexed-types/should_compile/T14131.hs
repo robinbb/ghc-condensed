@@ -1,6 +1,6 @@
 module T14131 where
 
-import Data.Maybe (Maybe(Nothing))
+import Prelude
 
 import Data.Kind
 import Data.Proxy

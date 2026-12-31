@@ -3,9 +3,7 @@
 
 module TH_tf3 where
 
-import Data.Bool (Bool)
-import Data.Int (Int)
-import Prelude (type (~))
+import Prelude
 
 type family T a
 

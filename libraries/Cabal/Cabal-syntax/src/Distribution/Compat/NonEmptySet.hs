@@ -25,13 +25,12 @@ module Distribution.Compat.NonEmptySet
   , map
   ) where
 
-import Prelude (Bool (..), Eq, Maybe (..), Ord (..), Read, Show (..), String, error, otherwise, return, showParen, showString, ($), (++), (.), fromInteger, (>>=))
+import Prelude hiding (filter, map)
 
 import Control.Applicative (empty)
 import Control.DeepSeq (NFData (..))
 import Data.Data (Data)
 import Data.List.NonEmpty (NonEmpty (..))
-import Data.Semigroup (Semigroup (..))
 
 import qualified Data.Foldable as F
 import qualified Data.Set as Set

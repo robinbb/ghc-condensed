@@ -6,8 +6,7 @@
 -- Portability : portable (FFI)
 module System.Console.Terminfo.Edit where
 
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
+import Prelude
 
 import System.Console.Terminfo.Base
 

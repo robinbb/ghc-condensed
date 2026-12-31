@@ -1,5 +1,4 @@
-import Data.Bool (Bool(False))
-import System.IO (putStrLn)
+import Prelude
 import Control.Exception (assert)
 
 main = assert False (putStrLn "OK")

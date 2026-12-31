@@ -1,10 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T5566 where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Text.Show (Show(show))
+import Prelude
 
 class C a where
      c :: a

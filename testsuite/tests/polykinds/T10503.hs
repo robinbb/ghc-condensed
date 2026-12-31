@@ -1,5 +1,5 @@
 module GHCBug where
-import Prelude (undefined, type (~))
+import Prelude
 import Data.Kind
 
 data Proxy p = Proxy

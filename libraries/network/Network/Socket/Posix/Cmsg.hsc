@@ -7,16 +7,7 @@
 
 module Network.Socket.Posix.Cmsg where
 
-import Prelude (fromInteger)
-
-import Data.Tuple (uncurry)
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Data.Eq (Eq((/=), (==)))
-import Data.String (String)
-import Text.Read (Read)
-import Text.Show (Show(show, showsPrec))
-import Prelude (Integral(div), Num((*)), fromIntegral, undefined)
+import Prelude
 
 #include "HsNet.h"
 

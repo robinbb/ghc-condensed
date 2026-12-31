@@ -1,6 +1,6 @@
 module Bundle(A(..), qux, foo, baz) where
 
-import Prelude (fromInteger)
+import Prelude
 
 import BundleInternal (A(..))
 

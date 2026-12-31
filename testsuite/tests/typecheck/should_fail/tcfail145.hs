@@ -6,8 +6,7 @@
 
 module Foo where
 
-import Data.Char (Char)
-import Prelude (undefined)
+import Prelude
 
 foo :: (forall c. c -> c) -> [Char]
 foo (f :: forall a. [a] -> [a]) = f undefined

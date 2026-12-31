@@ -206,18 +206,7 @@ where
 -- alone; this import keeps it a used one, which an unused package being
 -- an error in this compiler requires.
 import GHC.Internal.TH.Syntax ()
-import Control.Monad ((>>=), (>>))
-
-import Data.List (foldl, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True), (||))
-import Data.Function (const, id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return), MonadFail, sequence)
-import Data.String (String)
-import System.IO (IO, writeFile)
-import Prelude (error)
+import Prelude
 
 import GHC.Boot.TH.Lift
 import GHC.Boot.TH.Syntax

@@ -2,11 +2,7 @@
 {-# LANGUAGE PatternSynonyms #-}
 module T17340 where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.Bool (Bool(False, True), not)
-import Data.Int (Int)
+import Prelude
 
 data A = A { a :: () }
 data B = B

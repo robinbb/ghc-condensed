@@ -51,20 +51,7 @@ module Text.Regex.Posix.ByteString.Lazy(
   execNotEOL       -- not at end of line
   ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=))
-import Prelude (fromInteger)
-
 import Prelude
-  ( Int, fromIntegral
-  , Either(Left, Right), either
-  , Show(show)
-  , IO, return
-  , Maybe(Nothing, Just)
-  , (.), ($)
-  , (&&), not
-  , (++), map
-  )
 
 import Data.Array(Array)
 import qualified Data.ByteString.Lazy as L (ByteString,null,toChunks,fromChunks,last,snoc)

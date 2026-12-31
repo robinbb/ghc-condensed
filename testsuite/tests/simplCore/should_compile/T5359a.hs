@@ -2,9 +2,7 @@
 
 module T5359a (linesT) where
 
-import Prelude (fromInteger)
-
-import Prelude (Num((+), (-)))
+import Prelude
 
 import GHC.Base hiding (empty)
 import GHC.Word

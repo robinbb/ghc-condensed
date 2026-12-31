@@ -1,7 +1,7 @@
 
 module M where
 
-import Data.Char (Char)
+import Prelude
 
 f :: Char
 f = let {x = 'a'} in x

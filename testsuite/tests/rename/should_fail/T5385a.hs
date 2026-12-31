@@ -1,5 +1,5 @@
 module T5385a where
 
-import Data.Int (Int)
+import Prelude
 
 data T = Int ::: Int

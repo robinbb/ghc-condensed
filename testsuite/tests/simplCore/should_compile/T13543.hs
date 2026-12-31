@@ -1,11 +1,7 @@
 
 module Foo where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 g :: (Int, Int) -> Int
 {-# NOINLINE g #-}

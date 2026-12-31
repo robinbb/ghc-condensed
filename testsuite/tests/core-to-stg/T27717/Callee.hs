@@ -1,9 +1,7 @@
 {-# LANGUAGE UndecidableInstances #-}
 module Callee where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 import Ty
 import Mid ()

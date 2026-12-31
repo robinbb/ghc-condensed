@@ -2,9 +2,7 @@ module Test.LocalTime.TimeOfDay (
     testTimeOfDay,
 ) where
 
-import Data.Eq ((==))
-
-import Data.Function (($))
+import Prelude
 
 import Data.Time.LocalTime
 import Test.Arbitrary ()

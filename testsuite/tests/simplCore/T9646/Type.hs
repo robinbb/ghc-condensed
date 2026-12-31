@@ -4,10 +4,7 @@
 
 module Type where
 
-import Prelude (fromInteger)
-
-import Control.Monad (Monad(return))
-import Prelude (Integral(div), Num((*)))
+import Prelude
 
 import GHC.Exts
 

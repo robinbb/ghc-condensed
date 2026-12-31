@@ -1,9 +1,7 @@
 
 module SpecMultipleTys where
 
-import Prelude (fromInteger)
-
-import Prelude (Double, Float, Num((*), (+)))
+import Prelude
 
 foo :: Num a => a -> a
 foo x = 2 * ( x + 1 )

@@ -1,11 +1,6 @@
 module M (fromBitMask) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool, otherwise)
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Prelude (error)
+import Prelude
 
 import Data.Bits ((.&.))
 

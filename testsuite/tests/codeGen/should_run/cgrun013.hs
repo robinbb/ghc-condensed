@@ -6,16 +6,8 @@ Date: Wed, 23 Oct 91 16:19:46 BST
 -}
 module Main where
 
-import Prelude (fromInteger, maybe, error)
+import Prelude
 
-import Data.List ((++))
-import Data.Bool (Bool, (||))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<), (>)))
-import Data.Int (Int)
-import Data.String (String)
-import System.IO (print)
-import Prelude (Num((+)))
 import qualified Data.List.NonEmpty as NE
 
 class Foo a where

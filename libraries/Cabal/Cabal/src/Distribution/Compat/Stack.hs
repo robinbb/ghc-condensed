@@ -10,11 +10,7 @@ module Distribution.Compat.Stack
   , parentSrcLocPrefix
   ) where
 
-import Data.List ((++))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (error)
+import Prelude
 
 import GHC.Exts (withDict)
 import GHC.Stack

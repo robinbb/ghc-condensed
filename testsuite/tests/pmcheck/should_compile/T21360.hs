@@ -2,14 +2,7 @@
 
 module T21360 where
 
-import Control.Monad (fail, (>>=))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Int (Int)
-import Text.Show (Show)
+import Prelude
 
 data Foo = A {a :: Int} | B deriving Show
 

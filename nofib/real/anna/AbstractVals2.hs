@@ -5,12 +5,10 @@
 -- ==========================================================--
 
 module AbstractVals2 where
-import Data.List (foldr, length, map, null, (++))
-import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Prelude
 import BaseDefs
 import Utils
 import MyUtils
-import Prelude (error)
 
 
 infix 9 <<   -- Below-or-equal for Routes

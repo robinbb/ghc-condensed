@@ -1,8 +1,7 @@
 
 module Refl2 where
 
-import Data.Function (id)
-import Prelude (undefined)
+import Prelude
 
 import Data.Kind (Type)
 

@@ -1,6 +1,6 @@
 
 module T16597a where
 
-import Data.String (String)
+import Prelude
 
 data Record = Record { distinct :: String }

@@ -1,9 +1,7 @@
 -- !!! Testing IO.hFileSize
 module Main(main) where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just))
+import Prelude
 
 import Control.Monad
 import System.Directory ( removeFile, doesFileExist )

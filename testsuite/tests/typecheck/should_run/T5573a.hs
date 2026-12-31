@@ -1,13 +1,7 @@
 {-# LANGUAGE MagicHash, UnboxedTuples, BangPatterns #-}
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import System.IO (print)
-import Prelude (Num((+), (-)))
-
-import GHC.Exts
+import Prelude
 
 {-# NOINLINE foo1 #-} -- Make it harder to get right
 foo1 x = (# x,x #)

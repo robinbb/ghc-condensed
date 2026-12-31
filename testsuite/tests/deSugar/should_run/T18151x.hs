@@ -1,11 +1,6 @@
 {-# LANGUAGE PostfixOperators #-}
 
-import Control.Monad ((>>=))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(True))
-import Text.Show (Show)
-import System.IO (putStrLn)
-import Prelude (seq)
+import Prelude
 import Control.Exception
 
 data MyException = MyE

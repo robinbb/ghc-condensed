@@ -1,9 +1,7 @@
 {-# OPTIONS_GHC -fshow-hole-constraints #-}
 {-# LANGUAGE TypeOperators #-}
 module HoleConstraintsNested where
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Int (Int)
+import Prelude
 import Data.Type.Equality
 
 data EqOrd a where EqOrd :: (Eq a, Ord a) => EqOrd a

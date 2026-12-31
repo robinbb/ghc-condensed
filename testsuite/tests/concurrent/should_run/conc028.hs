@@ -1,7 +1,6 @@
 -- test tryPutMVar
 
-import Control.Monad ((>>=), (>>))
-import System.IO (print)
+import Prelude
 import Control.Concurrent
 
 main = do

@@ -1,7 +1,7 @@
 {-# LANGUAGE UnicodeSyntax #-}
 module T5595 where
 
-import Control.Monad (Monad)
+import Prelude
 
 import Data.Kind (Type)
 

@@ -10,12 +10,7 @@ module Benchmarks.Builder
     ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger, negate)
-
-import Data.List (cycle, length, map, take)
-import Data.Function (flip, ($), (.))
-import Data.Monoid (Monoid(mconcat, mempty))
-import Text.Show (Show(show))
+import Prelude
 
 import Test.Tasty.Bench (Benchmark, bgroup, bench, nf)
 import Data.ByteString.Char8 ()

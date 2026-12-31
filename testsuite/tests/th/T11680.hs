@@ -4,16 +4,7 @@
 module T11680 where
 
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool(False, True))
-import Control.Monad (Monad(return))
-import Data.Int (Int)
-import Data.String (String)
-import Prelude (Double, undefined)
+import Prelude
 
 import qualified Data.List                  as List
 import           Language.Haskell.TH.Syntax         (addTopDecls)

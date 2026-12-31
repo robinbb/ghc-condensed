@@ -1,7 +1,7 @@
-T10746.hs:10:10: error: [GHC-62161]
+T10746.hs:9:10: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In a case alternative:
         Patterns of type ‘Bool’ not matched:
-            GHC.Internal.Types.False
-            GHC.Internal.Types.True
+            False
+            True
 

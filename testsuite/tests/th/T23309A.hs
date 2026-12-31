@@ -1,6 +1,6 @@
 module T23309A (c_foo) where
 
-import System.IO (IO)
+import Prelude
 
 import Foreign.C.String
 import Foreign.C.Types

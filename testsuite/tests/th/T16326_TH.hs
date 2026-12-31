@@ -1,9 +1,6 @@
 module T16326_TH where
 
-import Control.Monad ((>>), (>>=))
-
-import Data.Function (($))
-import Control.Applicative (Applicative(pure))
+import Prelude
 
 import Control.Monad.IO.Class
 import Data.Kind

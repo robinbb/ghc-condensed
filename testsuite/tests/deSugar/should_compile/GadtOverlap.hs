@@ -1,8 +1,7 @@
 
 module Gadt where
 
-import Data.Bool (Bool(False, True))
-import Data.Int (Int)
+import Prelude
 
 data T a where
    T1 :: T Int

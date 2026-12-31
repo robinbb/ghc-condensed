@@ -3,11 +3,7 @@
 
 module Loopy where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Int (Int)
+import Prelude
 
 data T a = MkT -- this needs to be poly-kinded
 

@@ -8,12 +8,7 @@
 -- be tied to Safe Haskell mode only, and not to safe imports.
 module SH_Overlap2 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Int (Int)
-import Data.String (String)
+import Prelude
 
 import SH_Overlap2_A
 

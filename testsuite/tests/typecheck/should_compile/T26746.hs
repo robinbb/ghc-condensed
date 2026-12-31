@@ -1,6 +1,6 @@
 module T26746 where
 
-import Data.Int (Int)
+import Prelude
 
 import Data.Coerce
 

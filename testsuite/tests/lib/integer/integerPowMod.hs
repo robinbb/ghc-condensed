@@ -3,14 +3,8 @@
 
 module Main (main) where
 
-import Prelude (fromInteger, negate)
+import Prelude
 
-import System.IO (print)
-import Prelude (Num((-)), fromIntegral, (^))
-
-import Control.Monad
-
-import GHC.Base
 import GHC.Num.Natural
 import GHC.Num.Integer
 

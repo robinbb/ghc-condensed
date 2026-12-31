@@ -1,12 +1,5 @@
 {-# OPTIONS_GHC -g1 -O #-}
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-import Data.List (length)
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Data.Int (Int)
-import System.IO (print)
-import Prelude (Num((+)))
+import Prelude
 import System.Environment
 summap :: (Int -> Int) -> (Int -> Int)
 summap f _ = f 10

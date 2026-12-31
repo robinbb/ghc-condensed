@@ -37,7 +37,7 @@ module GHC.Stats
     ) where
 
 
-import Prelude (Bool,IO,Read,Show,(<$>))
+import Prelude
 import qualified GHC.Internal.Stats as Internal
 import GHC.Generics (Generic)
 import Data.Word (Word64,Word32)

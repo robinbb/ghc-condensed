@@ -3,18 +3,7 @@
 -- !!! test Int/Integer arithmetic operations from the Prelude.
 --
 
-import Prelude (fromInteger)
-import Data.List (concat, (++))
-import Data.Bool ((||))
-import Data.Eq (Eq((/=)))
-import Data.Ord (Ord((>=)))
-import Data.Bounded (Bounded(maxBound, minBound))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (putStr)
-import Prelude (Integer, Integral(div, mod, quot, rem), Num((*), (+), (-)),
-                fromIntegral, gcd, lcm, (^))
+import Prelude
 main
   = putStr
        (

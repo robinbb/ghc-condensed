@@ -1,7 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T13790 where
 
-import Prelude (error, type (~))
+import Prelude
 
 import Data.Kind
 

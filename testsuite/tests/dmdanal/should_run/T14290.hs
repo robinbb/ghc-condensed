@@ -1,12 +1,6 @@
 module Main (main) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True))
-import Control.Monad (Monad(return))
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (error, seq)
+import Prelude
 
 main :: IO ()
 main = r `seq` return ()

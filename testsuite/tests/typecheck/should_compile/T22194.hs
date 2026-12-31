@@ -4,11 +4,7 @@
 
 module Test where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Control.Monad (Monad(return))
-import Prelude (error, undefined)
+import Prelude
 
 import Data.Kind
 import GHC.Exts

@@ -1,6 +1,6 @@
 module T8542 where
 
-import Prelude (fromInteger)
+import Prelude
 
 import GHC.Int
 

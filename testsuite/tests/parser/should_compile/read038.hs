@@ -1,6 +1,5 @@
 module ShouldCompile where
-import Prelude (fromInteger)
-import Prelude (Num((+)))
+import Prelude
 a ---> _ = a + a
 foo = 3
  ---> 4

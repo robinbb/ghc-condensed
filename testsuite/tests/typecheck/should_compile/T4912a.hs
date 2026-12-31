@@ -1,6 +1,6 @@
 module T4912a where
 
-import Data.String (String)
+import Prelude
 
 data TheirData = TheirData
 

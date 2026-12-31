@@ -19,13 +19,7 @@ module Construct
     , rotateEyeX, rotateEyeY, rotateEyeZ
     ) where
 
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.List (foldr1, map)
-import Data.Function (($))
-import Data.Ord (Ord(max, min))
-import Text.Show (Show)
-import Prelude (Double, Floating(cos, sin), Fractional((/)), Num((+), (-)))
+import Prelude
 
 import Geometry
 

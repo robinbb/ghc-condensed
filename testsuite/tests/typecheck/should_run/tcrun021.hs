@@ -6,14 +6,7 @@
 
 module Main where
 
-import Data.List ((++))
-import Data.Either (Either(Left))
-import Data.Bool (Bool(True))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
+import Prelude
 
 import Data.List ()
 import Data.Map

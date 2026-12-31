@@ -1,10 +1,6 @@
 module T16449_1 where
 
-import Prelude (fromInteger)
-
-import Data.List (foldl, zip)
-import Data.Function (($))
-import Data.Int (Int)
+import Prelude
 
 import Data.Bits (setBit)
 

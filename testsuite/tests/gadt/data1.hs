@@ -3,8 +3,7 @@
 
 module ShouldCompile where
 
-import Data.Bool (Bool)
-import Data.Int (Int)
+import Prelude
 
 class C a where
   f :: a -> Bool

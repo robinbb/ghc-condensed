@@ -4,7 +4,7 @@
 
 module T25611c where
 
-import Prelude (fromInteger)
+import Prelude
 
 import GHC.Exts (Int#,Word#)
 import GHC.Exts (TYPE,RuntimeRep(IntRep))

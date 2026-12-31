@@ -2,7 +2,7 @@
 {-# LANGUAGE UnicodeSyntax #-}
 module Linear4 where
 
-import Data.Bool (Bool(False, True))
+import Prelude
 
 correctCase :: Bool ⊸ a ⊸ a
 correctCase x n =

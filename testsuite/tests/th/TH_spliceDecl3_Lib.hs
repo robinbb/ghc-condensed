@@ -1,11 +1,9 @@
 module TH_spliceDecl3_Lib
 where
 
-import Data.List (map, (++))
-import Control.Monad (Monad(return))
+import Prelude
 
 import Language.Haskell.TH
-import Prelude (error)
 
 rename' :: Dec -> Q [Dec]
 rename' (DataD ctxt tyName tyvars ksig cons derivs) =

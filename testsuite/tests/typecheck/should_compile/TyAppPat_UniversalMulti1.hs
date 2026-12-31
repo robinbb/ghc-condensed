@@ -2,15 +2,7 @@
 {-# LANGUAGE TypeAbstractions #-}
 
 module Main where
-import Prelude (fromInteger)
-import Data.List (reverse, unwords)
-import Data.Bool (Bool(True), not)
-import Data.Char (Char)
-import Data.Functor (Functor(fmap))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (print)
+import Prelude
 import Data.Maybe
 
 data Foo a where

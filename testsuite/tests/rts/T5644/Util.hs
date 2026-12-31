@@ -2,16 +2,7 @@
 
 module Util where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.List (map, reverse, splitAt, unwords, (++))
-import Data.Function (($), (.))
-import Control.Monad (Monad(return))
-import Text.Show (Show(show))
-import System.IO (IO, putStr, putStrLn)
-import Prelude (Double, Fractional((/)), Integer, RealFrac(round),
-                fromIntegral, realToFrac)
+import Prelude
 
 import Data.Time
 -- import Data.List.Split (splitEvery)

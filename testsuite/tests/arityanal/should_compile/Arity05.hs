@@ -1,8 +1,6 @@
 module F5 where
 
-import Prelude (fromInteger)
-
-import Prelude (Num((+)))
+import Prelude
 
 -- result not satisfiable
 f5g h z = (h z) + 1

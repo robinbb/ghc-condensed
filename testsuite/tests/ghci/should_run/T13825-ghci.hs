@@ -1,10 +1,6 @@
 module T13825 where
 
-import Prelude (fromInteger, fromRational)
-
-import Data.List (map)
-import Text.Show (Show)
-import Prelude (Float, Num((+)), fromIntegral)
+import Prelude
 
 import Data.Int
 import Data.Word

@@ -3,9 +3,7 @@
 
 module Bug where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Prelude (undefined)
-import Prelude (error)
+import Prelude
 
 data AST s a
   where

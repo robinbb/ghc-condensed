@@ -28,7 +28,7 @@
 
 module Foo1 where
 
-import Data.Int (Int)
+import Prelude
 
 class Baz v x where
    foo :: x -> x

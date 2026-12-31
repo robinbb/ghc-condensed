@@ -3,8 +3,7 @@
 
 module UnusedTyVarWarnings where
 
-import Data.Bool (Bool)
-import Data.Int (Int)
+import Prelude
 
 type family C a b where
   C a b = a                 -- should warn

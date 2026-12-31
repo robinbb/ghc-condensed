@@ -31,20 +31,7 @@ module System.Posix.Env.PosixString (
        , getArgs
 ) where
 
-import Prelude (fromInteger)
-
-import Data.List (map, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (either)
-import Data.Bool (Bool(True), otherwise)
-import Data.Function (id, ($), (.))
-import Data.Functor ((<$>))
-import Data.Eq (Eq((/=), (==)))
-import Data.Enum (Enum(fromEnum))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Num((+), (-)), error, fromIntegral)
+import Prelude
 
 #include "HsUnix.h"
 

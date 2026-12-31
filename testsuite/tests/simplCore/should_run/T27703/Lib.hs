@@ -1,13 +1,6 @@
 module Lib (g) where
 
-import Prelude (fromInteger)
-
-import Data.List (replicate, (++))
-import Data.Bool (Bool)
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (seq)
+import Prelude
 
 {-# NOINLINE consume #-}
 consume :: Int -> Int

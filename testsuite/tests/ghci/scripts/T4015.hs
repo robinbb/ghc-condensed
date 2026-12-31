@@ -1,8 +1,6 @@
 module Test (R(..)) where  
 
-import Data.Char (Char)
-import Data.Int (Int)
-import Prelude (Float)
+import Prelude
 
 data R = R { x :: Char, y :: Int, z :: Float }
        | S { x :: Char }

@@ -2,9 +2,7 @@
 
 module ShouldCompile where
 
-import Prelude (fromInteger)
-
-import Data.List (null)
+import Prelude
 
 import Data.Ix
 import GHC.Exts

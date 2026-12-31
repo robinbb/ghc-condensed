@@ -1,6 +1,6 @@
 module T14978 where
 
-import Data.Int (Int)
+import Prelude
 
 data Equal a b where
   Refl :: Equal a a

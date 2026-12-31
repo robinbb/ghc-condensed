@@ -19,15 +19,7 @@
 
 module Raster(draw,cdraw) where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.Char (Char)
-import Data.Function ((.))
-import Data.Enum (Enum(toEnum))
-import Data.Int (Int)
-import Prelude (Floating(sqrt), Integral(div, divMod), Num((*), (+)),
-                RealFrac(round), (^))
+import Prelude
 
 import Kolor
 import Types

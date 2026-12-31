@@ -16,14 +16,7 @@
 {-# LANGUAGE BangPatterns, MagicHash #-}
 {-# OPTIONS_GHC -fexcess-precision #-}
 
-import Prelude (fromInteger, maybe, error)
-import Data.List (foldr, replicate)
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
-import Data.Ord (Ord((<), (<=)))
-import System.IO (IO, readIO)
-import Prelude (Double, Floating(sqrt), Fractional((/)), Num((*), (+), (-)),
-                ($!))
+import Prelude
 import System.Environment
 import Foreign.Marshal.Array
 import Foreign

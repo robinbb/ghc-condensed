@@ -16,7 +16,7 @@ o
 -}
 module T25657 where
 
-import Data.Bool (Bool(False, True))
+import Prelude
 
 import Data.Kind (Type)
 import Data.Type.Equality ((:~:) (Refl))

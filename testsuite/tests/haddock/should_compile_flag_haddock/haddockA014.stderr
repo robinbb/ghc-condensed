@@ -2,7 +2,7 @@
 ==================== Parser ====================
 -- | a header
 module HeaderTest where
-import Prelude ( fromInteger )
+import Prelude
 x = 0
 
 

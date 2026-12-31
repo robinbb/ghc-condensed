@@ -5,10 +5,7 @@
 -- unsafe due to overlapping instances at call site `f`.
 module SH_Overlap7 where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Data.String (String)
+import Prelude
 
 import SH_Overlap7_A
 

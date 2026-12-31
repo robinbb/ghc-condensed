@@ -10,9 +10,7 @@ module Web.Browser.OS
   ( openBrowser
   ) where
 
-import Data.Bool (Bool)
-import Data.String (String)
-import System.IO (IO)
+import Prelude
 
 import System.Win32.Types
          ( HANDLE, HINSTANCE, INT, LPCWSTR, handleToWord, nullPtr, withTString )

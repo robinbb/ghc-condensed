@@ -2,9 +2,7 @@
 
 module Test where
 
-import Data.Eq (Eq)
-import Data.String (String)
-import Prelude (undefined)
+import Prelude
 
 type Constrained x y r = (Eq x, Eq y) => x -> y -> r
 

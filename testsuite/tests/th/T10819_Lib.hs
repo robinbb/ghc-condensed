@@ -1,7 +1,6 @@
 module T10819_Lib where
 
-import Data.Maybe (Maybe(Nothing))
-import Control.Monad (Monad(return))
+import Prelude
 
 import Language.Haskell.TH.Syntax
 

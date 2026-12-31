@@ -1,7 +1,7 @@
 {-# LANGUAGE PatternSynonyms, TypeAbstractions #-}
 module T27440c where
 
-import Text.Show (Show)
+import Prelude
 
 data S = forall a. Show a => MkS a
 

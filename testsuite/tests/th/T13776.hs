@@ -2,12 +2,7 @@
 
 module T13776 where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.List (sum)
-import Data.Int (Int)
+import Prelude
 
 import Language.Haskell.TH
 

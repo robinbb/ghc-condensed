@@ -22,8 +22,8 @@
      []
      (Just
       ((,)
-       { DumpParsedAstComments.hs:24:1 }
-       { DumpParsedAstComments.hs:23:17-23 })))
+       { DumpParsedAstComments.hs:22:1 }
+       { DumpParsedAstComments.hs:21:17-23 })))
     (EpaCommentsBalanced
      [(L
        (EpaSpan
@@ -55,7 +55,7 @@
   (Nothing)
   [(L
     (EpAnn
-     (EpaSpan { DumpParsedAstComments.hs:7:1-28 })
+     (EpaSpan { DumpParsedAstComments.hs:7:1-14 })
      []
      (EpaComments
       []))
@@ -72,8 +72,8 @@
        ((,,,)
         (EpTok
          (EpaSpan { <no location info> }))
-        (EpTok (EpaSpan { DumpParsedAstComments.hs:7:16 }))
-        (EpTok (EpaSpan { DumpParsedAstComments.hs:7:28 }))
+        (EpTok (EpaSpan { <no location info> }))
+        (EpTok (EpaSpan { <no location info> }))
         []))
       (NoSourceText)
       (UserWrittenImport))
@@ -89,126 +89,33 @@
      (False)
      (NotQualified)
      (Nothing)
-     (Just
-      ((,)
-       (Exactly)
-       [(L
-         (EpAnn
-          (EpaSpan { DumpParsedAstComments.hs:7:17-27 })
-          []
-          (EpaComments
-           []))
-         (IEVar
-          (Nothing)
-          (L
-           (EpAnn
-            (EpaSpan { DumpParsedAstComments.hs:7:17-27 })
-            []
-            (EpaComments
-             []))
-           (IEName
-            (NoExtField)
-            (L
-             (EpAnn
-              (EpaSpan { DumpParsedAstComments.hs:7:17-27 })
-              (NameAnnTrailing
-               [])
-              (EpaComments
-               []))
-             (Unqual
-              {OccName: fromInteger}))))
-          (Nothing)))]))))
-  ,(L
-    (EpAnn
-     (EpaSpan { DumpParsedAstComments.hs:9:1-27 })
-     []
-     (EpaComments
-      []))
-    (ImportDecl
-     (XImportDeclPass
-      (EpAnnImportDecl
-       (EpTok
-        (EpaSpan { DumpParsedAstComments.hs:9:1-6 }))
-       (Nothing)
-       (Nothing)
-       (Nothing)
-       (Nothing)
-       (Nothing)
-       ((,,,)
-        (EpTok
-         (EpaSpan { <no location info> }))
-        (EpTok (EpaSpan { DumpParsedAstComments.hs:9:18 }))
-        (EpTok (EpaSpan { DumpParsedAstComments.hs:9:27 }))
-        []))
-      (NoSourceText)
-      (UserWrittenImport))
-     (L
-      (EpAnn
-       (EpaSpan { DumpParsedAstComments.hs:9:8-16 })
-       []
-       (EpaComments
-        []))
-      {HsModuleName: System.IO})
-     (NoRawPkgQual)
-     (NotBoot)
-     (False)
-     (NotQualified)
-     (Nothing)
-     (Just
-      ((,)
-       (Exactly)
-       [(L
-         (EpAnn
-          (EpaSpan { DumpParsedAstComments.hs:9:19-26 })
-          []
-          (EpaComments
-           []))
-         (IEVar
-          (Nothing)
-          (L
-           (EpAnn
-            (EpaSpan { DumpParsedAstComments.hs:9:19-26 })
-            []
-            (EpaComments
-             []))
-           (IEName
-            (NoExtField)
-            (L
-             (EpAnn
-              (EpaSpan { DumpParsedAstComments.hs:9:19-26 })
-              (NameAnnTrailing
-               [])
-              (EpaComments
-               []))
-             (Unqual
-              {OccName: putStrLn}))))
-          (Nothing)))]))))]
+     (Nothing)))]
   [(L
     (EpAnn
-     (EpaSpan { DumpParsedAstComments.hs:13:1-7 })
+     (EpaSpan { DumpParsedAstComments.hs:11:1-7 })
      []
      (EpaComments
       [(L
         (EpaSpan
-         { DumpParsedAstComments.hs:11:1-20 })
+         { DumpParsedAstComments.hs:9:1-20 })
         (EpaComment
          (EpaLineComment
           "-- comment 1 for bar")
-         { DumpParsedAstComments.hs:9:27 }))
+         { DumpParsedAstComments.hs:7:8-14 }))
       ,(L
         (EpaSpan
-         { DumpParsedAstComments.hs:12:1-20 })
+         { DumpParsedAstComments.hs:10:1-20 })
         (EpaComment
          (EpaLineComment
           "-- comment 2 for bar")
-         { DumpParsedAstComments.hs:11:1-20 }))]))
+         { DumpParsedAstComments.hs:9:1-20 }))]))
     (ValD
      (NoExtField)
      (FunBind
       (NoExtField)
       (L
        (EpAnn
-        (EpaSpan { DumpParsedAstComments.hs:13:1-3 })
+        (EpaSpan { DumpParsedAstComments.hs:11:1-3 })
         (NameAnnTrailing
          [])
         (EpaComments
@@ -224,13 +131,13 @@
          []))
        (L
         (EpAnn
-         (EpaSpan { DumpParsedAstComments.hs:13:1-7 })
+         (EpaSpan { DumpParsedAstComments.hs:11:1-7 })
          []
          (EpaComments
           []))
         [(L
           (EpAnn
-           (EpaSpan { DumpParsedAstComments.hs:13:1-7 })
+           (EpaSpan { DumpParsedAstComments.hs:11:1-7 })
            []
            (EpaComments
             []))
@@ -239,7 +146,7 @@
            (FunRhs
             (L
              (EpAnn
-              (EpaSpan { DumpParsedAstComments.hs:13:1-3 })
+              (EpaSpan { DumpParsedAstComments.hs:11:1-3 })
               (NameAnnTrailing
                [])
               (EpaComments
@@ -266,24 +173,24 @@
             (:|
              (L
               (EpAnn
-               (EpaSpan { DumpParsedAstComments.hs:13:5-7 })
+               (EpaSpan { DumpParsedAstComments.hs:11:5-7 })
                (NoEpAnns)
                (EpaComments
                 []))
               (GRHS
                (EpAnn
-                (EpaSpan { DumpParsedAstComments.hs:13:5-7 })
+                (EpaSpan { DumpParsedAstComments.hs:11:5-7 })
                 (GrhsAnn
                  (Nothing)
                  (Left
                   (EpTok
-                   (EpaSpan { DumpParsedAstComments.hs:13:5 }))))
+                   (EpaSpan { DumpParsedAstComments.hs:11:5 }))))
                 (EpaComments
                  []))
                []
                (L
                 (EpAnn
-                 (EpaSpan { DumpParsedAstComments.hs:13:7 })
+                 (EpaSpan { DumpParsedAstComments.hs:11:7 })
                  []
                  (EpaComments
                   []))
@@ -301,37 +208,37 @@
              (NoExtField)))))])))))
   ,(L
     (EpAnn
-     (EpaSpan { DumpParsedAstComments.hs:(18,1)-(20,3) })
+     (EpaSpan { DumpParsedAstComments.hs:(16,1)-(18,3) })
      []
      (EpaComments
       [(L
         (EpaSpan
-         { DumpParsedAstComments.hs:14:1-16 })
+         { DumpParsedAstComments.hs:12:1-16 })
         (EpaComment
          (EpaLineComment
           "-- Other comment")
-         { DumpParsedAstComments.hs:13:7 }))
+         { DumpParsedAstComments.hs:11:7 }))
       ,(L
         (EpaSpan
-         { DumpParsedAstComments.hs:16:1-20 })
+         { DumpParsedAstComments.hs:14:1-20 })
         (EpaComment
          (EpaLineComment
           "-- comment 1 for foo")
-         { DumpParsedAstComments.hs:14:1-16 }))
+         { DumpParsedAstComments.hs:12:1-16 }))
       ,(L
         (EpaSpan
-         { DumpParsedAstComments.hs:17:1-20 })
+         { DumpParsedAstComments.hs:15:1-20 })
         (EpaComment
          (EpaLineComment
           "-- comment 2 for foo")
-         { DumpParsedAstComments.hs:16:1-20 }))]))
+         { DumpParsedAstComments.hs:14:1-20 }))]))
     (ValD
      (NoExtField)
      (FunBind
       (NoExtField)
       (L
        (EpAnn
-        (EpaSpan { DumpParsedAstComments.hs:18:1-3 })
+        (EpaSpan { DumpParsedAstComments.hs:16:1-3 })
         (NameAnnTrailing
          [])
         (EpaComments
@@ -347,13 +254,13 @@
          []))
        (L
         (EpAnn
-         (EpaSpan { DumpParsedAstComments.hs:(18,1)-(20,3) })
+         (EpaSpan { DumpParsedAstComments.hs:(16,1)-(18,3) })
          []
          (EpaComments
           []))
         [(L
           (EpAnn
-           (EpaSpan { DumpParsedAstComments.hs:(18,1)-(20,3) })
+           (EpaSpan { DumpParsedAstComments.hs:(16,1)-(18,3) })
            []
            (EpaComments
             []))
@@ -362,7 +269,7 @@
            (FunRhs
             (L
              (EpAnn
-              (EpaSpan { DumpParsedAstComments.hs:18:1-3 })
+              (EpaSpan { DumpParsedAstComments.hs:16:1-3 })
               (NameAnnTrailing
                [])
               (EpaComments
@@ -389,52 +296,52 @@
             (:|
              (L
               (EpAnn
-               (EpaSpan { DumpParsedAstComments.hs:(18,5)-(20,3) })
+               (EpaSpan { DumpParsedAstComments.hs:(16,5)-(18,3) })
                (NoEpAnns)
                (EpaComments
                 []))
               (GRHS
                (EpAnn
-                (EpaSpan { DumpParsedAstComments.hs:(18,5)-(20,3) })
+                (EpaSpan { DumpParsedAstComments.hs:(16,5)-(18,3) })
                 (GrhsAnn
                  (Nothing)
                  (Left
                   (EpTok
-                   (EpaSpan { DumpParsedAstComments.hs:18:5 }))))
+                   (EpaSpan { DumpParsedAstComments.hs:16:5 }))))
                 (EpaComments
                  []))
                []
                (L
                 (EpAnn
-                 (EpaSpan { DumpParsedAstComments.hs:(18,7)-(20,3) })
+                 (EpaSpan { DumpParsedAstComments.hs:(16,7)-(18,3) })
                  []
                  (EpaComments
                   [(L
                     (EpaSpan
-                     { DumpParsedAstComments.hs:19:3-19 })
+                     { DumpParsedAstComments.hs:17:3-19 })
                     (EpaComment
                      (EpaLineComment
                       "-- normal comment")
-                     { DumpParsedAstComments.hs:18:7-8 }))]))
+                     { DumpParsedAstComments.hs:16:7-8 }))]))
                 (HsDo
                  ((,)
                   (Right
                    (AnnList
                     (AnnListLayout
-                     (EpaSpan { DumpParsedAstComments.hs:20:3 }))
+                     (EpaSpan { DumpParsedAstComments.hs:18:3 }))
                     (ListNone)
                     []))
-                  (EpaSpan { DumpParsedAstComments.hs:18:7-8 }))
+                  (EpaSpan { DumpParsedAstComments.hs:16:7-8 }))
                  (DoExpr)
                  (L
                   (EpAnn
-                   (EpaSpan { DumpParsedAstComments.hs:20:3 })
+                   (EpaSpan { DumpParsedAstComments.hs:18:3 })
                    []
                    (EpaComments
                     []))
                   [(L
                     (EpAnn
-                     (EpaSpan { DumpParsedAstComments.hs:20:3 })
+                     (EpaSpan { DumpParsedAstComments.hs:18:3 })
                      []
                      (EpaComments
                       []))
@@ -442,7 +349,7 @@
                      (NoExtField)
                      (L
                       (EpAnn
-                       (EpaSpan { DumpParsedAstComments.hs:20:3 })
+                       (EpaSpan { DumpParsedAstComments.hs:18:3 })
                        []
                        (EpaComments
                         []))
@@ -462,23 +369,23 @@
              (NoExtField)))))])))))
   ,(L
     (EpAnn
-     (EpaSpan { DumpParsedAstComments.hs:23:1-23 })
+     (EpaSpan { DumpParsedAstComments.hs:21:1-23 })
      []
      (EpaComments
       [(L
         (EpaSpan
-         { DumpParsedAstComments.hs:22:1-20 })
+         { DumpParsedAstComments.hs:20:1-20 })
         (EpaComment
          (EpaLineComment
           "-- | Haddock comment")
-         { DumpParsedAstComments.hs:20:3 }))]))
+         { DumpParsedAstComments.hs:18:3 }))]))
     (ValD
      (NoExtField)
      (FunBind
       (NoExtField)
       (L
        (EpAnn
-        (EpaSpan { DumpParsedAstComments.hs:23:1-4 })
+        (EpaSpan { DumpParsedAstComments.hs:21:1-4 })
         (NameAnnTrailing
          [])
         (EpaComments
@@ -494,13 +401,13 @@
          []))
        (L
         (EpAnn
-         (EpaSpan { DumpParsedAstComments.hs:23:1-23 })
+         (EpaSpan { DumpParsedAstComments.hs:21:1-23 })
          []
          (EpaComments
           []))
         [(L
           (EpAnn
-           (EpaSpan { DumpParsedAstComments.hs:23:1-23 })
+           (EpaSpan { DumpParsedAstComments.hs:21:1-23 })
            []
            (EpaComments
             []))
@@ -509,7 +416,7 @@
            (FunRhs
             (L
              (EpAnn
-              (EpaSpan { DumpParsedAstComments.hs:23:1-4 })
+              (EpaSpan { DumpParsedAstComments.hs:21:1-4 })
               (NameAnnTrailing
                [])
               (EpaComments
@@ -536,24 +443,24 @@
             (:|
              (L
               (EpAnn
-               (EpaSpan { DumpParsedAstComments.hs:23:6-23 })
+               (EpaSpan { DumpParsedAstComments.hs:21:6-23 })
                (NoEpAnns)
                (EpaComments
                 []))
               (GRHS
                (EpAnn
-                (EpaSpan { DumpParsedAstComments.hs:23:6-23 })
+                (EpaSpan { DumpParsedAstComments.hs:21:6-23 })
                 (GrhsAnn
                  (Nothing)
                  (Left
                   (EpTok
-                   (EpaSpan { DumpParsedAstComments.hs:23:6 }))))
+                   (EpaSpan { DumpParsedAstComments.hs:21:6 }))))
                 (EpaComments
                  []))
                []
                (L
                 (EpAnn
-                 (EpaSpan { DumpParsedAstComments.hs:23:8-23 })
+                 (EpaSpan { DumpParsedAstComments.hs:21:8-23 })
                  []
                  (EpaComments
                   []))
@@ -561,7 +468,7 @@
                  (NoExtField)
                  (L
                   (EpAnn
-                   (EpaSpan { DumpParsedAstComments.hs:23:8-15 })
+                   (EpaSpan { DumpParsedAstComments.hs:21:8-15 })
                    []
                    (EpaComments
                     []))
@@ -569,7 +476,7 @@
                    (NoExtField)
                    (L
                     (EpAnn
-                     (EpaSpan { DumpParsedAstComments.hs:23:8-15 })
+                     (EpaSpan { DumpParsedAstComments.hs:21:8-15 })
                      (NameAnnTrailing
                       [])
                      (EpaComments
@@ -578,7 +485,7 @@
                      {OccName: putStrLn}))))
                  (L
                   (EpAnn
-                   (EpaSpan { DumpParsedAstComments.hs:23:17-23 })
+                   (EpaSpan { DumpParsedAstComments.hs:21:17-23 })
                    []
                    (EpaComments
                     []))

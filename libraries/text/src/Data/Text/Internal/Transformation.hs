@@ -31,14 +31,8 @@ module Data.Text.Internal.Transformation
   , filter_
   ) where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
+import Prelude
 
-import Prelude (Char, Bool(..), Int,
-                Ord(..),
-                Monad(..), pure,
-                (+), (-), ($), (&&), (||),
-                not, return, otherwise)
 import Data.Bits ((.&.), shiftR, shiftL)
 import Data.Char (isLetter, isSpace)
 import Control.Monad.ST (ST, runST)

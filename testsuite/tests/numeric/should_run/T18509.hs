@@ -1,9 +1,4 @@
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Data.Function (($))
-import Data.Int (Int)
-import System.IO (IO, print)
-import Prelude (Num((*)), (^))
+import Prelude
 import Numeric.Natural
 
 main :: IO ()

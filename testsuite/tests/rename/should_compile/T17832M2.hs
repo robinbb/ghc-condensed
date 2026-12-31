@@ -1,5 +1,5 @@
 module T17832M2 (T17832M2.main) where
-import System.IO (IO, putStrLn)
+import Prelude
 import T17832M1 ()
 main :: IO ()
 main = putStrLn "M2"

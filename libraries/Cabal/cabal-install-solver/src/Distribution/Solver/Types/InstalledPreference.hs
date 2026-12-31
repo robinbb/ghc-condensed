@@ -2,7 +2,7 @@ module Distribution.Solver.Types.InstalledPreference
     ( InstalledPreference(..),
     ) where
 
-import Prelude (Show)
+import Prelude
 
 -- | Whether we prefer an installed version of a package or simply the latest
 -- version.

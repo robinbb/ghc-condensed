@@ -1,8 +1,7 @@
 
 module T12928 where
 
-import Data.Maybe (Maybe)
-import Data.Either (Either)
+import Prelude
 
 data P (a::k) = MkP
 

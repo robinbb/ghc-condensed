@@ -1,12 +1,7 @@
 
 module Main where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Control.Monad (Monad(return, (>>), (>>=)))
-import System.IO (putStrLn)
-import Prelude (Num((-)))
+import Prelude
 
 import Data.IORef
 

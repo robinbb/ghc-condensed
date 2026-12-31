@@ -1,16 +1,6 @@
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.List (elem, map, span, (++))
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (($))
-import Data.Eq (Eq((/=), (==)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (read)
-import System.IO (getContents, print)
-import Prelude (error)
+import Prelude
 
 import GRIP
 import PSlib

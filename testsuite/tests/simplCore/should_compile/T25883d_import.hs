@@ -4,9 +4,7 @@
 {-# LANGUAGE UndecidableInstances #-}
 module T25883d_import where
 
-import Prelude (fromInteger)
-
-import Prelude (Num((*)))
+import Prelude
 
 class C a where
   m :: a -> a

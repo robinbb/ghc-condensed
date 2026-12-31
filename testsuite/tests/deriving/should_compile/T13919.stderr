@@ -1,3 +1,3 @@
-T13919.hs:17:19: error: [GHC-40910]
+T13919.hs:14:19: error: [GHC-40910]
     Defined but not used: record field of Foo4 ‘bar4’
 

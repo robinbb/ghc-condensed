@@ -1,8 +1,6 @@
 module Main where
 
-import Control.Monad (Monad(return), MonadFail(fail))
-import Text.Show (Show)
-import System.IO (IO)
+import Prelude
 
 import Control.Exception.Context
 import Control.Exception

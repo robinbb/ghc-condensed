@@ -1,12 +1,7 @@
 module Main where
 -- !!! simple overloading example
 
-import Prelude (fromInteger)
-import Data.Bool (Bool(False, True))
-import Data.Eq (Eq((/=)))
-import Data.Ord (Ord((<)))
-import Data.Int (Int)
-import System.IO (print)
+import Prelude
 class Foo a where
     foo :: a -> a -> Bool
 

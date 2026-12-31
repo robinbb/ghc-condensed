@@ -2,9 +2,7 @@
 
 module T6018Afail where
 
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Int (Int)
+import Prelude
 
 import Data.Kind (Type)
 

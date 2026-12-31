@@ -2,7 +2,7 @@
 
 module T26528 where
 
-import Prelude (fromInteger)
+import Prelude
 
 import Data.Kind
 import GHC.Exts

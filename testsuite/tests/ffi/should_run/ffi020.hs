@@ -1,7 +1,4 @@
-import Prelude (fromInteger)
-import Data.List ((++))
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
+import Prelude
 import Foreign
 import Control.Monad
 import System.Mem

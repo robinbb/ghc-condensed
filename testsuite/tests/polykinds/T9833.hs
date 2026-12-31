@@ -1,9 +1,7 @@
 
 module T9833 where
 
-import Data.Bool (Bool)
-import Data.Functor (Functor(fmap))
-import Prelude (undefined)
+import Prelude
 
 import Control.Applicative
 

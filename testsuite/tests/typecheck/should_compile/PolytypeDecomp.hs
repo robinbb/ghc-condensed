@@ -2,13 +2,7 @@
 module PolyTypeDecomp where
 
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Maybe (Maybe)
-import Data.Int (Int)
-import Prelude (undefined)
+import Prelude
 
 {- The purpose of this test is to check if decomposition of wanted
    equalities in the /constraint solver/ (vs. the unifier) works properly.

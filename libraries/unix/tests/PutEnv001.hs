@@ -3,12 +3,8 @@
 
 module Main (main) where
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 import Data.String (fromString)
-
-import Data.Maybe (Maybe(Just))
-import Data.Function (($))
-import System.IO (IO, print)
 
 import System.Mem
 import System.Posix.Env.ByteString

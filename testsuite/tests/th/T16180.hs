@@ -3,12 +3,7 @@
 
 module Main where
 
-import Control.Monad ((>>))
-
-import Data.List (unlines)
-import Data.Function (($))
-import Control.Monad (Monad(return), (=<<))
-import System.IO (IO, putStrLn)
+import Prelude
 
 import Language.Haskell.TH.Syntax
 import Foreign.C.String

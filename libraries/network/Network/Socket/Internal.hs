@@ -55,12 +55,7 @@ module Network.Socket.Internal
     , zeroMemory
     ) where
 
-import Data.Bool (Bool)
-import Data.Function (($))
-import Data.Eq (Eq)
-import Data.String (String)
-import System.IO (IO)
-import Prelude (Num, fromIntegral, ioError)
+import Prelude
 
 import GHC.Conc (threadWaitRead, threadWaitWrite)
 

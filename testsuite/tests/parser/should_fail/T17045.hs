@@ -2,7 +2,7 @@
 
 module Bug where
 
-import Data.String (String)
+import Prelude
 
 wobbly :: String
 wobbly = "hello"

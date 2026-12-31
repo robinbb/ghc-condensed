@@ -4,12 +4,7 @@
 -- License            : BSD-3-Clause
 module Trace.Hpc.Plugin where
 
-import Control.Monad ((>>))
-
-import Data.List (null, (++))
-import Data.Function (($))
-import Data.String (String)
-import System.IO (IO, putStrLn)
+import Prelude
 
 import System.Console.GetOpt
 import System.Exit

@@ -2,10 +2,9 @@
 
 module T14749 where
 
-import Data.Maybe (Maybe(Nothing))
+import Prelude
 
 import Data.Kind
-import Prelude (error)
 
 data KIND = STAR | KIND :> KIND
 

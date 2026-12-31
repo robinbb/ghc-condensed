@@ -1,6 +1,6 @@
 module T23018 where
 
-import Data.Maybe (Maybe)
+import Prelude
 
 import qualified Control.DeepSeq as DeepSeq
 

@@ -1,9 +1,7 @@
 
 module T8537 where
 
-import Data.Int (Int)
-
-import Data.Functor
+import Prelude
 
 data Nat = S !Nat  | Z
 

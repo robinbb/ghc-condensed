@@ -1,7 +1,7 @@
 
 module T17646 where
 
-import Data.Bool (Bool(False, True))
+import Prelude
 
 data T a where
   A :: T True

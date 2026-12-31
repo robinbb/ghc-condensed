@@ -4,19 +4,10 @@
 
 module ShouldSucceed where
 
-import Data.Maybe (Maybe)
-import Data.Functor (Functor)
-import Data.Foldable (Foldable)
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Enum (Enum)
-import Data.Int (Int)
-import Text.Read (Read)
-import Text.Show (Show)
+import Prelude
 
 import Data.Ix
 import Data.Kind
-import Data.Traversable
 import Data.Data
 import Language.Haskell.TH.Syntax (Lift)
 import GHC.Generics

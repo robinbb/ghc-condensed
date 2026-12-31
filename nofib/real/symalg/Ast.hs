@@ -1,6 +1,6 @@
 module Ast where
 
-import Data.String (String)
+import Prelude
 
 import BasicNumber
 

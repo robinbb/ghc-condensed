@@ -1,9 +1,7 @@
 {-# LANGUAGE NamedDefaults #-}
 module Main where
 
-import Data.Function ((.))
-import Text.Read (read)
-import System.IO (print)
+import Prelude
 
 import T25858v1_helper
 

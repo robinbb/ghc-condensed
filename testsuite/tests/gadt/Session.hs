@@ -3,13 +3,7 @@
 
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import Text.Show (Show(show))
-import System.IO (print)
+import Prelude
 
 import Data.Kind (Type)
 

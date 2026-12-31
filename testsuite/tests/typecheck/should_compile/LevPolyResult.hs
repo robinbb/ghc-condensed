@@ -1,7 +1,7 @@
 
 module LevPolyResult (example) where
 
-import Prelude (fromInteger)
+import Prelude
 
 import GHC.Exts
 

@@ -1,9 +1,7 @@
 
 module SAKS_017 where
 
-import Data.Maybe (Maybe)
-import Data.Bool (Bool)
-import Data.Int (Int)
+import Prelude
 
 import Data.Kind (Type)
 

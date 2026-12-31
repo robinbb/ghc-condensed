@@ -2,11 +2,7 @@
 
 module T8884 where
 
-import Control.Monad (fail, (>>=), (>>))
-
-import Data.Maybe (Maybe(Just))
-import Data.Function (($))
-import Control.Monad (Monad(return))
+import Prelude
 
 import Language.Haskell.TH
 import System.IO

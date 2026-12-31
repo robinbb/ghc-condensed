@@ -2,9 +2,7 @@
 
 module InlinePatSyn_ExplicitBidiBuilder where
 
-import Prelude (fromInteger)
-
-import Prelude (Num((+)))
+import Prelude
 
 -- Explicit bidirectional pattern
 pattern ExplicitPattern x <- x:_ where

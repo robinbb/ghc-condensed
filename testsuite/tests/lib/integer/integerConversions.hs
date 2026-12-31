@@ -1,18 +1,7 @@
 
 module Main (main, test) where
 
-import Control.Monad ((>>))
-import Prelude (negate)
-
-import Data.List (map)
-import Data.Bool (otherwise)
-import Control.Monad (Monad(return), mapM_)
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Show (Show)
-import System.IO (IO, print, putStrLn)
-import Prelude (Integer, Integral(toInteger), Num(fromInteger, (+), (-)),
-                (^))
+import Prelude
 
 import Data.Int
 import Data.Word

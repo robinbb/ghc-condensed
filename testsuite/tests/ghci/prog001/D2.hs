@@ -1,10 +1,6 @@
 module D where
 
-import Prelude (fromInteger)
-
-import Data.Eq (Eq)
-import Data.Int (Int)
-import Prelude (Float, Num((+)))
+import Prelude
 
 data T = A Int | B Float deriving Eq
 

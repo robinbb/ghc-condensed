@@ -1,9 +1,4 @@
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Data.List (map)
-import Data.Function (($))
-import System.IO (IO, print)
-import Prelude (Double, Fractional((/)))
+import Prelude
 main :: IO ()
 main = do
     print $ map (/2) ([5..6] :: [Double])

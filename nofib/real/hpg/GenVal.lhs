@@ -23,16 +23,7 @@ expressions (see section~\ref{exp.lambda}).
 >     gen_vals, gen_id_val
 >     ) where
 
-> import Prelude (fromInteger, maybe)
-> import Prelude (error)
-> import Data.List (length, map, take, zip, zipWith, (!!))
-> import Data.Tuple (fst)
-> import Data.Bool (Bool(False, True), otherwise)
-> import Data.Function ((.))
-> import Data.Ord (Ord((<=)))
-> import Data.Enum (Enum(toEnum))
-> import Data.Int (Int)
-> import Prelude (Num((+), (-)))
+> import Prelude hiding (id)
 > import Utils
 > import Config
 > import Types

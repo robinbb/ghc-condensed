@@ -12,9 +12,7 @@
 -}
 module Graphics.Win32.Window.HotKey where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 import Data.Bits                 ( (.|.) )
 import Graphics.Win32.GDI.Types  ( HWND, MbHWND )

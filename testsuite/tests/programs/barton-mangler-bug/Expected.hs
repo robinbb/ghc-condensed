@@ -1,9 +1,7 @@
 
 module Expected (sinExpected, pieceExpected) where
 
-import Prelude (fromRational)
-
-import Prelude (Float)
+import Prelude
 
 sinExpected :: [(Float, Float)]
 sinExpected = [

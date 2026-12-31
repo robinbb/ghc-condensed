@@ -5,19 +5,7 @@
 
 module BaseDefs where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (Read)
-import Text.Show (Show)
-import Prelude (Num((*), (+), abs, signum, negate))
-import Prelude (error)
+import Prelude
 
 ----------------------------------------------------------
 -- Useful polymorphic types                             --

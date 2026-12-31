@@ -1,6 +1,6 @@
 module Mod141_A (partition, module Data.List) where
 
-import Data.String (String)
+import Prelude
 
 import Data.List hiding (partition)
 

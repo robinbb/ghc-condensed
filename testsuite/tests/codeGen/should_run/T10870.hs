@@ -1,12 +1,5 @@
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Data.List (map)
-import Data.Function (($))
-import System.IO (IO, print)
-import Prelude (Num)
+import Prelude
 import Data.Bits
-import Data.Int
-import Data.Word
 
 unsafeShift32R :: (Bits a, Num a) => a -> a
 unsafeShift32R x = unsafeShiftR x 32

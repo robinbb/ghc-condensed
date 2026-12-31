@@ -1,8 +1,6 @@
 {-# OPTIONS_GHC -frefinement-level-hole-fits=2 #-}
 module TG where
-import Control.Monad ((>>=))
-import Prelude ( Monad, Applicative, Functor
-               , fmap, (<*>), pure, (<$>) )
+import Prelude
 
 data Free f a = Pure a | Free (f (Free f a))
 

@@ -1,7 +1,6 @@
 module T14895 where
 
-import Data.Either (Either(Left, Right))
-import Data.String (String)
+import Prelude
 
 go :: (a -> b) -> Either String a -> Either String b
 go f (Right a) = Right (f a)

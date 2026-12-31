@@ -4,7 +4,7 @@
 
 module Pol3_ (moduloBasisx, Pol(..)) where
 
-import Prelude (undefined)
+import Prelude
 
 class CommutativeRing a
 class CommutativeRing a => LinSolvRing a

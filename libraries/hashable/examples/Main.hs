@@ -1,14 +1,5 @@
 {-# LANGUAGE DeriveGeneric #-}
-import Control.Monad ((>>))
-import Prelude (fromInteger, fromRational)
-import Data.Bool (Bool(True))
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Data.Eq (Eq)
-import Data.Int (Int)
-import Data.String (String)
-import System.IO (IO, print, putStrLn)
-import Prelude (Double, Float)
+import Prelude
 import Data.Hashable
 import GHC.Generics (Generic)
 

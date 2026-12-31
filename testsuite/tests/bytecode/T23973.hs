@@ -2,8 +2,7 @@
 
 module Main (main) where
 
-import Data.Function (($))
-import System.IO (IO, print)
+import Prelude
 
 data Ur a where
   Ur :: a -> Ur a

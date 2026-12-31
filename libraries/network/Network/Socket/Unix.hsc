@@ -13,14 +13,7 @@ module Network.Socket.Unix (
   , getPeerEid
   ) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True))
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.Bounded (Bounded(maxBound))
-import System.IO (IO)
-import Prelude (Num((*)))
+import Prelude
 
 import Foreign.Marshal.Alloc (allocaBytes)
 import Network.Socket.Buffer

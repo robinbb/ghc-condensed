@@ -1,2 +1,2 @@
-import System.IO (print)
+import Prelude
 main = print "a"

@@ -2,9 +2,7 @@
 
 module T14618 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 safeCoerce :: a -> b
 safeCoerce = f'

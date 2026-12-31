@@ -3,9 +3,7 @@
 -- Subject to Note [Sensitivity to unique increment] with spread of 1.5%
 module T13386 where
 
-import Data.Bool (Bool(False, True))
-import Data.Ord (Ordering(EQ, GT, LT))
-import Prelude (undefined, type (~))
+import Prelude
 
 import GHC.TypeLits
 

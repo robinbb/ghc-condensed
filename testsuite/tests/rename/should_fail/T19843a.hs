@@ -1,9 +1,5 @@
 module T19843a where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Prelude (map, undefined)
+import Prelude
 
 foo (Map _ _) = undefined

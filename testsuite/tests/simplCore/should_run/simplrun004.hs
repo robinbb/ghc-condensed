@@ -1,16 +1,6 @@
 module Main where
 
-import Data.Eq ((==))
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (map, sum)
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import Control.Monad (Monad(return, (>>=)))
-import System.IO (print)
-import Prelude (Num((*), (+), (-)), even, odd)
+import Prelude
 
 -- A test for loss of sharing.  GHC 6.4.1 did a bogus preInlineUnconditionally
 

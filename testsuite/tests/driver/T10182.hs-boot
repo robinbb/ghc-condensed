@@ -1,3 +1,3 @@
 module T10182 where
-import Text.Show (Show)
+import Prelude
 instance Show (a -> b) -- ORPHAN INSTANCE

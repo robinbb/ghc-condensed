@@ -43,20 +43,10 @@ module Control.Concurrent.STM.TQueue (
         isEmptyTQueue,
   ) where
 
-import Control.Monad ((>>=), (>>))
-
-import Data.List (null, reverse, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import System.IO (IO)
+import Prelude hiding (read)
 
 import GHC.Conc
 import Control.Monad (unless)
-import Prelude (error)
 
 -- | 'TQueue' is an abstract type representing an unbounded FIFO channel.
 --

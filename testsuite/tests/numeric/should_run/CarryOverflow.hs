@@ -1,17 +1,6 @@
 {-# LANGUAGE MagicHash, UnboxedTuples #-}
 
-import Prelude (fromInteger, maybe)
-import Data.List (all, concatMap, drop, iterate, length, map, take,
-                  takeWhile, zipWith, (++))
-import Data.Bool ((&&), (||))
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<), (>)))
-import Data.Bounded (Bounded(maxBound, minBound))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
-import Prelude (Integer, Integral(div), Num((+), (-)), error, fromIntegral)
+import Prelude
 import GHC.Word
 import GHC.Exts
 

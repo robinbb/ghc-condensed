@@ -1,10 +1,7 @@
-import Control.Monad ((>>=))
-import Data.Eq (Eq((==)))
-import System.IO (IO, getContents)
+import Prelude
 import Data.List (group)
 import System.Exit (exitFailure, exitSuccess)
 import qualified Data.List.NonEmpty as NE
-import Prelude (maybe, error)
 
 main :: IO ()
 main = do

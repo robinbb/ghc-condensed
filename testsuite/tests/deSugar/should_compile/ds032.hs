@@ -3,14 +3,7 @@
 module ShouldCompile where
 
 
-import Data.Eq ((==))
-import Prelude (fromRational)
-import Prelude (error)
-
-import Data.Bool (Bool)
-import Data.Int (Int)
-import Data.String (String)
-import Prelude (Float)
+import Prelude hiding (seq)
 
 flatten :: Int          -- Indentation
         -> Bool         -- True => just had a newline

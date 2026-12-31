@@ -1,6 +1,6 @@
 module OverloadedRecFlds10_C (F(..)) where
 
-import Data.Char (Char)
+import Prelude
 
 import OverloadedRecFlds10_A
 

@@ -5,16 +5,7 @@
 
 module Main where
 
-import Prelude (fromInteger, fromRational)
-
-import Data.Bool (Bool(False, True), (&&))
-import Data.Function (($))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<=), (>), (>=)))
-import Data.Int (Int)
-import Text.Read (read)
-import Prelude (Float, Fractional((/)), Integral(div), Num((*), (+), (-)),
-                fromIntegral, seq)
+import Prelude
 
 import Control.Monad
 import System.Environment

@@ -7,16 +7,7 @@
 
 module T25703a where
 
-import Prelude (fromInteger, fromRational)
-
-import Data.List (unlines, (++))
-import Data.Maybe (Maybe(Just))
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import Prelude (Double, Num((*), (+)), error, fromIntegral)
+import Prelude
 
 import Data.Kind
 import Data.Type.Equality

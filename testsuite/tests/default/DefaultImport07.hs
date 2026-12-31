@@ -2,7 +2,7 @@
 
 {-# LANGUAGE Haskell2010, NamedDefaults #-}
 
-import System.IO (putStrLn)
+import Prelude
 import ExportMonoidProduct ()
 import ExportMonoidSum ()
 

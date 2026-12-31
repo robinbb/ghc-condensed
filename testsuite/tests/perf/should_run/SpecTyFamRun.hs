@@ -2,16 +2,9 @@
 {-# OPTIONS_GHC -fno-spec-constr #-}
 module Main(main) where
 
-import Prelude (fromInteger)
-
-import Data.List (map, sum)
-import Data.Tuple (snd)
-import Data.Function (($), (.))
-import Data.String (String)
-import System.IO (print)
+import Prelude
 
 import SpecTyFam_Import (specMe)
-import GHC.Exts
 
 -- We want to see a specialization of `specMe` which doesn't take a dictionary at runtime.
 

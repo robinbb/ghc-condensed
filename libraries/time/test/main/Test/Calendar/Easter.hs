@@ -2,12 +2,7 @@ module Test.Calendar.Easter (
     testEaster,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.List (concatMap, map, unlines, unwords, (++))
-import Data.Function (($))
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 import Data.Time.Calendar
 import Data.Time.Calendar.Easter

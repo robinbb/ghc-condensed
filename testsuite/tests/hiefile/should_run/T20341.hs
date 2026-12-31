@@ -3,20 +3,7 @@
 
 module Main where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.List (lines, map, unlines, (++))
-import Data.Maybe (Maybe(Just), maybe)
-import Data.Either (Either(Right))
-import Data.Bool (Bool(True))
-import Data.Function (flip, id, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (print, putStr, putStrLn)
-import Prelude (error)
+import Prelude
 
 import TestUtils
 import qualified Data.Map as M
@@ -41,10 +28,10 @@ h = show (MkT True)
 --   ^ this is point'
 
 point :: (Int, Int)
-point = (36,6)
+point = (23,6)
 
 point' :: (Int, Int)
-point' = (40,6)
+point' = (27,6)
 
 selectPoint' :: HieFile -> (Int,Int) -> HieAST Int
 selectPoint' hf loc =

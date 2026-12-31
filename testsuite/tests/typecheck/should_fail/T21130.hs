@@ -1,11 +1,6 @@
 module T21130 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Enum (Enum)
-import Data.Int (Int)
+import Prelude
 
 type family Item l
 type instance Item [a] = a

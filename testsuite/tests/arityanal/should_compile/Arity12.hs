@@ -1,8 +1,6 @@
 module F12 where
 
-import Prelude (fromInteger)
-
-import Prelude (Num((+)))
+import Prelude
 
 f12 = let f g x = g x
           h = (+)

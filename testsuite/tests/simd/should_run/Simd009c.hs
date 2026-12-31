@@ -5,15 +5,7 @@
 
 module Simd009c where
 
-import Control.Monad ((>>))
-
-import Data.List ((++))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative((*>)))
-import Data.Eq (Eq((==)))
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
+import Prelude
 
 import Control.Monad ( unless )
 import GHC.Exts

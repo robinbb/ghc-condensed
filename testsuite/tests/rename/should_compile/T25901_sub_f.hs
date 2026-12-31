@@ -9,9 +9,7 @@ module T25901_sub_f
     , type K (type ..) -- exports type K and its constructor K1
     ) where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 class C a where
   data D a

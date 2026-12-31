@@ -1,6 +1,6 @@
 module HolesInfix where
 
-import Data.Int (Int)
+import Prelude
 
 f, g, q :: Int -> Int -> Int
 f x y = _ x y

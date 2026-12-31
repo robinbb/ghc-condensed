@@ -2,14 +2,7 @@
 -- for fully instantiated unit ids.
 module Distribution.Utils.Base62 (hashToBase62) where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Data.Ord (Ord((<)))
-import Data.String (String)
-import Prelude (Num((+), (-)))
+import Prelude
 
 import Data.Char (chr)
 import GHC.Fingerprint (Fingerprint (..), fingerprintString)

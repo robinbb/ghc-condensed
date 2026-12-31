@@ -9,14 +9,7 @@
 
 
 
-> import Prelude (fromInteger)
-> import Prelude (error)
-> import Data.List (filter, map)
-> import Data.Bool (otherwise, (||))
-> import Data.Function ((.))
-> import Data.Ord (Ord((<), (>)))
-> import Data.String (String)
-> import Prelude (Num((+)), fromIntegral)
+> import Prelude
 > import Params (Button,Command(..),delimiter,buttonIndent,buttonWidth,buttons,
 >                buttonHeight)
 > import EuclidGMS (inScreen,Point(..),mkPoint)

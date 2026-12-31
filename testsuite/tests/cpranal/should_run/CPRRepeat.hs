@@ -1,6 +1,4 @@
-import Prelude (fromInteger)
-import Data.List ((!!))
-import System.IO (print)
+import Prelude
 repeat' :: x -> [x]
 repeat' x = x : repeat' x
 

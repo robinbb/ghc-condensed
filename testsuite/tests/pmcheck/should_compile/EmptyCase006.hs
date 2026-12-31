@@ -3,8 +3,7 @@
 -- Check interaction between Newtypes and GADTs
 module EmptyCase006 where
 
-import Data.Bool (Bool)
-import Data.Int (Int)
+import Prelude
 
 import Data.Kind (Type)
 

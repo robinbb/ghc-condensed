@@ -5,9 +5,7 @@
 
 module Main where
 
-import Data.Function (($), (.))
-import Text.Show (Show(show))
-import System.IO (IO, print)
+import Prelude
 
 import GHC.Exts
 

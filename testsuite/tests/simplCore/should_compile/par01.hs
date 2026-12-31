@@ -1,6 +1,6 @@
 module Par01 where
 
-import Data.Int (Int)
+import Prelude
 
 import GHC.Conc
 

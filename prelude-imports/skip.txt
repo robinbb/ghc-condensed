@@ -18,6 +18,8 @@ external-packages/projects/purescript/vendored/happy-lib-*/data/*.hs
 # Parser test fixtures, read as data and compared with golden files (the
 # same list as FIXTURES in external-packages/lib/strip.rb).
 external-packages/haskell-src-exts/tests/examples/*
+# What zinza generates from its test templates, kept beside them.
+external-packages/projects/cabal/vendored/zinza-0.2.1/fixtures/*
 # Haskell literals a test reads as data (http2's EncodeSpec `read`s this
 # file); found by the corpus test diff of phase 0.
 external-packages/http2/bench-hpack/*

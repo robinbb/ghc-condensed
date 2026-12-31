@@ -1,6 +1,4 @@
-import Control.Monad ((>>=), (>>))
-import Data.Function (($))
-import System.IO (print)
+import Prelude
 import Control.Concurrent
 import Control.Exception
 

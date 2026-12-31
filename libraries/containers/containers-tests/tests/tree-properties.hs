@@ -1,32 +1,7 @@
 {-# LANGUAGE CPP #-}
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Data.List (concat, concatMap, foldl',
-                  foldl1, foldr, foldr1, length, map, maximum,
-                  reverse, sum, take,
-                  (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Tuple (snd)
-import Data.Function (const, flip, id, ($), (.))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mappend, mempty))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>=)))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Foldable (Foldable(foldMap, minimum, product))
-import Data.Traversable (Traversable(traverse))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<=)))
-import Data.Int (Int)
-import Text.Show (Show)
-import System.IO (IO)
-import Prelude (Integral(mod),
-                Num((*), (+), (-)), error,
-                seq)
+import Prelude
 import Data.Tree as T
-
-import Control.Applicative (liftA2)
 
 import Test.Tasty
 import Test.Tasty.HUnit
@@ -45,9 +20,6 @@ import Data.List.NonEmpty (NonEmpty (..))
 import qualified Data.List.NonEmpty as NE
 import Data.Proxy (Proxy(..))
 import Data.Traversable (foldMapDefault)
-#if !(MIN_VERSION_base(4,11,0))
-import Data.Semigroup (Semigroup ((<>)))
-#endif
 #if MIN_VERSION_base(4,18,0)
 import qualified Data.Foldable1 as Foldable1
 #endif

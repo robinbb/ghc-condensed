@@ -1,2 +1,2 @@
-import Prelude (error)
+import Prelude
 main = error "hi"

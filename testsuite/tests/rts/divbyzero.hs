@@ -6,9 +6,7 @@ We want the RTS to catch it instead.
 
 module Main where
 
-import Prelude (fromInteger)
-
-import System.IO (print)
+import Prelude
 
 import GHC.Base
 

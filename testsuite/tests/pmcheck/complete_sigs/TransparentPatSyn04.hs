@@ -8,7 +8,7 @@
 -- scrutinising the view instead.
 module TransparentPatSyn04 where
 
-import Prelude (Bool(..), Show, error)
+import Prelude
 
 data Choice a = Choice Bool a
 

@@ -1,13 +1,6 @@
 module Main (main) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (drop, take, (++))
-import Data.Function (($))
-import Data.Int (Int)
-import System.IO (IO, print)
-import Prelude (undefined)
+import Prelude
 
 import Data.List (inits, inits1, tails, tails1)
 

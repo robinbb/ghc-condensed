@@ -2,15 +2,7 @@
 
 module Text.EditDistance.MonadUtilities where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (foldr)
-import Data.Bool (otherwise)
-import Control.Monad (Monad(return, (>>=)))
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 {-# INLINE loopM_ #-}
 loopM_ :: Monad m => Int -> Int -> (Int -> m ()) -> m ()

@@ -5,7 +5,7 @@
 
 module T22216c where
 
-import Prelude (Ordering)
+import Prelude hiding (Eq, Ord)
 
 class Eq a where
 class Eq a => Ord a where

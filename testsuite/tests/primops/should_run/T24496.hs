@@ -1,8 +1,6 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnboxedTuples #-}
-import Control.Monad ((>>))
-import Data.Function (($))
-import System.IO (IO, print)
+import Prelude
 import GHC.Exts
 
 twoProductFloat# :: Float# -> Float# -> (# Float#, Float# #)

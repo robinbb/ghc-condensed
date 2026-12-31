@@ -2,9 +2,7 @@
 
 module InlinePatSyn_InlinableBuilder where
 
-import Prelude (fromInteger)
-
-import Prelude (Num((+)))
+import Prelude
 
 -- Pattern with "INLINE" pragma, both builder and matcher should be inlined
 pattern InlinablePattern a = [[[[a]]]]

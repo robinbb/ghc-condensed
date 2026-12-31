@@ -4,5 +4,5 @@ Assertion failed
 
 HasCallStack backtrace:
   throwIO, called at libraries/ghc-internal/src/GHC/Internal/IO/Exception.hs:444:5 in ghc-internal:GHC.Internal.IO.Exception
-  assert, called at assert.hs:9:11 in main:Main
+  assert, called at assert.hs:7:11 in main:Main
 

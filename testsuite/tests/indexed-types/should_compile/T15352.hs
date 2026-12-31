@@ -3,7 +3,7 @@
 
 module T15352 where
 
-import Prelude (type (~))
+import Prelude
 
 import Data.Kind
 

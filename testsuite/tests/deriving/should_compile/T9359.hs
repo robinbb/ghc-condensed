@@ -1,7 +1,6 @@
 module Fam where
 
-import Data.Eq (Eq)
-import Text.Show (Show)
+import Prelude
 
 import Data.Kind (Type)
 

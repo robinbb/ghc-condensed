@@ -5,10 +5,7 @@ module Help(
        helptget, helpt4, helpquit, helpbt, helppic, helpdesign,
        helpdsave, helpdclear, helpdget, inithelp, errmes) where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Char (Char)
+import Prelude
 
 import Layout
 import Mgrfuns

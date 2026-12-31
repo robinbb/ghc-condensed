@@ -4,9 +4,7 @@
 {-# LANGUAGE BangPatterns #-}
 module Lib where
 
-import Data.Bool (Bool(False, True))
-import Data.Function (const)
-import Prelude (seq)
+import Prelude
 
 import Data.Void
 

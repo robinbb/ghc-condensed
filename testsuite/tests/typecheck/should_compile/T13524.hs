@@ -5,12 +5,7 @@
 
 module Main (main, Expr(..)) where
 
-import Control.Monad ((>>))
-import Data.Function (($))
-import Data.Int (Int)
-import Data.String (String)
-import System.IO (IO, putStrLn)
-import Prelude (undefined)
+import Prelude
 type Empty a = ()
 
 foo :: expr a -> expr a -> expr (Empty a)

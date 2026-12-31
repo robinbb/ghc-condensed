@@ -2,7 +2,7 @@
 
 module T14747 where
 
-import Prelude (fromInteger)
+import Prelude
 
 import T14747A
 

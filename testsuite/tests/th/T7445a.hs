@@ -1,11 +1,6 @@
 module T7445a ( foo ) where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Nothing))
-import Data.Function (const)
-import Text.Show (Show)
-import Prelude (Integer)
+import Prelude
 
 import Data.Data
 import Language.Haskell.TH.Quote

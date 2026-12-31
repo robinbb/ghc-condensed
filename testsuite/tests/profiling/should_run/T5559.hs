@@ -1,9 +1,4 @@
-import Prelude (fromInteger)
-import Prelude (error)
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>=)))
-import System.IO (IO, print)
-import Prelude (Integer, Num((+), (-)))
+import Prelude
 føb :: Integer -> Integer
 føb n
   | n == 0 = 0

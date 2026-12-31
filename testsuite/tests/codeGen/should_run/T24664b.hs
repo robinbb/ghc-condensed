@@ -5,10 +5,7 @@
 
 module Main where
 
-import Data.List ((++))
-import Control.Monad (Monad((>>)))
-import Data.String (String)
-import System.IO (IO, putStrLn)
+import Prelude
 
 import GHC.Exts (Int64#, intToInt64#, uncheckedIShiftRL64#)
 

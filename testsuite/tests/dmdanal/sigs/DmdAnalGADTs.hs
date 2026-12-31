@@ -1,9 +1,6 @@
 module DmdAnalGADTs where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 -- This tests the effect of different types in branches of a case
 

@@ -1,8 +1,6 @@
 module T25837Module where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 data MyType = MyType Int
 

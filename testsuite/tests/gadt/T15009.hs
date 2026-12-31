@@ -1,8 +1,7 @@
 
 module T15009 where
 
-import Data.Bool (not)
-import Prelude (type (~))
+import Prelude
 
 -- T2 is an ordinary H98 data type,
 -- and f2 should typecheck with no problem

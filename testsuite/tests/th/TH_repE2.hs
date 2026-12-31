@@ -3,15 +3,7 @@
 module Main
 where
 
-import Prelude (fromInteger, fromRational)
-
-import Data.Char (Char)
-import Control.Monad (mapM_)
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
-import Prelude (Double, Float, Integer)
+import Prelude
 
 main :: IO ()
 main = mapM_ putStrLn [show an_integral, show an_int, show an_integer,

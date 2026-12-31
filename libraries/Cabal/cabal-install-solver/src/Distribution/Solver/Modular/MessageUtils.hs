@@ -9,17 +9,7 @@ module Distribution.Solver.Modular.MessageUtils (
   withinRange
 ) where
 
-import Prelude (fromInteger)
-
-import Data.List (map, unwords, (++))
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool, otherwise)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Data.Ord (Ord((<=)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 import Data.Foldable (minimumBy)
 import Data.Ord (comparing)

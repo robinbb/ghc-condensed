@@ -2,7 +2,7 @@
 {-# LANGUAGE UnicodeSyntax #-}
 module Linear15 where
 
-import Data.Int (Int)
+import Prelude
 
 correctWhere :: Int ⊸ Int
 correctWhere a = g a

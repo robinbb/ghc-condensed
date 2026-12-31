@@ -3,19 +3,7 @@
 -- 
 module Main where 
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.List (reverse, span, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (otherwise, (&&))
-import Data.Ord (Ord((<), (>), (>=)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (getContents, putStr)
-import Prelude (Num((+)))
+import Prelude
 
 import Data.Char -- 1.3
 

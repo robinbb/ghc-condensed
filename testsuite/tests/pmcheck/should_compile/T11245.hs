@@ -1,12 +1,7 @@
 module T11245 where
 
 
-import Control.Monad ((>>))
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True))
-import System.IO (print)
-import Prelude (odd)
+import Prelude
 
 foo x = do
   let a | Just i <- x

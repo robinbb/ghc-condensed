@@ -1,14 +1,6 @@
 module Main where
 
-import Control.Monad (fail, (>>=), (>>))
-
-import Data.List (elem)
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool(True))
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import System.IO (print)
+import Prelude
 
 import GHC
 import GHC.Unit.State

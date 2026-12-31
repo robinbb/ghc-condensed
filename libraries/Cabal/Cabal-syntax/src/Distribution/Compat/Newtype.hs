@@ -12,7 +12,7 @@ module Distribution.Compat.Newtype
   , unpack'
   ) where
 
-import Data.Function (id, (.))
+import Prelude
 
 import Data.Coerce (Coercible, coerce)
 import Data.Functor.Identity (Identity (..))

@@ -4,7 +4,7 @@
 
 module T15798b () where
 
-import Data.Eq (Eq)
+import Prelude
 
 data Foo a = Foo a
 

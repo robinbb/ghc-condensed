@@ -1,14 +1,6 @@
 module T5858 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Tuple (fst)
-import Data.Function ((.))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (type (~))
+import Prelude
 
 class InferOverloaded a where
   infer :: a -> String

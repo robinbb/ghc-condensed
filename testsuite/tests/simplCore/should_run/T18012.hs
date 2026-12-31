@@ -1,7 +1,6 @@
 module Main (main) where
 
-import Data.Bool (Bool(False, True))
-import System.IO (IO, print)
+import Prelude
 
 {- This program is designed to check that case-of-known-constructor
 fires even if an application of a DataCon wrapper is floated out:

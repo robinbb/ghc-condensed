@@ -2,7 +2,7 @@
 {-# LANGUAGE ExtendedDefaultRules #-}
 module T10971a where
 
-import Data.List (length)
+import Prelude
 
 import Data.Traversable (fmapDefault)
 

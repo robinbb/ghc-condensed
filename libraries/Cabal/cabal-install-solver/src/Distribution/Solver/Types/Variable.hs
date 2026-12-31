@@ -1,6 +1,6 @@
 module Distribution.Solver.Types.Variable where
 
-import Prelude (Eq, Show)
+import Prelude
 
 import Distribution.Solver.Types.OptionalStanza
 

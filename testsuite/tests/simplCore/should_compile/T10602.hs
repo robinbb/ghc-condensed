@@ -5,7 +5,7 @@
 module T10602 where
 
 -- Copy-pasting T10602b.hs into the current module makes the problem go away.
-import Prelude (fromInteger)
+import Prelude hiding (foldr, splitAt, (>>))
 
 import T10602b
 

@@ -4,11 +4,7 @@
 module T24582(woo) where
 
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Data.String (String)
-import Prelude (error)
+import Prelude
 
 foo :: String -> Int -> a
 {-# NOINLINE foo #-}

@@ -1,7 +1,6 @@
 module B.C where
 
-import Data.Int (Int)
-import Text.Show (Show)
+import Prelude
 
 newtype T = T Int
  deriving Show

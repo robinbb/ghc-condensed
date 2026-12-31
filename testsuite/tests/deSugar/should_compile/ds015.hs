@@ -1,7 +1,7 @@
 -- !!! ds015 -- lambdas
 --
 module ShouldCompile where
-import Prelude (error)
+import Prelude
 
 f x = ( \ x' -> x' ) x
 

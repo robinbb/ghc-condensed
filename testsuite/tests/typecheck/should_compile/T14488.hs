@@ -1,8 +1,7 @@
 
 module T14488 where
 
-import Data.Functor (Functor, (<$>))
-import Data.Eq (Eq)
+import Prelude
 
 type Lens' s a = forall f. Functor f => (a -> f a) -> s -> f s
 

@@ -3,13 +3,7 @@
 
 module Main where
 
-import Control.Monad ((>>=))
-
-import Data.Bool (Bool(True))
-import Data.Char (Char)
-import Control.Monad (Monad(return))
-import System.IO (IO, putStrLn)
-import Prelude (error)
+import Prelude
 
 import qualified Control.Exception as Exception
 

@@ -1,5 +1,5 @@
 {-# LANGUAGE OverloadedRecordDot #-}
 
-import Prelude (undefined)
+import Prelude
 
 main = undefined

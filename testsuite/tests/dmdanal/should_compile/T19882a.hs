@@ -2,7 +2,7 @@
 
 module T19882a where
 
-import Prelude (fromInteger)
+import Prelude
 
 import GHC.Exts
 

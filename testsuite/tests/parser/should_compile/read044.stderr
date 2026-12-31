@@ -1,4 +1,4 @@
 
-read044.hs:7:13: error: [GHC-53633]
+read044.hs:6:13: error: [GHC-53633]
     Pattern match is redundant
     In a case alternative: False -> ...

@@ -2,10 +2,7 @@
  
 module T3262 where
 
-import Prelude (fromInteger)
-
-import Control.Monad (Monad(return, (>>=)))
-import Prelude (Num((+)))
+import Prelude
 
 f x = let _ignored = 10 in
       let _ignored = 20 in

@@ -1,6 +1,6 @@
 module ConstraintSubstitutions where
 
-import Data.Ord (Ord)
+import Prelude
 
 g :: Ord a => [a] -> a
 g = _

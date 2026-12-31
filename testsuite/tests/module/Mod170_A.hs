@@ -1,5 +1,5 @@
 module Mod170_A (Type(..)) where
 
-import Data.Int (Int)
+import Prelude
 
 data Type = Constr { field :: Int }

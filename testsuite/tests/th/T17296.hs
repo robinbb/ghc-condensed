@@ -1,13 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T17296 where
 
-import Control.Monad ((>>), (>>=))
-
-import Data.Maybe (Maybe)
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Function (($))
-import Control.Applicative (Applicative(pure))
+import Prelude
 
 import Data.Foldable
 import Data.Kind

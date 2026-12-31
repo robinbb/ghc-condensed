@@ -1,9 +1,7 @@
 {-# OPTIONS_GHC -fshow-hole-constraints #-}
 {-# LANGUAGE TypeOperators #-}
 module HoleConstraints where
-import Data.Eq (Eq)
-import Data.String (String)
-import Text.Show (Show)
+import Prelude
 import Data.Type.Equality hiding (castWith)
 
 -- "from the signature of f1"

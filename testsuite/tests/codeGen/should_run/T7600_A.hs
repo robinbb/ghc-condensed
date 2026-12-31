@@ -2,15 +2,7 @@
 -- See file T7600 for main description.
 module T7600_A (test_run, narrow, widen, castFloatToWord64Array) where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.List (map, (++))
-import Data.Function (($))
-import Data.Int (Int)
-import Data.String (String)
-import System.IO (IO, print)
-import Prelude (realToFrac)
+import Prelude
 
 import Control.Monad.ST
 import Data.Array.Unsafe( castSTUArray )

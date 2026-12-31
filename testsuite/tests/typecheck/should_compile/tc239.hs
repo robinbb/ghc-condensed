@@ -3,9 +3,7 @@
 
 module ShouldCompile where
 
-import Control.Monad (Monad(return))
-import Text.Show (Show)
-import Prelude (undefined)
+import Prelude
 
 import Tc239_Help
 

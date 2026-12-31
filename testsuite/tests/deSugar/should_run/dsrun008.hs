@@ -1,5 +1,3 @@
 -- !!! Double irrefutable pattern (bug in Hugs98, 29/8/2001)
-import Data.Eq ((==))
-import Prelude (fromInteger)
-import System.IO (print)
+import Prelude
 main = print (case (1,2) of ~(~(2,x)) -> x)

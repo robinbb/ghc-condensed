@@ -2,7 +2,7 @@
 
 module T22647 where
 
-import Prelude (error)
+import Prelude
 
 import Data.Kind
 

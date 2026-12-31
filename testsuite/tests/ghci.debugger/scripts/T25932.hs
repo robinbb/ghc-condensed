@@ -1,6 +1,4 @@
-import Control.Monad ((>>=))
-import Control.Monad (Monad(return))
-import System.IO (print)
+import Prelude
 import System.Environment
 doSomething = print "hi"
 doBye = return "bye"

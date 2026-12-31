@@ -1,11 +1,6 @@
 module A (B(..), f) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Data.Ord (Ord((>=)))
-import Data.Enum (Enum)
-import Data.Int (Int)
+import Prelude
 
 -- This checks that the order of dictionary binds doesn't depend on the
 -- order of Uniques.

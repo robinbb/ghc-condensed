@@ -2,17 +2,7 @@ module Move (
   Move(Move), MoveInFull(MoveInFull),
   showMoveInFull, showMoves, moveDetailsFor, kingincheck) where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.List (any, concat, foldr, map, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Bool (Bool(True), not, (&&), (||))
-import Data.Function (const, id, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(max, min, (<), (<=)))
-import Data.String (String)
-import Prelude (Num(abs, (*), (+), (-)))
+import Prelude
 
 import Board
 

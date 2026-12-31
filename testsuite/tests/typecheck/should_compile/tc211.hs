@@ -10,10 +10,8 @@
 
 module ShouldCompile where
 
-import Prelude (fromInteger, maybe, error)
+import Prelude
 
-import Data.Function (id)
-import Data.Int (Int)
 import qualified Data.List.NonEmpty as NE
 
 xs :: [forall a. a->a]

@@ -4,12 +4,7 @@
 
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.List (take)
-import Text.Show (Show(show))
-import System.IO (putStrLn)
-import Prelude (Num((+)))
+import Prelude
 
 main = putStrLn (show output)
   where

@@ -1,3 +1,3 @@
 module T16453S where
-import System.IO (putStrLn)
+import Prelude
 main = putStrLn "T16453S"

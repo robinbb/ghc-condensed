@@ -19,7 +19,7 @@ import Kernel
 import Core_datatype
 
 import Vtslib ()
-import Prelude (error)
+import Prelude
 
 type Tag_table = [ Tag ]
 

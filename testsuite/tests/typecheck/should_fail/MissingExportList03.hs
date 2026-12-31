@@ -1,7 +1,7 @@
 {-# OPTIONS_GHC -Werror -Wmissing-export-lists #-}
 module ShouldFail where
 
-import Data.String (String)
+import Prelude
 
 foo :: String
 foo = "foo"

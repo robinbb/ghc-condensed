@@ -23,21 +23,15 @@ module System.Exit
      die
      ) where
 
-import GHC.Internal.Control.Monad ((>>))
-import GHC.Internal.Num (fromInteger)
-
 import GHC.IO.Exception
        (
            IOErrorType (InvalidArgument),
            IOException (IOError),
            ExitCode (ExitSuccess, ExitFailure)
        )
-import Control.Exception (throwIO, ioError)
-import Data.Bool (otherwise)
-import Data.Maybe (Maybe (Nothing))
-import Data.String (String)
-import Data.Eq ((/=))
-import System.IO (IO, hPutStrLn, stderr)
+import Control.Exception (throwIO)
+import Prelude
+import System.IO (hPutStrLn, stderr)
 import GHC.Internal.Num as Rebindable( Num, fromInteger ) -- For known-key names
 import qualified GHC.Internal.Stack.Types as Rebindable (SrcLoc(..), pushCallStack, emptyCallStack)
 import qualified GHC.Internal.Types as Rebindable (unpackCString#, unpackCStringUtf8#)

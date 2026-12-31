@@ -1,7 +1,7 @@
 
 module STree where
 
-import Prelude (undefined)
+import Prelude
 
 data STree a where
     STreeIM :: {

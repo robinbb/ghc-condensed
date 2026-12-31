@@ -10,11 +10,7 @@ module PluralS (defaultingNum, defaultingNumAndShow, redundantNum, redundantMult
 
 
 
-import Prelude (fromInteger)
-
-import Data.Eq (Eq)
-import Text.Show (Show(show))
-import Prelude (Num, seq)
+import Prelude
 
 -- Defaulting type classes
 

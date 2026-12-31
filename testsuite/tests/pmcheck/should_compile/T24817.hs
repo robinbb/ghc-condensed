@@ -1,8 +1,7 @@
 
 module T24817 where
 
-import Data.Bool (Bool(False, True))
-import Prelude (error)
+import Prelude
 
 data SBool b where
   STrue :: SBool True

@@ -1,7 +1,7 @@
 
 module C where
 
-import Data.String (String)
+import Prelude
 
 import A
 import B

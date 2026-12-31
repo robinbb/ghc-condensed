@@ -1,13 +1,4 @@
-import Data.Eq ((==))
-import Prelude (fromInteger)
-import Data.List (length, map, repeat, zip)
-import Data.Bool (Bool(True), (&&))
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Data.Eq (Eq((/=)))
-import Data.Int (Int)
-import Text.Read (read)
-import Prelude (Num((+), (-)), ($!))
+import Prelude
 import System.Environment
 import Control.Monad
 import Control.Concurrent

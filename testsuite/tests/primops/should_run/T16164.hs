@@ -1,12 +1,4 @@
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Data.List (replicate, reverse, (++))
-import Data.Bool (Bool, (&&))
-import Data.Function ((.))
-import Control.Monad (mapM_)
-import Data.Eq (Eq((==)))
-import System.IO (IO, print)
-import Prelude (Integral)
+import Prelude
 import Data.Bits        (FiniteBits (..))
 import Data.Char        (intToDigit)
 import Data.Word        (Word8, Word16, Word32, Word64, bitReverse8,

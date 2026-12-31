@@ -1,9 +1,4 @@
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Data.Bool (Bool(True))
-import Data.Function (($))
-import Control.Monad (Monad((>>=)))
-import System.IO (print, putStrLn)
+import Prelude
 import Control.Concurrent
 import System.Mem ( performGC )
 import System.Mem.Weak ( addFinalizer )

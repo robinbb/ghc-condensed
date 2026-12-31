@@ -4,7 +4,7 @@ module T25257 where
 
 import GHC.IsList (fromListN, toList)
 
-import Prelude (Bool(..))
+import Prelude
 
 null :: [a] -> Bool
 null [] = True

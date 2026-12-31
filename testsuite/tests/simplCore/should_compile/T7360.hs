@@ -3,7 +3,7 @@
 
 module T7360 where
 
-import Data.Int (Int)
+import Prelude
 
 import GHC.List as L
 

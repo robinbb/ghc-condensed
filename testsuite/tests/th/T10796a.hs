@@ -1,10 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T10796a where
 
-import Prelude (fromInteger)
-
-import Data.Char (Char)
-import Data.Int (Int)
+import Prelude
 
 import Data.Ratio
 import Data.Set (Set, fromList)

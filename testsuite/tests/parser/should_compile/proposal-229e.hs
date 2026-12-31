@@ -2,7 +2,7 @@
 
 module Proposal229e ((!), f) where
 
-import Data.Maybe (Maybe(Just, Nothing))
+import Prelude
 
 (!) :: Maybe a -> a -> (a, a)
 f :: a -> a

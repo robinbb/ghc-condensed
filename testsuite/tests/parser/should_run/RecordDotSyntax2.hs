@@ -1,14 +1,7 @@
 {-# LANGUAGE OverloadedRecordDot #-}
 
-import Control.Monad ((>>))
+import Prelude
 import GHC.Records (getField)
-import Prelude (fromInteger)
-import Data.Function (($))
-import Data.Eq (Eq)
-import Data.Int (Int)
-import Text.Show (Show)
-import System.IO (print, putStrLn)
-import Prelude (Num((+)))
 data Foo = Foo { foo :: Bar } deriving (Show, Eq)
 data Bar = Bar { bar :: Baz } deriving (Show, Eq)
 data Baz = Baz { baz :: Quux } deriving (Show, Eq)

@@ -1,13 +1,7 @@
 {-# LANGUAGE Strict #-}
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Control.Monad (mapM_)
-import Data.Int (Int)
-import Data.String (String)
-import System.IO (IO, putStrLn)
+import Prelude
 
 import Debug.Trace
 

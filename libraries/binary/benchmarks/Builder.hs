@@ -6,20 +6,7 @@
 
 module Main (main) where
 
-import Data.Eq ((==))
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (replicate)
-import Data.Bool (Bool(False))
-import Data.Function (($), (.))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import System.IO (IO)
-import Prelude (Integral(div), Num((*), (+), (-)), fromIntegral, seq,
-                undefined, (^))
-
+import Prelude
 
 import Control.DeepSeq
 import Control.Exception (evaluate)

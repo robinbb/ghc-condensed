@@ -4,12 +4,7 @@
 
 module T13098 where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True))
-import Data.Maybe (Maybe(Nothing))
-import Control.Monad (sequence)
-import Data.Int (Int)
+import Prelude
 
 import Language.Haskell.TH
 

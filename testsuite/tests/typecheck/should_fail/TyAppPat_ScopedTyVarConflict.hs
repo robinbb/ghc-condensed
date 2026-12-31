@@ -3,10 +3,7 @@
 
 module Main where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.String (String)
-import Data.Monoid (Monoid(mempty))
-import System.IO (print)
+import Prelude
 
 -- Shouldn't work because we don't accept multiple occurrences of a binding variable.
 foo :: forall a. Monoid a => Maybe a -> a

@@ -1,7 +1,6 @@
 module T20598b where
 
-import Data.List (map)
-import Data.Function (id, (.))
+import Prelude
 
 import T20598a
 

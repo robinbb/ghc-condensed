@@ -1,11 +1,5 @@
 module Hide(hiddenline) where
-import Prelude (fromInteger)
-import Data.List (concat, foldr, map, maximum, minimum)
-import Data.Bool (Bool)
-import Data.Function ((.))
-import Data.Ord (Ord(max, min))
-import Data.Int (Int)
-import Prelude (Fractional((/)), Num((-)))
+import Prelude
 import Numbers
 import Vectors
 import EdgePlate

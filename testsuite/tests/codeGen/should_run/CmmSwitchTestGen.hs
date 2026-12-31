@@ -2,9 +2,7 @@
 
 -- Generates CmmSwitchTest.hs
 
-import Data.Function (($), (.))
-import Text.Show (Show(show))
-import System.IO (IO, print)
+import Prelude
 import qualified Data.Set as S
 import Data.Int
 import Data.Word

@@ -3,15 +3,7 @@
 {-# LANGUAGE BangPatterns #-}
 module Main where
 
-import Prelude (fromInteger, fromRational)
-
-import Data.List (length, take, (++))
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure))
-import Data.Ord (Ord((<)))
-import Text.Show (Show(show))
-import Prelude (Integral(div), Num((*)), error, fromIntegral, (^))
+import Prelude
 
 import GHC.Exts
 import GHC.IO

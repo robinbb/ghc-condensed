@@ -1,8 +1,6 @@
 -- Not run on mingw, because of /dev/null use
 
-import Control.Monad ((>>), (>>=))
-import System.IO (putStr)
-import Prelude (ioError, userError)
+import Prelude
 import System.Cmd (system)
 import System.Exit (ExitCode(..), exitWith)
 

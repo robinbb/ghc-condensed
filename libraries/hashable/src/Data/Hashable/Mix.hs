@@ -7,11 +7,7 @@ module Data.Hashable.Mix (
     mixHash,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Data.Word (Word)
-import Prelude (Num((*), (+)))
+import Prelude
 
 #include "MachDeps.h"
 

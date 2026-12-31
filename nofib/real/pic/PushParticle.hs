@@ -5,12 +5,7 @@
 --
 module PushParticle (pushParticle) where
 
-import Prelude (fromInteger, fromRational)
-import Prelude (error)
-
-import Data.Ord (Ord(max, (<), (>=)))
-import Prelude (Fractional((/)), Integral(rem), Num(abs, (*), (+), (-)),
-                RealFrac(truncate), fromIntegral)
+import Prelude
 
 import  PicType
 import  Consts

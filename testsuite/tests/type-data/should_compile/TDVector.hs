@@ -1,7 +1,7 @@
 {-# LANGUAGE TypeData #-}
 module TDVector where
 
-import Data.Functor (Functor(fmap))
+import Prelude
 
 import Data.Kind (Type)
 

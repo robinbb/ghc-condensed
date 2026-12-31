@@ -1,7 +1,7 @@
 
 module T8970 where
 
-import Data.Bool (Bool(True))
+import Prelude
 
 import Data.Kind (Type)
 

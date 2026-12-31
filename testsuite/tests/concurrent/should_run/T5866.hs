@@ -1,7 +1,4 @@
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-import Data.Function (($))
-import System.IO (IO)
+import Prelude
 import GHC.Conc
 import Control.Exception
 import System.IO.Unsafe

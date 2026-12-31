@@ -3,10 +3,7 @@
 
 module T15681_PatSyn where
 
-import Control.Monad ((>>=))
-
-import Data.Char (Char)
-import Control.Monad (Monad(return))
+import Prelude
 
 import Data.Functor.Identity
 

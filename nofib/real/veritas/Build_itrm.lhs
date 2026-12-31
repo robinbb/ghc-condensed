@@ -2,13 +2,7 @@ itrm building functions used by parser
 
 > module Build_itrm where
 
-> import Prelude (fromInteger)
-> import Data.List (and, map, reverse, (++))
-> import Data.Bool (Bool(False, True), otherwise, (&&))
-> import Data.Function ((.))
-> import Data.String (String)
-> import Text.Read (read)
-> import Prelude (error)
+> import Prelude
 > import Data.Char(isDigit)--1.3
 > import Core_datatype
 

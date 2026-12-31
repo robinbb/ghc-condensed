@@ -3,8 +3,7 @@
 
 module Lib where
 
-import Data.List (reverse)
-import Data.Maybe (Maybe(Just, Nothing))
+import Prelude
 
 safeLast :: [a] -> Maybe a
 safeLast xs

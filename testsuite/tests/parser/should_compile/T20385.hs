@@ -1,5 +1,5 @@
 {-# LANGUAGE MultiWayIf #-}
 
-import Control.Applicative (Applicative(pure))
+import Prelude
 main = pure ()
 

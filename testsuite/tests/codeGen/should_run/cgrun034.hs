@@ -1,16 +1,5 @@
 -- !! fromRational woes
-import Prelude (fromRational)
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (>)))
-import Data.Int (Int)
-import Text.Show (shows)
-import System.IO (putStr)
-import Prelude (Double, Float, Fractional((/)), Integer,
-                Integral(div),
-                Num(abs, fromInteger, (*), (+), (-)), Real(toRational),
-                RealFloat(decodeFloat, encodeFloat, floatDigits, floatRadix,
-                  floatRange, scaleFloat), RealFrac(ceiling, round),
-                asTypeOf, (^^), (^))
+import Prelude
 import Data.Ratio -- 1.3
 
 main = putStr (

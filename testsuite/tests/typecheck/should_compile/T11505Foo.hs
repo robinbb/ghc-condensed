@@ -1,6 +1,6 @@
 module T11505Foo where
 
-import Data.Int (Int)
+import Prelude
 
 import T11505Bar ()
 -- #11505: this used to fail with:

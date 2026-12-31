@@ -3,10 +3,7 @@
 
 module T20602 where
 
-import Data.Bool (Bool(True), (&&))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>)))
-import Prelude (type (~))
+import Prelude
 
 f :: (Eq a, Ord a) => a -> Bool
 f x = x == x

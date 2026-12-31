@@ -15,14 +15,7 @@
 
 module Pic (pic) where
 
-import Prelude (fromInteger, fromRational)
-
-import Data.Bool (otherwise)
-import Data.Char (Char)
-import Data.Eq (Eq((==)))
-import Text.Show (Show(show))
-import Prelude (Floating(sqrt), Fractional((/)), Integral(rem),
-                Num((*), (+), (-)), fromIntegral)
+import Prelude
 
 import  PicType
 import  Consts

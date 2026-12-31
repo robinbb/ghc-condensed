@@ -17,23 +17,12 @@
  -}
 {-# LANGUAGE CPP #-}
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-import Data.List ((++))
-import Data.Bool (Bool(False, True), not, (||))
-import Data.Function (($))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (>=)))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Integer, Num(abs), fromIntegral, realToFrac)
+import Prelude
 import Control.Monad (replicateM_)
 
 import Data.Time.Clock
 import System.IO
 import qualified System.Directory as D
-import System.IO.Error
 import Control.Exception
 import Control.Concurrent (threadDelay)
 

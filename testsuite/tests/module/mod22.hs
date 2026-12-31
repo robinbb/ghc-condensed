@@ -1,5 +1,4 @@
 -- !!! Testing duplicate data constructors
-import Control.Monad (Monad(return))
-import System.IO (IO)
+import Prelude
 data T1 = K
 data T2 = K

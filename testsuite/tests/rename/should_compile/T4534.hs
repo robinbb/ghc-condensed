@@ -5,9 +5,7 @@
 
 module List where
 
-import Data.List (takeWhile, zip)
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord)
+import Prelude
 
 intersectFront :: Ord a => [a] -> [a] -> [a]
 intersectFront xs ys = [x | (x,y) <- zip xs ys, then takeWhile by x == y]

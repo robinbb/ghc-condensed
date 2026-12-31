@@ -1,8 +1,6 @@
 module T22662 where
 
-import Prelude (fromInteger)
-
-import Control.Monad (Monad(return), sequence_)
+import Prelude
 
 import Data.Set
 

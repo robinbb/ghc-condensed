@@ -3,12 +3,7 @@
 {-# LANGUAGE OverloadedLabels
   #-}
 
-import Control.Monad ((>>))
-import Data.List ((++))
-import Data.Char (Char)
-import Data.Function (($))
-import System.IO (print, putStrLn)
-import Prelude (type (~))
+import Prelude
 import GHC.OverloadedLabels
 import Data.Proxy ( Proxy(..) )
 import GHC.TypeLits ( KnownSymbol, symbolVal )

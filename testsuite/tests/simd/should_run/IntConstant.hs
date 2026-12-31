@@ -1,8 +1,7 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE ExtendedLiterals #-}
-import Data.Function (($))
-import System.IO (IO, print, putStrLn)
+import Prelude
 import GHC.Exts
 import GHC.Int
 import GHC.Word

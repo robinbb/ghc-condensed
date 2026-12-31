@@ -1,7 +1,7 @@
 
 module O where
 
-import Prelude (Bool, Int)
+import Prelude
 
 import F
 

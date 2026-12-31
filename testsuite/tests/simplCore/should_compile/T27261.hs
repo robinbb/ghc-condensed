@@ -2,9 +2,7 @@
 
 module T27261 (foo) where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Int (Int)
-import Data.String (String)
+import Prelude
 
 import T27261_aux (myError)
 

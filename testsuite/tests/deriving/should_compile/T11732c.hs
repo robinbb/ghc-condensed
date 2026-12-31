@@ -1,7 +1,7 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 module T11732c where
 
-import Data.Function (id, (.))
+import Prelude
 
 import Data.Kind
 

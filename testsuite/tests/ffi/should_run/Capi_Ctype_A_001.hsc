@@ -3,11 +3,7 @@
 
 module Capi_Ctype_A_001 where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Control.Monad (Monad(return))
+import Prelude
 
 #include "capi_ctype_001.h"
 

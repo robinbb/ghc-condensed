@@ -1,10 +1,7 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnboxedTuples #-}
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($))
+import Prelude
 import GHC.Exts
 import GHC.IO
 import ClosureSizeUtils

@@ -1,11 +1,7 @@
 {-# LANGUAGE PatternSynonyms #-}
 module Main where
 
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool(True))
-import Text.Show (Show)
-import System.IO (print)
-import Prelude (error)
+import Prelude
 
 pattern ReqNoProv :: Show a => a -> Maybe a
 pattern ReqNoProv{j} = Just j

@@ -2,7 +2,7 @@
 
 module T11399a where
 
-import Data.Function (id)
+import Prelude
 
 bar :: _
 (bar) = id

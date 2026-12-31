@@ -1,8 +1,6 @@
 module T7116 where
 
-import Prelude (fromRational)
-
-import Prelude (Double, Float, Num((*)))
+import Prelude
 
 -- this module tests strength reduction, i.e. turning floating
 -- point multiplication by two into addition:

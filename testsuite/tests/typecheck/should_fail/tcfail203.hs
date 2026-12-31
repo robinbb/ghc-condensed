@@ -6,7 +6,7 @@
 
 module Foo where
 
-import Prelude (fromInteger)
+import Prelude
 
 import GHC.Base
 

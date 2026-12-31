@@ -3,10 +3,7 @@
 {-# LANGUAGE ForeignFunctionInterface #-}
 
 
-import Prelude (fromInteger)
-import Data.Function (($))
-import System.IO (IO)
-import Prelude (Num((+)))
+import Prelude
 import Control.Concurrent
 import Control.Monad
 import Foreign.C.Types

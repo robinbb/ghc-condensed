@@ -1,6 +1,6 @@
 module T10047 where
 
-import Prelude (error)
+import Prelude
 
 import Language.Haskell.TH
 import Language.Haskell.TH.Quote

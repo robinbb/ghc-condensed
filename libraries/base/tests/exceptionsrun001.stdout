@@ -1,5 +1,5 @@
 user exception caught
 error call caught
 no method error
-exceptionsrun001.hs:75:15-33: Non-exhaustive patterns in case
-exceptionsrun001.hs:81:16-34: Non-exhaustive patterns in case
+exceptionsrun001.hs:65:15-33: Non-exhaustive patterns in case
+exceptionsrun001.hs:71:16-34: Non-exhaustive patterns in case

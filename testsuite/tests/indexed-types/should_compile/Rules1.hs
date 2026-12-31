@@ -2,7 +2,7 @@
 
 module Rules1 where
 
-import Prelude (undefined)
+import Prelude
 
 class C a where
   data T a

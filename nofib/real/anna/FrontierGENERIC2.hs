@@ -5,14 +5,7 @@
 -- ==========================================================--
 
 module FrontierGENERIC2 where
-import Prelude (fromInteger, maybe)
-import Prelude (error)
-import Data.List (drop, length, map, take, (++))
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool(False, True))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Prelude (Num((-)))
+import Prelude
 import BaseDefs
 import Utils
 import MyUtils

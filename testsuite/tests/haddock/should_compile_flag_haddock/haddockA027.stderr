@@ -1,8 +1,7 @@
 
 ==================== Parser ====================
 module ShouldCompile where
-import Data.Ord ( Ord )
-import Prelude ( Num )
+import Prelude
 test ::
   -- | doc1
   [a]

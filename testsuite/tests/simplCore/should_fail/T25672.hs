@@ -1,11 +1,7 @@
 
 module T25672 where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True))
-import Data.Int (Int)
-import Data.Word (Word)
+import Prelude
 
 data IntOrWord (isInt :: Bool) where
     Int :: !Int -> IntOrWord True

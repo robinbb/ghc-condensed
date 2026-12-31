@@ -2,9 +2,7 @@
 {-# LANGUAGE TypeOperators #-}
 module T15139 where
 
-import Data.Bool (Bool(True))
-import Data.Int (Int)
-import Prelude (undefined)
+import Prelude
 
 import Data.Type.Equality
 

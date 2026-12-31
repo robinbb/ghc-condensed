@@ -1,7 +1,7 @@
 
 module T2006 where
 
-import Data.String (String)
+import Prelude
 
 data Expr a vs where
     EPrim   :: String -> a -> Expr a vs

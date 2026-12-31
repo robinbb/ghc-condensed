@@ -1,8 +1,7 @@
 {-# LANGUAGE UnboxedTuples #-}
 module T8762 where
 
-import Data.Int (Int)
-import Prelude (undefined)
+import Prelude
 
 type Ty a = Int
 

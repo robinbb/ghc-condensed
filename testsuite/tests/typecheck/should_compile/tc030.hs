@@ -1,7 +1,6 @@
 module ShouldSucceed where
 
-import Data.Bool (Bool)
-import Data.Char (Char)
+import Prelude
 
 type H = [Bool]
 

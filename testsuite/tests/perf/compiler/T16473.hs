@@ -6,15 +6,7 @@
 
 module Main (main) where
 
-import Prelude (fromInteger)
-
-import Data.Function (const, flip, id, ($))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>), (>>=)))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Int (Int)
-import System.IO (IO, print)
-import Prelude (($!))
+import Prelude
 
 import qualified Control.Monad.State.Strict as S
 import           Data.Foldable

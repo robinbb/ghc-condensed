@@ -1,5 +1,5 @@
 module Main where
-import Control.Monad (Monad(return))
+import Prelude
 -- Test that there are actually entries in the .mix file for an imported
 -- literate module generated with --make.
 import T2991LiterateModule ()

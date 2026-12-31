@@ -1,18 +1,6 @@
 module Main where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.List (map, (++))
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import Control.Monad (Monad(return), (=<<))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (error)
+import Prelude hiding (id)
 
 import GHC.Driver.Session
 import GHC.Types.RepType

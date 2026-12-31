@@ -1,8 +1,6 @@
 module T22167 where
 
-import Data.Functor (Functor)
-import Data.Foldable (Foldable)
-import Data.Traversable (Traversable)
+import Prelude
 
 import GHC.Generics (Generic1)
 

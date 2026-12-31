@@ -1,10 +1,6 @@
 module ShouldCompile where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True))
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 {-
 From: Kevin Hammond <kh>

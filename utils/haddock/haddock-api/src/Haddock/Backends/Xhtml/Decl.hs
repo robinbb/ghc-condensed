@@ -20,22 +20,7 @@ module Haddock.Backends.Xhtml.Decl
   , ppOrphanInstances
   ) where
 
-import Control.Monad (fail)
-import Prelude (fromInteger)
-
-import Data.List (any, concat, filter, foldr, foldr1, lookup, map, null,
-                  repeat, replicate, zip, zipWith, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Tuple (fst, snd)
-import Data.Bool (not, otherwise, (&&), (||))
-import Data.Function (const, flip, id, ($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Eq (Eq((==)))
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show(show))
-import Prelude (Num((+)), error)
+import Prelude
 
 import Data.Foldable (toList)
 import Data.List (intersperse, sort)

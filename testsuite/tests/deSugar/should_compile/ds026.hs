@@ -2,7 +2,7 @@
 
 module ShouldCompile where
 
-import Data.Eq (Eq)
+import Prelude
 
 class Foo a where
   op :: a -> a

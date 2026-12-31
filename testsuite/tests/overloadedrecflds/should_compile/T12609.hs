@@ -1,9 +1,7 @@
 {-# OPTIONS_GHC -Werror #-}
 module Main (main, T(MkT)) where
 
-import Control.Monad (Monad(return))
-import Data.Int (Int)
-import System.IO (IO)
+import Prelude
 
 data T = MkT { _x :: Int }
 

@@ -1,6 +1,4 @@
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Control.Monad (Monad((>>=)))
+import Prelude
 import System.IO
 import System.Directory
 import Data.Char

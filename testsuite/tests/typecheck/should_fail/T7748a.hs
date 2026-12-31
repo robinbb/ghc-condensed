@@ -8,12 +8,7 @@
 
 module T7748a where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (const)
+import Prelude
 
 test :: a -> r -> ()
 test zd

@@ -2,16 +2,7 @@
 
 module Main where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just), maybe)
-import Data.Function (id, ($), (.))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (putStr, putStrLn)
-import Prelude (error)
+import Prelude
 
 import GHC.Types.Name (nameSrcSpan)
 import TestUtils
@@ -24,9 +15,9 @@ f (type t) (x :: t) = Just (x :: t)
 --      ^p1      ^p2             ^p3
 
 p1,p2 :: (Int,Int)
-p1 = (23,9)
-p2 = (23,18)
-p3 = (23,34)
+p1 = (14,9)
+p2 = (14,18)
+p3 = (14,34)
 
 selectPoint' :: HieFile -> (Int,Int) -> HieAST Int
 selectPoint' hf loc =

@@ -2,8 +2,7 @@
 
 module T20588b where
 
-import Data.Function (id)
-import Data.Int (Int)
+import Prelude
 
 import Data.Kind
 

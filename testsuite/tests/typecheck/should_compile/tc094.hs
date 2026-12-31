@@ -1,8 +1,6 @@
 module ShouldSucceed where
 
-import Prelude (fromInteger)
-
-import Prelude (RealFrac(truncate))
+import Prelude
 
 -- From a bug report by Sven Panne.
 

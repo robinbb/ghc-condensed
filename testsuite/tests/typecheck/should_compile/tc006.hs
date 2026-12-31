@@ -1,5 +1,5 @@
 module ShouldSucceed where
 
-import Prelude (fromInteger)
+import Prelude
 
 h = 1:h

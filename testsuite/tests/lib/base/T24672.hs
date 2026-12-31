@@ -1,11 +1,6 @@
 module Main where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Control.Applicative (Applicative(pure))
-import Prelude (Num((*)))
+import Prelude
 
 import Control.Concurrent
 import qualified System.Posix.Process as SPP

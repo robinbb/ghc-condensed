@@ -1,7 +1,7 @@
 
 module T12088mm1 where
 
-import Data.Bool (Bool(True))
+import Prelude
 
 import Data.Kind
 import T12088mm1_helper

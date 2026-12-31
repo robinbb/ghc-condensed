@@ -8,15 +8,7 @@ module Haddock.Interface.Json
 
 import Data.String (fromString)
 
-import Data.List (map)
-import Data.Maybe (Maybe, maybe)
-import Data.Tuple (fst)
-import Data.Bool (Bool)
-import Data.Function ((.))
-import Data.Functor (Functor(fmap))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 import Control.Arrow
 import Data.Map (Map)

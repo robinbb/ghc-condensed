@@ -1,8 +1,7 @@
 {-# OPTIONS -Werror=implicit-rhs-quantification #-}
 module T23510a where
 
-import Data.Maybe (Maybe(Nothing))
-import Data.Either (Either(Left))
+import Prelude
 
 import Data.Proxy
 import GHC.Types

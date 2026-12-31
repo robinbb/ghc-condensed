@@ -1,13 +1,10 @@
 {-# LANGUAGE MagicHash,GHCForeignImportPrim,UnliftedFFITypes #-}
 module Main where
 
-import Control.Monad ((>>), (>>=))
-
-import Control.Monad (Monad(return))
+import Prelude
 
 import GHC.Exts
 import Control.Exception
-import System.IO
 
 foreign import prim "memintrinTest" basicTest :: Int# -> Int#
 

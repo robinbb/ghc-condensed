@@ -3,7 +3,7 @@
 -- Based on singleton-gadts
 module T12088sg1 where
 
-import Control.Monad (Monad(return))
+import Prelude
 
 import Data.Kind (Type)
 

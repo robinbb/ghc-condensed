@@ -2,7 +2,7 @@
 
 module T9968 where
 
-import Data.Functor (Functor)
+import Prelude
 
 import Data.Bifunctor
 

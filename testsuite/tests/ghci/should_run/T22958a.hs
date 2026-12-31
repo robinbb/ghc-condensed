@@ -1,6 +1,5 @@
 {-# LANGUAGE MagicHash, UnboxedTuples #-}
-import Control.Monad (Monad((>>=)))
-import System.IO (print)
+import Prelude
 import GHC.Exts
 import GHC.IO
 

@@ -9,15 +9,7 @@ This was fixed in GHC via
 
 module Stm064 (main) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Control.Monad (Monad(return, (>>)), MonadFail(fail))
-import Data.Eq (Eq((==)))
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Integer)
+import Prelude
 
 import           Control.Concurrent.STM
 import           Control.Monad          (unless)

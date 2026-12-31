@@ -2,12 +2,7 @@
 
 module ShouldCompile where
 
-import Prelude (fromInteger)
-
-import Data.List (null)
-import Data.Bool (otherwise)
-import Data.Int (Int)
-import Data.String (String)
+import Prelude
 
 f :: String -> Int
 f x | null x    = 1

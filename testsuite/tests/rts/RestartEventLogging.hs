@@ -1,11 +1,6 @@
 {-# LANGUAGE ForeignFunctionInterface #-}
 
-import Prelude (fromInteger)
-import Data.List (sum)
-import Data.Function (($))
-import Control.Monad (Monad(return, (>>)))
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 import System.IO
 
 import Control.Concurrent

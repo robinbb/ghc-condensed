@@ -1,10 +1,7 @@
 
 module ClosedFam3 where
 
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Int (Int)
-import Prelude (Double)
+import Prelude
 
 import Data.Kind (Type)
 

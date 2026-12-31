@@ -4,10 +4,7 @@ module Test.QuickCheck.GenericArbitrary (
     GArbitrary,
 ) where
 
-import Data.List (map, (++))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Prelude (type (~))
+import Prelude
 
 import GHC.Generics
 import Test.QuickCheck

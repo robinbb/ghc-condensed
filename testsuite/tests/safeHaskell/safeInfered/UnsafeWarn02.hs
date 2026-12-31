@@ -6,9 +6,7 @@
 -- | Unsafe as uses TH
 module UnsafeWarn02 where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 f :: Int
 f = 1

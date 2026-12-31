@@ -2,9 +2,7 @@
 {-# OPTIONS_GHC -Wall #-}
 module T14813 where
 
-import Data.Bool (Bool(False, True))
-import Data.Int (Int)
-import Prelude (type (~))
+import Prelude
 
 import Data.Kind
 import Data.Void

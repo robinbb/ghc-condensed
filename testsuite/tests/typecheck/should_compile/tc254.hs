@@ -1,6 +1,6 @@
 module AssocTyDef01 where
 
-import Data.Int (Int)
+import Prelude
 
 class Cls a where
     type Typ a

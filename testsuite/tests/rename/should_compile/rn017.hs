@@ -1,9 +1,7 @@
 -- !! Rexporting
 module Test ( module Test , module RnAux017 ) where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 import {-# SOURCE #-} RnAux017
 

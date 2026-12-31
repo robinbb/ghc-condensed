@@ -1,5 +1,4 @@
-import Data.Function (id)
-import Control.Monad (Monad((>>)))
+import Prelude
 import System.IO
 
 main =

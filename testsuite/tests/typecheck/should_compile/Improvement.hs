@@ -8,9 +8,7 @@
 
 module Foo where
 
-import Data.Bool (Bool)
-import Data.Int (Int)
-import Prelude (error, undefined, type (~))
+import Prelude
 
 type family F a
 type instance F Int = Bool

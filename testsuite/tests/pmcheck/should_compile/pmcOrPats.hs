@@ -2,10 +2,7 @@
 
 module PmcOrPats where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 data T = A | B
 data U = V | W

@@ -1,8 +1,6 @@
 module T3990 where
 
-import Prelude (fromInteger)
-
-import Prelude (Double)
+import Prelude
 
 data family Complex a
 data instance Complex Double = CD {-# UNPACK #-} !Double

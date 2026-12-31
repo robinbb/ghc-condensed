@@ -1,4 +1,4 @@
-T11283.hs:8:5: error: [GHC-20125]
+T11283.hs:7:5: error: [GHC-20125]
     • Fields of ‘S’ not initialised:
         x :: Bool
     • In the expression: S {..}

@@ -4,16 +4,8 @@
 
 module FileStatusByteString (main) where
 
-import Data.Eq ((==))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Tuple (snd)
-import Data.Bool (Bool(False, True), not, (&&))
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=)))
-import System.IO (IO)
 
 -- GHC trac #2969
 

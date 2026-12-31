@@ -5,7 +5,7 @@
 
 module ShouldCompile where
 
-import Prelude (undefined)
+import Prelude
 
 newtype R = R (forall a. a->a)
 

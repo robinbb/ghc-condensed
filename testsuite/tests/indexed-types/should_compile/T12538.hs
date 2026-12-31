@@ -5,15 +5,7 @@
 
 module T12538 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Function (id, (.))
-import Control.Applicative (Applicative(pure))
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (type (~))
+import Prelude
 
 data Tagged t a = Tagged a
 

@@ -2,8 +2,7 @@
 
 module CEqCanOccursCheck where
 
-import Data.Bool (Bool(True))
-import Prelude (undefined, type (~))
+import Prelude
 
 type family F a where
   F Bool = Bool

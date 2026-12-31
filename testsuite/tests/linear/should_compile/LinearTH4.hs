@@ -2,6 +2,6 @@
 {-# LANGUAGE TemplateHaskell #-}
 module LinearTH4 where
 
-import Data.Int (Int)
+import Prelude
 
 $([d| data T where { MkT :: Int %1 -> T } |])

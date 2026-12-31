@@ -90,22 +90,7 @@ inputs.
 
 module Main where
 
-import Control.Monad (fail, (>>=))
-import Prelude (fromInteger, maybe)
-
-import Data.List (concat, drop, length, map, null, or, reverse, sum,
-                  take, (++))
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(True), otherwise)
-import Data.Function ((.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (read)
-import Text.Show (Show(show))
-import System.IO (putStr)
-import Prelude (Integral(div, mod), Num((*), (+), (-)), error)
+import Prelude
 
 import System.Environment
 import qualified Data.List.NonEmpty as NE

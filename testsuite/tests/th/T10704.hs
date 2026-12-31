@@ -1,13 +1,7 @@
 {-# LANGUAGE MagicHash, TemplateHaskell #-}
 module Main where
 
-import Control.Monad ((>>))
-
-import Data.Maybe (Maybe(Just))
-import Data.Function (($))
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
-import Prelude (Num((+)))
+import Prelude
 
 import GHC.Exts
 import T10704a

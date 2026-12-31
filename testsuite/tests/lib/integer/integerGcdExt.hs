@@ -2,14 +2,8 @@
 
 module Main (main) where
 
-import Prelude (fromInteger, negate)
+import Prelude
 
-import System.IO (print)
-import Prelude (Integer, Num((+)), (^))
-
-import Control.Monad
-
-import GHC.Base
 import qualified GHC.Num.Integer as I
 
 gcdExtInteger :: Integer -> Integer -> (Integer, Integer)

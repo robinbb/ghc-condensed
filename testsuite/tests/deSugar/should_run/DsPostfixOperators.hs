@@ -1,8 +1,6 @@
 {-# LANGUAGE PostfixOperators #-}
 
-import Prelude (fromInteger)
-import System.IO (IO, print)
-import Prelude (Num(negate))
+import Prelude
 main :: IO ()
 main = do
   print (42 `negate`)

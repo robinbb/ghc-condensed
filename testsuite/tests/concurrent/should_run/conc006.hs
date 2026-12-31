@@ -1,12 +1,6 @@
 module Main where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.List (sum)
-import Data.Ord (Ord((>)))
-import System.IO (print)
-import Prelude (error)
+import Prelude
 
 import Control.Concurrent
 

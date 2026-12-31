@@ -2,15 +2,7 @@
 
 module Main where
 
-import Prelude (fromInteger, fromRational)
-
-import Data.List (repeat, take, unlines, (++))
-import Data.Bool (Bool)
-import Data.String (String)
-import Text.Read (read)
-import Text.Show (Show(show))
-import System.IO (putStrLn)
-import Prelude (Float)
+import Prelude
 
 import GHC.Exts ( Float(F#),
                    eqFloat#, neFloat#, ltFloat#,

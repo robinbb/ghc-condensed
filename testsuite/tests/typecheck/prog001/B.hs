@@ -1,7 +1,5 @@
 module B where
-import Prelude (error)
-import Data.Bool (Bool)
-import Data.Int (Int)
+import Prelude
 import A
 
 newtype Val = Val [Int]

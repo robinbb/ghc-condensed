@@ -1,7 +1,4 @@
-import Control.Monad ((>>=))
-import Data.List ((++))
-import Data.Function (($))
-import System.IO (IO, putStrLn)
+import Prelude
 import GHC.Builtin.PrimOps
 import GHC.Utils.Outputable
 

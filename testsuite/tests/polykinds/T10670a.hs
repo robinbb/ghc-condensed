@@ -1,13 +1,7 @@
 
 module Bug2 where
 
-import Control.Monad ((>>=))
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False), (&&))
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.String (String)
+import Prelude
 
 import Data.Kind (Type)
 import Unsafe.Coerce

@@ -3,8 +3,7 @@
 -- See Note [Unboxing through unboxed tuples]
 module T22388 where
 
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 -- Don't split, because neither the result not arg cancels away a box.
 boring :: (# Int, Int, Int #) -> (# Int, Int, Int #)

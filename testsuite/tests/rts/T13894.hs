@@ -4,9 +4,7 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnboxedTuples  #-}
 
-import Data.Bool (not)
-import Data.Function (($))
-import System.IO (putStrLn)
+import Prelude
 import Control.Monad
 import GHC.Exts
 import GHC.Internal.Exts (isMutableByteArrayWeaklyPinned#)

@@ -2,7 +2,7 @@
 
 module T25029 where
 
-import Prelude (Double, Floating(sin), type (~))
+import Prelude
 
 import           Data.Kind    (Type)
 

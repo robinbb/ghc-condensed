@@ -5,17 +5,7 @@
 -- ==========================================================--
 
 module PrintResults where
-import Prelude (fromInteger, maybe)
-import Prelude (error)
-import Data.List (concat, elem, length, map, maximum, minimum,
-                  reverse, sum, zip, (++))
-import Data.Bool (Bool, otherwise, (||))
-import Data.Char (Char)
-import Data.Function ((.))
-import Data.Enum (Enum(toEnum))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import Prelude (Num((+), (-)))
+import Prelude hiding (abs)
 import BaseDefs
 import Utils
 import MyUtils

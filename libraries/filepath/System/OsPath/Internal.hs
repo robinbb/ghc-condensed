@@ -5,18 +5,7 @@
 
 module System.OsPath.Internal where
 
-import Control.Monad ((>>=), (>>))
-
-import Data.List ((++))
-import Data.Either (Either, either)
-import Data.Bool (Bool(True), not)
-import Data.Function (($), (.))
-import Control.Monad (MonadFail(fail))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (FilePath, IO)
+import Prelude
 
 import {-# SOURCE #-} System.OsPath
     ( isValid )

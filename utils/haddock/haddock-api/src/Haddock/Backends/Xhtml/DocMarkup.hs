@@ -23,21 +23,7 @@ module Haddock.Backends.Xhtml.DocMarkup
   ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (concat, drop, foldl, length, lookup, map, null, takeWhile,
-                  zip, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (const, ($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show(show))
-import Prelude (Num((+)), error)
+import Prelude hiding (id)
 
 import Data.List (intersperse)
 import Data.Maybe (fromMaybe)

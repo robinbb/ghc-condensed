@@ -5,7 +5,7 @@
 
 module Cg008 (hashStr) where
 
-import Data.Bool (otherwise)
+import Prelude
 
 import Data.Word
 import Foreign.Ptr

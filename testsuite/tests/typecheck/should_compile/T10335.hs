@@ -2,8 +2,7 @@
 
 module Foo where
 
-import Data.Eq (Eq)
-import Text.Show (Show)
+import Prelude
 
 type X a = (Eq a, Show a)
 

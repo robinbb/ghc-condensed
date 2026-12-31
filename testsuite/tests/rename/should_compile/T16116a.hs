@@ -1,7 +1,6 @@
 module T16616a where
 
-import Data.Maybe (Maybe)
-import Data.Either (Either)
+import Prelude
 
 class C a where
   type T a b

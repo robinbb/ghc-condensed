@@ -5,7 +5,7 @@
 -- a believed pragma, whatever the kind of the member matched last.
 module TransparentPatSyn09 where
 
-import Prelude (Bool(..), Int, Maybe(..), even, fromInteger, (+), type (~))
+import Prelude
 import Type.Reflection (TypeRep, data App, data Con)
 
 arity :: TypeRep a -> Int

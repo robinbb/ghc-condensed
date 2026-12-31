@@ -4,9 +4,7 @@
 -- test case for when rules are defined and it should be unsafe
 module SafeInfered04_A where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 f :: Int
 f = 1

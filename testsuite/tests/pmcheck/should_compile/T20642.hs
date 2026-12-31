@@ -2,11 +2,7 @@
 
 module T20642 where
 
-import Prelude (fromInteger)
-
-import Data.List (splitAt)
-import Data.Maybe (Maybe)
-import Data.Bool (Bool)
+import Prelude
 
 foo :: [a] -> [a]
 foo [] = []

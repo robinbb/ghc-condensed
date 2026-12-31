@@ -1,9 +1,5 @@
 
-import Control.Monad ((>>))
-import Data.Maybe (Maybe)
-import Data.Bool (Bool(True))
-import Control.Monad (Monad(return))
-import System.IO (print)
+import Prelude
 class Monad m => C1 m x
 
 class (Monad m, C1 m x) => C2 m x

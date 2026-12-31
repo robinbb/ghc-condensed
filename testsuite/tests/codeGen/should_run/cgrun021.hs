@@ -30,14 +30,7 @@
 
 module Main where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True))
-import Control.Monad (Monad(return))
-import Data.Int (Int)
-import System.IO (IO, putStr)
-import Prelude (Num((-)), error)
+import Prelude
 
 main = munch 100000 (inf 3)
 

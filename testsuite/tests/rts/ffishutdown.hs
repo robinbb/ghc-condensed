@@ -1,7 +1,4 @@
-import Prelude (fromInteger)
-import Data.Function (($), (.))
-import System.IO (IO)
-import Prelude (Double, Num((*)))
+import Prelude
 import Control.Concurrent
 import Control.Monad
 import Foreign.Ptr

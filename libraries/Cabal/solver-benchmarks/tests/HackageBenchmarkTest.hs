@@ -1,7 +1,4 @@
-import Prelude (fromInteger, fromRational)
-import Data.Bool (not)
-import Data.Function (($))
-import System.IO (IO)
+import Prelude
 import HackageBenchmark
 import Statistics.Types (mkPValue)
 import Test.Tasty (TestTree, defaultMain, testGroup)

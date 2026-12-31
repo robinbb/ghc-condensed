@@ -4,16 +4,7 @@
 -- | Check rules are disabled under Safe
 module Main where
 
-import Control.Monad ((>>))
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord)
-import Text.Show (Show(show))
-import System.IO (putStrLn)
+import Prelude
 
 data T = T1 | T2 | T3 deriving ( Eq, Ord, Show )
 

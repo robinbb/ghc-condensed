@@ -1,9 +1,5 @@
 module Types where
-import Data.Int (Int)
-import Data.String (String)
-import Data.Ratio (Rational)
-import Text.Show (Show)
-import Prelude (Double, Fractional(fromRational), Integer)
+import Prelude
 import Data.Array
 
 type Name               = String

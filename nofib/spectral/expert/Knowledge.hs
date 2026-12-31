@@ -8,16 +8,10 @@ into a table of definitions and for accessing the table.
 ------------------------------------------------------------------------------}
 
 module Knowledge where
-import Data.List (concat, dropWhile, elem, takeWhile, words,
-                  (++))
-import Data.Bool (otherwise, (&&))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<=)))
-import Data.String (String)
+import Prelude hiding (lookup)
 import Result
 import Table
 import Data.List(nub)--1.3
-import Prelude (error, maybe)
 import qualified Data.List.NonEmpty as NE
 
 -- The type `Phrase' is a tree-like data structure for storing sentences and

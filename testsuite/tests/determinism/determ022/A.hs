@@ -1,10 +1,7 @@
 -- | Test that SPEC rules are named deterministically.
 module A where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Prelude (Num((*), (+)))
+import Prelude
 
 test1 :: Num a => a -> a -> a
 test1 x y = x + 42 * y

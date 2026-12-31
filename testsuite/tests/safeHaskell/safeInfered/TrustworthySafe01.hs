@@ -6,9 +6,7 @@
 -- so none is reported (TrustworthySafe02 is the Haskell2010 case).
 module TrustworthySafe01 where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 g :: Int
 g = 1

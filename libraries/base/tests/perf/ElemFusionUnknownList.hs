@@ -2,13 +2,7 @@
 -- and `filter`.
 module ElemFusionUnknownList where
 
-import Prelude (fromInteger)
-
-import Data.List (concatMap, elem, filter, map, notElem)
-import Data.Bool (Bool)
-import Data.Function ((.))
-import Data.Int (Int)
-import Prelude (Num((+)), odd)
+import Prelude
 
 fusionElemMap :: Int -> [Int] -> Bool
 fusionElemMap x = elem x . map (+1)

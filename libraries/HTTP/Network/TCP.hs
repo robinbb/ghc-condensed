@@ -33,22 +33,7 @@ module Network.TCP
 
    ) where
 
-import Prelude (fromInteger)
-
-import Data.List (map, null, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Right), either)
-import Data.Bool (Bool(False, True), otherwise, (&&), (||))
-import Data.Function (const, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>), (>>=)), MonadFail(fail))
-import Data.Eq (Eq((/=), (==)))
-import Data.Enum (Enum(fromEnum))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (error, fromIntegral)
+import Prelude
 
 import Network.Socket
    ( Socket, SocketOption(KeepAlive)

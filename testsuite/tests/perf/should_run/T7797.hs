@@ -1,12 +1,6 @@
 module Main where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Data.Int (Int)
-import System.IO (print)
-import Prelude (Num((-)))
+import Prelude
 
 import T7797a 
 

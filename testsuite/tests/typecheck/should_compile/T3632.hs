@@ -1,7 +1,6 @@
 module T3632 where
 
-import Data.Int (Int)
-import Data.String (String)
+import Prelude
 
 import Data.Char ( ord )
 

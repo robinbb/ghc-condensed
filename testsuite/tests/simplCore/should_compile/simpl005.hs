@@ -4,7 +4,7 @@
 
 module ShouldCompile where
 
-import Data.Functor (Functor(fmap))
+import Prelude
 
 data StateM m s a = STM (s -> m (a,s))
 

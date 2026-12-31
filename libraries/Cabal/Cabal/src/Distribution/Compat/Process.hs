@@ -8,9 +8,7 @@ module Distribution.Compat.Process
   , enableProcessJobs
   ) where
 
-import Data.Bool (Bool(True))
-import Data.String (String)
-import System.IO (FilePath)
+import Prelude
 
 import System.Process (CreateProcess)
 import qualified System.Process as Process

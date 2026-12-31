@@ -181,15 +181,9 @@ module Data.List
      genericReplicate
      ) where
 
-import GHC.Internal.Num (fromInteger)
-
-import Data.Bool (otherwise)
-import GHC.Internal.Data.Function (const)
+import Prelude
 import GHC.Internal.Data.List
 import GHC.Internal.Data.List.NonEmpty (NonEmpty(..))
-import GHC.Internal.Data.Ord (Ord, compare, Ordering(..), (<), (>))
-import GHC.Internal.Int (Int)
-import GHC.Internal.Num ((-))
 import GHC.List (build)
 import qualified Data.List.NubOrdSet as NubOrdSet
 import qualified GHC.Essentials as Rebindable( Num, fromInteger )

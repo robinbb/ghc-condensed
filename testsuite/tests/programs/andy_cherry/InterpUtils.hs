@@ -1,18 +1,9 @@
 
  module InterpUtils where
 
- import Prelude (fromInteger, maybe)
+ import Prelude
 
- import Data.List (concat, filter, length, map, unwords, (++))
- import Data.Bool (Bool(False, True), otherwise, (||))
- import Data.Function (const, id, (.))
- import Data.Eq (Eq((/=), (==)))
- import Data.Int (Int)
- import Data.String (String)
- import Text.Show (Show(show))
- import Prelude (Num((*), (+), (-)), error)
-
- import GenUtils
+ import GenUtils ()
  import DataTypes
  import Data.Array -- 1.3
  import qualified Data.List.NonEmpty as NE

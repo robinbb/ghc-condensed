@@ -16,15 +16,7 @@ module T27296
   , insertTwoI, weight, balance, ratios, fromAscI )
   where
 
-import Prelude (fromInteger)
-
-import Data.List (foldr, map)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True))
-import Data.Eq (Eq)
-import Data.Ord (Ord(compare), Ordering(EQ, GT, LT))
-import Data.Int (Int)
-import Prelude (Num((*), (+)))
+import Prelude
 
 -- A custom key with a derived Ord instance: the derived $fEqKey/$fOrdKey
 -- binders inherit this declaration's source span, so they cluster here.

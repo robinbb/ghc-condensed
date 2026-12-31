@@ -1,9 +1,7 @@
 {-# LANGUAGE MagicHash, UnboxedTuples #-}
 module Main(main ) where
 
-import Data.Function (($))
-import Control.Monad (Monad((>>=)))
-import System.IO (IO, print)
+import Prelude
 
 import GHC.IO (IO (..))
 import GHC.Exts

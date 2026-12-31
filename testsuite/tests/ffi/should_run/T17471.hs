@@ -1,8 +1,7 @@
 {-# LANGUAGE ForeignFunctionInterface #-}
 module Main where
 
-import Control.Monad (Monad((>>=)))
-import System.IO (IO, print)
+import Prelude
 
 import Foreign.C.Types
 

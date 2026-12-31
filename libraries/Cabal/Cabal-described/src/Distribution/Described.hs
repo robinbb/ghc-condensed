@@ -35,13 +35,7 @@ module Distribution.Described (
     testDescribed,
     ) where
 
-import Prelude (fromInteger)
-
 import Prelude
-       ( Bool (..), Char, Either (..), Enum (..), Eq (..), Ord (..), Show (..), String
-       , elem, fmap, foldr, id, map, maybe, otherwise, return, reverse
-       , ($), (.), (<$>)
-       )
 
 import Data.Functor.Identity (Identity (..))
 import Data.Maybe            (fromMaybe)
@@ -53,7 +47,6 @@ import Test.QuickCheck       (Arbitrary (..), Property, counterexample)
 import Test.Tasty            (TestTree, testGroup)
 import Test.Tasty.QuickCheck (testProperty)
 
-import Data.Semigroup                (Semigroup (..))
 import Distribution.Parsec           (Parsec, eitherParsec)
 import Distribution.Pretty           (Pretty, prettyShow)
 

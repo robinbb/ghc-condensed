@@ -5,10 +5,7 @@
 -- overlapped instance declares itself overlappable.
 module SH_Overlap10 where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Data.String (String)
+import Prelude
 
 import SH_Overlap10_A
 

@@ -1,6 +1,4 @@
-import Control.Monad ((>>=))
-import Control.Monad (Monad((>>)), mapM_)
-import System.IO (putChar, putStr)
+import Prelude
 import System.Environment (getProgName, getArgs)
 
 main = do argv0 <- getProgName

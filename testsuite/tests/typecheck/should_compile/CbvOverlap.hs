@@ -1,7 +1,7 @@
 
 module CbvOverlap where
 
-import Data.Int (Int)
+import Prelude
 
 -- This is concerned with Note [Type equality cycles] and class lookup
 

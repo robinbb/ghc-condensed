@@ -9,19 +9,7 @@
 
 module Properties.HashSet (tests) where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(compare), Ordering(EQ, GT, LT))
-import Data.Int (Int)
-import Text.Read (read)
-import Text.Show (Show(show))
-import Prelude (Num((+)))
+import Prelude
 
 import Data.Hashable         (Hashable (hashWithSalt))
 import Data.HashMap.Lazy     (HashMap)

@@ -4,7 +4,7 @@
 -- instance exists does (_showInt).
 module UnderscoreUses3 (h) where
 
-import Prelude (Int, Show(show), String, (+), fromInteger)
+import Prelude
 
 h :: Int -> Int
 h x = _helper x

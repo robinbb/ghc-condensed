@@ -1,10 +1,7 @@
 {-# LANGUAGE TypeOperators #-}
 module Bug where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Data.String (String)
+import Prelude
 
 import Data.Proxy (Proxy(..))
 import Data.Type.Equality ((:~:)(..))

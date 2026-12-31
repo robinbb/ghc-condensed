@@ -5,8 +5,7 @@
 --      kind signatures
 module ShouldCompile where
 
-import Data.Bool (Bool)
-import Data.Int (Int)
+import Prelude
 
 import Data.Kind (Type)
 

@@ -1,8 +1,6 @@
 -- !!! Testing RW handles
 
-import Prelude (fromInteger)
-import Data.Maybe (Maybe(Nothing))
-import Data.Bool (Bool(True))
+import Prelude
 import System.IO
 import System.IO.Error
 import System.Directory (removeFile, doesFileExist)

@@ -3,9 +3,7 @@
 
 module TestLatePlugin (testBinding) where
 
-import Prelude (fromInteger)
-
-import GHC.Exts
+import Prelude
 
 -- This file is edited by a core plugin at the beginning of the core pipeline so
 -- that the value of testBinding becomes 111111. Then, a late plugin edits the

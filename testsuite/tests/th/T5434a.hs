@@ -2,8 +2,7 @@
 
 module T5434a where
 
-import Data.Char (Char)
-import Data.Enum (Enum(succ))
+import Prelude
 
 import Language.Haskell.TH
 

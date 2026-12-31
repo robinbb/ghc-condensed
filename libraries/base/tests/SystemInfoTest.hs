@@ -1,10 +1,7 @@
 {-# LANGUAGE CPP #-}
 module Main where
 
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.Semigroup (Semigroup((<>)))
-import System.IO (IO, putStrLn)
+import Prelude
 
 import           Data.Version (showVersion)
 import           System.Info  (fullCompilerVersion)

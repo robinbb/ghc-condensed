@@ -19,9 +19,7 @@
 
 module Graphics.Win32.Key where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 import Control.Monad (liftM)
 import Graphics.Win32.GDI.Types (HWND)

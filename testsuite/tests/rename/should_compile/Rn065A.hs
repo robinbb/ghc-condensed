@@ -1,6 +1,6 @@
 
 module Rn065A where
 
-import Data.Int (Int)
+import Prelude
 
 data T = T { a :: Int }

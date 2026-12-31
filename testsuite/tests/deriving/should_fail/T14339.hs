@@ -2,12 +2,7 @@
 {-# LANGUAGE UndecidableInstances #-}
 module Bug where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Int (Int)
-import Prelude (undefined)
+import Prelude
 
 import GHC.TypeLits
 

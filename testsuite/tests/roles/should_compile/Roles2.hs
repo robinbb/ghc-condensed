@@ -1,6 +1,6 @@
 module Roles2 where
 
-import System.IO (IO)
+import Prelude
 
 import GHC.Ptr
 

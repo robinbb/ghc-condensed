@@ -1,8 +1,7 @@
 
 module ColInference6  where 
 
-import Data.List (sum)
-import Data.Function (($), (.))
+import Prelude
 
 type family Elem c
 

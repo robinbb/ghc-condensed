@@ -10,8 +10,7 @@
 -}
 
 module QSort(sortLe, sort) where
-import Data.Bool (Bool)
-import Data.Ord (Ord((<=)))
+import Prelude
 sortLe :: (a -> a -> Bool) -> [a] -> [a]
 sortLe le l = qsort le   l []
 

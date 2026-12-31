@@ -1,8 +1,6 @@
 module T23413 where
 
-import Data.Bool (Bool)
-import Data.Int (Int)
-import Prelude (type (~))
+import Prelude
 
 f :: (Int ~ Bool) => Int -> Bool
 f x = f x

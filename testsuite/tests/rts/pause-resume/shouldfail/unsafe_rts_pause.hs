@@ -1,8 +1,7 @@
 {-# LANGUAGE ForeignFunctionInterface #-}
 
-import System.IO (IO, putStrLn)
+import Prelude
 import Foreign.Ptr
-import Control.Monad
 
 data Capability
 

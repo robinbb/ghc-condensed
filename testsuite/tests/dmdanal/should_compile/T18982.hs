@@ -2,10 +2,7 @@
 
 module T18982 where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Prelude (Num((+)), seq, type (~))
+import Prelude
 
 data Box a where
   Box :: a -> Box a

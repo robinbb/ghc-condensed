@@ -1,8 +1,7 @@
 {-# LANGUAGE MagicHash #-}
 -- See also TypeOf.hs
 
-import Data.Function (($))
-import System.IO (IO, print)
+import Prelude
 import GHC.Exts
 import Data.Typeable
 

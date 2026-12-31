@@ -1,7 +1,6 @@
 module T15138 where
 
-import Data.Either (Either)
-import Data.Char (Char)
+import Prelude
 
 data family Sn a
 newtype instance Sn (Either _ _) where

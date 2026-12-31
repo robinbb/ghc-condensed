@@ -2,9 +2,7 @@
 {-# OPTIONS_GHC -Wunsafe -Werror #-}
 module UnsafeInfered16 where
 
-import Data.Bool (Bool)
-import Data.Int (Int)
-import Data.String (String)
+import Prelude
 
 class C a where
   f :: a -> String

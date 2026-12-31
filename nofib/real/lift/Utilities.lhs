@@ -10,7 +10,7 @@ Utilities module for the fully lazy lambda lifter
 >               bagInsert, bagUnion,
 >       mapAccuml
 > ) where
-> import Prelude (error, maybe)
+> import Prelude
 >
 
 \section{Association lists}
@@ -19,15 +19,6 @@ Association lists are represented using a transparent type, because
 it is so convenient to be able to use the usual list functions on them.
 
 >
-> import Prelude (fromInteger)
->
-> import Data.List (foldr, (++))
-> import Data.Eq (Eq((==)))
-> import Data.Ord (Ord((<), (>)))
-> import Data.Int (Int)
-> import Data.String (String)
-> import Text.Show (Show(show))
-> import Prelude (Num((+)))
 > import qualified Data.List.NonEmpty as NE
 >
 > type Assn key value = [(key, value)]

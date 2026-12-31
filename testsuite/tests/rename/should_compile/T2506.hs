@@ -1,7 +1,7 @@
 -- #2506
 
 module ShouldCompile where
-import Data.Bool (Bool(True))
+import Prelude
 import Control.Exception (assert)
 
 foo = True `assert` ()

@@ -1,6 +1,6 @@
 module T25206 where
 
-import Prelude (RealFrac(properFraction))
+import Prelude
 
 import T25206_helper ()
 

@@ -2,8 +2,7 @@
 
 module WWRec where
 
-import Data.Functor ((<$>))
-import Control.Monad (Monad)
+import Prelude
 
 class Rule f a where
   get :: Decorator f => f a

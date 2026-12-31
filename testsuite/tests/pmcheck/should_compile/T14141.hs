@@ -5,8 +5,7 @@
 
 module T14141 where
 
-import Data.Char (Char)
-import Data.Int (Int)
+import Prelude
 
 import GHC.TypeLits
   ( TypeError, ErrorMessage(..) )

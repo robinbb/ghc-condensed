@@ -1,4 +1,4 @@
 
-LongDistanceInfo.hs:12:3: error: [GHC-53633]
+LongDistanceInfo.hs:10:3: error: [GHC-53633]
     Pattern match is redundant
     In a case alternative: A -> ...

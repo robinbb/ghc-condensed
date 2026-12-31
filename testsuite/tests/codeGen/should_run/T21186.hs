@@ -1,8 +1,4 @@
-import Data.Eq ((==))
-import Prelude (fromInteger)
-import Prelude (error)
-import Data.String (String)
-import System.IO (putStrLn)
+import Prelude
 import Data.Int
 
 f :: Int32 -> String

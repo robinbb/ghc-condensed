@@ -2,7 +2,7 @@
 {-# LANGUAGE TypeOperators #-}
 module T8357 where
 
-import Prelude (undefined, type (~))
+import Prelude
 
 import Data.Kind (Type)
 import GHC.TypeLits 

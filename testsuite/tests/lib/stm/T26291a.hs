@@ -1,10 +1,6 @@
 module Main where
 
-import Control.Monad ((>>=))
-
-import Data.Either (Either(Left, Right))
-import Data.Function (($))
-import System.IO (IO, putStrLn)
+import Prelude
 
 import Control.Concurrent.STM
 import Control.Exception

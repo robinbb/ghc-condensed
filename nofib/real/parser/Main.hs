@@ -5,20 +5,7 @@
 -- ==========================================================--
 
 module Main where
-import Prelude (fromInteger, maybe)
-import Data.List (drop, dropWhile, elem, length, map, repeat, reverse,
-                  take, takeWhile, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Function (const, id, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(max, (<), (>)))
-import Data.Enum (Enum(fromEnum))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (getContents, print)
-import Prelude (Integral(mod), Num((*), (+), (-)), error)
+import Prelude
 import Control.Monad
 import Data.Char -- 1.3
 import NofibUtils

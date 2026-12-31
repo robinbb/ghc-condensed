@@ -60,14 +60,7 @@ module System.Process.Internals (
     ignoreSigPipe,
     ) where
 
-import Data.Maybe (Maybe(Just))
-import Data.Either (Either, either)
-import Data.Bool (Bool(True), (&&))
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Eq (Eq((==)))
-import Data.String (String)
+import Prelude
 
 import Control.Concurrent
 import Control.Exception (SomeException, mask, try, throwIO)

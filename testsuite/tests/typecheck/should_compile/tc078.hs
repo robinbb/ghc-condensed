@@ -4,10 +4,7 @@
 --
 module ShouldFail where
 
-import Prelude (error)
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare))
-import Data.Int (Int)
+import Prelude
 
 data Bar a = MkBar Int a
 

@@ -6,12 +6,7 @@
 {-# LANGUAGE MagicHash #-}
 module T21119 ( get, getIO, indexError, throwIndexError ) where
 
-import Data.List (concat, (!!))
-import Data.Bool (otherwise)
-import Control.Monad (Monad(return))
-import Data.Ord (Ord((<), (<=)))
-import Data.String (String)
-import Prelude (Num((-)), errorWithoutStackTrace, userError, ($!))
+import Prelude
 
 import Control.Exception (Exception(..))
 import GHC.IO hiding (throwIO)

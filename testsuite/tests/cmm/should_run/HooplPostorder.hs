@@ -1,13 +1,6 @@
 module Main where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (map)
-import Data.Function (($))
-import Data.Eq (Eq)
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
+import Prelude
 
 import GHC.Cmm.Dataflow.Block
 import GHC.Cmm.Dataflow.Graph

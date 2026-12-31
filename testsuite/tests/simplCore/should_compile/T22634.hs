@@ -1,7 +1,6 @@
 module T226334 where
 
-import Data.Maybe (Maybe)
-import Data.Bool (Bool)
+import Prelude
 
 import Data.Kind
 import Type.Reflection

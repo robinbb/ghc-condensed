@@ -1,5 +1,4 @@
-import Data.Function (($))
-import System.IO (print)
+import Prelude
 import Control.Monad
 import System.Exit
 import System.Process

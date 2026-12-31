@@ -2,8 +2,7 @@
 
 module T13752 where
 
-import Data.Int (Int)
-import Prelude (type (~))
+import Prelude
 
 newtype Arrange = Arrange {getArrange :: [Int] -> [Int]}
 

@@ -16,7 +16,7 @@ Haskell version:
 
 module Rulebasetext (rules) where
 
-import Data.String (String)
+import Prelude
 
 rules :: [String]
 

@@ -1,5 +1,5 @@
 
-T5334.hs:11:5: error: [GHC-20125]
+T5334.hs:9:5: error: [GHC-20125]
     • Fields of ‘T’ not initialised:
         b :: Int
     • In the expression: T {..}
@@ -8,7 +8,7 @@ T5334.hs:11:5: error: [GHC-20125]
             where
                 a = 1
 
-T5334.hs:18:5: error: [GHC-20125]
+T5334.hs:16:5: error: [GHC-20125]
     • Fields of ‘S’ not initialised:
         y :: Int
     • In the expression: S {x = 1}

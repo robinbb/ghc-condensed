@@ -2,9 +2,7 @@
 
 module T12444 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 data Nat = Zero | Succ Nat
 

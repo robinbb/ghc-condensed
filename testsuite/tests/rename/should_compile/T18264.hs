@@ -1,6 +1,6 @@
 module T18264 where
 
-import Data.Bool ((||))
+import Prelude
 
 import Data.Char (isDigit)
 import Data.List (sortOn)

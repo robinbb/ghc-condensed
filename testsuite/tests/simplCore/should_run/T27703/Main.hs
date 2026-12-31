@@ -1,6 +1,5 @@
 module Main where
-import Data.Bool (Bool(True))
-import System.IO (IO, putStrLn)
+import Prelude
 import Lib
 
 main :: IO ()

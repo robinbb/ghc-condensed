@@ -5,9 +5,7 @@
 
 -- Miscompiled code must be in another module, otherwise problem doesn't
 -- show up.
-import Data.Function (($))
-import Control.Monad ((=<<))
-import System.IO (print)
+import Prelude
 import Cgrun067A (miscompiledFn)
 import Foreign.C.String
 

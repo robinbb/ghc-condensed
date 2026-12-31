@@ -2,11 +2,7 @@
 module Main
        ( main -- :: IO ()
        ) where
-import Prelude (fromInteger)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Eq (Eq((==)))
-import System.IO (IO, print)
-import Prelude (Integer, Num((*)))
+import Prelude
 import Data.Data
 import Data.Ratio
 

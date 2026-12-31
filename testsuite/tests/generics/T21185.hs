@@ -1,9 +1,6 @@
 module T21185 where
 
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Data.Int (Int)
+import Prelude
 
 import Data.Kind (Type)
 import GHC.Generics (Generic1(..))

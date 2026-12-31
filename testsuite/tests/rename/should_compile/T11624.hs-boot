@@ -1,3 +1,3 @@
 module T11624 where
-import Prelude(Int)
+import Prelude
 concat :: Int -> Int

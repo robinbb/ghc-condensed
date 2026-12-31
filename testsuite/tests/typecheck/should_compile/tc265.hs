@@ -1,8 +1,7 @@
 
 module Tc265 where
 
-import Data.Bool (Bool)
-import Data.Int (Int)
+import Prelude
 
 data T a = MkT (F a)
 type family F a where

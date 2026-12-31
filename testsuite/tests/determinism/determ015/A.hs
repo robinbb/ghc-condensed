@@ -7,7 +7,7 @@
 module A where
 
 
-import Prelude (type (~))
+import Prelude
 
 import Data.Kind (Type)
 infixr 7 :*

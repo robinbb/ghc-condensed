@@ -4,10 +4,7 @@
 
 module TestWrappedNode where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.Int (Int)
+import Prelude
 
 class Foo a where { op :: a -> Int }
 

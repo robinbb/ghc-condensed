@@ -2,10 +2,7 @@
              , TypeApplications  #-}
 
 module T12045TH1 where
-import Data.Maybe (Maybe)
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Int (Int)
+import Prelude
 import Data.Kind
 
 $([d| type F :: k -> Type

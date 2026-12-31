@@ -2,14 +2,7 @@
 
 module Main (main, T(..)) where
 
-import Control.Monad ((>>=), (>>))
-import Data.List ((++))
-import Data.Function (($))
-import Control.Monad (MonadFail(fail))
-import Data.Eq (Eq((==)))
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
-import Prelude (fromIntegral)
+import Prelude
 import GHC.Exts
 import GHC.Exts.Heap
 

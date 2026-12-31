@@ -1,14 +1,7 @@
 {-# OPTIONS_GHC -Wno-orphans #-}
 module Main (main) where
 
-import Data.List (
-                  map)
-import Data.Function ((.))
-import Data.Functor ((<$>))
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (
-                seq)
+import Prelude
 
 import Data.Coerce (coerce)
 import qualified Data.Foldable as F

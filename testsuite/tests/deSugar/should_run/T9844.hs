@@ -1,11 +1,6 @@
 {-# LANGUAGE BangPatterns #-}
 module Main where
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Data.Function (($))
-import Data.Int (Int)
-import System.IO (print)
-import Prelude (seq)
+import Prelude
 import Debug.Trace
 
 newtype N = N Int

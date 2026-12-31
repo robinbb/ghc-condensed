@@ -1,7 +1,4 @@
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import System.IO (putStrLn)
-import Prelude (Num(abs))
+import Prelude
 import Numeric
 import GHC.Float
 

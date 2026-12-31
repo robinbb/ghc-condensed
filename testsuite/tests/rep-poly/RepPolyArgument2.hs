@@ -2,7 +2,7 @@
 
 module RepPolyArgument2 where
 
-import Prelude (undefined)
+import Prelude
 
 import GHC.Exts
 

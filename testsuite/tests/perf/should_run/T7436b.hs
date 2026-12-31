@@ -2,14 +2,7 @@
 -- A variation on T7436 that tests a derived Functor instance.
 module Main where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Data.Int (Int)
-import System.IO (IO, print)
-import Prelude (Num((+), (-)), seq)
+import Prelude
 
 data List a = Nil | Cons a (List a)
     deriving Functor

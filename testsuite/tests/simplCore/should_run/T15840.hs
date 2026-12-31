@@ -1,7 +1,6 @@
 module Main (main) where
 
-import Data.Bool (Bool(False, True))
-import System.IO (IO, print)
+import Prelude
 
 data T = MkT !Bool
 

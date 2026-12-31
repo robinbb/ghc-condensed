@@ -3,19 +3,7 @@
 {-# LANGUAGE UnboxedTuples #-}
 module T20598a where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger, fromRational)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (otherwise)
-import Data.Function (const, ($), (.))
-import Data.Functor (Functor(fmap, (<$)), (<$>))
-import Control.Monad (Monad(return, (>>=)), (=<<))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Traversable (Traversable(traverse))
-import Data.Ord (Ord(max, (<), (<=), (>=)))
-import Text.Show (Show)
-import Prelude (Num((+), (-)), error)
+import Prelude
 
 import Control.Monad (liftM)
 import Control.Monad.ST (runST)

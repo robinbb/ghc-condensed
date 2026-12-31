@@ -2,8 +2,7 @@
 
 module T20661_aux where
 
-import Data.Bool (Bool)
-import Data.Int (Int)
+import Prelude
 
 import {-# SOURCE #-} T20661
 

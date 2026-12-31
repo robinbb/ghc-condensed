@@ -3,20 +3,7 @@
 
 module Main where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (otherwise, (&&))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Bounded (Bounded(maxBound, minBound))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Num((+), (-)), error, (^))
+import Prelude
 
 import Data.Bits
 import GHC.Exts

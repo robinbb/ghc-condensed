@@ -3,7 +3,7 @@
 
 module Bug where
 
-import Prelude (undefined)
+import Prelude
 
 -- When we warn about this, we give a warning saying
 --    Inferred type: (.+.) :: forall a. a

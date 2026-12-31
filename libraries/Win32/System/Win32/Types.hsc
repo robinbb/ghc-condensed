@@ -19,9 +19,7 @@ module System.Win32.Types
         , nullPtr
         ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 import Control.Concurrent.MVar (readMVar)
 import Control.Exception (bracket, throwIO)
@@ -48,9 +46,6 @@ import qualified System.IO as IO ()
 import System.IO.Error (ioeSetErrorString)
 import System.IO.Unsafe (unsafePerformIO)
 
-#if !MIN_VERSION_base(4,8,0)
-import Data.Word (Word)
-#endif
 
 #if MIN_VERSION_base(4,7,0)
 import Data.Bits (finiteBitSize)

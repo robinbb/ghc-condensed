@@ -2,7 +2,7 @@
 
 module T20719 where
 
-import Data.Eq (Eq)
+import Prelude
 
 import Data.Proxy
 

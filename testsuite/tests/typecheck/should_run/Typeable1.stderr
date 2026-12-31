@@ -1,4 +1,4 @@
-Typeable1.hs:28:5: error: [GHC-40564]
+Typeable1.hs:22:5: error: [GHC-40564]
     • Inaccessible code in
         a pattern with pattern synonym:
           App :: forall k2 (t :: k2).
@@ -21,10 +21,10 @@ Typeable1.hs:28:5: error: [GHC-40564]
            print (x2, y2)
            ...
     • Relevant bindings include
-        y3 :: TypeRep b2 (bound at Typeable1.hs:25:12)
-        x3 :: TypeRep a2 (bound at Typeable1.hs:25:9)
-        y2 :: TypeRep b1 (bound at Typeable1.hs:22:12)
-        x2 :: TypeRep a1 (bound at Typeable1.hs:22:9)
-        y1 :: TypeRep b (bound at Typeable1.hs:19:12)
-        x1 :: TypeRep a (bound at Typeable1.hs:19:9)
+        y3 :: TypeRep b2 (bound at Typeable1.hs:19:12)
+        x3 :: TypeRep a2 (bound at Typeable1.hs:19:9)
+        y2 :: TypeRep b1 (bound at Typeable1.hs:16:12)
+        x2 :: TypeRep a1 (bound at Typeable1.hs:16:9)
+        y1 :: TypeRep b (bound at Typeable1.hs:13:12)
+        x1 :: TypeRep a (bound at Typeable1.hs:13:9)
 

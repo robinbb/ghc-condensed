@@ -3,15 +3,7 @@
 
 module Network.DNS.FFI where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(..), otherwise)
-import Data.Function (const, ($))
-import Control.Monad (MonadFail(fail))
-import Data.Eq (Eq((==)))
-import System.IO (IO)
-import Prelude (fromIntegral)
+import Prelude
 
 import           Control.Concurrent.MVar
 import           Control.Monad           (unless)

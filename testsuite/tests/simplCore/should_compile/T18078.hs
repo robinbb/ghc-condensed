@@ -1,10 +1,6 @@
 module T18078 where
 
-import Prelude (fromInteger)
-
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Prelude (Num((+), (-)))
+import Prelude
 
 newtype N = N { unN :: Int -> Int }
 

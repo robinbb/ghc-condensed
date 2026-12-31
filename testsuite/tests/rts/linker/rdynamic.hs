@@ -8,14 +8,7 @@
 {-# LANGUAGE UnboxedTuples            #-}
 module Main(main, f) where
 
-import Control.Monad ((>>))
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Control.Monad (Monad(return, (>>=)))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import System.IO (IO, print)
+import Prelude
 
 import Foreign.C.String ( withCString, CString )
 import GHC.Exts         ( addrToAny# )

@@ -6,12 +6,7 @@
 
 module Main where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Data.Ord (Ord((>=)))
-import System.IO (print)
+import Prelude
 
 import GHC.Exts
 import GHC.IO

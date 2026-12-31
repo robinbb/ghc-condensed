@@ -2,16 +2,7 @@
 --     Originally from Kevin Glynn
 module Main(main, Line(..), intersectLineObject, putName) where
 
-import Prelude (fromInteger)
-
-import Data.List (map)
-import Data.Function (($))
-import Control.Monad (sequence_)
-import Data.Eq (Eq)
-import Data.String (String)
-import Text.Show (Show)
-import System.IO (IO, putStr, putStrLn)
-import Prelude (Double)
+import Prelude
 
 data Coordinate3D = Coord3D {cx, cy, cz::Double}
                     deriving (Eq, Show)

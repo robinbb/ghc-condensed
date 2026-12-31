@@ -1,8 +1,7 @@
 {-# LANGUAGE FunctionalDependencies #-}
 module Bug where
 
-import Data.String (String)
-import Prelude (undefined)
+import Prelude
 
 import Control.Monad.Reader
 import Data.Kind

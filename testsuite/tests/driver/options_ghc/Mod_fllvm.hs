@@ -2,9 +2,7 @@
 
 module Mod_fllvm where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 b :: Int
 b = 5

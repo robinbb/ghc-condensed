@@ -5,9 +5,7 @@
 
 module T26543a where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 import Data.Kind
 import Data.Proxy

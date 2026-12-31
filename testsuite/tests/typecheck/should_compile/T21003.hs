@@ -2,17 +2,7 @@
 
 module T21003 where
 
-import Data.Bool (Bool)
-import Data.Function (($))
-import Control.Monad (sequence_)
-import Control.Applicative (Applicative)
-import Data.Foldable (Foldable(foldMap))
-import Data.Traversable (Traversable(traverse))
-import Data.Int (Int)
-import Data.Word (Word)
-import Data.Monoid (Monoid)
-import System.IO (IO)
-import Prelude (fromIntegral)
+import Prelude
 
 import Data.IntMap (IntMap, mapKeysMonotonic, Key)
 import Data.Coerce (coerce)

@@ -28,8 +28,7 @@ module Text.XHtml.Transitional (
 
 import Data.String (fromString)
 
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
+import Prelude
 
 import Text.XHtml.Internals
 

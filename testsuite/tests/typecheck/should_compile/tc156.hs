@@ -4,11 +4,7 @@
 
 module ShouldCompile where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True))
-import Data.Char (Char)
-import Data.Int (Int)
+import Prelude
 
 infixl 4 :*:
 infixl 3 :+:

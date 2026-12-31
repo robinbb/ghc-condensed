@@ -4,6 +4,5 @@
 
 #let name = "αβγ"
 
-import Prelude (fromInteger)
-import System.IO (print)
+import Prelude
 main = let (#name) = 3 in print (#name)

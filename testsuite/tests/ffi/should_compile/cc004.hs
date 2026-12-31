@@ -2,7 +2,7 @@
 -- !!! cc004 -- foreign declarations
 module ShouldCompile where
 
-import System.IO (IO)
+import Prelude
 
 import Foreign
 import GHC.Exts

@@ -2,11 +2,7 @@ module Test.Clock.Conversion (
     testClockConversion,
 ) where
 
-import Prelude (fromInteger, fromRational)
-
-import Data.Function (($))
-import Data.Enum (Enum(succ))
-import Text.Show (Show(show))
+import Prelude
 
 import Data.Time.Clock
 import Data.Time.Clock.System

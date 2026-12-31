@@ -1,14 +1,7 @@
 
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.List (iterate, (!!))
-import Data.Function (($))
-import Data.Int (Int)
-import Data.Word (Word)
-import System.IO (IO, print)
-import Prelude (Integral(rem), Num((*)), fromIntegral)
+import Prelude
 
 import Data.Proxy
 import GHC.TypeNats

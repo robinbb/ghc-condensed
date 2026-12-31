@@ -3,15 +3,7 @@
 
 module Main where
 
-import Data.Eq ((==))
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (map, unlines)
-import Data.Function (($))
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
-import Prelude (Num((*), (+), (-)))
+import Prelude
 
 -- base
 import GHC.Exts

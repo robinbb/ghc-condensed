@@ -1,10 +1,6 @@
 module TH_ExplicitForAllRules_a (decls, hsToTh) where
 
-import Control.Monad ((>>=))
-
-import Data.Function (id, (.))
-import Control.Monad (mapM)
-import System.IO (print)
+import Prelude
 
 import Language.Haskell.TH
 

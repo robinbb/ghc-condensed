@@ -3,7 +3,7 @@
 -- declaration, but that it's not suggested in any warning.
 module TyMismatch where
 
-import Data.Maybe (Maybe(Just))
+import Prelude
 
 data T = A | B | C
 

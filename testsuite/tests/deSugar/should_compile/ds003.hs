@@ -2,7 +2,7 @@
 --
 module ShouldCompile where
 
-import Data.Bool (Bool(True))
+import Prelude
 
 f []            _y        True  = []
 f _x             (_y,_ys) ~_z    = []

@@ -1,16 +1,6 @@
 module Main (main) where
 
-import Prelude (fromInteger)
-
-import Data.List (length, (++))
-import Data.Maybe (Maybe(Just))
-import Data.Either (Either(Left, Right))
-import Data.Bool ((||))
-import Data.Function (($))
-import Data.Ord (Ord((<), (>)))
-import Text.Show (Show(show))
-import System.IO (print)
-import Prelude (Num((*)))
+import Prelude
 
 import GHC.Conc
 import Control.Concurrent

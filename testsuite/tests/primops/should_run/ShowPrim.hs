@@ -2,10 +2,7 @@
 
 module Main where
 
-import Control.Monad ((>>))
-
-import Text.Show (Show)
-import System.IO (IO, print)
+import Prelude
 
 import GHC.Exts
 

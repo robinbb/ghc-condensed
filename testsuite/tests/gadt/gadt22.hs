@@ -7,9 +7,7 @@
 
 module Expr where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Ord (Ord)
-import Data.Int (Int)
+import Prelude
 
 import qualified Data.Kind as K (Type)
 import Data.Set (Set)

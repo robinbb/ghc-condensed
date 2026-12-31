@@ -1,2 +1,2 @@
-T17e.hs:11:1: error: [GHC-40910] Defined but not used: ‘top’
+T17e.hs:9:1: error: [GHC-40910] Defined but not used: ‘top’
 

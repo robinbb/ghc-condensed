@@ -1,3 +1,3 @@
 module T13352_A where
-  import Data.Int (Int)
+  import Prelude
   data S = MkS { foo :: Int }

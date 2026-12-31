@@ -1,7 +1,6 @@
 module T14847 where
 
-import Data.Bool (Bool(False, True))
-import Data.Int (Int)
+import Prelude
 
 data Proxy k (a :: k) = MkProxy
 data Proxy2 k a = MkP (Proxy k a)

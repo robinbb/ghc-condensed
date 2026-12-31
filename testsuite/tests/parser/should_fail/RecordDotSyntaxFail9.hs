@@ -1,13 +1,7 @@
 {-# LANGUAGE OverloadedRecordDot #-}
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
+import Prelude
 import GHC.Records (getField)
-import Prelude (fromInteger, fromRational, negate)
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show)
-import Prelude (undefined)
 data Foo = Foo { foo :: Int } deriving Show
 
 main = do

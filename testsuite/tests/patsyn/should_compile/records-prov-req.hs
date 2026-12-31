@@ -2,13 +2,7 @@
  StandaloneDeriving #-}
 module ShouldCompile where
 
-import Data.Eq ((==))
-import Prelude (error, fromInteger)
-
-import Data.Bool (Bool(False, True))
-import Data.Eq (Eq)
-import Data.Int (Int)
-import Text.Show (Show)
+import Prelude
 
 -- Testing that selectors work properly with prov and req thetas
 

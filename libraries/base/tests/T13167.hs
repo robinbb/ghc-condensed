@@ -1,5 +1,4 @@
-import Data.Function (($))
-import System.IO (IO, putStr)
+import Prelude
 import Data.IORef
 import Control.Monad
 import Control.Exception

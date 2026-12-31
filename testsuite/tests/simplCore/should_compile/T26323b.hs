@@ -1,9 +1,6 @@
 module T26323b where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 f :: Int -> Int
 f _ = 0

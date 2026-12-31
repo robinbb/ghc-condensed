@@ -6,10 +6,7 @@
 
 module Foo  where
 
-import Prelude (fromInteger)
-
-import Data.Char (Char)
-import Data.Int (Int)
+import Prelude
 
 data T = T { t1 :: forall a. a -> a
            , t2 :: forall b c. b->c->c }

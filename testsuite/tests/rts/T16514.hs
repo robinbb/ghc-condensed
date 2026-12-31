@@ -3,14 +3,7 @@
 
 module Main where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((/=)))
-import Data.Int (Int)
-import System.IO (IO)
+import Prelude
 
 import Control.Monad (when)
 import System.Exit (exitWith, ExitCode(..))

@@ -5,11 +5,7 @@
 -- trusted code
 module SafeLang17_B where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False))
-import Data.Int (Int)
-import Prelude (error)
+import Prelude
 
 import SafeLang17_A
 

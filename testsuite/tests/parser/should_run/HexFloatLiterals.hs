@@ -1,9 +1,5 @@
 
-import Control.Monad ((>>))
-import Prelude (fromInteger, fromRational, negate)
-import Control.Monad (mapM_)
-import System.IO (IO, print, putStrLn)
-import Prelude (Double, Float)
+import Prelude
 import Numeric(showHFloat)
 
 main :: IO ()

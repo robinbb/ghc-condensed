@@ -2,7 +2,7 @@
 module ShouldSucceed where
 
 
-import Prelude (Num((*), (-)))
+import Prelude
 
 newtype Point2 a     = Point2 (a,a)
 

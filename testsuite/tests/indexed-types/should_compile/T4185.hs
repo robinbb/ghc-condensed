@@ -1,14 +1,7 @@
 {-# LANGUAGE DeriveFunctor, StandaloneDeriving, GeneralizedNewtypeDeriving #-}
 module T4185 where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Functor (Functor)
-import Data.Int (Int)
-import Prelude (Float)
+import Prelude
 
 import Data.Kind (Type)
 

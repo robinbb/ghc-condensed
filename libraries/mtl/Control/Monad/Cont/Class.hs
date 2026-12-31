@@ -63,10 +63,7 @@ module Control.Monad.Cont.Class (
     liftCallCC,
   ) where
 
-import Data.Function (($), (.))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative(pure))
-import Data.Monoid (Monoid)
+import Prelude
 
 import Data.Kind (Type)
 import Control.Monad.Fix (fix)

@@ -1,8 +1,4 @@
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-import Text.Read (read)
-import System.IO (getLine, print)
-import Prelude (Num((-)))
+import Prelude
 import Data.Int
 
 main = do

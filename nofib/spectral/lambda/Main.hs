@@ -1,24 +1,7 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 module Main( main , x, y, a1, aa, iftrue, iffalse) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.List (concatMap, lookup, null, (++))
-import Data.Maybe (maybe)
-import Data.Bool (otherwise)
-import Data.Function (id, ($))
-import Data.Functor (Functor)
-import Control.Monad (Monad(return, (>>)))
-import Control.Applicative (Applicative)
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<=)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (Read, read)
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
-import Prelude (Num((+)), error)
+import Prelude
 
 -- From Mark: marku@cs.waikato.ac.nz [Nov 2001]
 -- This program contrasts the cost of direct and

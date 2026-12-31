@@ -17,12 +17,7 @@ module Main
   ( main
   ) where
 
-import Prelude (fromInteger)
-
-import Data.List (replicate)
-import Data.Function (($))
-import Data.Enum (Enum)
-import System.IO (IO, print)
+import Prelude
 
 import GHC.Generics
 import Data.Binary

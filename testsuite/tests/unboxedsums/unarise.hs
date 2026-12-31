@@ -2,9 +2,7 @@
 
 module Main where
 
-import Data.List ((++))
-import Data.String (String)
-import System.IO (IO, putStrLn)
+import Prelude
 
 {-# NOINLINE f1 #-}
 f1 :: (# #) -> (# #) -> String

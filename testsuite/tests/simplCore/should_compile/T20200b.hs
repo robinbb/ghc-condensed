@@ -1,7 +1,6 @@
 module T20200b where
 
-import Data.Bool (Bool)
-import Data.Char (Char)
+import Prelude
 
 import Data.Kind
 

@@ -1,6 +1,6 @@
 module System.OsPath where
 
-import Data.Bool (Bool)
+import Prelude
 
 import System.OsPath.Types
     ( OsPath )

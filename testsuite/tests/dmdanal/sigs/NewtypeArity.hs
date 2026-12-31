@@ -1,8 +1,7 @@
 -- | 't' and 't2' should have a strictness signature for arity 2 here.
 module Test where
 
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 newtype T = MkT (Int -> Int -> Int)
 

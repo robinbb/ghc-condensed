@@ -1,10 +1,7 @@
 -- !!! test simple Integer things
 --
 
-import Data.List (map)
-import Text.Show (shows)
-import System.IO (putStr)
-import Prelude (Integer, Num(fromInteger, (*)))
+import Prelude
 
 main = do
   putStr (shows integer_list "\n")

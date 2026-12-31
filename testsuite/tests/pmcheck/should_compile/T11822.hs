@@ -4,15 +4,8 @@
 
 module T11822 where
 
-import Data.Eq ((==))
+import Prelude
 import GHC.IsList (fromListN, toList)
-import Prelude (fromInteger)
-
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Enum (Enum)
-import Data.Int (Int)
-import Prelude (Integral, Num, Real)
 
 import Data.Sequence (Seq, data (:<|))
 import Data.Set (Set)

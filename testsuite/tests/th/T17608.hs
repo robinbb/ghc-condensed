@@ -1,7 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T17608 where
 
-import Data.Bool (Bool(True))
+import Prelude
 
 $([d| infixl 4 `f`
       f :: Bool

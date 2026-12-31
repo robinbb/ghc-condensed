@@ -3,20 +3,11 @@ module T23002
     bfEnc,
     bfDec) where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.List (length, zip, zipWith, (!!))
-import Data.Function (($))
-import Data.Ord (Ord((<)))
-import Data.Enum (Enum(fromEnum))
-import Prelude (Integral(mod), Num((*), (+), (-)), fromIntegral)
+import Prelude
 
 import Data.Array
 import Data.Bits
 import Data.Word
-import Data.Char
 
 type Pbox = Array Word32 Word32
 type Sbox = Array Word32 Word32

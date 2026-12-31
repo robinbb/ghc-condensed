@@ -1,11 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T23309 where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Control.Monad (Monad(return))
+import Prelude
 
 import Foreign.C.String
 import Language.Haskell.TH

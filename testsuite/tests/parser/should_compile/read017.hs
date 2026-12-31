@@ -2,9 +2,7 @@
 module ShouldCompile where
 
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 class Foo a where
 

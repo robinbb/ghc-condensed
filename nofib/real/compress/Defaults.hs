@@ -8,10 +8,7 @@
 module Defaults
 where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Prelude ((^))
+import Prelude
 
 -- Maximum number of table entries (probably = 2^code_bits)
 

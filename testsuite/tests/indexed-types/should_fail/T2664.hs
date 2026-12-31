@@ -1,12 +1,7 @@
 {-# LANGUAGE Haskell2010 #-}
 {-# LANGUAGE EmptyDataDecls, TypeOperators #-}
 module Overflow where
-import Control.Monad ((>>=))
-import Data.Either (Either(Left, Right))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import System.IO (IO)
-import Prelude (undefined, type (~))
+import Prelude
 import Control.Concurrent
 
 data (:*:) a b

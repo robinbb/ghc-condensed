@@ -3,7 +3,7 @@
 
 module T20663 where
 
-import Data.Int (Int)
+import Prelude
 
 import GHC.Exts (UnliftedType)
 

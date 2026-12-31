@@ -1,7 +1,6 @@
 {-# OPTIONS_GHC -Wall-missed-specialisations -O2 #-}
 
-import System.IO (IO, print)
-import Prelude (Double)
+import Prelude
 import T16282A
 
 -- The purpose of this test is simple to trigger

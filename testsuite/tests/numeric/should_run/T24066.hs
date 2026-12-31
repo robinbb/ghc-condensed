@@ -3,10 +3,7 @@
 
 module Main where
 
-import Data.List ((++))
-import Data.Function (($))
-import Text.Show (Show(show))
-import System.IO (putStrLn)
+import Prelude
 
 import GHC.Num.BigNat
 import GHC.Exts

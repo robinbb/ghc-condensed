@@ -37,20 +37,16 @@ module HashTable
  ) where
 
 import GHC.Base hiding (mapM)
-import Data.Tuple       ( fst )
+import Prelude hiding (foldr, lookup)
 import Data.Bits
-import Data.List        ( maximumBy, length, concat, foldl', partition )
+import Data.List (maximumBy, partition)
 import Data.Int         ( Int32 )
 
-import GHC.Num
-import GHC.Real         ( fromIntegral )
-import GHC.Show         ( Show(..) )
 import GHC.Int          ( Int64 )
 
 import GHC.IO
 import GHC.IOArray
 import GHC.IORef
-import Control.Monad    ( mapM, mapM_, sequence_ )
 
 
 -----------------------------------------------------------------------

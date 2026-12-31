@@ -1,12 +1,6 @@
 {-# LANGUAGE StaticPointers       #-} module Main (main, T(..)) where
 
-import Prelude (fromInteger)
-import Data.List (map, unlines)
-import Data.Char (Char)
-import Data.Function (const, id, ($))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (putStr)
+import Prelude
 import Data.Typeable
 import GHC.StaticPtr
 

@@ -1,14 +1,6 @@
 module Main (main, Align32(..), Align64(..), Align128(..), Align256(..)) where
 
-import Prelude (fromInteger)
-import Data.List (null, (++))
-import Data.Bool (not)
-import Data.Function (($))
-import Data.Eq (Eq((/=)))
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
-import Prelude (Num((-)))
-import Prelude (error)
+import Prelude
 import Foreign
 import Control.Monad
 

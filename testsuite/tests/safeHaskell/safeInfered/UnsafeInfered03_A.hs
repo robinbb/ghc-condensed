@@ -2,9 +2,7 @@
 -- | Unsafe as uses GND
 module UnsafeInfered03_A where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 f :: Int
 f = 1

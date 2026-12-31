@@ -1,23 +1,8 @@
 
  module Main where
 
- import Control.Monad (fail, (>>=))
- import Prelude (fromInteger, maybe)
+ import Prelude
  import qualified Data.List.NonEmpty as NE
-
- import Data.List (concat, lines, map, span, take, unlines, unwords,
-                   words, (++))
- import Data.Tuple (fst)
- import Data.Bool (Bool(False, True), (&&), (||))
- import Data.Function (const, (.))
- import Data.Eq (Eq((==)))
- import Data.Ord (Ord((<=), (>=)))
- import Data.Int (Int)
- import Data.String (String)
- import Text.Read (read)
- import Text.Show (Show(show))
- import System.IO (getContents, putStr, readFile)
- import Prelude (error)
 
  import GenUtils
  import DataTypes

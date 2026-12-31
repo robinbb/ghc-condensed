@@ -2,8 +2,7 @@
 
 module T13337 where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Int (Int)
+import Prelude
 
 import Data.Typeable
 import Data.Kind

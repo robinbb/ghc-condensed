@@ -34,20 +34,7 @@ module Codec.Archive.Tar.Check.Internal (
   PortabilityPlatform,
   ) where
 
-import Prelude (fromInteger)
-
-import Data.List (all, any, elem, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True), not, otherwise, (||))
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<=)))
-import Data.Word (Word)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (FilePath)
-import Prelude (Num((+), (-)))
+import Prelude
 
 import Codec.Archive.Tar.LongNames
 import Codec.Archive.Tar.Types

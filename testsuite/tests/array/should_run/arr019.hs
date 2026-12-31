@@ -1,14 +1,7 @@
 
 -- Test for trac #2158
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Data.Function (($))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Text.Show (Show)
-import System.IO (IO, print)
-import Prelude (Integer)
+import Prelude
 import Data.Array
 
 data Pos = Pos Integer Integer

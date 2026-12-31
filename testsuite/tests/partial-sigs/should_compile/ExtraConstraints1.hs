@@ -1,11 +1,7 @@
 {-# LANGUAGE PartialTypeSignatures #-}
 module ExtraConstraints1 where
 
-import Data.List ((++))
-import Data.Eq (Eq((==)))
-import Data.Enum (Enum(succ))
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 arbitCs1 :: _ => a -> String
 arbitCs1 x = show (succ x) ++ show (x == x)

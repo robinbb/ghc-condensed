@@ -16,11 +16,7 @@ Reported by Armin Groesslinger
 module ShouldCompile
 where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.List (map, (++))
-import Prelude (Num)
+import Prelude
 
 data X a = X a
 

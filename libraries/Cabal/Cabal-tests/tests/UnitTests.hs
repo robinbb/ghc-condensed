@@ -2,16 +2,7 @@ module Main
     ( main
     ) where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (FilePath, IO)
+import Prelude
 
 import Test.Tasty
 import Test.Tasty.Options

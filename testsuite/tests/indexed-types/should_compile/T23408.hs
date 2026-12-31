@@ -2,9 +2,7 @@
 
 module T23408 where
 
-import Data.Maybe (Maybe(Nothing))
-import Data.String (String)
-import Prelude (type (~))
+import Prelude
 
 import Data.Coerce
 import Data.Proxy

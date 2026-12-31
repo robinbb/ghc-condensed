@@ -1,7 +1,5 @@
 {-# LANGUAGE MagicHash #-}
-import Prelude (fromInteger, maybe)
-import Data.List (concatMap, length)
-import System.IO (print)
+import Prelude
 import System.Mem
 import GHC.Base
 import qualified Data.List.NonEmpty as NE

@@ -2,9 +2,7 @@
 {-# LANGUAGE Safe #-}
 module Main where
 
-import Prelude (fromInteger)
-
-import System.IO (IO, print)
+import Prelude
 
 -- Importing a wired-in in module should honour trustworthiness
 import GHC.Internal.Char (chr)

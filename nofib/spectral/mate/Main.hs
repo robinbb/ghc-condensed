@@ -1,9 +1,5 @@
 module Main(main) where
-import Control.Monad ((>>=), (>>))
-import Data.List ((++))
-import Control.Monad (mapM)
-import Text.Show (Show(show))
-import System.IO (putStr, putStrLn, readFile)
+import Prelude
 import Board
 import Solution
 import Problem

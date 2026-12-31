@@ -1,10 +1,5 @@
 
-import Control.Monad ((>>))
-import Data.List ((++))
-import Data.Function (($))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
+import Prelude
 main :: IO ()
 main = do
   checkEqual "\65\  \0" "A0"

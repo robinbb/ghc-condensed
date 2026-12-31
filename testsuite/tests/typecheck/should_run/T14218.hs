@@ -2,10 +2,7 @@
  -- For nullary 'Trivial' class
 module Main where
 
-import Data.List (map)
-import Data.Tuple (fst)
-import Data.Function (($))
-import System.IO (IO, print)
+import Prelude
 
 import qualified GHC.Stack as Ghc
 

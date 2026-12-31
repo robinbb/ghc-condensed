@@ -1,6 +1,6 @@
 module C (x) where
 
-import Prelude (fromInteger)
+import Prelude
 
 import D
 

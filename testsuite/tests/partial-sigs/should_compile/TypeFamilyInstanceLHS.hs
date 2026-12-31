@@ -1,9 +1,6 @@
 module TypeFamilyInstanceLHS where
 
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Function (id)
-import Data.Int (Int)
+import Prelude
 
 import Data.Kind (Type)
 

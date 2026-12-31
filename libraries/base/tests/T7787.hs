@@ -1,9 +1,4 @@
-import Control.Monad ((>>=))
-import Data.Either (Either)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import System.IO (print)
-import Prelude (undefined)
+import Prelude
 import Control.Concurrent.MVar
 import Control.Exception
 

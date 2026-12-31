@@ -3,8 +3,7 @@
 
 module EventThing where
 
-import Control.Monad (Monad)
-import Data.Int (Int)
+import Prelude
 
 class Monad m => Event m where
   thingsForEvent :: m [Int]

@@ -2,9 +2,7 @@
 
 module T2893c where
 
-import Data.Bool (Bool(False), (&&))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<=), (>=)))
+import Prelude
 
 data Rose f x = Rose x (f (Rose f x))
 

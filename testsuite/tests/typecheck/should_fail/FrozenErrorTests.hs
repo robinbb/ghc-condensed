@@ -1,14 +1,7 @@
 module Test where
 
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Bool (Bool(False))
-import Data.Char (Char)
-import Data.Int (Int)
-import Prelude (undefined, type (~))
+import Prelude
 
 data T a where
   MkT :: a -> T a

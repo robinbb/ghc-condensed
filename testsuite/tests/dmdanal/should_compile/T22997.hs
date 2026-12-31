@@ -1,10 +1,6 @@
 module T22997 where
 
-import Prelude (fromInteger)
-
-import Data.Enum (Enum(succ))
-import Data.Int (Int)
-import Prelude (Integer, Num((+)))
+import Prelude
 
 {-# OPAQUE trivial #-}
 trivial :: Int -> Int

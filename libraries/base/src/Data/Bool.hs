@@ -25,7 +25,7 @@ module Data.Bool
      bool
      ) where
 
-import Prelude ( Bool(..), (&&), (||), not, otherwise )
+import Prelude
 import qualified GHC.Essentials as Rebindable
 
 -- $setup

@@ -1,6 +1,6 @@
 {-# LANGUAGE TemplateHaskell #-}
 module OneShotTH where
 
-import System.IO (print)
+import Prelude
 
 main = $([| print () |])

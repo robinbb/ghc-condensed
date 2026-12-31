@@ -1,7 +1,6 @@
 module Main where
 
-import Control.Monad (Monad((>>=)))
-import System.IO (IO, print)
+import Prelude
 
 import Foreign.C.Types
 foreign import ccall "bar" dle :: IO CInt

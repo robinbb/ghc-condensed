@@ -1,9 +1,6 @@
 -- !!! test for a bug in integer->{Int,Word}64 conversion in GHC 5.04.x
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import System.IO (print)
-import Prelude (Integer, Num((+), (-)), fromIntegral, (^))
+import Prelude
 import Data.Int
 import Data.Word
 

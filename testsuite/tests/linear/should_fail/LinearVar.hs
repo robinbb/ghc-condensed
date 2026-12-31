@@ -1,11 +1,7 @@
 {-# LANGUAGE LinearTypes #-}
 module LinearVar where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Prelude (undefined)
+import Prelude
 
 import GHC.Types (Multiplicity)
 

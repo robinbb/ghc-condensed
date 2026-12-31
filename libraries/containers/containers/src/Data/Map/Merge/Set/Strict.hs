@@ -71,10 +71,7 @@ module Data.Map.Merge.Set.Strict
   , Internal.runWhenMissingSet
   ) where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Functor (Functor, (<$>))
-import Control.Applicative (Applicative(pure))
-import Prelude (($!))
+import Prelude
 
 import qualified Data.Map.Strict.Internal as MS
 import qualified Data.Map.Internal as M

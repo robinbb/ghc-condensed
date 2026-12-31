@@ -7,14 +7,9 @@
 
 module TH_foreignCallingConventions where
 
-import Control.Monad ((>>=))
-
-import Data.Function (($), (.))
-import Control.Monad (Monad(return, (>>)), mapM_)
-import Data.String (String)
+import Prelude
 
 import GHC.Exts
-import Control.Applicative
 import Language.Haskell.TH
 import System.IO
 

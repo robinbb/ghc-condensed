@@ -3,16 +3,7 @@
 
 module Main where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (concat, length, map, repeat, take, (++))
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import Control.Monad (mapM)
-import Text.Show (Show(show))
-import System.IO (putStrLn)
-import Prelude (Num((-)))
+import Prelude
 
 import Data.Char
 

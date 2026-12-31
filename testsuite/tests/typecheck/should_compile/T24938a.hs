@@ -1,8 +1,7 @@
 
 module T24938a where
 
-import Data.Bool (Bool(True))
-import Prelude (type (~))
+import Prelude
 
 type family F a
 

@@ -125,7 +125,7 @@ module GHC.Integer.GMP.Internals
     , importIntegerFromByteArray
     ) where
 
-import Prelude (fromInteger)
+import Prelude
 
 import GHC.Internal.Integer
 import GHC.Internal.Natural

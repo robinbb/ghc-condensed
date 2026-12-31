@@ -13,16 +13,7 @@ This module contains useful utility functions needed throughout the \HPG.
 >     cmap, rep, print_str, split_str, finish
 >     ) where
 
-> import Data.Eq ((==))
-> import Prelude (fromInteger)
-> import Data.List (dropWhile, repeat, span, take, (++))
-> import Data.Bool (not)
-> import Data.Function ((.))
-> import Control.Monad (Monad(return, (>>)))
-> import Data.Int (Int)
-> import Data.String (String)
-> import Text.Show (Show(show))
-> import Prelude (Num((-)))
+> import Prelude
 > import Data.Char
 > import NofibUtils
 > import Config

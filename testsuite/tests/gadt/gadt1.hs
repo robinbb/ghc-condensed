@@ -1,8 +1,7 @@
 
 module ShouldCompile where
 
-import Data.Bool (Bool(True))
-import Data.Eq (Eq)
+import Prelude
 
 -- Checks for bindInstsOfPatId
 f :: (forall a. Eq a => a -> a) -> Bool

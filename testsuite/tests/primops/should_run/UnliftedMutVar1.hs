@@ -4,10 +4,7 @@
 
 module Main where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import System.IO (print)
+import Prelude
 
 import GHC.Exts
 import GHC.IO

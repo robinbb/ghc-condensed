@@ -25,19 +25,7 @@ module Data.Text.Show
     , unpackCStringAscii#
     ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Data.Char (Char)
-import Data.Function (($))
-import Control.Monad (Monad(return, (>>)))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>=)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(showsPrec))
-import Prelude (Num((+)))
+import Prelude
 
 import Control.Monad.ST (ST, runST)
 import Data.Text.Internal (Text(..), empty, safe, pack)

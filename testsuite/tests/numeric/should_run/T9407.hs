@@ -1,12 +1,4 @@
-import Prelude (fromInteger, fromRational, negate)
-import Data.List (foldl)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($))
-import Data.Ord (Ord((<), (>)))
-import Text.Show (Show)
-import System.IO (IO, print)
-import Prelude (Double, Floating(sqrt), Fractional((/)), Num((*), (+), (-)),
-                (^))
+import Prelude
 data Vec3 = Vec3 !Double !Double !Double
     deriving (Show)
 

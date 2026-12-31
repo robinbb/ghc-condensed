@@ -2,14 +2,7 @@
 
 module Main where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (null)
-import Data.Function (($))
-import Data.Foldable (Foldable)
-import Data.Int (Int)
-import System.IO (IO, print)
+import Prelude
 
 -- Trying to check if this is null from left to right or right to left
 -- will produce an infinite loop.

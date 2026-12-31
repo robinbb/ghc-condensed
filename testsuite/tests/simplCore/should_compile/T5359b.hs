@@ -3,9 +3,7 @@
 
 module T5359b where
 
-import Data.List (map)
-import Data.Int (Int)
-import Prelude (undefined)
+import Prelude
 
 -----------------------------------------------------------------------------
 -- Base

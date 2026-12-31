@@ -3,7 +3,7 @@
 
 module T24955b (N(..)) where
 
-import Data.Int (Int)
+import Prelude
 
 class C a b | b -> a
 

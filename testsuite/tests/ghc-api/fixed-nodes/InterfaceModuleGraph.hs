@@ -1,16 +1,7 @@
 {-# LANGUAGE RecordWildCards #-}
 module Main where
 
-import Control.Monad (fail, (>>=))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Right))
-import Data.Bool (Bool(True), not)
-import Data.Function (($))
-import Control.Monad (Monad(return, (>>)))
-import Data.Monoid (Monoid(mempty))
-import System.IO (FilePath, IO, print, putStrLn)
+import Prelude
 
 import GHC
 import GHC.Driver.Monad
@@ -24,7 +15,6 @@ import Control.Exception (ExceptionWithContext(..), SomeException)
 import Control.Monad.Catch (handle, throwM)
 import Control.Exception.Context
 import GHC.Utils.Outputable
-import Data.List
 import GHC.Driver.Ppr
 import GHC.Unit.Home
 

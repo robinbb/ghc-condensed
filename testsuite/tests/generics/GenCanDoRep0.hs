@@ -3,7 +3,7 @@
 
 module CanDoRep0 where
 
-import Data.Int (Int)
+import Prelude
 
 import GHC.Generics (Generic)
 

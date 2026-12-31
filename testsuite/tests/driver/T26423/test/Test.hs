@@ -1,8 +1,6 @@
 module Test where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 test :: Int
 test = 42

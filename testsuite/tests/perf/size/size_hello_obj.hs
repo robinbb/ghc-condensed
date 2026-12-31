@@ -1,5 +1,5 @@
 module Main where
 
-import System.IO (print)
+import Prelude
 
 main = print "Hello World!"

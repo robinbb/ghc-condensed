@@ -4,9 +4,7 @@
 {-# LANGUAGE TypeOperators #-}
 module T15365 where
 
-import Data.Either (Either)
-import Data.Bool (Bool(True), (&&))
-import Data.Int (Int)
+import Prelude
 
 $([d| type (|||) = Either
 

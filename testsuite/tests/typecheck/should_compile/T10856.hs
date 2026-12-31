@@ -1,6 +1,6 @@
 module T10856 where
 
-import Text.Show (Show)
+import Prelude
 
 data Rec a b = Show a => Mk { a :: a, b :: b }
 

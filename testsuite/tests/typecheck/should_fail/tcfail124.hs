@@ -1,9 +1,7 @@
 
 module ShouldFail where
 
-import Data.Bool (Bool)
-import Data.Eq (Eq)
-import Prelude (error)
+import Prelude
 
 -- With the new typechecker (GHC 7.1), these now all pass
 

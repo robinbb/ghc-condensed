@@ -1,8 +1,4 @@
-import Prelude (fromInteger)
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=)))
-import System.IO (print)
-import Prelude (Num((+)))
+import Prelude
 import Control.Concurrent
 import Control.Exception
 import Control.Monad.Fix

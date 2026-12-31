@@ -1,5 +1,4 @@
-import Control.Monad ((>>))
-import System.IO (putStrLn)
+import Prelude
 import System.Directory
 
 main = do

@@ -8,18 +8,7 @@
 -- API of MinList.
 module T5498 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational)
-
-import Data.List (foldl, (++))
-import Data.Bool (otherwise)
-import Data.Function (id, ($))
-import Data.Eq (Eq)
-import Data.Ord (Ord(compare, (>)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
+import Prelude hiding (min)
 
 data MinList a = MinList a [a]
 

@@ -1,5 +1,5 @@
 module T7102C where
-import Data.Function (id)
+import Prelude
 import T7102A
 type instance T _ b = b
 to :: T a b -> b

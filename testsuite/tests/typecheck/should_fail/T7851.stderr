@@ -1,6 +1,6 @@
-T7851.hs:12:10: error: [GHC-83865]
+T7851.hs:8:10: error: [GHC-83865]
     • Couldn't match expected type: a -> ()
-                  with actual type: GHC.Internal.Types.IO ()
+                  with actual type: IO ()
     • Possible cause: ‘print’ is applied to too many arguments
       In a stmt of a 'do' block: print "Hello"
       In the expression:
@@ -10,5 +10,5 @@ T7851.hs:12:10: error: [GHC-83865]
           bar
             = do print
                  print "Hello"
-    • Relevant bindings include bar :: a -> () (bound at T7851.hs:11:1)
+    • Relevant bindings include bar :: a -> () (bound at T7851.hs:7:1)
 

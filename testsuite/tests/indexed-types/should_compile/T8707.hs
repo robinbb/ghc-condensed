@@ -1,7 +1,7 @@
 
 module T8707 where
 
-import Data.Bool (Bool(False))
+import Prelude
 
 import Data.Kind
 

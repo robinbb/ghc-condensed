@@ -1,8 +1,7 @@
 
 module Main where
 
-import Control.Monad (Monad(return))
-import System.IO (IO)
+import Prelude
 
 import Mod178_2
 

@@ -6,15 +6,8 @@ module Network.Socket.ByteString.Lazy.Posix (
     sendAll,
 ) where
 
-import Data.Eq ((==))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Data.Eq (Eq((/=)))
-import System.IO (IO)
-import Prelude (Num((+)), fromIntegral)
 
 import qualified Data.ByteString.Lazy as L
 import Data.ByteString.Unsafe (unsafeUseAsCStringLen)

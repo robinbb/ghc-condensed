@@ -3,7 +3,7 @@
 
 module T8893 where
 
-import Data.Functor (Functor)
+import Prelude
 
 data V a = V [a] deriving Functor
 

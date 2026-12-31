@@ -2,8 +2,7 @@
 
 module TH_Roles2 where
 
-import Data.Maybe (Maybe(Nothing))
-import Control.Monad (Monad(return))
+import Prelude
 
 import Language.Haskell.TH
 

@@ -1,10 +1,7 @@
 {-# LANGUAGE DeriveGeneric #-}
 module T13919 () where
 
-import Data.Eq (Eq)
-import Data.String (String)
-import Text.Read (Read)
-import Text.Show (Show)
+import Prelude
 
 import GHC.Generics
 

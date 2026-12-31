@@ -1,10 +1,8 @@
 module T24625 where
 
-import Data.String (String)
-import Prelude (Num((+)))
+import Prelude
 
 import GHC.IO.Exception
-import GHC.Exts
 
 data Foo = Foo !Int !Int String
 

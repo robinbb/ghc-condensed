@@ -4,8 +4,7 @@
 
 module T2893 where
 
-import Data.Bool (Bool, (&&))
-import Data.Eq (Eq((==)))
+import Prelude
 
 f :: forall b c. (Eq b, forall a. Eq a => Eq (c a)) => c b -> Bool
 {-# NOINLINE f #-}

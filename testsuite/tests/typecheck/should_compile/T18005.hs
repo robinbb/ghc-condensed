@@ -2,7 +2,7 @@
 {-# LANGUAGE ViewPatterns #-}
 module T18005 where
 
-import Data.Int (Int)
+import Prelude
 
 type S1 = Int -> (forall a. a -> a) -> Int
 

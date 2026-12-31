@@ -1,7 +1,7 @@
-import Data.Bool ( (||) )
 import Data.Char ( isDigit, isLetter )
 import Data.List ( sortOn )
 import Data.Maybe ( isJust, fromJust )
+import Prelude ( (||) )
 import qualified Data.Char as C ( isLetter, isDigit )
 import qualified Data.List as S ( sort )
 import qualified Data.List as T ( nub )

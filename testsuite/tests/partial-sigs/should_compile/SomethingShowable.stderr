@@ -1,6 +1,4 @@
 TYPE SIGNATURES
-  somethingShowable ::
-    Show GHC.Internal.Types.Bool =>
-    GHC.Internal.Types.Bool -> GHC.Internal.Base.String
+  somethingShowable :: Show Bool => Bool -> String
 Dependent modules: []
 Dependent packages: [base-4.23.0.0]

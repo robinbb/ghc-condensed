@@ -16,7 +16,6 @@ module OneOfEverything (
     ) where
 
 import Prelude
-import System.IO ( putStr )
 import System.Environment hiding ( getArgs )
 import Control.Monad
 

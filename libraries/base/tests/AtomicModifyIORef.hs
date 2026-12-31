@@ -1,8 +1,4 @@
-import Prelude (fromInteger)
-import Data.Function (($))
-import Data.Int (Int)
-import System.IO (IO, print, putStrLn)
-import Prelude (Num((+)))
+import Prelude
 import Control.Concurrent
 import Control.Monad
 import Data.IORef

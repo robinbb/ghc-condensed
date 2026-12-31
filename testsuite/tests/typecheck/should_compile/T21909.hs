@@ -2,14 +2,7 @@
 
 module T21909 where
 
-import Prelude (fromInteger)
-
-import Data.Functor ((<$>))
-import Control.Monad (Monad)
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Num((+)))
+import Prelude
 
 import Data.Kind
 

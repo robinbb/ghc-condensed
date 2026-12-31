@@ -1,14 +1,7 @@
 
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.Char (Char)
-import Data.Function (($))
-import Data.Enum (Enum(fromEnum, toEnum))
-import Data.Int (Int)
-import System.IO (IO, print)
-import Prelude (Num((+)), type (~))
+import Prelude
 
 class (There a ~ b, BackAgain b ~ a) => Foo a b where
      type There a

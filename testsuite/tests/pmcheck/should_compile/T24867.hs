@@ -2,7 +2,7 @@
 
 module T24867 where
 
-import Prelude (type (~))
+import Prelude
 
 data T = Z | S
 

@@ -52,11 +52,7 @@ module Data.ByteString.Builder.Prim.Binary (
 
   ) where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.Function (flip)
-import Prelude (Double, Float, error, fromIntegral)
+import Prelude
 
 import Data.ByteString.Builder.Prim.Internal
 import Data.ByteString.Builder.Prim.Internal.Floating

@@ -1,6 +1,6 @@
 module T4170 where
 
-import Data.Int (Int)
+import Prelude
 
 import Language.Haskell.TH
 

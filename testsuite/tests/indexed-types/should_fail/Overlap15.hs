@@ -5,12 +5,7 @@
 
 module Overlap15 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Bool (Bool(False))
-import Data.Int (Int)
+import Prelude
 
 import Data.Proxy
 

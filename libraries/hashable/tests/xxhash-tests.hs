@@ -1,10 +1,6 @@
 module Main (main) where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import System.IO (IO)
+import Prelude
 
 import           Control.Monad.ST (runST)
 import qualified Data.ByteString as BS

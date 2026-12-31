@@ -1,3 +1,3 @@
 module T13591A where
-import Data.Int (Int)
+import Prelude
 one :: Int

@@ -2,7 +2,7 @@
 #include "unboxery.h"
 
 module RU(rU,rUs,rU') where
-import Prelude (fromRational)
+import Prelude
 import Types
 
 rU

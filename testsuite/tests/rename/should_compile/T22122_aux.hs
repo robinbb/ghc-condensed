@@ -5,13 +5,7 @@
 
 module T22122_aux where
 
-import Data.Maybe (Maybe(Nothing))
-import Data.Char (Char)
-import Data.Function (($))
-import Data.Functor (Functor)
-import Data.Foldable (Foldable)
-import Data.Traversable (Traversable(traverse))
-import Data.String (String)
+import Prelude
 
 import Language.Haskell.TH.Syntax
   ( Name, Type(ConT), Lit(CharL, StringL)

@@ -1,9 +1,6 @@
 module T5623 where
 
-import Prelude (fromInteger)
-
-import System.IO (IO)
-import Prelude (Float, Num((+)))
+import Prelude
 
 import Foreign.Storable
 import Control.Monad

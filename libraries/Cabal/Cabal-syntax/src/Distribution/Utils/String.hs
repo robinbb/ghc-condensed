@@ -2,9 +2,7 @@ module Distribution.Utils.String
   ( trim
   ) where
 
-import Data.List (dropWhile)
-import Data.Function ((.))
-import Data.String (String)
+import Prelude
 
 import Data.List (dropWhileEnd)
 import GHC.Unicode (isSpace)

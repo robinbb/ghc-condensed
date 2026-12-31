@@ -1,10 +1,6 @@
 module Main where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import System.IO (print)
-import Prelude (Num((+), (-)))
+import Prelude
 
 f 0 = 0
 f x = x + g (x-1)

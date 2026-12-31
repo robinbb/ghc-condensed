@@ -2,13 +2,7 @@
 
 module T9973 where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import System.IO (IO)
-import Prelude (undefined)
+import Prelude
 
 duplicateDecl :: (Eq t) => t -> IO ()
 -- #9973 was a bogus "redundant constraint" here

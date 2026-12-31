@@ -1,7 +1,7 @@
 
 module Main where
 
-import Control.Monad ((>>=))
+import Prelude hiding (id)
 
 import Control.Concurrent
 import Control.Exception

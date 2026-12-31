@@ -1,12 +1,7 @@
 
 module LexicalNegation where
 
-import Prelude (fromInteger, negate)
-
-import Data.Bool (Bool)
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Prelude (Num((*), (+), (-)))
+import Prelude
 
 import Data.Ratio
 

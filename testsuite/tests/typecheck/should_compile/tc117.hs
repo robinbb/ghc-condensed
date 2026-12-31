@@ -7,10 +7,8 @@
 
 module M1 where
 
-import Data.Function (id, (.))
-import Data.Int (Int)
+import Prelude
 import qualified Data.List.NonEmpty as NE
-import Prelude (maybe, error)
 
 class HasFoo a foo | a -> foo where
     foo :: a -> foo

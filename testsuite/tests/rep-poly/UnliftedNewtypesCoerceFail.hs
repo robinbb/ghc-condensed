@@ -3,9 +3,7 @@
 
 module Goof where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 import GHC.Exts (coerce)
 import GHC.Types (RuntimeRep,TYPE,Coercible)

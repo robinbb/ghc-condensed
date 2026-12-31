@@ -22,9 +22,7 @@ module System.Process.Windows
     , mkNamedPipe
     ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 import System.Process.Common
 import Control.Concurrent

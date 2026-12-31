@@ -1,15 +1,7 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving, UndecidableInstances #-}
 module Main where
 
-import Control.Monad ((>>))
-
-import Data.Maybe (Maybe(Nothing))
-import Data.Function (id, ($))
-import Data.Functor (Functor)
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative)
-import Data.String (String)
-import System.IO (IO, putStrLn)
+import Prelude
 
 class (Monad m) => MonadIO m where
     -- | Lift a computation from the 'IO' monad.

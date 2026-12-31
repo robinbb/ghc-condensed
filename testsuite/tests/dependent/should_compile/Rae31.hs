@@ -2,7 +2,7 @@
 
 module A where
 
-import Control.Monad (Monad(return))
+import Prelude
 
 import Data.Kind
 

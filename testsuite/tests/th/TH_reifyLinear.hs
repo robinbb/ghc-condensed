@@ -1,11 +1,7 @@
 {-# LANGUAGE LinearTypes #-}
 module TH_reifyLinear where
 
-import Control.Monad ((>>), (>>=))
-
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Int (Int)
+import Prelude
 
 import Language.Haskell.TH
 import System.IO

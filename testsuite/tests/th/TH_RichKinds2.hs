@@ -3,20 +3,11 @@
 
 module TH_RichKinds2 where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.List (length, (++), (!!))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True), (||))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((/=), (==)))
-import Data.String (String)
-import Prelude (Num((+)))
+import Prelude
 
 import qualified Data.Kind as K
 import Data.Char
-import Data.List (splitAt, span, elemIndex)
+import Data.List (elemIndex)
 import Language.Haskell.TH
 
 $(return [OpenTypeFamilyD (TypeFamilyHead

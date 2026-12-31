@@ -1,8 +1,7 @@
 {-# LANGUAGE PatternSynonyms #-}
 module T15517 where
 
-import Data.Bool (Bool(False))
-import Prelude (error)
+import Prelude
 
 data Nat = Z | S Nat
 

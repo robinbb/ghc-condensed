@@ -3,7 +3,7 @@
 
 module T7092 where
 
-import Prelude (fromInteger)
+import Prelude
 
 import T7092a
 

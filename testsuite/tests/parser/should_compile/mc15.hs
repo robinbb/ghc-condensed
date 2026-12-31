@@ -3,7 +3,7 @@
 
 module Foo where
 
-import Control.Monad (return, (>>=))
+import Prelude
 
 import Control.Monad.Zip
 

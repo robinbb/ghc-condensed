@@ -5,14 +5,7 @@ module Distribution.Simple.BuildWay
   , buildWayInterfaceExtension
   ) where
 
-import Data.List ((++))
-
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Enum (Enum)
-import Data.String (String)
-import Text.Read (Read)
-import Text.Show (Show)
+import Prelude
 
 data BuildWay = StaticWay | DynWay | ProfWay | ProfDynWay
   deriving (Eq, Ord, Show, Read, Enum)

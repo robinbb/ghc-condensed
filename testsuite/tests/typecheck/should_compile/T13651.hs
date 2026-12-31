@@ -2,7 +2,7 @@
 {-# LANGUAGE TypeFamilyDependencies, TypeOperators #-}
 module T13651 where
 
-import Prelude (undefined, type (~))
+import Prelude
 
 type family F r s = f | f -> r s
 

@@ -3,7 +3,7 @@
 module T5591a where
 
 
-import Data.Function (id)
+import Prelude
 
 import Data.Kind (Type)
 data (a :: Type) :=: (b :: Type) where 

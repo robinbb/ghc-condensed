@@ -1,6 +1,6 @@
 -- B.hs
 {-# LANGUAGE TemplateHaskell #-}
 module B where
-import Prelude (fromInteger)
+import Prelude
 import A
 x = $(a)

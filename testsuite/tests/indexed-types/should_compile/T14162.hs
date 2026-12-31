@@ -2,7 +2,7 @@
 
 module T14162 where
 
-import Data.Maybe (Maybe(Nothing))
+import Prelude
 
 import Data.Kind
 

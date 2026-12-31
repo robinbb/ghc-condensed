@@ -1,7 +1,7 @@
 {-# LANGUAGE MagicHash #-}
 {-# OPTIONS_GHC -O #-}
 module T13458 where
-import Data.Function (id)
+import Prelude
 import GHC.Exts
 import Unsafe.Coerce
 

@@ -1,5 +1,4 @@
-import Data.Function (id, (.))
-import System.IO (print)
+import Prelude
 import Data.Char
 {-# RULES "map-loop" [~] forall f . map' f = map' (id . f) #-}
 

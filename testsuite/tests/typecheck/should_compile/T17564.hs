@@ -2,7 +2,7 @@
 
 module T17564 where
 
-import Prelude (undefined, type (~))
+import Prelude
 
 import Data.Kind
 

@@ -6,21 +6,10 @@
 
 module Main (main) where
 
-import Prelude (fromInteger)
+import Prelude
 
-import Data.List (filter, lines, null)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True), not, (&&))
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=)))
-import Data.Ord (Ord(max, (<=), (>=)))
-import Data.String (String)
-import Prelude (Num((-)))
-
-import Control.Applicative
 import Control.Concurrent
 import qualified Control.Exception as E
-import Control.Monad
 import qualified Data.ByteString as B
 import qualified Data.ByteString.Short as Sh
 import Data.List (sort)

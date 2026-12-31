@@ -1,6 +1,6 @@
 module T5252a( S(..), T(..) ) where
 
-import Data.Int (Int)
+import Prelude
 
 data T = MkT Int Int
 

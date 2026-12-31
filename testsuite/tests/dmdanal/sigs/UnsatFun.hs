@@ -1,11 +1,6 @@
 module UnsatFun where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import Prelude (error, seq)
+import Prelude
 
 -- Here we test how a partially applied function (f x)
 -- with a bottom result affects the strictness signature

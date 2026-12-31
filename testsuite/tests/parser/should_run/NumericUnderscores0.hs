@@ -3,10 +3,7 @@
 -- See #14473
 -- This is a testcase for boxed literals.
 
-import Control.Monad ((>>))
-import Prelude (fromInteger, fromRational)
-import Data.Eq (Eq((==)))
-import System.IO (IO, print)
+import Prelude
 main :: IO ()
 main = do
     -- Each case corresponds to the definition of Lexer.x

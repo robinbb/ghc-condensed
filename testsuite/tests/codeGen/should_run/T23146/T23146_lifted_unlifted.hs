@@ -1,10 +1,8 @@
 
-import Data.Bool (Bool(True))
-import System.IO (IO, print)
+import Prelude
 import T23146_lifted_unliftedA
 
 import Data.Type.Equality
-import Prelude (error)
 
 fieldsSam :: NP True -> NP True -> Bool
 fieldsSam (_ ::* xs) (_ ::* ys) = fieldsSam xs ys

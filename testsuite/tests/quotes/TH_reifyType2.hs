@@ -3,7 +3,7 @@
 module TH_reifyType1
 where
 
-import Data.List (length)
+import Prelude
 
 import Language.Haskell.TH
 

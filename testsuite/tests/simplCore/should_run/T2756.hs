@@ -1,10 +1,6 @@
 module Main where
 
-import Control.Monad ((>>=))
-
-import Control.Monad (Monad(return))
-import System.IO (IO)
-import Prelude (error)
+import Prelude
 
 data X = X ()
 

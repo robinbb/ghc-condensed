@@ -1,8 +1,7 @@
 {-# LANGUAGE PartialTypeSignatures #-}
 module Bug where
 
-import Data.String (String)
-import Text.Show (Show)
+import Prelude
 
 f :: (forall a. Show a => a -> String) -> _
 f s = s ()

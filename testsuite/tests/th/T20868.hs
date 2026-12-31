@@ -1,13 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module Main where
 
-import Control.Monad ((>>=))
-
-import Data.Bool (Bool)
-import Data.Function (($))
-import Data.Int (Int)
-import Text.Show (Show)
-import System.IO (IO, putStrLn)
+import Prelude
 
 import Language.Haskell.TH
 

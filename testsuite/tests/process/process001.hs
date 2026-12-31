@@ -1,7 +1,5 @@
 {-# OPTIONS -cpp #-}
-import Control.Monad ((>>=))
-import Data.Maybe (Maybe(Just, Nothing))
-import Control.Monad (Monad(return, (>>)))
+import Prelude
 import System.IO
 import System.Process
 

@@ -4,10 +4,7 @@
 -- Used by QuasiQuote. Example taken from the GHC documentation.
 module QuasiExpr where
 
-import Data.String (String)
-import Text.Show (Show)
-import Prelude (Integer, Integral(div), Num((*), (+), (-)), undefined)
-import Prelude (error)
+import Prelude
 
 import Language.Haskell.TH
 import Language.Haskell.TH.Quote

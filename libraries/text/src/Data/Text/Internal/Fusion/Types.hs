@@ -28,12 +28,7 @@ module Data.Text.Internal.Fusion.Types
     , empty
     ) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True), (&&))
-import Data.Char (Char)
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare), Ordering(EQ, GT, LT))
+import Prelude
 
 import Data.Text.Internal.Fusion.Size
 import Data.Int (Int64)

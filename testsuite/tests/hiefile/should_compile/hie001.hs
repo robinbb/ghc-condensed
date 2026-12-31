@@ -1,10 +1,6 @@
 module Foo where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False))
-import Data.Function (id)
-import Data.Int (Int)
+import Prelude
 
 data Foo = Bar { x :: Int, y :: Bool }
 

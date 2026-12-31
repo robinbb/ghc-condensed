@@ -2,7 +2,7 @@
 
 module T13752a where
 
-import Data.Int (Int)
+import Prelude
 
 data T = MkT (forall a. a->a)
 

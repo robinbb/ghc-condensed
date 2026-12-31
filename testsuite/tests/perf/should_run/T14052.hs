@@ -1,6 +1,6 @@
 module T14052 where
 
-import Data.Char (Char)
+import Prelude
 
 example :: Char
 example = 'a'

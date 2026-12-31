@@ -1,7 +1,7 @@
 {-# LANGUAGE PatternSynonyms #-}
 module ShouldCompile where
 
-import Data.Maybe (Maybe(Just))
+import Prelude
 
 import Data.Kind (Type)
 

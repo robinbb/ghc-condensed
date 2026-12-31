@@ -4,7 +4,7 @@
 
 module ShouldFail where
 
-import System.IO (putStrLn)
+import Prelude
 
 import GHC.Base
 

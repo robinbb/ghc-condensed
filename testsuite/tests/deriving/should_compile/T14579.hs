@@ -2,8 +2,7 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 module T14579 where
 
-import Data.Maybe (Maybe)
-import Data.Eq (Eq)
+import Prelude
 
 import Data.Kind
 import Data.Proxy

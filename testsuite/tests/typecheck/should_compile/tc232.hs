@@ -5,14 +5,7 @@
 
 module ShouldCompile where
 
-import Control.Monad ((>>))
-
-import Data.Function (id)
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad((>>=)))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Int (Int)
-import Prelude (undefined)
+import Prelude
 
 import Control.Monad.State
 

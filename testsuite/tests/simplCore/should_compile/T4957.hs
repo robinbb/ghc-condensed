@@ -1,9 +1,7 @@
 {-# LANGUAGE MagicHash #-}
 module T4957 where
 
-import Prelude (fromInteger)
-
-import Prelude (Num((-)))
+import Prelude
 
 import GHC.Base
 

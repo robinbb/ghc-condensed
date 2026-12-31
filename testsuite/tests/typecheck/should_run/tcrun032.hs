@@ -5,13 +5,7 @@
 
 module Main where
 
-import Control.Monad ((>>))
-
-import Data.List ((++))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (print)
+import Prelude
 
 data Fix f = In (f (Fix f))
 

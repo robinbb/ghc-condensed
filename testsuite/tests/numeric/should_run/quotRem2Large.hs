@@ -3,16 +3,7 @@
 {-# LANGUAGE CPP #-}
 module Main where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Control.Monad (mapM_)
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord)
-import Data.Bounded (Bounded(maxBound))
-import Text.Show (Show(show))
-import System.IO (print)
+import Prelude
 
 #include "MachDeps.h"
 

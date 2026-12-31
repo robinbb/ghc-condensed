@@ -2,8 +2,7 @@
 {-# LANGUAGE TypeOperators, EmptyCase #-}
 module T2431 where
 
-import Data.Bool (Bool)
-import Data.Int (Int)
+import Prelude
 
 data a :~: b where
   Refl :: a :~: a

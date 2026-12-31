@@ -1,8 +1,6 @@
 module T27182 ( oneM ) where
 
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Int (Int)
+import Prelude
 
 data Parser = BindP Int ( Char -> Bool )
 

@@ -13,15 +13,7 @@
 {-# LANGUAGE BangPatterns #-}
 {-# OPTIONS_GHC -fexcess-precision #-}
 
-import Prelude (fromInteger, fromRational, maybe, error)
-import Data.List (foldr, iterate, take)
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Int (Int)
-import System.IO (IO, readIO)
-import Prelude (Double, Floating(pi, sqrt, (**)), Fractional((/)),
-                Num((*), (+), (-)))
+import Prelude
 import Foreign (Ptr, plusPtr)
 import Foreign.Storable
 import Foreign.Marshal.Alloc

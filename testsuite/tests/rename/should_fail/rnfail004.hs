@@ -1,7 +1,7 @@
 -- !!! multiple definitions, but hidden in patterns
 module Foo where
 
-import Data.Eq (Eq)
+import Prelude
 
 f x = x
   where

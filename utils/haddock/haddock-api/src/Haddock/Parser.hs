@@ -14,14 +14,9 @@ module Haddock.Parser
   ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
+import Prelude hiding (mod)
 
 import qualified Data.List.NonEmpty as NE
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (otherwise)
-import Data.Function ((.))
-import Data.Eq (Eq((/=)))
-import Data.String (String)
 
 import Data.Text (Text)
 import GHC.Data.FastString (fsLit)

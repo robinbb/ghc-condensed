@@ -1,9 +1,4 @@
-import Prelude (fromInteger)
-import Data.List (filter, (++))
-import Data.Function (($))
-import Data.Ord (Ord((<=), (>)))
-import Data.Int (Int)
-import System.IO (print)
+import Prelude
 qsort :: [Int] -> [Int]
 qsort [] = []
 qsort (a:as) = qsort left ++ [a] ++ qsort right

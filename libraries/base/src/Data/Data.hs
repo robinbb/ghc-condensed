@@ -99,20 +99,12 @@ module Data.Data (
 
   ) where
 
-import GHC.Internal.Classes ((==))
-
 import GHC.Internal.Data.Data
 import Data.Typeable
 
 
 import qualified GHC.Essentials as Rebindable
-import GHC.Real (toRational)
-import GHC.Float (Double)
-import Data.Function ((.))
-import Data.Maybe (Maybe (Nothing, Just))
-import Data.List (filter)
-import Data.String (String)
-import Text.Read (Read, reads)
+import Prelude
 
 -- | Lookup a constructor via a string
 readConstr :: DataType -> String -> Maybe Constr

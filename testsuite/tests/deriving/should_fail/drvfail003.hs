@@ -5,11 +5,7 @@
 
 module ShouldFail where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Text.Show (Show)
+import Prelude
 
 data Empty a = E
 newtype Id a = I a

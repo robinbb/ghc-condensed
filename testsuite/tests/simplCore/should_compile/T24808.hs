@@ -6,10 +6,7 @@
 
 module T24808 where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($), (.))
-import Data.Enum (Enum(succ))
-import Data.Int (Int)
+import Prelude
 
 import GHC.Exts (inline)
 import Data.Coerce

@@ -1,7 +1,6 @@
 -- Test for ticket #830, simplifier taking too long on large do expression
 
-import Control.Monad ((>>))
-import Control.Monad (Monad(return))
+import Prelude
 main = do
   return ()
   return ()

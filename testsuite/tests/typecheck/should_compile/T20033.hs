@@ -5,7 +5,7 @@
 
 module T20033 where
 
-import Data.Maybe (Maybe)
+import Prelude
 
 import Data.Typeable
 

@@ -1,13 +1,15 @@
-T18851f.hs:51:15: error: [GHC-39999]
+T18851f.hs:41:15: error: [GHC-39999]
     • Could not deduce ‘Num int0’ arising from a use of ‘f’
       from the context: Eq x
         bound by the type signature for:
                    inner :: forall x. Eq x => x -> String
-        at T18851f.hs:50:5-42
+        at T18851f.hs:40:5-42
       The type variable ‘int0’ is ambiguous
-      Potentially matching instance:
-        instance Num Int -- Defined in ‘GHC.Internal.Num’
-        ...plus five instances involving out-of-scope types
+      Potentially matching instances:
+        instance Num Integer -- Defined in ‘GHC.Internal.Num’
+        instance Num Double -- Defined in ‘GHC.Internal.Float’
+        ...plus three others
+        ...plus one instance involving out-of-scope types
         (use -fprint-potential-instances to see them all)
     • In the expression: f @A @B
       In an equation for ‘inner’: inner _ = f @A @B

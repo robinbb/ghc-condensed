@@ -2,7 +2,7 @@
 
 module Main where
 
-import System.IO (print)
+import Prelude
 
 import GHC.Exts
 

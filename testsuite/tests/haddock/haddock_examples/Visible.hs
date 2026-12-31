@@ -1,4 +1,4 @@
 module Visible where
-import Data.Int (Int)
+import Prelude
 visible :: Int -> Int
 visible a = a

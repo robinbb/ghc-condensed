@@ -1,8 +1,6 @@
 module ShouldCompile where
 
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool(True))
-import Data.Function (id)
+import Prelude
 
 postInlineUnconditionally
   = case Just "Hey" of

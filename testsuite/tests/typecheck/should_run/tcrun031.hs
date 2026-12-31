@@ -4,11 +4,7 @@
 
 module Main where
 
-import Control.Monad ((>>))
-
-import Data.Char (Char)
-import Text.Show (Show)
-import System.IO (print)
+import Prelude
 
 class C a b where
   op :: a -> b -> b

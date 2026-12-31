@@ -1,8 +1,6 @@
 
 
-import Control.Monad ((>>))
-import Data.List (unlines)
-import System.IO (print)
+import Prelude
 str1 = unlines
   [ "aaa"
   , "bbb"

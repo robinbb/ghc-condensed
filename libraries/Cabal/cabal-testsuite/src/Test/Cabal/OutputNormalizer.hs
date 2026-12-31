@@ -3,21 +3,7 @@ module Test.Cabal.OutputNormalizer
   , normalizeOutput
   ) where
 
-import Prelude (fromInteger)
-
-import Data.List (concatMap, drop, dropWhile, elem, filter, lines, map,
-                  null, take, unlines, (++))
-import Data.Maybe (Maybe, maybe)
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(True), not)
-import Data.Char (Char)
-import Data.Function (id, (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Read (read)
-import System.IO (FilePath)
-import Prelude (Num((+), (-)))
+import Prelude
 
 import Data.Monoid (Endo (..))
 

@@ -1,6 +1,6 @@
 module WarnDefaultedExceptionContext where
 
-import Prelude (userError)
+import Prelude
 
 import Control.Exception
 

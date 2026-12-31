@@ -14,7 +14,7 @@
 module Language.Haskell.TH.CodeDo((>>=), (>>)) where
 
 import Language.Haskell.TH.Syntax
-import Prelude(Monad)
+import Prelude hiding ((>>=), (>>))
 
 -- | Module over monad operator for 'Code'
 (>>=) :: Monad m => m a -> (a -> Code m b) -> Code m b

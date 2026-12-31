@@ -5,13 +5,7 @@
 
 module UnitPP1 where
 
-import Prelude (fromInteger)
-
-import Data.List (foldl1, repeat, take)
-import Data.Function (($))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO)
+import Prelude
 
 import TestUtils
 

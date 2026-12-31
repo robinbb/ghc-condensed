@@ -22,9 +22,7 @@ module System.Win32.WindowsString.Types
         , module System.Win32.Types
         ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 import System.Win32.Types hiding (
     withTString

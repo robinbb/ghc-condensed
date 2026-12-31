@@ -1,8 +1,7 @@
 
 module ShouldCompile where
 
-import Data.Bool (Bool)
-import Data.Char (Char)
+import Prelude
 
 import Data.Kind (Type)
 

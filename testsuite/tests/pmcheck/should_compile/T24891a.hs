@@ -2,7 +2,7 @@
 
 module T24891a where
 
-import Data.Int (Int)
+import Prelude
 
 import GHC.Records
 

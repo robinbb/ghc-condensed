@@ -2,14 +2,7 @@
 -- the same constructor of a sum type the CPR property.
 module T5075 where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left))
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Ord (Ord((<), (>)))
-import Data.Int (Int)
-import Prelude (Num((*), (+)))
+import Prelude
 
 -- Omission of the type signature is deliberate, otherwise we won't get a join
 -- point (this is up to the desugarer, not sure why).

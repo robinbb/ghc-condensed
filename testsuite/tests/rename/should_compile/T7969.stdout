@@ -1,2 +1,2 @@
-import Data.Eq ( Eq )
+import Prelude ( Eq )
 import T7969a ( T(..) )

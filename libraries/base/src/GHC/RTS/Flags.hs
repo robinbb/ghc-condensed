@@ -56,14 +56,14 @@ module GHC.RTS.Flags
   , getHpcFlags
   ) where
 
-import Prelude (Show,IO,Bool,Maybe,String,Int,Enum,FilePath,Double,Eq,(<$>))
+import Prelude
 import qualified GHC.Essentials as Rebindable
 
 import GHC.Generics (Generic)
 import qualified GHC.Internal.RTS.Flags as Internal
 import GHC.Internal.IO.SubSystem (IoSubSystem(..))
 
-import Data.Word (Word32,Word64,Word)
+import Data.Word (Word32, Word64)
 
 -- | 'RtsTime' is defined as a @StgWord64@ in @stg/Types.h@
 --

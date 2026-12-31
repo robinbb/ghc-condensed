@@ -1,13 +1,7 @@
 -- !!! Test getCPUTime
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-import Data.Bool (otherwise)
-import Control.Monad (Monad(return))
-import Data.Ord (Ord((<=)))
-import Prelude (Integer, Num((+), (-)))
+import Prelude
 import System.CPUTime
-import System.IO
 
 main :: IO ()
 main = do

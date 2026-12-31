@@ -1,12 +1,5 @@
 {-# LANGUAGE TupleSections #-}
-import Prelude (fromInteger)
-import Prelude (error)
-import Data.List (map, words, zipWith3)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (flip, ($), (.))
-import Data.Int (Int)
-import Data.String (String)
-import Prelude (Integer)
+import Prelude
 import GHC.Core
 import GHC.Types.Id
 import GHC.Core.Type

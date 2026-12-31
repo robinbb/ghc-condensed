@@ -18,7 +18,7 @@
 module Bug where
 
 import Data.Kind (Type)
-import Prelude (error)
+import Prelude
 
 class Category arr where
   idA  :: arr a a

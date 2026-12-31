@@ -1,8 +1,7 @@
 
 module T12088c where
 
-import Data.Bool (Bool)
-import Data.String (String)
+import Prelude
 
 import Data.Kind
 

@@ -23,15 +23,7 @@ module Interval(Interval, (#), pt, sqr,
                 up,down,unpt, error0, error1, error2, error3, error4)
                 where
 
-import Data.Bool (Bool(True), otherwise, (&&), (||))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(max, min, (<), (<=), (>), (>=)))
-import Text.Show (Show)
-import Prelude (Floating(acos, acosh, asin, asinh, atan, atanh, cos, cosh,
-                  exp, log, pi, sin, sinh, sqrt, tan, tanh, (**)),
-                Fractional(fromRational, (/)),
-                Num(abs, fromInteger, negate, signum, (*), (+), (-)),
-                RealFloat, error)
+import Prelude
 
 infix 4 #,:#:
 

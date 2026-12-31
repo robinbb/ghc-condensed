@@ -1,6 +1,6 @@
 module ShouldSucceed where
 
-import Data.Int (Int)
+import Prelude
 
 type A a = B a
 

@@ -4,7 +4,7 @@
 
 module ShouldFail where
 
-import Data.Int (Int)
+import Prelude
 
 type T a = Int -> (# Int, Int #)
 

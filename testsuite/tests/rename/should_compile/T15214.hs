@@ -1,6 +1,6 @@
 {-# LANGUAGE TypeOperators #-}
 module T15214 where
 
-import Data.Either (Either)
+import Prelude
 
 type (~) = Either

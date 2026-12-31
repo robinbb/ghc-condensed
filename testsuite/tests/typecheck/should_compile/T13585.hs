@@ -1,5 +1,5 @@
 module T13585 where
-import System.IO (IO, print)
+import Prelude
 import T13585b (extractZonedTime)
 
 main :: IO ()

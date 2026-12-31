@@ -5,7 +5,7 @@
 {-# LANGUAGE UnliftedNewtypes #-}
 module T18249 where
 
-import Prelude (fromInteger)
+import Prelude
 
 import GHC.Exts
 

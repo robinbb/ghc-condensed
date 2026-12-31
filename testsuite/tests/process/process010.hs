@@ -1,9 +1,5 @@
 
-import Control.Monad ((>>))
-import Data.List ((++))
-import Control.Monad (Monad((>>=)))
-import Text.Show (Show(show))
-import System.IO (FilePath, IO, print, putStrLn)
+import Prelude
 import System.IO.Error
 import System.Process
 

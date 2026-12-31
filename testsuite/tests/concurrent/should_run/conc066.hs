@@ -1,9 +1,6 @@
 -- Test for bug #1047
 
-import Control.Monad ((>>), (>>=))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import System.IO (IO, print)
+import Prelude
 import Control.Concurrent
 import Control.Exception
 

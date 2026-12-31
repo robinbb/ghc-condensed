@@ -2,7 +2,7 @@
 
 module T5948 where
 
-import Data.Int (Int)
+import Prelude
 
 type Foo = (Int ': '[])
 

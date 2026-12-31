@@ -1,7 +1,6 @@
 module T12370 where
 
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 foo :: (Int, Int) -> Int
 foo (x,y) = x + y

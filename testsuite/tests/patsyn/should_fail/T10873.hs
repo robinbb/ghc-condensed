@@ -2,14 +2,7 @@
 
 module T10873 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Maybe (Maybe(Just))
-import Data.Ord (Ord)
-import Data.Enum (Enum)
-import Text.Show (Show)
+import Prelude
 
 pattern Pat1 :: () => Show a => a -> Maybe a
 pattern Pat1 x <- Just x

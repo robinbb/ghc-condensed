@@ -1,7 +1,6 @@
 module T12785a where
 
-import Data.Maybe (Maybe(Nothing))
-import Prelude (type (~))
+import Prelude
 
 import Data.Kind (Type)
 

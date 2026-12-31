@@ -4,10 +4,7 @@
 
 module Lib (foo) where
 
-import Data.Char (Char)
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare))
-import Data.Word (Word)
+import Prelude
 
 import qualified Data.Map as M
 

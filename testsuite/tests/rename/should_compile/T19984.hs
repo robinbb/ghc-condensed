@@ -2,8 +2,7 @@
 
 module T19984 where
 
-import Data.Bool (Bool)
-import Data.Int (Int)
+import Prelude
 
 data D a = (:-) a a
 

@@ -8,11 +8,7 @@
 
 module ShouldCompile where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.Function (id)
-import Data.Int (Int)
+import Prelude
 
 -- module Foo where
 

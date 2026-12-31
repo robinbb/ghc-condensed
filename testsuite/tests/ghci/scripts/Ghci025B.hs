@@ -1,8 +1,6 @@
 module Ghci025B (module Ghci025B, module Ghci025C) where
 
-import Prelude (fromInteger)
-
-import Prelude (Integral(mod))
+import Prelude
 
 import Ghci025C
 

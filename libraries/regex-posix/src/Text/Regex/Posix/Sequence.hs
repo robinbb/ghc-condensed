@@ -47,20 +47,7 @@ module Text.Regex.Posix.Sequence(
   execNotEOL     -- not at end of line
   ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger)
-
 import Prelude
-  ( Char
-  , Int, (-), fromEnum, fromIntegral, pred
-  , Show(show)
-  , Either(Left, Right), either
-  , IO, return
-  , Maybe(Nothing, Just)
-  , ($), (.), otherwise
-  , (++), length, map
-  )
 
 import Data.Array(listArray, Array)
 import System.IO.Unsafe(unsafePerformIO)

@@ -3,7 +3,7 @@
 
 module Main where
 
-import Control.Applicative (Applicative(pure))
+import Prelude
 
 import GHC.Exts
 

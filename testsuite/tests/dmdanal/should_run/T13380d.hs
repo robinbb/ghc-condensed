@@ -1,13 +1,7 @@
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE MagicHash #-}
 
-import Prelude (fromInteger)
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Ord (Ord((>)))
-import System.IO (print)
-import Prelude (undefined, userError)
+import Prelude
 import Control.Exception
 import GHC.Exts
 import GHC.IO

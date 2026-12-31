@@ -1,5 +1,5 @@
 module T16619a where
 
-import Control.Monad (Monad(return))
+import Prelude
 
 (!) _ _ = return []

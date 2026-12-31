@@ -4,7 +4,7 @@
 
 module T25882 where
 
-import Prelude (fromRational)
+import Prelude
 
 import Data.Kind
 import Data.Proxy

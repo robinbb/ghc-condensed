@@ -1,6 +1,4 @@
-import Control.Monad ((>>))
-import Data.Function (($))
-import Control.Monad (Monad((>>=)))
+import Prelude
 import System.IO
 import Foreign.C
 

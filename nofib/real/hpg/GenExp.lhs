@@ -37,17 +37,7 @@ to be selected at stage 2 above.
 >     gen_exps
 >     ) where
 
-> import Prelude (fromInteger)
-> import Prelude (error)
-> import Data.List (length, map, (++))
-> import Data.Bool (Bool(False, True), not, otherwise)
-> import Data.Char (Char)
-> import Data.Function (id, (.))
-> import Data.Eq (Eq((/=)))
-> import Data.Ord (Ord((<=)))
-> import Data.Enum (Enum(fromEnum))
-> import Data.Int (Int)
-> import Prelude (Num(negate, (+), (-)))
+> import Prelude
 > import Config
 > import Types
 > import Env

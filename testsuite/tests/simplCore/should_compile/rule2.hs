@@ -5,7 +5,7 @@
 
 module Roman where
 
-import Data.Function (id)
+import Prelude
 
 foo :: (forall m'. m' a -> m' b) -> m a -> m b
 {-# NOINLINE foo #-}

@@ -3,7 +3,7 @@
 
 module FileDialog where
 
-import Prelude (fromInteger)
+import Prelude
 
 import Simpl020_A
 

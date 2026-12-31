@@ -1,11 +1,6 @@
 module Main(main, Burble(..)) where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.Int (Int)
-import System.IO (print)
-import Prelude (Num((+)))
+import Prelude
 
 data Burble a = B1 { op1 :: a -> Int, op2 :: Int -> a, op3 :: Int}
               | B2 { op2 :: Int -> a, op4 :: Int -> Int }

@@ -4,9 +4,7 @@
 
 module T20855b where
 
-import Prelude (fromInteger, maybe, error)
-
-import Data.Int (Int)
+import Prelude
 
 import Data.Kind ( Constraint, Type )
 import GHC.Exts ( TYPE, RuntimeRep(..), LiftedRep )

@@ -2,11 +2,7 @@
 
 module T3901 where
 
-import Control.Monad (fmap, return, (>>=))
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Text.Show (Show)
+import Prelude
 
 import GHC.Exts (groupWith)
 

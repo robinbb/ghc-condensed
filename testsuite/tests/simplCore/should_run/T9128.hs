@@ -1,8 +1,6 @@
 module Main where
 
-import Data.Bool (Bool(True))
-import Data.Function (id)
-import System.IO (print)
+import Prelude
 
 newtype T a = MkT a
 

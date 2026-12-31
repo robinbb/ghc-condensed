@@ -1,10 +1,7 @@
 
 module Ccfail004A (NInt, NIO) where
 
-import Data.Bool (Bool(True))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import System.IO (IO)
+import Prelude
 
 newtype NInt = NInt Int
 

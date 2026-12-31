@@ -3,8 +3,7 @@
 
 module ShouldCompile where
 
-import Data.Int (Int)
-import Prelude (undefined)
+import Prelude
 
 type T a b = a
 type S m   = m ()

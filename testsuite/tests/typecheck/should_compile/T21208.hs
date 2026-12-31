@@ -1,7 +1,7 @@
 
 module T21208 where
 
-import Prelude (undefined)
+import Prelude
 
 type family F a
 

@@ -1,15 +1,7 @@
 
 module Main (main) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import System.IO (IO, print, putStrLn)
-import Prelude (Integer)
+import Prelude
 
 import Data.Bits
 

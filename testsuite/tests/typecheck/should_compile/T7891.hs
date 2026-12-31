@@ -3,8 +3,7 @@
 
 module T7891 where
 
-import Data.Char (Char)
-import Data.Function (id)
+import Prelude
 
 import Data.Kind (Type)
 

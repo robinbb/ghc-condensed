@@ -1,8 +1,6 @@
 module Test where
 
-import Data.Function (id)
-import Control.Monad (Monad(return))
-import System.IO (IO)
+import Prelude
 
 import qualified Control.Monad (ap)
 -- Test that GHC warns about the following unused import:

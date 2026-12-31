@@ -12,15 +12,7 @@
 
 module Main (main) where
 
-import Prelude (fromInteger)
-
-import Data.List (iterate, take)
-import Data.Function (($))
-import Data.Ord (Ord((<)))
-import Data.Int (Int)
-import System.IO (IO, print)
-import Prelude (Double, Fractional((/)), Num((*), (-)), RealFrac(floor),
-                fromIntegral, (^))
+import Prelude
 
 import Control.Concurrent
 import Control.Monad

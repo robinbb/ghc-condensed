@@ -8,8 +8,7 @@
 
 module A where
 
-import Text.Show (Show)
-import Prelude (Num)
+import Prelude
 
 class C a b where
   c1 :: Num b => a -> b

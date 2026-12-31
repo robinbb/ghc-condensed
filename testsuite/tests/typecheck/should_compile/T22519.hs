@@ -2,7 +2,7 @@
 {-# LANGUAGE TypeOperators #-}
 module Bug where
 
-import System.IO (IO)
+import Prelude
 
 import Data.Coerce (coerce)
 import Data.Kind (Type)

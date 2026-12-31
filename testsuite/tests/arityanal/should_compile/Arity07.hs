@@ -1,8 +1,6 @@
 module F7 where
 
-import Prelude (fromInteger)
-
-import Prelude (Num((+)))
+import Prelude
 
 f7f = \x -> x
 f7g = \z -> \y -> z+y

@@ -8,15 +8,7 @@
 
 module Main (main) where
 
-import Control.Monad ((>>))
-
-import Data.List (unlines, (++))
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
-import Prelude (error)
+import Prelude
 
 import Control.Monad (unless)
 import qualified Data.Map as M

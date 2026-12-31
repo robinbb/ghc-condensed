@@ -1,12 +1,7 @@
 {-# LANGUAGE CPP, ForeignFunctionInterface #-}
 module Test where
 
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Data.Int (Int)
-import System.IO (IO, print, putStrLn)
-import Prelude (fromIntegral)
+import Prelude
 
 import Control.Concurrent
 import Control.Monad

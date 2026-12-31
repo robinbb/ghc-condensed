@@ -3,7 +3,7 @@
 
 module T8002a where
 
-import Data.Maybe (Maybe)
+import Prelude
 
 import Data.Kind (Type)
 

@@ -12,16 +12,7 @@ module Distribution.Client.InLibrary
   )
 where
 
-import Control.Monad ((>>=), (>>))
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (otherwise)
-import Data.Function (const, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return))
-import Data.Traversable (Traversable(traverse))
-import Data.String (String)
-import System.IO (IO)
+import Prelude
 
 import Distribution.Backpack.DescribeUnitId (setupMessage')
 import Distribution.Client.ProjectPlanning.Types

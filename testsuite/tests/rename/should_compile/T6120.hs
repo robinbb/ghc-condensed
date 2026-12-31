@@ -1,7 +1,6 @@
 module T6120 where
 
-import Data.Function (id)
-import Data.String (String)
+import Prelude
 
 infix 3 +++ 
 

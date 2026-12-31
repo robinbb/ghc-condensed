@@ -42,19 +42,7 @@ module Text.Parsec.Combinator
     , parserTrace, parserTraced
     ) where
 
-import Prelude (fromInteger)
-
-import Control.Monad ((>>=))
-
-import Data.List (foldr, replicate, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Control.Monad (Monad(return, (>>)), MonadFail(fail), sequence)
-import Data.Ord (Ord((<=)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 import Control.Monad (mzero, liftM)
 import Debug.Trace (trace)

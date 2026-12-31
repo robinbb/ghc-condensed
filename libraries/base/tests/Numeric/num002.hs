@@ -2,13 +2,7 @@
 
 module Main(main) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Data.String (String)
-import System.IO (putStrLn)
-import Prelude (Integer, Integral(div))
+import Prelude
 
 import Numeric
 

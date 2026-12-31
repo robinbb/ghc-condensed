@@ -1,12 +1,7 @@
 
 module Main (main) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (repeat)
-import Data.Int (Int)
-import System.IO (IO, print)
+import Prelude
 
 import Control.Exception
 import Data.Array.IArray

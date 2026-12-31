@@ -1,4 +1,4 @@
-import Control.Monad ((>>=))
+import Prelude
 import Control.Concurrent
 import GHC.Compact
 

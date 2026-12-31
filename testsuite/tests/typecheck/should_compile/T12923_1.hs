@@ -2,12 +2,7 @@
 
 module T12923 where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True))
-import Text.Show (Show)
-import System.IO (IO, print)
-import Prelude (Integer)
+import Prelude
 
 -- Test that ExtendedDefaultRules defaults multiparameter typeclasses with only
 -- one parameter of kind Type.

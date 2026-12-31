@@ -2,8 +2,7 @@
  
 module T8631 where
  
-import System.IO (IO)
-import Prelude (error)
+import Prelude
 
 import Control.Monad.Trans.Cont
 import Control.Monad.Trans.State.Lazy

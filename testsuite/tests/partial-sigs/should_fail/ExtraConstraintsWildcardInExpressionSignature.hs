@@ -2,6 +2,6 @@
 
 module ExtraConstraintsWildcardInExpressionSignature where
 
-import Data.Eq (Eq((==)))
+import Prelude
 
 foo x y = ((==) :: _ => _) x y

@@ -2,8 +2,7 @@
 
 module T7422 where
 
-import Data.Int (Int)
-import Data.String (String)
+import Prelude
 
 import GHC.Generics
 

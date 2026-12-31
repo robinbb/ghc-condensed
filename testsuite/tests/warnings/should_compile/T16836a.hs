@@ -2,9 +2,7 @@
 {-# LANGUAGE TypeOperators #-}
 module T16836a where
 
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Int (Int)
+import Prelude
 
 -- plain multi-constructor data
 -- warns for both constructors

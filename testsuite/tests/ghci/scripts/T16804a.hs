@@ -1,11 +1,6 @@
 module T16804a where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup)
-import Text.Show (Show)
+import Prelude
 
 import Data.Monoid
 

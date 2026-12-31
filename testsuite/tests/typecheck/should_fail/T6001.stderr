@@ -1,11 +1,10 @@
-T6001.hs:15:18: error: [GHC-83865]
-    • Couldn't match type ‘Int’
-                     with ‘GHC.Internal.Bignum.Integer.Integer’
-      Expected: GHC.Internal.Bignum.Integer.Integer -> DayKind
+T6001.hs:9:18: error: [GHC-83865]
+    • Couldn't match type ‘Int’ with ‘Integer’
+      Expected: Integer -> DayKind
         Actual: Int -> DayKind
     • When checking that instance signature for ‘fromInteger’
         is more general than its signature in the class
         Instance sig: Int -> DayKind
-           Class sig: GHC.Internal.Bignum.Integer.Integer -> DayKind
+           Class sig: Integer -> DayKind
       In the instance declaration for ‘Num DayKind’
 

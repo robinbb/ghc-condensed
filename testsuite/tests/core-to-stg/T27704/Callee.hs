@@ -1,9 +1,6 @@
 module Callee where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Prelude (undefined)
+import Prelude
 
 import Mid
 

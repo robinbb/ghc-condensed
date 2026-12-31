@@ -5,7 +5,7 @@
 
 module T3776 where
 
-import Prelude (Float, error)
+import Prelude
 
 import qualified Data.Ix( Ix(index, range, inRange) )
 

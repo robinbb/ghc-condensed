@@ -10,20 +10,9 @@ module TestUtils
   )
 where
 
-import Control.Monad ((>>=))
-
-import Data.List ((++))
-import Data.Bool (otherwise)
-import Control.Monad (Monad)
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((/=), (==)))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (error, maybe)
+import Prelude
 
 import Control.Monad.IO.Class
-import GHC.Exts
 import GHC.Exts.Heap
 import GHC.Exts.Heap.Closures
 import GHC.Exts.Stack.Decode

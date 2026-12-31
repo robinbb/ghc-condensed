@@ -5,18 +5,7 @@
 
 module T17724 where
 
-import Prelude (fromInteger)
-
-import Data.List (replicate)
-import Data.Bool (otherwise)
-import Data.Function (const)
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>)))
-import Control.Applicative (Applicative((<*>)))
-import Data.Ord (Ord((<=)))
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (Num((-)))
+import Prelude
 
 import Control.Exception (evaluate)
 

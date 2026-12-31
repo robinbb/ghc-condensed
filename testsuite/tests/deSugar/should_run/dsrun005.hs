@@ -38,9 +38,7 @@ not produce error messages any more.
 
 module Main where
 
-import Data.Bool (Bool(True))
-import Data.Eq (Eq((==)))
-import System.IO (print)
+import Prelude
 
 f :: Eq a => a -> [b] -> [b] -> Bool
 f = \a [] [] -> (a==a)

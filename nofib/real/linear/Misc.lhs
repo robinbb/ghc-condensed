@@ -10,16 +10,7 @@
 
 module Misc where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.List (map, (++))
-import Data.Bool (Bool(True), otherwise, (&&))
-import Data.Char (Char)
-import Data.Ord (Ord((<=)))
-import Data.Int (Int)
-import Prelude (Float)
+import Prelude
 
 takeuntil :: (a ->Bool) -> [a] -> [a]
 

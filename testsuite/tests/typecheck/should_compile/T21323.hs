@@ -4,7 +4,7 @@
 
 module T21323 where
 
-import Prelude (undefined)
+import Prelude
 
 import Data.Kind
 import Data.Coerce

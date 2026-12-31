@@ -2,9 +2,7 @@
 
 module T15450 where
 
-import Data.Bool (Bool(True))
-import Data.Int (Int)
-import Prelude (undefined, type (~))
+import Prelude
 
 f :: (Int ~ Bool) => Bool -> a
 f x = case x of {}

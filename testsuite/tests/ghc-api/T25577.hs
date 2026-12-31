@@ -2,16 +2,7 @@
 
 module Main where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromRational)
-
-import Data.Maybe (Maybe(Just))
-import Data.Function (($), (.))
-import Control.Monad (MonadFail(fail))
-import Data.Eq (Eq((==)))
-import Data.Ratio (Rational)
-import System.IO (IO)
-import Prelude (Double, realToFrac)
+import Prelude
 
 import GHC
 import Unsafe.Coerce

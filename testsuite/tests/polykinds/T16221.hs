@@ -1,7 +1,7 @@
 
 module T16221 where
 
-import Data.Int (Int)
+import Prelude
 
 -- Failed Lint
 data T3 a = forall k (b :: k). MkT3 (T3 b) !Int

@@ -3,14 +3,7 @@
 
 module Main where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.Char (Char)
-import Data.Int (Int)
-import Text.Show (Show)
-import System.IO (print)
-import Prelude (undefined)
+import Prelude
 
 data Void
 data WithVoid = LV Void | RV

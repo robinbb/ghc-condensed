@@ -2,10 +2,7 @@
 
 module Main where
 
-import Control.Monad ((>>))
-
-import Data.Function (id, ($))
-import System.IO (print)
+import Prelude
 
 import Language.Haskell.TH
 

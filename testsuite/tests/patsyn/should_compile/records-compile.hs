@@ -1,10 +1,7 @@
 {-# LANGUAGE PatternSynonyms #-}
 module ShouldCompile where
 
-import Prelude (error, fromInteger)
-
-import Data.Int (Int)
-import Data.String (String)
+import Prelude
 
 pattern Single{x} = [x]
 

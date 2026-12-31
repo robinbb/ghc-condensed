@@ -1,14 +1,7 @@
 {-# OPTIONS_GHC -Wno-orphans #-}
 module Utils where
 
-import Prelude (fromInteger, negate)
-
-import Data.List (map)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Data.Int (Int)
-import Prelude (Double, Floating((**)), Fractional((/)), Integral(div),
-                Num((*), (-)), RealFrac(floor), fromIntegral)
+import Prelude
 
 import qualified Data.ByteString.Lazy as BL
 import qualified Data.ByteString      as BS

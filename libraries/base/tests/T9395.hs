@@ -1,4 +1,3 @@
-import Data.Function (($))
-import Control.Monad (Monad(return))
+import Prelude
 import Debug.Trace
 main = trace "333\0UUUU" $ return ()

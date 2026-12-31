@@ -2,9 +2,7 @@
 -- | Trivial Safe Module
 module SafeInfered01_A where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 f :: Int
 f = 1

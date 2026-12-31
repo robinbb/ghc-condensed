@@ -2,7 +2,7 @@
 
 module OK where
 
-import Data.Int (Int)
+import Prelude
 
 data X = A {a :: Int} | B {a :: Int}
 

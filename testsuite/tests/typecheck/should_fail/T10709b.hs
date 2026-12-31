@@ -1,9 +1,6 @@
 module T10709b where
 
-import Prelude (fromInteger)
-
-import Data.Function (const, id, (.))
-import Prelude (undefined)
+import Prelude
 
 import GHC.IO
 import Control.Monad

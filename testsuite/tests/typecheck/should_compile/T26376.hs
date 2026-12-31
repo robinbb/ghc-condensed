@@ -1,9 +1,6 @@
 module T26376 where
 
-import Data.Function (const)
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import System.IO (IO)
+import Prelude
 
 import Data.Bifunctor (first)
 

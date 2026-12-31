@@ -1,8 +1,6 @@
 module Lookup where
 
-import Data.Bool (Bool)
-import Data.Int (Int)
-import Data.String (String)
+import Prelude
 
 import Vtslib
 

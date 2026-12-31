@@ -4,9 +4,7 @@ module FinalizerExceptionHandler
   , printToStderrFinalizerExceptionHandler )
   where
 
-import Data.List ((++))
-import Control.Monad (Monad(return))
-import System.IO (IO)
+import Prelude
 
 import GHC.Exception     ( SomeException(..), displayException )
 import GHC.IO            ( catchException )

@@ -3,17 +3,7 @@
 -- Check that the standard analytic functions are correctly
 -- inverted by the corresponding inverse functions.
 
-import Data.Eq ((==))
-import Prelude (fromInteger, fromRational)
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Control.Monad (mapM_)
-import Data.Eq (Eq)
-import System.IO (IO, print)
-import Prelude (Double, Float, Floating(acos, acosh, asin, asinh, atan,
-                  atanh, cos, cosh, exp, log, sin, sinh, tan, tanh),
-                Fractional(recip, (/)), Num((*), (+), (-)), RealFrac(round),
-                fromIntegral, (^))
+import Prelude
 main :: IO ()
 main = mapM_ print
  [ -- @recip@ is self-inverse on @ℝ\\{0}@.

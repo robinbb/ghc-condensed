@@ -1,7 +1,6 @@
 module T21547A where
 
-import Text.Show (Show)
-import Prelude (undefined)
+import Prelude
 
 import Data.Typeable
 import Language.Haskell.TH

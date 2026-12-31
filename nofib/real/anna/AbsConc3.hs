@@ -5,13 +5,7 @@
 -- ==========================================================--
 
 module AbsConc3 where
-import Data.List (drop, length, map, null, take, (++))
-import Data.Bool (Bool(False, True), not, (&&))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<)))
-import Data.Int (Int)
-import Prelude (Num((+)))
-import Prelude (error)
+import Prelude
 import BaseDefs
 import MyUtils
 import AbstractVals2

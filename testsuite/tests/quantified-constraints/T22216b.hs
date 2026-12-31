@@ -3,8 +3,7 @@
 
 module T22216b where
 
-import Data.Eq (Eq)
-import Data.Ord (Ord)
+import Prelude
 
 import Data.Functor.Classes
 

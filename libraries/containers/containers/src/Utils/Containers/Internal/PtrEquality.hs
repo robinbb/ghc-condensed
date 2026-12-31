@@ -6,7 +6,7 @@
 -- | Really unsafe pointer equality
 module Utils.Containers.Internal.PtrEquality (ptrEq) where
 
-import Data.Bool (Bool)
+import Prelude
 
 import GHC.Exts ( isTrue#, reallyUnsafePtrEquality# )
 

@@ -1,5 +1,5 @@
 
-import System.IO (IO)
+import Prelude
 foreign import ccall safe "list_threads_and_misc_roots_c.h checkGcRoots"
     checkGcRoots :: IO ()
 

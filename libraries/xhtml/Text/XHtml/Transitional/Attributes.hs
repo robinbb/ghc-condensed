@@ -6,7 +6,7 @@ module Text.XHtml.Transitional.Attributes where
 
 import Data.String (fromString)
 
-import Data.Int (Int)
+import Prelude
 
 import Text.XHtml.Internals
 

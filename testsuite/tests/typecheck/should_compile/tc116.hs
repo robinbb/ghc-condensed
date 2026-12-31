@@ -6,8 +6,7 @@
 
 module ShouldCompile where
 
-import Prelude (error)
-import Control.Monad (Monad)
+import Prelude
 
 class Foo r a | r -> a where
     foo :: r -> a

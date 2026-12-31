@@ -2,11 +2,7 @@
 
 module T24318 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Bool (Bool(True))
+import Prelude
 
 import Data.Kind
 

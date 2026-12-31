@@ -4,9 +4,7 @@
 -- In this test the warning _shouldn't_ fire
 module SafeFlags23 where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 import System.IO.Unsafe ()
 f :: Int

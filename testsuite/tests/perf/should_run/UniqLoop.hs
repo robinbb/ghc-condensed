@@ -2,13 +2,7 @@
 
 module Main where
 
-import Data.Eq ((==))
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Prelude (Num((-)), seq)
+import Prelude
 
 import GHC.Types.Unique.Supply
 import GHC.Types.Unique

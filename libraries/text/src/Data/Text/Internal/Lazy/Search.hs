@@ -24,14 +24,7 @@ module Data.Text.Internal.Lazy.Search
       indices
     ) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True), otherwise, (&&))
-import Data.Function (const)
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(max, (<), (<=), (>=)))
-import Data.Int (Int)
-import Prelude (Num((+), (-)), fromIntegral)
+import Prelude
 
 import Data.Bits (unsafeShiftL, (.|.), (.&.))
 import qualified Data.Text.Array as A

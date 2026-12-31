@@ -1,6 +1,6 @@
 module T20200 where
 
-import Data.String (String)
+import Prelude
 
 import qualified Data.Map as Map
 

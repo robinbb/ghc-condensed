@@ -4,8 +4,7 @@
 
 module T2721 where
 
-import Data.Function (id)
-import Data.Int (Int)
+import Prelude
 
 class C a where
   type T a

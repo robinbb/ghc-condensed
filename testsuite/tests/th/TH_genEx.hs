@@ -3,7 +3,7 @@
 
 module TH_genEx where
 
-import Data.Int (Int)
+import Prelude
 
 import TH_genExLib
 import Language.Haskell.TH

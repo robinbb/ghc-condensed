@@ -1,7 +1,7 @@
 {-# LANGUAGE Haskell2010 #-}
 module Bug where
 
-import Data.String (String)
+import Prelude
 
 foo :: foral a. a -> a
 foo x = x

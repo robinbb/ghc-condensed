@@ -3,8 +3,7 @@
 
 module T6015 where
 
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool(True))
+import Prelude
 
 data Proxy a = Proxy
 

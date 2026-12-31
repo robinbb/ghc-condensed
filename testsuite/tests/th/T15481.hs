@@ -1,9 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module Bug where
 
-import Control.Monad ((>>=))
-
-import System.IO (IO, putStrLn)
+import Prelude
 
 import Language.Haskell.TH
 

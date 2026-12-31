@@ -2,12 +2,7 @@
 
 module FDsFromGivens2 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Char (Char)
-import Prelude (undefined)
+import Prelude
 
 class C a b | a -> b where
    cop :: a -> b -> ()

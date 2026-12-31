@@ -3,8 +3,7 @@
 
 module T18986a where
 
-import Data.Maybe (Maybe)
-import Data.Int (Int)
+import Prelude
 
 import Data.Kind (Type)
 

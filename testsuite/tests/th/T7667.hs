@@ -2,9 +2,7 @@
 
 module T7667 where
 
-import Data.Either (Either)
-import Data.Function (($))
-import Control.Monad (Monad(return))
+import Prelude
 
 import Language.Haskell.TH
 

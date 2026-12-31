@@ -3,18 +3,8 @@
 >  (fft, fftinv,  dft, dftinv,  sft, sct, sftinv)
 
 > where
-> import Prelude (error, maybe)
+> import Prelude
 
-> import Data.List (concat, cycle, drop, iterate, length, map, repeat,
->                   sum, take, takeWhile, zipWith)
-> import Data.Bool (otherwise)
-> import Data.Function ((.))
-> import Data.Eq (Eq((/=), (==)))
-> import Data.Ord (Ord((>)))
-> import Data.Int (Int)
-> import Prelude (Double, Floating(cos), Fractional((/)),
->                 Integral(div, mod, toInteger),
->                 Num(fromInteger, (*), (+), (-)))
 > import Data.Complex--1.3
 > import Data.List(transpose)--1.3
 > import Complex_Vectors

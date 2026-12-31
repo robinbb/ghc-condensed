@@ -2,8 +2,7 @@
 
 module Data.Array.Nested.Internal where
 
-import Data.Bool (Bool(False))
-import Prelude (undefined)
+import Prelude
 
 import Data.Coerce (coerce)
 

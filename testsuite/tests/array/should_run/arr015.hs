@@ -3,16 +3,7 @@
 
 module Main where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger, fromRational)
-
-import Data.List (map, (++))
-import Data.Function (id, (.))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (putStr)
-import Prelude (Double)
+import Prelude
 
 import Data.Array
 

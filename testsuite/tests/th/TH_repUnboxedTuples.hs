@@ -3,15 +3,8 @@
 
 module Main where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
+import Prelude
 
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.String (String)
-import Text.Show (Show(show))
-
-import GHC.Exts
 import Language.Haskell.TH
 import System.IO
 

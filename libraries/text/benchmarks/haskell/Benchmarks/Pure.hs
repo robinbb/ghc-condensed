@@ -12,21 +12,7 @@ module Benchmarks.Pure
     , benchmark
     ) where
 
-import Data.Eq ((==))
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((/=)))
-import Data.Ord (Ord(min, (<)))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Monoid (Monoid(mappend, mempty))
-import System.IO (FilePath, IO)
-import Prelude (Integral(div), Num((+)), fromIntegral)
+import Prelude
 
 import Control.DeepSeq (NFData (..))
 import Control.Exception (evaluate)

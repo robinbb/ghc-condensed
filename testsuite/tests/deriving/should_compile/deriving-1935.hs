@@ -7,10 +7,7 @@
 
 module Foo where
 
- import Data.Eq (Eq((==)))
- import Data.Ord (Ord(compare))
- import Prelude (Num)
- import Prelude (error)
+ import Prelude
 
  import Data.Kind (Type)
  import Data.Data

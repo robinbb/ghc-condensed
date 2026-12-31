@@ -5,12 +5,7 @@
 -- Impredicative instantiation is vital to trigger the perf problem
 module Standalone where
 
-import Data.Bool (Bool(False, True))
-import Data.Function (($), (.))
-import Data.Eq (Eq)
-import Data.String (String)
-import Text.Show (Show, ShowS, showString)
-import Prelude (type (~))
+import Prelude
 
 import Data.Proxy
 import Data.String ( IsString, fromString )

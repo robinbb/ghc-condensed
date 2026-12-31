@@ -109,17 +109,7 @@ mechvel@botik.ru
 
 -- Haskell ---------------------------------------------------------
 
-import Prelude (fromInteger)
-import Prelude (error)
-import Data.List (filter, take)
-import Data.Function (($))
-import Control.Monad (Monad((>>=)))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Text.Read (read)
-import Text.Show (shows)
-import System.IO (putStr)
-import Prelude (Num((*), (+)))
+import Prelude
 import System.Environment (getArgs)
 import Control.Monad (forM_)
 

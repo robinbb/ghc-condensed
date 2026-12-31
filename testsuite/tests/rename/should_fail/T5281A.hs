@@ -1,9 +1,7 @@
 
 module T5281A where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 {-# DEPRECATED deprec "This is deprecated" #-}
 deprec :: Int

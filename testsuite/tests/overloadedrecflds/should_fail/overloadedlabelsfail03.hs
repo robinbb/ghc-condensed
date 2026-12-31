@@ -1,8 +1,6 @@
 {-# LANGUAGE OverloadedLabels #-}
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 main = #foo
   where
     fromLabel = ()

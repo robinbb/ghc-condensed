@@ -2,8 +2,7 @@
 
 module T15412 where
 
-import Data.Functor (Functor(fmap))
-import Prelude (undefined)
+import Prelude
 
 import Data.Kind
 

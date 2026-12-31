@@ -1,7 +1,6 @@
 module Main (main) where
 
-import Data.Function (($))
-import System.IO (IO, print)
+import Prelude
 
 import T14965_Sep
 

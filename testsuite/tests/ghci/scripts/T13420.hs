@@ -1,10 +1,7 @@
 {-# LANGUAGE Haskell2010 #-}
 module T13420 where
 
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Int (Int)
-import Prelude (Double)
+import Prelude
 
 type family F a where
   F [Int] = Bool

@@ -1,5 +1,5 @@
 module Tagged where
 
-import Data.Eq (Eq)
+import Prelude
 
 newtype Tagged s b = Tagged b deriving Eq

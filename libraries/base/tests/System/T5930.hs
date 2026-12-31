@@ -1,6 +1,4 @@
-import Control.Monad ((>>=), (>>))
-import Data.Function (($))
-import System.IO (IO, print, putStrLn)
+import Prelude
 import Control.Monad (when)
 import Data.Maybe (isJust)
 import System.Environment (lookupEnv)

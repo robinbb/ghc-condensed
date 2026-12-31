@@ -3,8 +3,7 @@
 
 module T9563 where
 
-import Data.Int (Int)
-import Prelude (Float)
+import Prelude
 
 import Data.Kind (Type)
 import GHC.Generics

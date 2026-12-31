@@ -10,14 +10,7 @@
 
 module Main ( main ) where
 
-import Prelude (fromInteger)
-
-import Data.List (map)
-import Data.Bool (Bool(False, True))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import System.IO (print)
-import Prelude (Num((*)))
+import Prelude
 
 main = print (map f [1 .. 7])
 

@@ -2,8 +2,7 @@
 {-# LANGUAGE TypeOperators #-}
 module T21515 where
 
-import Data.Function ((.))
-import Prelude (undefined, type (~))
+import Prelude
 
 import Data.Kind
 

@@ -2,16 +2,7 @@
 
 module Main where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (maybe)
-import Data.Function (id, ($))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (putStr, putStrLn)
-import Prelude (error)
+import Prelude
 
 import TestUtils
 import Data.Foldable
@@ -32,14 +23,14 @@ top_level = $$([|| () ||])
 --               1  2
 
 p1,p2, p3, p4:: (Int,Int)
-p1 = (24,18)
-p2 = (24,21)
-p3 = (24,24)
-p4 = (24,29)
-p5 = (24,41)
+p1 = (15,18)
+p2 = (15,21)
+p3 = (15,24)
+p4 = (15,29)
+p5 = (15,41)
 
-q1 = (20, 19)
-q2 = (20, 21)
+q1 = (11, 19)
+q2 = (11, 21)
 
 selectPoint' :: HieFile -> (Int,Int) -> HieAST Int
 selectPoint' hf loc =

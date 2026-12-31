@@ -1,10 +1,7 @@
 {-# LANGUAGE PatternSynonyms #-}
 module PolyPat where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Data.String (String)
+import Prelude
 
 -- Testing whether type changing updates work correctly.
 

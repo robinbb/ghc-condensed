@@ -1,6 +1,6 @@
 module Mod171_A where
 
-import Data.Int (Int)
+import Prelude
 
 f :: Int -> Int
 f x = x

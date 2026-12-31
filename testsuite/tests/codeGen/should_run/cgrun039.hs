@@ -4,7 +4,7 @@
 
 module Main where
 
-import System.IO (print)
+import Prelude
 
 class Poly a where
    poly :: a -> b -> b

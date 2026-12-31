@@ -4,12 +4,7 @@
 
 module Main where
 
-import Control.Monad ((>>))
-
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (Read, read)
-import System.IO (print)
+import Prelude
 
 pattern Bi{a, b} = (a, b)
 -- Bi covers every pair; the pragma says so, since a record update that

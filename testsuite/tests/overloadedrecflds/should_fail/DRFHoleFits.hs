@@ -1,8 +1,5 @@
 module DRFHoleFits where
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-import Data.Int (Int)
+import Prelude
 import qualified DRFHoleFits_A as A
 
 data T = MkT { foo :: Int }

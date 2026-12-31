@@ -1,9 +1,6 @@
 module Main where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import System.IO (IO, print)
+import Prelude
 
 import Data.Int
 import Data.Word

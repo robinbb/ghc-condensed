@@ -2,7 +2,7 @@
 
 module M where
 
-import Prelude (Num(fromInteger, (*), (+)))
+import Prelude
 
 import Numeric.Natural
 import GHC.Num.Natural

@@ -1,7 +1,6 @@
 module T22404 where
 
-import Data.Bool (Bool(False, True))
-import Prelude (error)
+import Prelude
 
 {-# NOINLINE foo #-}
 foo :: [a] -> (a,a)

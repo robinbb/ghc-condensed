@@ -1,13 +1,7 @@
 {-# LANGUAGE GHC2021 #-}
 module T22241 where
 
-import Prelude (fromInteger)
-
-import Data.Tuple (fst)
-import Data.Bool (Bool(False, True), not, otherwise)
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import Prelude (even)
+import Prelude
 
 data D = D { unD :: !Int }
 

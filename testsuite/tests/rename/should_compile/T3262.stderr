@@ -1,8 +1,8 @@
-T3262.hs:15:26: error: [GHC-63397]
+T3262.hs:12:26: error: [GHC-63397]
     This binding for ‘not_ignored’ shadows the existing binding
-      bound at T3262.hs:14:11
+      bound at T3262.hs:11:11
 
-T3262.hs:24:15: error: [GHC-63397]
+T3262.hs:21:15: error: [GHC-63397]
     This binding for ‘not_ignored’ shadows the existing binding
-      bound at T3262.hs:22:15
+      bound at T3262.hs:19:15
 

@@ -1,7 +1,7 @@
 {-# LANGUAGE TypeFamilyDependencies, TypeAbstractions, FunctionalDependencies, AllowAmbiguousTypes #-}
 module T24459 where
 
-import Prelude (Int, Bool)
+import Prelude
 import Data.Kind
 import Data.Data
 

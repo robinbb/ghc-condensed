@@ -2,15 +2,7 @@
 {-# LANGUAGE BangPatterns #-}
 module Main ( main ) where
 
-import Control.Monad ((>>))
-
-import Data.List (reverse, unlines, (++))
-import Data.Bool (Bool(False))
-import Data.Function (($))
-import Control.Monad (Monad(return, (>>=)))
-import Text.Read (read)
-import Text.Show (Show(show))
-import Prelude (error)
+import Prelude
 
 -- base
 import System.Environment

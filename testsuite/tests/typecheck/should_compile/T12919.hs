@@ -2,7 +2,7 @@
 
 module T12919 where
 
-import Prelude (type (~))
+import Prelude
 
 import Data.Kind
 

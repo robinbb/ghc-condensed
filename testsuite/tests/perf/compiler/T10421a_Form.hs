@@ -1,12 +1,7 @@
 -- Form.hs
 module T10421a_Form where
 
-import Data.List ((++))
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Data.String (String)
-
-import Control.Applicative
+import Prelude
 
 data FormResult a = FormMissing
                   | FormFailure [String]

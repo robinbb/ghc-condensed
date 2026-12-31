@@ -1,8 +1,7 @@
 {-# LANGUAGE MagicHash, UnboxedTuples, BangPatterns #-}
 module Main where
 
-import System.IO (IO, print)
-import Prelude (Num((+)))
+import Prelude
 
 import GHC.Exts
 

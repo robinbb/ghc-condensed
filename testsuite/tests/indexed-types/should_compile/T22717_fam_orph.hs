@@ -1,7 +1,7 @@
 {-# OPTIONS_GHC -Worphans #-}
 module T22717_fam_orph where
 
-import Data.Int (Int)
+import Prelude
 
 import T22717_fam_orph_a
 

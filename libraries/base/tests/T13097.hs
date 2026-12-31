@@ -1,7 +1,5 @@
 {-# LANGUAGE TypeApplications #-}
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import System.IO (IO, print)
+import Prelude
 import Data.Ord
 
 main :: IO ()

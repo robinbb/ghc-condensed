@@ -1,11 +1,7 @@
 {-# LANGUAGE PatternSynonyms #-}
 module T11039 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Prelude (type (~))
+import Prelude
 
 data A a = A a
 

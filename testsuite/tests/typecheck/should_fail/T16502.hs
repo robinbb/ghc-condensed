@@ -3,13 +3,7 @@
 {-# LANGUAGE UndecidableInstances #-}
 module T16502 where
 
-import Prelude (fromInteger)
-
-import Data.Function (($), (.))
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import Text.Show (Show(showsPrec), showParen, showString)
-import Prelude (type (~))
+import Prelude
 
 import Data.Kind
 

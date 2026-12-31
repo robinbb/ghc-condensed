@@ -1,12 +1,6 @@
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.List (length)
-import Data.Eq (Eq((==)))
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Integer, error)
+import Prelude
 
 import Data.Bits
 import Control.Monad

@@ -1,13 +1,5 @@
 module Main where
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger, maybe, error)
-import Data.List (length)
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((/=)))
-import Data.Int (Int)
-import Text.Read (read)
-import Text.Show (Show)
-import System.IO (print)
+import Prelude
 import Control.Exception (throwIO, Exception)
 import Control.Monad (when)
 import qualified Data.List.NonEmpty as NE

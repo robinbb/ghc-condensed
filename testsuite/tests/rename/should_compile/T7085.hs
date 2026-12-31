@@ -1,11 +1,7 @@
 
 module ShouldFail where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 foo :: Int -> Int
 foo n = n + 1

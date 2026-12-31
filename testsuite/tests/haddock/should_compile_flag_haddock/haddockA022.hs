@@ -1,7 +1,5 @@
 
-import Prelude (fromInteger)
-import Data.Int (Int)
-import System.IO (print)
+import Prelude
 main = print (test::Int) 
   where
     -- | kjfhaskd 

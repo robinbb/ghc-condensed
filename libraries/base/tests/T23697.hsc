@@ -2,16 +2,7 @@
 
 module Main (main) where
 
-import Data.Eq ((==))
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Control.Monad ((=<<))
-import Data.Eq (Eq)
-import System.IO (IO, putStrLn, readFile)
-import Prelude (Num, error)
+import Prelude
 
 import Foreign.C.Types
 import Foreign.C.String

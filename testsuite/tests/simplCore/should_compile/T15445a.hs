@@ -1,9 +1,6 @@
 module T15445a where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 {-# SPECIALIZE plusTwoRec :: [Int] -> [Int] #-}
 plusTwoRec :: Num a => [a] -> [a]

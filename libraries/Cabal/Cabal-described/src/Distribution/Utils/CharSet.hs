@@ -28,13 +28,8 @@ module Distribution.Utils.CharSet (
     ) where
 
 import Data.Char                     (chr, isAlpha, isAlphaNum, isDigit, isUpper, ord)
-import Data.List                     (foldl')
-import Data.Monoid                   (Monoid (..))
-import Data.String                   (IsString (..))
-import Data.Semigroup                (Semigroup (..))
 import Prelude
-       (Bounded (..), Char, Enum (..), Eq (..), Int, Num (..), Ord (..), Show (..), String, (&&), concatMap, flip, not, otherwise, showParen,
-       showString, uncurry, ($), (.))
+import Data.String                   (IsString (..))
 
 import qualified Data.IntMap.Strict as IM
 

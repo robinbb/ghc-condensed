@@ -3,7 +3,7 @@
 
 module T15943 where
 
-import Data.Bool (Bool(False, True))
+import Prelude
 
 import Data.Coerce
 import Data.Kind

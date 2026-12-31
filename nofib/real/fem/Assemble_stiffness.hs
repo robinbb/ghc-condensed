@@ -10,14 +10,7 @@
 
 module Assemble_stiffness( kdd ) where
 
-import Prelude (fromInteger, fromRational)
-
-import Data.List (filter, foldl, length, zip, (++), (!!))
-import Data.Tuple (fst, snd)
-import Data.Eq (Eq((/=)))
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import Prelude (Float, Num((-)))
+import Prelude
 
 import Basics
 import Matrix

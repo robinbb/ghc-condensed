@@ -2,7 +2,7 @@
 
 module RepPolyRule3 where
 
-import Prelude (undefined)
+import Prelude
 
 import GHC.Exts
 

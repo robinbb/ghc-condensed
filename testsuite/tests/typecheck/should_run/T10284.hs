@@ -1,11 +1,6 @@
 {-# OPTIONS_GHC -fdefer-type-errors -Wno-deferred-type-errors #-}
 
-import Control.Monad ((>>))
-import Data.List ((++))
-import Data.Function (($))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
+import Prelude
 import Control.Exception
 import Data.Functor
 

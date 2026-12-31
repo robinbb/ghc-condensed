@@ -39,14 +39,7 @@ module Control.Concurrent.STM.TChan (
         isEmptyTChan
   ) where
 
-import Control.Monad ((>>=), (>>))
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq)
-import System.IO (IO)
-import Prelude (error)
+import Prelude hiding (read)
 
 import GHC.Conc
 

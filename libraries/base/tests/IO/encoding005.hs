@@ -1,11 +1,4 @@
-import Prelude (fromInteger)
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=)))
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 import Control.Monad
 import Data.Word (Word8)
 import Foreign.Ptr

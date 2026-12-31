@@ -6,8 +6,7 @@
 
 module ShouldCompile where
 
-import Data.Bool (Bool)
-import Data.Eq (Eq((==)))
+import Prelude
 
 class C a b | a -> b where f :: a -> b
 

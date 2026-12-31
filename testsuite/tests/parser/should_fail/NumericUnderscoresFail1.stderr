@@ -1,5 +1,5 @@
 
-NumericUnderscoresFail1.hs:17:19: error: [GHC-88464]
+NumericUnderscoresFail1.hs:12:19: error: [GHC-88464]
     • Found hole: _ :: t3
       Where: ‘t3’ is an ambiguous type variable
     • In the first argument of ‘0.0001’, namely ‘_’
@@ -7,12 +7,12 @@ NumericUnderscoresFail1.hs:17:19: error: [GHC-88464]
       In the first argument of ‘print’, namely
         ‘[_0.0001, 0.0001 _, 1 e_ + 23, 1e+23 _, ....]’
     • Relevant bindings include
-        main :: IO () (bound at NumericUnderscoresFail1.hs:13:1)
+        main :: IO () (bound at NumericUnderscoresFail1.hs:8:1)
 
-NumericUnderscoresFail1.hs:20:14: error: [GHC-88464]
+NumericUnderscoresFail1.hs:15:14: error: [GHC-88464]
     Variable not in scope: e_
 
-NumericUnderscoresFail1.hs:21:18: error: [GHC-88464]
+NumericUnderscoresFail1.hs:16:18: error: [GHC-88464]
     • Found hole: _ :: t1
       Where: ‘t1’ is an ambiguous type variable
     • In the first argument of ‘1e+23’, namely ‘_’
@@ -20,12 +20,12 @@ NumericUnderscoresFail1.hs:21:18: error: [GHC-88464]
       In the first argument of ‘print’, namely
         ‘[_0.0001, 0.0001 _, 1 e_ + 23, 1e+23 _, ....]’
     • Relevant bindings include
-        main :: IO () (bound at NumericUnderscoresFail1.hs:13:1)
+        main :: IO () (bound at NumericUnderscoresFail1.hs:8:1)
 
-NumericUnderscoresFail1.hs:22:14: error: [GHC-88464]
+NumericUnderscoresFail1.hs:17:14: error: [GHC-88464]
     Variable not in scope: e
 
-NumericUnderscoresFail1.hs:22:16: error: [GHC-88464]
+NumericUnderscoresFail1.hs:17:16: error: [GHC-88464]
     • Found hole: _23 :: a0 -> c0
       Where: ‘a0’ is an ambiguous type variable
              ‘c0’ is an ambiguous type variable
@@ -35,4 +35,4 @@ NumericUnderscoresFail1.hs:22:16: error: [GHC-88464]
       In the first argument of ‘print’, namely
         ‘[_0.0001, 0.0001 _, 1 e_ + 23, 1e+23 _, ....]’
     • Relevant bindings include
-        main :: IO () (bound at NumericUnderscoresFail1.hs:13:1)
+        main :: IO () (bound at NumericUnderscoresFail1.hs:8:1)

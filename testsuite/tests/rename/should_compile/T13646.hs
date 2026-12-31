@@ -3,9 +3,7 @@
 
 module T13646 where
 
-import Data.Bool (Bool(False))
-import Control.Applicative (Applicative(pure))
-import System.IO (IO)
+import Prelude
 
 import Control.Exception
 

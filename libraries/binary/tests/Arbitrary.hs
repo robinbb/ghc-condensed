@@ -3,7 +3,7 @@
 
 module Arbitrary where
 
-import Data.Functor (Functor(fmap))
+import Prelude
 
 import Test.QuickCheck
 

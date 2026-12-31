@@ -1,7 +1,7 @@
 {-# LANGUAGE UndecidableInstances #-}
 module NotInScope where
 
-import Prelude (type (~))
+import Prelude
 
 import Data.Proxy
 import Data.Kind (Type)

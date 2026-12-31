@@ -1,7 +1,7 @@
 
 module GADT10 where
 
-import Prelude (type (~))
+import Prelude
 
 -- [Sept 2010] Now works in GHC 7.0!
 

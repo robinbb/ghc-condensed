@@ -1,6 +1,6 @@
 module T16030 where
 
-import Data.Int (Int)
+import Prelude
 
 import Data.Proxy
 

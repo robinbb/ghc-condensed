@@ -1,6 +1,6 @@
 module A (f) where
 
-import Data.Maybe (Maybe(Just))
+import Prelude
 
 f x = [x]
 

@@ -5,7 +5,7 @@
 
 module T12442 where
 
-import Prelude (undefined)
+import Prelude
 
 import Data.Kind
 

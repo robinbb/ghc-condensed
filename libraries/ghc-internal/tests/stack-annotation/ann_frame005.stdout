@@ -2,42 +2,42 @@
 Caught exception: SimpleBoom
 Exception context:
 - IPE backtrace:
--   throwIO SimpleBoom, called at ann_frame005.hs:33:5 in main:Main
--   raising action, called at ann_frame005.hs:32:3 in main:Main
--   catch site for throwIO SimpleBoom, called at ann_frame005.hs:27:5 in main:Main
--   annotateCallStackIO, called at ann_frame005.hs:26:3 in main:Main
+-   throwIO SimpleBoom, called at ann_frame005.hs:25:5 in main:Main
+-   raising action, called at ann_frame005.hs:24:3 in main:Main
+-   catch site for throwIO SimpleBoom, called at ann_frame005.hs:19:5 in main:Main
+-   annotateCallStackIO, called at ann_frame005.hs:18:3 in main:Main
 - HasCallStack backtrace:
--   throwIO, called at ann_frame005.hs:34:7 in main:Main
+-   throwIO, called at ann_frame005.hs:26:7 in main:Main
 Handler annotation not present in context
 === undefined ===
 Caught exception: Prelude.undefined
 Exception context:
 - IPE backtrace:
--   undefined thunk, called at ann_frame005.hs:41:9 in main:Main
--   raising undefined action, called at ann_frame005.hs:38:3 in main:Main
--   catch site for undefined, called at ann_frame005.hs:27:5 in main:Main
--   annotateCallStackIO, called at ann_frame005.hs:26:3 in main:Main
+-   undefined thunk, called at ann_frame005.hs:33:9 in main:Main
+-   raising undefined action, called at ann_frame005.hs:30:3 in main:Main
+-   catch site for undefined, called at ann_frame005.hs:19:5 in main:Main
+-   annotateCallStackIO, called at ann_frame005.hs:18:3 in main:Main
 - HasCallStack backtrace:
--   undefined, called at ann_frame005.hs:41:48 in main:Main
+-   undefined, called at ann_frame005.hs:33:48 in main:Main
 Handler annotation not present in context
 === error ===
 Caught exception: error from annotateStackString
 Exception context:
 - IPE backtrace:
--   error thunk, called at ann_frame005.hs:48:9 in main:Main
--   raising error action, called at ann_frame005.hs:45:3 in main:Main
--   catch site for error, called at ann_frame005.hs:27:5 in main:Main
--   annotateCallStackIO, called at ann_frame005.hs:26:3 in main:Main
+-   error thunk, called at ann_frame005.hs:40:9 in main:Main
+-   raising error action, called at ann_frame005.hs:37:3 in main:Main
+-   catch site for error, called at ann_frame005.hs:19:5 in main:Main
+-   annotateCallStackIO, called at ann_frame005.hs:18:3 in main:Main
 - HasCallStack backtrace:
--   error, called at ann_frame005.hs:48:44 in main:Main
+-   error, called at ann_frame005.hs:40:44 in main:Main
 Handler annotation not present in context
 === throwSTM ===
 Caught exception: SimpleBoom
 Exception context:
 - IPE backtrace:
--   raising throwSTM action, called at ann_frame005.hs:52:3 in main:Main
--   catch site for throwSTM, called at ann_frame005.hs:27:5 in main:Main
--   annotateCallStackIO, called at ann_frame005.hs:26:3 in main:Main
+-   raising throwSTM action, called at ann_frame005.hs:44:3 in main:Main
+-   catch site for throwSTM, called at ann_frame005.hs:19:5 in main:Main
+-   annotateCallStackIO, called at ann_frame005.hs:18:3 in main:Main
 - HasCallStack backtrace:
--   throwSTM, called at ann_frame005.hs:55:9 in main:Main
+-   throwSTM, called at ann_frame005.hs:47:9 in main:Main
 Handler annotation not present in context

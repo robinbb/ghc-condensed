@@ -3,7 +3,7 @@
 module ShouldCompile where
 
 \begin{code}
-  import System.IO (putStrLn)
+  import Prelude
   main = foo
 \end{code}
 

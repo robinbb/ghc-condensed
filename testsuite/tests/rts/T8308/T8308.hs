@@ -1,8 +1,5 @@
 {-# LANGUAGE BangPatterns #-}
-import Prelude (fromInteger)
-import Data.Int (Int)
-import System.IO (print)
-import Prelude (Num((+)))
+import Prelude
 data Test = Test !Int
 
 {-# NOINLINE f #-}

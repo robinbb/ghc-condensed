@@ -1,7 +1,7 @@
 
 module T8018 where
 
-import Data.Bool (Bool)
+import Prelude
 
 data Foo a = Bar (F a)
 

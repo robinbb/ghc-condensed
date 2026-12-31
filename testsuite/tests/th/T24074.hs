@@ -1,9 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T24074 where
 
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Int (Int)
+import Prelude
 
 class A a
 

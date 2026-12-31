@@ -1,9 +1,6 @@
 module T13290 where
 
-import Prelude (fromInteger)
-
-import Data.Char (Char)
-import Data.Int (Int)
+import Prelude
 
 data Foo = Bar Int Char | Baz Char
 

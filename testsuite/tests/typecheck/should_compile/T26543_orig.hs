@@ -5,8 +5,7 @@
 module T26543_orig where
 
 import Data.Kind
-import Control.Applicative (Applicative(..))
-import Prelude (type (~), ($))
+import Prelude
 
 type CAT k = k -> k -> Type
 

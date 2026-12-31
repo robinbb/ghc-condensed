@@ -1,9 +1,6 @@
 -- !!! testing newTVarIO
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-import Data.Function (($))
-import System.IO (print)
+import Prelude
 import Control.Concurrent.STM
 import System.IO.Unsafe
 

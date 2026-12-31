@@ -2,15 +2,8 @@
 {-# LANGUAGE ViewPatterns     #-}
 module Main where
 
-import Control.Monad (fail, (>>=), (>>))
+import Prelude
 
-import Data.List (filter, null)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True), not)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-
-import System.IO
 import GHC
 import GHC.Unit.Types (GenUnit(..), Definite(..))
 import System.Directory (removeFile)

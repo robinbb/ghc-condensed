@@ -1,12 +1,6 @@
 module T17500 where
 
-import Control.Monad ((>>=))
-
-import Data.Bool (Bool)
-import Data.Function (($))
-import Control.Applicative (Applicative(pure))
-import Data.String (String)
-import System.IO (IO, readFile)
+import Prelude
 
 import Data.List ( isInfixOf )
 

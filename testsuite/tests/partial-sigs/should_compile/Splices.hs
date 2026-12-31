@@ -2,10 +2,7 @@
 
 module Splices where
 
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool(True), not)
-import Data.Function (id)
-import Data.Eq (Eq((==)))
+import Prelude
 
 import Language.Haskell.TH
 

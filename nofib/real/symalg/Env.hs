@@ -1,10 +1,6 @@
 module Env (Env, initEnv, lookupEnv, enterEnv) where
 
-import Prelude (fromInteger)
-
-import Data.List (filter)
-import Data.Eq (Eq((/=), (==)))
-import Data.String (String)
+import Prelude
 
 import Ast
 

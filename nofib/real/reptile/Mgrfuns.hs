@@ -9,16 +9,7 @@ module Mgrfuns(
        selectwin, setevent, setmode, shapewindow, standend,
        stringto, standout, textregion, textreset) where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.List (foldr, length, (++))
-import Data.Bool ((||))
-import Data.Char (Char)
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import Prelude (Num((+), (-)))
+import Prelude
 
 import Diff
 

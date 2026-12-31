@@ -2,7 +2,7 @@
 
 module T18141 where
 
-import Data.Bool (otherwise, (&&))
+import Prelude
 
 import GHC.Exts
 

@@ -1,36 +1,36 @@
-T15957_Fail.hs:15:6: error: [GHC-83475]
+T15957_Fail.hs:8:6: error: [GHC-83475]
     No variables bound in the record wildcard match are used
     Suggested fix: Omit the ‘..’
 
-T15957_Fail.hs:16:9: error: [GHC-83475]
+T15957_Fail.hs:9:9: error: [GHC-83475]
     No variables bound in the record wildcard match are used
     Suggested fix: Omit the ‘..’
 
-T15957_Fail.hs:17:12: error: [GHC-15932]
+T15957_Fail.hs:10:12: error: [GHC-15932]
     Record wildcard does not bind any new variables
     Suggested fix: Omit the ‘..’
 
-T15957_Fail.hs:19:11: error: [GHC-83475]
+T15957_Fail.hs:12:11: error: [GHC-83475]
     No variables bound in the record wildcard match are used
     Suggested fix: Omit the ‘..’
 
-T15957_Fail.hs:20:16: error: [GHC-15932]
+T15957_Fail.hs:13:16: error: [GHC-15932]
     Record wildcard does not bind any new variables
     Suggested fix: Omit the ‘..’
 
-T15957_Fail.hs:21:15: error: [GHC-15932]
+T15957_Fail.hs:14:15: error: [GHC-15932]
     Record wildcard does not bind any new variables
     Suggested fix: Omit the ‘..’
 
-T15957_Fail.hs:28:9: error: [GHC-83475]
+T15957_Fail.hs:21:9: error: [GHC-83475]
     No variables bound in the record wildcard match are used
     Suggested fix: Omit the ‘..’
 
-T15957_Fail.hs:33:9: error: [GHC-83475]
+T15957_Fail.hs:26:9: error: [GHC-83475]
     No variables bound in the record wildcard match are used
     Suggested fix: Omit the ‘..’
 
-T15957_Fail.hs:39:18: error: [GHC-83475]
+T15957_Fail.hs:32:18: error: [GHC-83475]
     No variables bound in the record wildcard match are used
     Suggested fix: Omit the ‘..’
 

@@ -1,7 +1,7 @@
 {-# OPTIONS_GHC -Wall #-}
 module A where
 
-import Control.Monad ((>>))
+import Prelude
 
 import B
 import System.IO

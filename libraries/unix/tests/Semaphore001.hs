@@ -1,10 +1,6 @@
 module Main (main) where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True))
-import System.IO (IO)
+import Prelude
 
 import System.Posix
 

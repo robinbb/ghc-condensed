@@ -1,12 +1,6 @@
 module ShouldSucceed where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.Bool (Bool(False, True))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<=)))
-import Prelude (Num((+), (-)))
+import Prelude
 
 fib n = if n <= 2 then n else fib (n-1) + fib (n-2)
 

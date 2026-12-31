@@ -1,6 +1,6 @@
 module C where
 
-import Data.Int (Int)
+import Prelude
 
 import A
 import B

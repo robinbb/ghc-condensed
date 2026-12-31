@@ -1,14 +1,6 @@
 module T20815a where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.List ((++))
-import Data.Function (const)
-import Data.Functor (Functor, (<$>))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Int (Int)
+import Prelude
 
 class Functor f => Alt f where
   (<!>) :: f a -> f a -> f a

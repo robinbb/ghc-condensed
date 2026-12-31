@@ -1,7 +1,7 @@
 {-# LANGUAGE RequiredTypeArguments, PatternSynonyms #-}
 module T27583d where
 
-import Data.Int (Int)
+import Prelude
 
 data T a where
   MkT :: forall a -> a -> T a

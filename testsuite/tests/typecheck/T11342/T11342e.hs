@@ -3,8 +3,7 @@
 
 module T11342e where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Char (Char)
+import Prelude
 
 import GHC.TypeLits ( Symbol, ConsSymbol, UnconsSymbol )
 import Data.Type.Equality ( (:~:)(..) )

@@ -3,7 +3,7 @@
 module T9840a where
 
 
-import Data.Function (id)
+import Prelude
 
 import Data.Kind (Type)
 import {-# SOURCE #-} T9840

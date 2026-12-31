@@ -12,7 +12,7 @@ of unknown symbols.
 
 module T25240 where
 
-import Control.Applicative (Applicative(pure))
+import Prelude
 
 import T25240a
 

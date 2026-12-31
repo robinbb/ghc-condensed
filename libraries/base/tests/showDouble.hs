@@ -1,14 +1,7 @@
 
 module Main (main) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Maybe (Maybe(Just))
-import Data.Function ((.))
-import Control.Monad (mapM_)
-import System.IO (IO, print)
-import Prelude (Double, Fractional((/)))
+import Prelude
 
 main :: IO ()
 main = do let xs = [p0, p01, p3, p31, n0, n01, n3, n31, pinf, ninf, nan]

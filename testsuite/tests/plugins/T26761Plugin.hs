@@ -2,15 +2,7 @@
 -- Also adds an annotation to the module itself.
 module T26761Plugin where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.List (concat, filter, length)
-import Data.Maybe (Maybe(Nothing))
-import Data.Function (id, ($))
-import Control.Monad (Monad(return))
-import Text.Show (Show(show))
-import System.IO (putStrLn)
+import Prelude
 
 import Control.Monad (forM_)
 import GHC

@@ -1,7 +1,6 @@
 module A where
 
-import Data.Bool (Bool)
-import Data.String (String)
+import Prelude
 
 data Term where
   BinaryTerm :: {-# UNPACK #-} !Bool -> tag -> Term

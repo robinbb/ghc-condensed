@@ -1,9 +1,4 @@
-import Prelude (fromInteger)
-import Data.List (unlines, (++))
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
+import Prelude
 import Data.Maybe
 import Control.Monad
 import qualified Data.Set as S

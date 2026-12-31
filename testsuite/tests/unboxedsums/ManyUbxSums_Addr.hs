@@ -5,10 +5,7 @@
 
 module ManyUbxSums_Addr where
 
-import Data.Eq (Eq((==)))
-import Data.Bounded (Bounded(maxBound, minBound))
-import Prelude (Num(fromInteger, (+), (*), abs, signum, negate), fromIntegral)
-import Prelude (error)
+import Prelude
 
 import GHC.Exts
 -- import GHC.Word

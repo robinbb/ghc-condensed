@@ -1,7 +1,4 @@
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-import Control.Monad (Monad(return))
-import Prelude (Num((*)))
+import Prelude
 import System.Posix.Files
 import System.IO
 

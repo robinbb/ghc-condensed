@@ -1,6 +1,6 @@
 module T16978b (renderNode) where
 
-import Data.Semigroup (Semigroup((<>)))
+import Prelude
 
 import Data.Text (Text)
 import qualified Data.Text.Lazy.Builder as B

@@ -13,11 +13,7 @@
 >                       mkFace,mkPoint,drawSegment,triangleArea, Segment)
 
 > where
-> import Data.List (map, (++))
-> import Data.Bool (Bool, (&&))
-> import Data.Function ((.))
-> import Data.Eq (Eq((/=)))
-> import Prelude (fromIntegral)
+> import Prelude
 > import GeomNum
 > import Euclid (Point(..),Line,Halfspace(..),Face(..),Faces,Segment,
 >                mkFace,getMyLine,getSegment,drawSegment,mkPoint,

@@ -1,10 +1,7 @@
 {-# LANGUAGE PartialTypeSignatures #-}
 module T14715 (bench_mulPublic) where
 
-import Control.Monad ((>>=))
-
-import System.IO (IO)
-import Prelude (undefined, type (~))
+import Prelude
 
 data Cyc r
 data CT zp r'q

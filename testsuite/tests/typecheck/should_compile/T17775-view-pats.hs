@@ -2,9 +2,7 @@
 
 module ViewPats where
 
-import Data.Bool (Bool)
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
+import Prelude
 
 ex1 :: forall a. a -> a -> Int -> Eq a => Bool
 -- Accept; we skolemise over three args

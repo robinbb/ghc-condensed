@@ -3,11 +3,7 @@
 -- Newtypes, kind polymorphism, promoted data types, GADTs, DataFamilies
 module EmptyCase010 where
 
-import Data.Maybe (Maybe)
-import Data.Either (Either)
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Int (Int)
+import Prelude
 
 import Data.Kind (Type)
 

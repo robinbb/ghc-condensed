@@ -2,12 +2,7 @@
 
 module T27828b where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True))
-import Data.Int (Int)
-import Prelude (error, type (~))
+import Prelude
 
 type family IsJust (m :: Maybe k) :: Bool where
   IsJust ('Just _) = 'True

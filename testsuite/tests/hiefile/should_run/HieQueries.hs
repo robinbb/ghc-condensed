@@ -1,14 +1,6 @@
 module Main where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.Char (Char)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 import TestUtils
 
@@ -25,13 +17,13 @@ foo :: C a => a -> Char
 foo x = f [x]
 --      ^ this is the point
 point :: (Int,Int)
-point = (25,9)
+point = (17,9)
 
 bar :: Show x => x -> String
 bar x = show [(1,x,A)]
 --      ^ this is the point'
 point' :: (Int,Int)
-point' = (31,9)
+point' = (23,9)
 
 data A = A deriving Show
 

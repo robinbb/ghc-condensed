@@ -1,6 +1,6 @@
 module T10194 where
 
-import Data.Function ((.))
+import Prelude
 
 type X = forall a . a
 

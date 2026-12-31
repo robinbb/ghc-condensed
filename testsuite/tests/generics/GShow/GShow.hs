@@ -7,18 +7,7 @@ module GShow (
     GShow(..)
   ) where
 
-import Prelude (fromInteger)
-
-import Data.List (foldr, map)
-import Data.Maybe (Maybe)
-import Data.Bool (not, otherwise, (&&))
-import Data.Function (id, (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>)))
-import Data.String (String)
-import Text.Show (Show(show, showsPrec), ShowS, showChar, showParen,
-                  showString)
-import Prelude (Num((+)), error)
+import Prelude
 
 import GHC.Exts
 import GHC.Generics

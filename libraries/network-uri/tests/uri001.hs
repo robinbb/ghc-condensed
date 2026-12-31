@@ -27,21 +27,7 @@
 
 module Main where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.List (all, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Bool (Bool(False, True), otherwise, (&&))
-import Data.Char (Char)
-import Data.Function (const, id, ($), (.))
-import Control.Monad (sequence_)
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<=), (>=)))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (($!))
+import Prelude
 
 import Network.URI
     ( URI(..), URIAuth(..)

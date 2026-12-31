@@ -4,24 +4,8 @@
 {-# LANGUAGE UnboxedTuples       #-}
 module Regressions (tests) where
 
-import Control.Monad (fail, (>>=), (>>))
+import Prelude
 import qualified Data.List.NonEmpty as NE
-import Prelude (fromInteger, maybe)
-
-import Data.List (length, repeat, zip, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool, otherwise)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Data.String (String)
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Num(abs, (+), (-)), error, fromIntegral)
 
 import Control.Exception     (evaluate)
 import Control.Monad         (replicateM)

@@ -1,9 +1,7 @@
 {-# LANGUAGE QuasiQuotes #-}
 module B where
 
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 import A
 

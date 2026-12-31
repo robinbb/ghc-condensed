@@ -12,14 +12,7 @@
 
 module Main where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.List ((++))
-import Data.Int (Int)
-import System.IO (print)
-import Prelude (Num((-)))
+import Prelude
 
 go :: [Int] -> [Int] -> [Int]
 go (0:_) !k = k

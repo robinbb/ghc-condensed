@@ -1,10 +1,5 @@
 
-import Control.Monad ((>>))
-import Data.List (map, unlines, unwords)
-import Data.Tuple (snd)
-import Data.Function (($))
-import Data.String (String)
-import System.IO (IO, print, putStrLn)
+import Prelude
 import Text.Printf (printf)
 
 {-

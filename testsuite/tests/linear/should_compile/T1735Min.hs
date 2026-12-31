@@ -4,7 +4,7 @@
 
 module T1735_Help.Basics where
 
-import Data.Function ((.))
+import Prelude
 
 data Proxy a = Proxy
 

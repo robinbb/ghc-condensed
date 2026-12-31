@@ -7,15 +7,7 @@
 
 module ShouldFail where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.List ((++))
-import Data.Bool (Bool)
-import Data.Function ((.))
-import Data.Int (Int)
-import Text.Show (shows)
+import Prelude
 
 data Term a where
    B :: Bool -> Term Bool

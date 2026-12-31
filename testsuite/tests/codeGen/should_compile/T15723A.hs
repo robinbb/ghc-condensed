@@ -1,6 +1,6 @@
 module T15723A where
 
-import Data.Int (Int)
+import Prelude
 
 {-# INLINE foo #-}
 foo :: Int -> Int

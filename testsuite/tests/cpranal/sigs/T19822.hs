@@ -3,9 +3,7 @@
 
 module T19822 where
 
-import Prelude (fromInteger)
-
-import Prelude (Num((+)))
+import Prelude
 
 import GHC.Exts
 import Data.Char

@@ -3,7 +3,7 @@
 
 module T20330 where
 
-import Prelude (fromInteger)
+import Prelude
 
 import GHC.Exts
 

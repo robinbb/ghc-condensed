@@ -1,7 +1,7 @@
 
 module T7176 where
 
-import Data.Maybe (Maybe(Just, Nothing))
+import Prelude
 
 type family Sing (a :: b)
 

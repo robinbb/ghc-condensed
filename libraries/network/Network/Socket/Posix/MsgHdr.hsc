@@ -5,9 +5,7 @@ module Network.Socket.Posix.MsgHdr
     ( MsgHdr(..)
     ) where
 
-import Prelude (fromInteger)
-
-import Data.Function (($))
+import Prelude
 
 #include <sys/types.h>
 #include <sys/socket.h>

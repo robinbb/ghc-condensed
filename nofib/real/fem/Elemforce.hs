@@ -9,8 +9,7 @@
 
 module Elemforce ( forces, getefrc ) where
 
-import Data.Int (Int)
-import Prelude (Float, Floating(sqrt), Fractional((/)), Num((*), (+), (-)))
+import Prelude hiding (length)
 
 import Basics
 import Vector

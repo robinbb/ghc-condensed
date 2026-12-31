@@ -2,7 +2,7 @@
 
 module T11241 where
 
-import Data.Function (id)
+import Prelude
 
 foo :: forall (a :: _) . a -> a
 foo = id

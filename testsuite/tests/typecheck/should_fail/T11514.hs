@@ -1,8 +1,7 @@
 
 module T11514 where
 
-import Text.Show (Show)
-import Prelude (undefined)
+import Prelude
 
 foo :: forall a. (Show a => a -> a) -> ()
 foo = undefined

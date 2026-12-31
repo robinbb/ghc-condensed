@@ -1,7 +1,4 @@
-import Control.Monad (fail, (>>=), (>>))
-import Data.List (length, (++))
-import Text.Show (Show(show))
-import System.IO (print, putStrLn)
+import Prelude
 import System.Environment
 
 main = do

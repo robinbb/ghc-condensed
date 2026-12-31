@@ -3,7 +3,7 @@
 {-# LANGUAGE TypeAbstractions #-}
 module Foo where
 
-import Data.Bool (Bool)
+import Prelude
 
 import Data.Kind
 import Data.Proxy

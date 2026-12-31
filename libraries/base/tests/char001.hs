@@ -6,11 +6,7 @@
 
 module Main where
 
-import Control.Monad ((>>))
-
-import Data.List ((++))
-import Text.Read (lex)
-import System.IO (print, putStr)
+import Prelude
 
 lex' str = do
   putStr ("lex " ++ str ++ " = ")

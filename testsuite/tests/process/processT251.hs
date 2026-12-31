@@ -1,7 +1,4 @@
-import Control.Monad ((>>=), (>>))
-import Data.Function (($))
-import Control.Monad (MonadFail(fail))
-import System.IO (IO, putStrLn)
+import Prelude
 import GHC.IO.Exception
 import System.Environment
 import System.Process

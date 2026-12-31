@@ -6,14 +6,7 @@
 
 module Main (main) where
 
-import Prelude (fromInteger)
-
-import Data.List (map, null, (++))
-import Data.Function (($))
-import Data.Enum (Enum(toEnum))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
+import Prelude
 
 import Control.Monad
 import Data.List ( (\\) )

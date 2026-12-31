@@ -5,12 +5,9 @@
 
 module ShouldCompile where
 
-import Data.Bool (Bool(False))
-import Data.Int (Int)
-import Data.String (String)
+import Prelude
 
 import qualified Data.Kind as K (Type)
-import Prelude (error)
 
 data Typed
 data Untyped

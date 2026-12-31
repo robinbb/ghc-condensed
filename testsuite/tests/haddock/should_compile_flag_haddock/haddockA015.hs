@@ -1,9 +1,7 @@
 -- | a header
 module HeaderTest where
 
-import Prelude (fromInteger)
-
-import System.IO (print)
+import Prelude
 
 -- * A section
 x = 0

@@ -2,7 +2,7 @@
 {-# LANGUAGE StandaloneDeriving #-}
 module T10361a where
 
-import Data.Char (Char)
+import Prelude
 
 class C1 a where
   type T1 a

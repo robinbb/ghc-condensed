@@ -6,7 +6,7 @@
 -- argument pattern fixes to @Proxy a@.
 module Bug where
 
-import Data.Function (id)
+import Prelude
 
 import Data.Proxy
 

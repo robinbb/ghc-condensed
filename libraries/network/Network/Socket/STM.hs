@@ -16,10 +16,7 @@ module Network.Socket.STM (
     waitAndCancelWriteSocketSTM,
 ) where
 
-import Data.Tuple (fst)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import System.IO (IO)
+import Prelude
 
 import Control.Concurrent.STM (STM)
 import Network.Socket.Types

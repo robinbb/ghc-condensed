@@ -2,11 +2,7 @@
 
 module T17139 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Control.Applicative (Applicative((<*>)))
+import Prelude
 
 import T17139a
 

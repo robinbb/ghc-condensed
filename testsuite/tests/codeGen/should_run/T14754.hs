@@ -1,12 +1,6 @@
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False), otherwise)
-import Data.Ord (Ord((<), (>)))
-import Data.Word (Word)
-import System.IO (IO, print)
-import Prelude (Num((-)), undefined)
+import Prelude
 
 import Debug.Trace
 

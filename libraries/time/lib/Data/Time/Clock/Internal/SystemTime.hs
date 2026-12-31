@@ -15,18 +15,7 @@ module Data.Time.Clock.Internal.SystemTime (
     getTAISystemTime,
 ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromRational)
-
-import Data.Maybe (Maybe)
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Text.Show (Show)
-import System.IO (IO)
-import Prelude (Num((*), (+)), fromIntegral, seq)
+import Prelude
 
 import Control.DeepSeq
 import Data.Data

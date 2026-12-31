@@ -7,11 +7,10 @@
 
 module SlowTypecheck where
 
-import Data.Int (Int)
+import Prelude
 
 import Language.Haskell.Syntax.Expr
 import GHC (GhcPs)
-import Prelude (error)
 import Data.String (fromString)
 
 testMe :: HsExpr GhcPs -> Int

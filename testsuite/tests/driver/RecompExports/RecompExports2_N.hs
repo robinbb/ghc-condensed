@@ -1,9 +1,7 @@
 module RecompExports2_N where
 import RecompExports2_M
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 bar :: Int
 bar = 99

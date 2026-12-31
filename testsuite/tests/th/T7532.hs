@@ -2,7 +2,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T7532 where
 
-import Data.Bool (Bool)
+import Prelude
 
 import T7532a
 

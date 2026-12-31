@@ -1,9 +1,5 @@
 module T13025 where
-import Prelude (fromInteger)
-import Data.Function ((.))
-import Data.Int (Int)
-import System.IO (IO, print)
-import Prelude (Num((*)))
+import Prelude
 import T13025a
 
 type MyRec = Rec '[ '("A",Int), '("B",Int), '("C",Int) ]

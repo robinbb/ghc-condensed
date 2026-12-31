@@ -1,7 +1,7 @@
 {-# LANGUAGE TemplateHaskellQuotes #-}
 module TH_StringLift where
 
-import Data.String (String)
+import Prelude
 
 import Language.Haskell.TH.Syntax
 

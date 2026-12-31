@@ -10,17 +10,7 @@
 
 module Basics(showrj,showlj, azip, module Data.Array) where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.List (dropWhile, length, (++))
-import Data.Bool (otherwise)
-import Data.Char (Char)
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<=)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import Prelude (Num((-)))
+import Prelude
 
 import Data.Array
 

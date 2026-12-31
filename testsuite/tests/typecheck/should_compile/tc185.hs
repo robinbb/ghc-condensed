@@ -3,8 +3,7 @@
 -- Killed GHC 6.3 HEAD
 
 module Bug where
-import Prelude (fromInteger)
-import Prelude (Num((*)))
+import Prelude
 import GHC.Base
 
 foo _ = let !(I# _x#) = 7 * 7 in "Forty-Two"

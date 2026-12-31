@@ -1,9 +1,6 @@
 module T18112 where
 
-import Data.Bool (Bool)
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 type family F a where
   F Int = String

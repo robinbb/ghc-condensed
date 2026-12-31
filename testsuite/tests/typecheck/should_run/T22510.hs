@@ -1,13 +1,7 @@
 {-# LANGUAGE MagicHash, UnboxedTuples, UnboxedSums, TypeApplications, AllowAmbiguousTypes #-}
 module Main where
 
-import Control.Monad ((>>))
-
-import Data.List ((++))
-import Data.Function (($))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (putStrLn)
+import Prelude
 
 import Type.Reflection
 import Data.Proxy

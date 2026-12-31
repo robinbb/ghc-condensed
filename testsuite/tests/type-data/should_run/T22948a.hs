@@ -1,8 +1,7 @@
 {-# LANGUAGE TypeData #-}
 module Main where
 
-import Control.Monad (Monad(return))
-import Data.Int (Int)
+import Prelude
 
 type data T a where
   A :: T Int

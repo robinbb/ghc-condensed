@@ -1,7 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T3899 where
 
-import Prelude (fromInteger)
+import Prelude
 
 import T3899a
 

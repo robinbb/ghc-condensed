@@ -1,6 +1,5 @@
 module Test where
-import Prelude (fromInteger)
-import Data.Bool (Bool(False, True))
+import Prelude
 import LambdaLift
 program =
     (ELet True [("p", ELam ["a", "b"] (ELet False [("p", (EAp (EAp (EConst

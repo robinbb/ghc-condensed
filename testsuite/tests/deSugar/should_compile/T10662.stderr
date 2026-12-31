@@ -1,7 +1,5 @@
-
-T10662.hs:7:3: error: [GHC-81995]
-    A do-notation statement discarded a result of type
-      ‘GHC.Internal.Base.String’
+T10662.hs:4:3: error: [GHC-81995]
+    A do-notation statement discarded a result of type ‘String’
     Suggested fix:
       Discard it explicitly by saying
         ‘_ <- return $ let a = "hello" in a’

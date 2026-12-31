@@ -5,7 +5,7 @@
 
 module ShouldCompile where
 
-import Data.Bool (Bool(True))
+import Prelude
 
 f = \ (x :: forall a. a->a) -> (x True, x 'c')
 

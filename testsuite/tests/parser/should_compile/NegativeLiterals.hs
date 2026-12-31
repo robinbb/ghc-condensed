@@ -2,10 +2,8 @@
 
 module NegativeLiterals where
 
-import Prelude (fromInteger, fromRational)
+import Prelude hiding ((-))
 
-import Data.Bool ((||))
-import Prelude (Integer, RealFrac(floor), even)
 import qualified Prelude as P
 
 import GHC.Exts

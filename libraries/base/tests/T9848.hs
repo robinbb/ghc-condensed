@@ -1,11 +1,4 @@
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-import Data.List (all, and, map)
-import Data.Bool (Bool)
-import Data.Function (($))
-import Data.Ord (Ord((<)))
-import Data.Int (Int)
-import System.IO (IO, print)
+import Prelude
 import Data.IORef
 
 foo :: Int -> Bool

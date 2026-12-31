@@ -6,10 +6,7 @@
 
 module TypesettingTricks where
 
-import Prelude (fromRational)
-
-import Prelude (Float, Floating, Fractional((/)), Integer, Integral(mod),
-                Num(fromInteger, (*), (+)))
+import Prelude
 
 realdiv:: Floating a => a -> a -> a
 realdiv = (/)

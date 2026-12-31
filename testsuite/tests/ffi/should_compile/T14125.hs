@@ -1,7 +1,7 @@
 {-# LANGUAGE ForeignFunctionInterface #-}
 module T14125 where
 
-import System.IO (IO)
+import Prelude
 
 import Foreign.C.String
 import Foreign.C.Types

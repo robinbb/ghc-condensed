@@ -6,7 +6,7 @@
 
 module TcOK where
 
-import Data.Int (Int)
+import Prelude
 
 class A ctxt c where
     meth :: ctxt => c -> c

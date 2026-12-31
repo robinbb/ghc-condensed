@@ -1,9 +1,6 @@
 module T24944a where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool)
-import Data.Int (Int)
+import Prelude
 
 data TyCon = TyCon {
         tyConNullaryTy :: TyCon,

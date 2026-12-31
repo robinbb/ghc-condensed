@@ -36,7 +36,7 @@ module Text.ParserCombinators.Parsec.Char
     ) where
 
 
-import Data.Char (Char)
+import Prelude
 
 import Text.Parsec.Char
 import Text.Parsec.String

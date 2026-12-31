@@ -1,6 +1,6 @@
 module Main where
 
-import Control.Monad (Monad((>>)))
+import Prelude
 
 import A
 import C

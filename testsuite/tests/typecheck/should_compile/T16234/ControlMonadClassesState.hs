@@ -1,6 +1,6 @@
 module ControlMonadClassesState where
 
-import Data.Bool (Bool(False, True))
+import Prelude
 
 import qualified Control.Monad.Trans.State.Lazy as SL
 import ControlMonadClassesCore

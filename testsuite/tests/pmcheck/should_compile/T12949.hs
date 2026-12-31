@@ -1,6 +1,6 @@
 module T12949 where
 
-import Data.Maybe (Maybe(Just, Nothing))
+import Prelude
 
 class Foo a where
   foo :: Maybe a

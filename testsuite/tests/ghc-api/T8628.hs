@@ -1,12 +1,7 @@
 module Main where
 
-import Control.Monad (fail, (>>=), (>>))
+import Prelude
 
-import Data.Maybe (Maybe(Just))
-import Data.Either (Either)
-import Data.Function (($))
-
-import System.IO
 import GHC.Driver.Session
 import GHC
 import GHC.Utils.Exception

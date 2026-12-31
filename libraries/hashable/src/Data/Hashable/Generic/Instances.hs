@@ -16,11 +16,7 @@
 --
 module Data.Hashable.Generic.Instances () where
 
-import Prelude (fromInteger)
-
-import Data.Function (($), (.))
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 import Data.Hashable.Class
 import GHC.Generics

@@ -1,14 +1,7 @@
 {-# LANGUAGE Strict #-}
 module Main where
 
-import Prelude (fromInteger)
-import Prelude (error, ($))
-
-import Data.Bool (Bool(False))
-import Data.Function (id)
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
+import Prelude
 
 import Debug.Trace
 

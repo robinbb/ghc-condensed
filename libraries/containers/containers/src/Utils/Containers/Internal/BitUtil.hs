@@ -30,10 +30,7 @@ module Utils.Containers.Internal.BitUtil
     , iShiftRL
     ) where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Data.Word (Word)
+import Prelude
 
 import Data.Bits (unsafeShiftL, unsafeShiftR, finiteBitSize)
 import GHC.Exts (Int(..), uncheckedIShiftRL#)

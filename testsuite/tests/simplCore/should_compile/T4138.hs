@@ -1,7 +1,7 @@
 
 module T4138 where
 
-import Prelude (Float)
+import Prelude
 
 import T4138_A
 

@@ -3,12 +3,8 @@ module UnitTests.Distribution.Utils.Json
     ( tests
     ) where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
 
 import Distribution.Utils.Json
 

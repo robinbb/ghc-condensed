@@ -2,12 +2,7 @@
 
 module T22114 where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Nothing))
-import Data.Bool (Bool)
-import Data.Int (Int)
+import Prelude
 
 import Data.Kind (Type)
 

@@ -1,7 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T23944A where
 
-import Control.Applicative (Applicative(pure))
+import Prelude
 
 import Language.Haskell.TH
 

@@ -2,7 +2,7 @@
 
 module T22560b where
 
-import Data.Maybe (Maybe(Just, Nothing))
+import Prelude
 
 import Data.Kind
 

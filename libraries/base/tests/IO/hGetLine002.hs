@@ -5,7 +5,7 @@
 --
 -- However, we don't believe that this is the right behaviour.
 
-import Control.Monad ((>>), (>>=))
+import Prelude
 import System.IO
 import System.IO.Error
 

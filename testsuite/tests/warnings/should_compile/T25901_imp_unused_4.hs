@@ -1,7 +1,7 @@
 
 module T25901_imp_unused_4 where
 
-import Data.String (String)
+import Prelude
 
 import GHC.TypeLits (symbolVal)
 import Data.Proxy (type .., data Proxy, asProxyTypeOf)

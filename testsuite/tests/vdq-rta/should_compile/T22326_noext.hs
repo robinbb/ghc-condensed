@@ -2,7 +2,7 @@
 
 module T22326_noext where
 
-import Data.String (String)
+import Prelude
 
 import T22326_noext_def
 

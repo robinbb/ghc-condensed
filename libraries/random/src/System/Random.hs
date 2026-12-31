@@ -89,14 +89,7 @@ module System.Random
   -- $references
   ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Applicative (Applicative((<*>)))
-import Data.Ord (Ord(max, min))
-import Prelude (Integer, Integral(toInteger), Num((-)))
+import Prelude
 
 import Control.Arrow
 import Control.Monad.IO.Class

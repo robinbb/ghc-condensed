@@ -6,16 +6,7 @@
 
 module Main where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger, fromRational)
-import Prelude (error)
-
-import Data.List (all, (++))
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
+import Prelude
 
 import qualified Obj      as O
 import qualified ByteCode as B

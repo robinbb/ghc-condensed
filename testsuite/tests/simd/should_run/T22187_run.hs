@@ -2,15 +2,7 @@
 
 module Main ( main ) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (map, sum, (++))
-import Data.Function (($))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
-import Prelude (Integer, fromIntegral)
+import Prelude
 
 import GHC.Exts
 import GHC.Int

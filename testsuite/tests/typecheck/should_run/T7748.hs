@@ -8,9 +8,7 @@
 
 module Main where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (const)
-import System.IO (IO, print)
+import Prelude
 
 test zd
  = let f = let g = case zd of

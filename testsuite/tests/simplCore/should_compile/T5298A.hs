@@ -1,10 +1,6 @@
 module T5298A where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.Eq (Eq)
-import Prelude (Num((*), (-)))
+import Prelude
 
 {-# INLINABLE fac #-}
 fac :: (Eq a, Num a) => a -> a

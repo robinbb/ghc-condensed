@@ -7,8 +7,7 @@
 
 module EtaExpandDataCon where
 
-import Data.Eq (Eq)
-import Data.Ord (Ord)
+import Prelude
 
 import Data.Coerce
 import Data.Kind

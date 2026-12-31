@@ -3,13 +3,7 @@
 
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.List (unlines, (++))
-import Data.Function (($))
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
-import Prelude (Num((+)))
+import Prelude
 
 import GHC.Exts
 

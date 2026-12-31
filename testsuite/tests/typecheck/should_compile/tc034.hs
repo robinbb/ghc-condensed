@@ -1,10 +1,6 @@
 module ShouldSucceed where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.Bool (Bool(True))
-import Data.Int (Int)
+import Prelude
 
 data AList a = ANull | ANode a (AList a)
 

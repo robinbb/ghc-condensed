@@ -50,9 +50,7 @@ module Data.Text.Internal.Fusion
     , countChar
     ) where
 
-import Prelude (Bool(..), Char, Eq(..), Maybe(..), Monad(..), Int,
-                Num(..), Ord(..), ($), (&&),
-                otherwise)
+import Prelude hiding (length, reverse)
 import Data.Bits (shiftL, shiftR)
 import Data.Text.Internal (Text(..))
 import Data.Text.Internal.Private (runText)

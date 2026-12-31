@@ -10,18 +10,7 @@ module PrologData(Id, Atom, Term(..), term, termlist, varsIn,
                   Clause((:==)), clause,
                   Database, emptyDb, renClauses, addClause, Parser ) where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.List (concat, dropWhile, elem, foldr1, map, (++))
-import Data.Bool (Bool(False), otherwise, (&&), (||))
-import Data.Char (Char)
-import Data.Function ((.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(showsPrec), ShowS, showChar, showString, shows)
+import Prelude
 
 import Parse
 import Data.List(nub)--1.3

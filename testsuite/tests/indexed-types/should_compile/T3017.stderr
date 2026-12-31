@@ -4,8 +4,7 @@ TYPE SIGNATURES
   insert :: forall c. Coll c => Elem c -> c -> c
   test2 ::
     forall {p} {a} {b}.
-    (Elem p ~ (a, b), Coll p, GHC.Internal.Num.Num a,
-     GHC.Internal.Num.Num b) =>
+    (Elem p ~ (a, b), Coll p, Num a, Num b) =>
     p -> p
 TYPE CONSTRUCTORS
   class Coll{1} :: Type -> Constraint

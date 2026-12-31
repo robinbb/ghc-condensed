@@ -1,9 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T4128 where
 
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return))
+import Prelude
 
 import Language.Haskell.TH
 class C a where

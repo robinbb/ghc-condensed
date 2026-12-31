@@ -1,16 +1,4 @@
-import Data.Eq ((==))
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Data.List (repeat, take, (++))
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>=)), sequence)
-import Control.Applicative (Applicative(pure))
-import Data.Enum (Enum(pred))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (IO, print)
-import Prelude (Integer, Num((*), (+)), error)
+import Prelude
 import Data.STRef.Lazy
 import Control.Monad.ST.Lazy as L
 import qualified Data.STRef as S

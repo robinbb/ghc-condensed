@@ -1,9 +1,6 @@
 module T25749 where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 data D = K0 | K1 { fld :: Int }
 

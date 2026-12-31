@@ -70,11 +70,9 @@ import qualified Control.Monad.Trans.Accum as Accum
 import qualified Control.Monad.Trans.RWS.CPS as CPSRWS
 import qualified Control.Monad.Trans.Writer.CPS as CPSWriter
 import Control.Monad.Trans.Class (lift)
-import Control.Exception (IOException, catch, ioError)
-import Control.Monad (Monad ((>>=), (>>)))
+import Control.Exception (IOException, catch)
+import Prelude
 import Data.Functor.Product (Product(..))
-import Data.Monoid (Monoid)
-import Prelude (Either (Left, Right), Maybe (Nothing), either, flip, (.), IO, pure, (<$>))
 
 {- |
 The strategy of combining computations that can throw exceptions

@@ -1,9 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T1541 where
 
-import Data.Bool (Bool)
-import Data.Int (Int)
-import Prelude (error)
+import Prelude
 
 $( [d|  infixr 3 +++
         (+++) :: Int -> Bool -> Bool

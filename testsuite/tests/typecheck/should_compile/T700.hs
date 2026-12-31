@@ -1,8 +1,7 @@
 
 module T700 where
 
-import Data.Maybe (Maybe(Just))
-import Prelude (error)
+import Prelude
 
 -- These two should behave the same way
 

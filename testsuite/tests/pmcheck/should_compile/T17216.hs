@@ -1,11 +1,6 @@
 module Lib where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (>)))
-import Data.Int (Int)
+import Prelude
 
 foo :: Int -> Bool
 foo i

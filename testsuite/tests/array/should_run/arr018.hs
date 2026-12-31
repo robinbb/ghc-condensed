@@ -1,10 +1,5 @@
 -- test for #1131
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-import Data.List (length, replicate)
-import Data.Function (($))
-import Data.Int (Int)
-import System.IO (IO, print)
+import Prelude
 import Control.Monad.ST
 import Data.Array.ST
 import System.Mem

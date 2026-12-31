@@ -56,10 +56,7 @@ module DCo_Record where
 
 import Data.String (fromString)
 import GHC.OverloadedLabels (fromLabel)
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import System.IO (IO, print)
+import Prelude
 
 import SuperRecord
 

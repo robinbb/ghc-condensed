@@ -1,8 +1,7 @@
 
 module T12088mm3 where
 
-import Data.Bool (Bool(True))
-import Data.Char (Char)
+import Prelude
 
 import T12088mm3_helper
 

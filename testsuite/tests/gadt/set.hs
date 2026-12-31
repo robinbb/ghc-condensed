@@ -4,7 +4,7 @@
 
 module ShouldCompile where
 
-import Data.Ord (Ord)
+import Prelude
 
 import Data.Set as Set
 

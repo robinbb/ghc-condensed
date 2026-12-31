@@ -1,7 +1,6 @@
 module RedundantImport where
 
-import Data.Function ((.))
-import Data.Functor (Functor(fmap))
+import Prelude
 
 -- this import is redundant, but GHC does not spot it
 import qualified Foreign.Storable

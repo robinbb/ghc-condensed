@@ -2,23 +2,7 @@
 {-# LANGUAGE BangPatterns #-}
 module Main where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (elem, foldl, foldl1, foldr, foldr1, length, maximum, sum,
-                  takeWhile, (++))
-import Data.Bool (Bool(True), not, (&&))
-import Data.Function (flip, id, ($), (.))
-import Data.Functor (Functor((<$)), (<$>))
-import Control.Monad (Monad((>>=)))
-import Control.Applicative (Applicative((<*), (<*>)))
-import Data.Foldable (Foldable(foldMap))
-import Data.Ord (Ord((<=)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Num((*), (+)), seq)
+import Prelude
 
 import Control.DeepSeq (NFData, rnf)
 import Control.Exception (evaluate)

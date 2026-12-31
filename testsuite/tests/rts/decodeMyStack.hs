@@ -1,16 +1,6 @@
 module Main where
 
-import Data.Eq ((==))
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Tuple (snd)
-import Data.Function (($), (.))
-import Control.Monad (mapM_)
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
-import Prelude (Num((-)))
+import Prelude
 
 import GHC.Stack.CloneStack
 import System.IO.Unsafe

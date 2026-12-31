@@ -2,8 +2,7 @@
 -- Library module for T2597b
 
 module T2597b_Lib where
-import Data.Function (($))
-import Control.Monad (Monad(return))
+import Prelude
 import Language.Haskell.TH
 
 

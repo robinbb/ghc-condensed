@@ -1,9 +1,6 @@
 module OverloadedRecFldsFail06_A (U(..), V(..), Unused(..), u, getX, getY, z) where
 
-import Data.Bool (Bool(False, True))
-import Data.Int (Int)
-import Text.Show (Show)
-import Prelude (error)
+import Prelude
 
 data U = MkU { x :: Bool, y :: Bool } | MkU2 { used_locally :: Bool }
   deriving Show

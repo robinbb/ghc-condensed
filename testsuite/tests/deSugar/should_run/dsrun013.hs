@@ -7,10 +7,7 @@
 
 module Main where
 
-import Data.List (null)
-import Data.Bool (Bool(False, True))
-import System.IO (IO, print)
-import Prelude (error)
+import Prelude
 
 foo xs ys = case (# null xs, null ys #) of
               (# True, False #) -> "One"

@@ -1,7 +1,7 @@
 
 module T25899b where
 
-import Prelude (Semigroup(data (<>)))
+import Prelude
 import Data.Function (data (&))
 import Data.Monoid (data Dual, data getDual)
 

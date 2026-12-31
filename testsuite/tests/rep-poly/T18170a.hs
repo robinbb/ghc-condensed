@@ -3,9 +3,7 @@
 
 module T18170a where
 
-import Prelude (fromInteger)
-
-import Data.Function (id)
+import Prelude
 
 import T18170c
 

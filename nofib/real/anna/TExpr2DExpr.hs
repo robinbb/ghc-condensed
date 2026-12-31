@@ -5,12 +5,7 @@
 -- ==========================================================--
 
 module TExpr2DExpr where
-import Prelude (fromInteger)
-import Prelude (error)
-import Data.List (concat, drop, length, map, take, zip, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>)))
+import Prelude
 import BaseDefs
 import Utils
 import MyUtils

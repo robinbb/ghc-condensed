@@ -2,25 +2,12 @@
 {-# LANGUAGE DeriveFunctor #-}
 module BDD where
 
-import Control.Monad ((>>=))
-
-import Data.List (reverse)
-import Data.Tuple (fst)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Eq (Eq)
-import Text.Show (Show)
-import System.IO (IO)
+import Prelude
 
 import Control.Monad (ap)
 import Test.Tasty
 import Test.Tasty.HUnit
 
-#if !MIN_VERSION_base(4,8,0)
-import Control.Applicative (Applicative (..))
-#endif
 
 #if MIN_VERSION_base(4,9,0)
 #define HASCALLSTACK , HasCallStack

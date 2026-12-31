@@ -2,7 +2,7 @@
 {-# LANGUAGE NoModifiers #-}
 module T18888 where
 
-import Prelude (undefined)
+import Prelude
 
 f :: a %001 -> b
 f x = undefined x

@@ -2,8 +2,7 @@
 --
 module ShouldCompile where
 
-import Data.List ((++))
-import Prelude (error)
+import Prelude
 
 f x y z =
     case ( x ++ x ++ x ++ x ++ x ) of

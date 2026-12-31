@@ -1,6 +1,6 @@
 module Foo where
 
-import Prelude (fromInteger)
+import Prelude
 
 foo = 10
 

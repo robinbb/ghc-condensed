@@ -1,10 +1,7 @@
 
 module T25266b where
 
-import Prelude (fromInteger)
-
-import Data.List (length)
-import Data.Int (Int)
+import Prelude
 
 data T a where { T1 :: T Int; T2 :: a -> T a }
 

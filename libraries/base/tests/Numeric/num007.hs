@@ -2,12 +2,7 @@
 --
 module Main(main) where
 
-import Control.Monad ((>>))
-
-import Text.Read (ReadS)
-import Text.Show (Show(show))
-import System.IO (putStrLn)
-import Prelude (Integer)
+import Prelude
 
 import Numeric
 

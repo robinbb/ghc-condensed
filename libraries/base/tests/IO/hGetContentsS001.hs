@@ -1,5 +1,4 @@
-import Control.Monad ((>>))
-import Control.Monad (Monad((>>=)))
+import Prelude
 import System.IO
 
 file = "hGetContentsS001.txt"

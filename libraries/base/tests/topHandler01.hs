@@ -1,7 +1,4 @@
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-import Data.Function (($))
-import System.IO (putStrLn)
+import Prelude
 import System.Posix.Process
 import System.Posix.Signals
 import Control.Exception

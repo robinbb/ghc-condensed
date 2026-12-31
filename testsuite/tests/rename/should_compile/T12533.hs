@@ -2,7 +2,7 @@
 
 module T12533 where
 
-import Prelude (undefined)
+import Prelude
 
 class Foo x where
   foo :: forall a . x a -> x a

@@ -2,7 +2,7 @@
 
 module T24845a where
 
-import Prelude (type (~))
+import Prelude
 
 import GHC.TypeLits
 import Data.Proxy

@@ -32,15 +32,7 @@ module Control.Concurrent.CML (
   spawn
 ) where
 
-import Control.Monad ((>>))
-
-import Data.List (elem, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Bool (Bool, (&&))
-import Data.Function (($))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Eq (Eq((/=), (==)))
-import System.IO (IO)
+import Prelude
 
 import Control.Concurrent.MVar(MVar, newEmptyMVar, putMVar, takeMVar)
 import Control.Concurrent(ThreadId, forkIO)

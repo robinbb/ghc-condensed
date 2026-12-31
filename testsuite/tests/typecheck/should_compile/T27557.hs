@@ -2,7 +2,7 @@
 
 module RequiredTypeArgumentsMkSymCo where
 
-import Data.Function (id)
+import Prelude
 
 import Data.Kind (Type)
 

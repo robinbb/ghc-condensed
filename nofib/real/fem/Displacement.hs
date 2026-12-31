@@ -9,12 +9,7 @@
 
 module Displacement ( uvw, getnuvw ) where
 
-import Prelude (fromInteger, fromRational)
-
-import Data.List (concat, map)
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Prelude (Float, Num((*), (+), (-)))
+import Prelude
 
 import Basics
 import Vector

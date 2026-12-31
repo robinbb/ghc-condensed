@@ -2,8 +2,8 @@
 
 module NonExportMonoidSum () where
 
-import Prelude (Integer)
+import Prelude
 
-import Data.Monoid (Monoid, Sum)
+import Data.Monoid (Sum)
 
 default Monoid (Sum Integer)

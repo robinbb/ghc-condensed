@@ -1,19 +1,7 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 module Distribution.Solver.Modular.Validate (validateTree) where
 
-import Data.List (
-                  (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Function (const, flip, ($), (.))
-import Data.Functor (Functor, (<$>))
-import Control.Monad (Monad((>>), (>>=), return),
-                      (=<<))
-import Control.Applicative (Applicative(pure))
-import Data.Traversable (Traversable(traverse))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord)
+import Prelude
 
 -- Validation of the tree.
 --

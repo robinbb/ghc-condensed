@@ -1,7 +1,7 @@
 
 module T10381 where
 
-import Prelude ( String, undefined )
+import Prelude hiding (return, (>>=))
 
 newtype Cont r a = Cont { runCont :: (forall i. a i -> r) -> r }
 

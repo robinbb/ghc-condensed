@@ -4,24 +4,7 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnboxedTuples #-}
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-import Data.List (elem, (++))
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return), sequence)
-#if defined(PROFILING)
-import Control.Monad ((=<<))
-#endif
-#if defined(PROFILING)
-import Data.Eq (Eq((==)))
-#endif
-import Text.Show (Show(show))
-import System.IO (IO)
-#if defined(PROFILING)
-import Data.Maybe (Maybe(Just, Nothing))
-#endif
-import Prelude (Num((-)), error, fromIntegral)
+import Prelude
 import Control.Monad (forM_)
 #if defined(PROFILING)
 import Data.List (find)
@@ -69,7 +52,7 @@ main = do
                     Just myCostCentre -> do
                         assertEqual (cc_label myCostCentre) "MyCostCentre"
                         assertEqual (cc_module myCostCentre) "Main"
-                        assertEqual (cc_srcloc myCostCentre) (Just "tso_and_stack_closures.hs:41:48-80")
+                        assertEqual (cc_srcloc myCostCentre) (Just "tso_and_stack_closures.hs:24:48-80")
                         assertEqual (cc_is_caf myCostCentre) False
                     Nothing -> error "MyCostCentre not found"
                       -- Don't print all of 'linkedCostCentres costCentre',

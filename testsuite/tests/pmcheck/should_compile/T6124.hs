@@ -1,9 +1,7 @@
 
 module T6124 where
 
-import Data.Char (Char)
-import Data.Int (Int)
-import Prelude (undefined)
+import Prelude
 
 newtype A = MkA Int
 newtype B = MkB Char

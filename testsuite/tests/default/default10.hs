@@ -3,12 +3,8 @@
 
 {-# LANGUAGE Haskell2010, NamedDefaults, ExtendedDefaultRules, OverloadedStrings #-}
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Data.Int (Int)
-import Data.String (String)
-import System.IO (print)
-import Prelude (Double)
 default (Int, Double, String)
 
 main = do

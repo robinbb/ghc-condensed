@@ -4,11 +4,7 @@ module T17429
   ( zoomAcceptor
   ) where
 
-import Data.Tuple (fst)
-import Data.Function (const, id, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Data.Int (Int)
-import Prelude (type (~))
+import Prelude
 
 type Zoom m = ( m ~ Emitter Int )
 

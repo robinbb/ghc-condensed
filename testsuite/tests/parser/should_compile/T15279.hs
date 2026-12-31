@@ -2,7 +2,7 @@
 {-# OPTIONS_GHC -ddump-parsed-ast #-}
 module T15279 where
 
-import Data.Char (Char)
+import Prelude
 
 foo :: Char -> Char
 #include "T15279.hs-incl"

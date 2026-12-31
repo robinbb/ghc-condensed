@@ -1,22 +1,10 @@
 
 module Basic where
-import Data.List (cycle, map, zip, (++))
-import Data.Bool (Bool, (&&))
-import Data.Function (id, (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (<=)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import Prelude (Float, Floating(acos, acosh, asin, asinh, atan, atanh, cos,
-                  cosh, exp, log, pi, sin, sinh),
-                Fractional(fromRational, (/)), Integer,
-                Num(abs, fromInteger, negate, signum, (*), (+), (-)),
-                asTypeOf, error)
+import Prelude
 import TypesettingTricks
 --import Int( Num(fromInt) )
 import Physical
 import qualified Data.List.NonEmpty as NE
-import Prelude (maybe)
 --import GHC( (->) )
 infixr 7 |>
 class Signal s where

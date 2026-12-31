@@ -10,7 +10,7 @@ import Language.Haskell.TH.Syntax (lift)
 #endif
 import Test.Tasty.HUnit (testCase, assertEqual)
 import Test.Tasty (TestTree, testGroup)
-import Prelude (($))
+import Prelude
 
 tests :: TestTree
 tests = testGroup "RebindableSyntax"

@@ -1,16 +1,7 @@
 module Main (main) where
 
 
-import Prelude (fromInteger)
-
-import Data.List (filter, length)
-import Data.Function (($))
-import Data.Eq (Eq((/=)))
-import Data.Bounded (Bounded(maxBound, minBound))
-import Data.Int (Int)
-import Data.Word (Word)
-import System.IO (IO, print)
-import Prelude (Integer, Num(negate, (+), (-)), fromIntegral)
+import Prelude
 
 main :: IO ()
 main = do

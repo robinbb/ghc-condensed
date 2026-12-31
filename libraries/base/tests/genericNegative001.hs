@@ -1,7 +1,5 @@
 -- Test for https://gitlab.haskell.org/ghc/ghc/issues/2533
-import Control.Monad (fail, (>>=), (>>))
-import Text.Read (read)
-import System.IO (print)
+import Prelude
 import System.Environment
 import qualified Data.List as L
 main = do

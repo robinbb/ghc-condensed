@@ -2,9 +2,7 @@
 {-# LANGUAGE UnboxedTuples #-}
 module KindSigs where
 
-import Data.Maybe (Maybe)
-import Data.Bool (Bool(False, True))
-import Data.Int (Int)
+import Prelude
 
 import Data.Kind
 

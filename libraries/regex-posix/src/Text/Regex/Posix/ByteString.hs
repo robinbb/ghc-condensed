@@ -50,19 +50,7 @@ module Text.Regex.Posix.ByteString(
   execNotEOL       -- not at end of line
   ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=))
-import Prelude (fromInteger)
-
 import Prelude
-  ( Int, Integral, Num, (-), fromIntegral, pred
-  , Either(Left, Right), either
-  , Show(show)
-  , IO, return
-  , Maybe(Nothing, Just)
-  , ($), (.), (&&), otherwise, not
-  , (++), length, map
-  )
 
 import Data.Array(Array,listArray)
 import Data.ByteString(ByteString)

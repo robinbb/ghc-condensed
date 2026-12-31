@@ -4,28 +4,11 @@
 
 module Main (main) where
 
-import Prelude (fromInteger)
-
-import Data.List (
-                  map)
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Tuple (snd, uncurry)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Function (const, flip, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad((>>=)))
-import Control.Applicative (Applicative(pure))
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Data.String (String)
-import System.IO (IO)
-import Prelude (
-                Num((-)),
-                seq, ($!))
+import Prelude
 
 import Data.Bifunctor (bimap)
 import Data.Coerce (coerce)
-import Data.Either (Either, partitionEithers)
+import Data.Either (partitionEithers)
 import Data.Foldable as F
 import Data.Function (on)
 import Data.Functor.Compose (Compose (..))

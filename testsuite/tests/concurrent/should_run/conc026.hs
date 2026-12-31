@@ -1,8 +1,6 @@
 -- test for blocking putMVar
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-import Control.Monad (Monad((>>)))
+import Prelude
 import Control.Concurrent
 
 main = do

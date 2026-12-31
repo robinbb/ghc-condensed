@@ -1,8 +1,7 @@
 {-# OPTIONS_GHC -O #-}
 module T24029 (surround) where
 
-import Data.Function ((.))
-import Data.Int (Int)
+import Prelude
 
 data Buffer where
   Buffer :: !Int -> Buffer

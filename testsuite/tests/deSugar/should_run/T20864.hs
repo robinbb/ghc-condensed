@@ -2,10 +2,7 @@
 {-# LANGUAGE MagicHash, TransformListComp #-}
 
 module Main where
-import Prelude (fromInteger)
-import Data.List (take)
-import Data.Function (($))
-import System.IO (IO, print)
+import Prelude
 import GHC.Exts
 
 glum :: [Int] -> [Int]

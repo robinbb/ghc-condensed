@@ -2,9 +2,7 @@
 module T3899a where
 
 
-import Data.List (foldr, map)
-import Data.Maybe (Maybe(Just))
-import Data.Function (($), (.))
+import Prelude
 
 import Language.Haskell.TH
 import Control.Monad

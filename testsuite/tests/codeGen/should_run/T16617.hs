@@ -1,9 +1,4 @@
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Data.Function (($))
-import Data.Ord (Ord((>)))
-import System.IO (IO, print)
-import Prelude (Integral(toInteger))
+import Prelude
 import GHC.Float
 {-# OPAQUE noinline #-}
 noinline :: a -> a

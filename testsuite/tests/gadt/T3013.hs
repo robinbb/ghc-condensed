@@ -3,10 +3,7 @@
 
 module T3013 where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.Int (Int)
+import Prelude
 
 data T where
   A, B :: T

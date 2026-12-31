@@ -3,8 +3,7 @@
 
 module Foo ( A(P) ) where
 
-import Data.Int (Int)
-import Prelude (type (~))
+import Prelude
 
 class (f ~ A) => C f a where
   build :: a -> f a

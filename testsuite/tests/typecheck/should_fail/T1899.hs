@@ -2,14 +2,7 @@
 
 module T1899 where
 
- import Data.Eq ((==))
- import Control.Monad (fail, (>>=), (>>))
- import Prelude (fromInteger, fromRational, negate)
-
- import Data.Function (($))
- import Data.Ord (Ord((<)))
- import Data.Int (Int)
- import Prelude (undefined)
+ import Prelude
 
  data Constraint a = Formula [[Proposition a]]
  data Proposition a = Prop a

@@ -1,6 +1,6 @@
 module T25182 where
 
-import Data.String (String)
+import Prelude
 
 import ReExportTuples
 

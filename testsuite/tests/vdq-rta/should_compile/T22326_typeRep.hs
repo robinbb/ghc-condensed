@@ -3,13 +3,7 @@
 
 module T22326_typeRep where
 
-import Data.Maybe (Maybe)
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Functor (Functor)
-import Data.Int (Int)
-import Data.String (String)
-import Prelude (Double)
+import Prelude
 
 import Type.Reflection
 import Data.Kind

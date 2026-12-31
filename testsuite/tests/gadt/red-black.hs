@@ -1,9 +1,7 @@
 
 module ShouldCompile where
 
-import Data.Ord (Ord((<=), (>)))
-import Data.Int (Int)
-import Prelude (error)
+import Prelude
 
 -- data RBTree = forall n. Root (SubTree Black n)
 

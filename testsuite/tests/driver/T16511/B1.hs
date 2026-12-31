@@ -1,6 +1,6 @@
 module B (name) where
 
-import Data.String (String)
+import Prelude
 
 name :: String
 name = "Samantha"

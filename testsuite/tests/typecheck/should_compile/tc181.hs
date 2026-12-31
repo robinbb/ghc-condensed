@@ -6,10 +6,7 @@
 
 module Folders where
 
-import Data.Maybe (Maybe)
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (error)
+import Prelude
 
 data Folder = Folder
 

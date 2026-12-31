@@ -3,7 +3,6 @@
 --  
 module ShouldSucceed where
 
-import Data.Eq (Eq)
-import Data.Ord (Ord)
+import Prelude
 
 data D = D deriving (Eq,Ord)

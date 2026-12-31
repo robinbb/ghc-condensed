@@ -10,9 +10,7 @@
 
 module ShouldCompile where
 
-import Data.String (String)
-import System.IO (IO, putStrLn)
-import Prelude (undefined)
+import Prelude
 
 newtype Bug s a = Bug a
 

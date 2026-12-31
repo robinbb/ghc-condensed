@@ -1,7 +1,6 @@
 module M where
 
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 -- There should be a cost center in the -ddump-simpl output
 addStuff x y = do

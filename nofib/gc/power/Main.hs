@@ -5,19 +5,8 @@
 
 module Main where
 
-import Control.Monad (fail, (>>=), (>>))
+import Prelude
 
-import Data.List (take)
-import Data.Bool (Bool(True), (&&))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Text.Read (read)
-import Text.Show (Show(show, showsPrec))
-import Prelude (Double, Floating(sqrt, pi, exp, log, sin, cos, asin, acos, atan, sinh, cosh, asinh, acosh, atanh), Fractional(recip, (/), fromRational), Integer,
-                Num(fromInteger, negate, (*), (+), (-), abs, signum), error, (^))
-
-import System.IO
-import Data.Ratio
 import System.Environment (getArgs)
 
 infixl 7 .*

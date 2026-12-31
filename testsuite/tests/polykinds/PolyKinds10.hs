@@ -2,16 +2,7 @@
 
 module Main where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.Either (Either(Left, Right))
-import Data.Function ((.))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (print)
-import Prelude (type (~))
+import Prelude
 
 import Data.Kind
 

@@ -1,8 +1,6 @@
 module T10562 where
 
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare))
-import Prelude (error)
+import Prelude
 
 type family Flip a
 

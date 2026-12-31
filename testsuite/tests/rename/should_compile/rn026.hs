@@ -2,9 +2,7 @@
 -- !!! local alias.
 module ShouldCompile where
 
-import Data.Maybe (Maybe)
-import Data.Bool (Bool)
-import Data.Ord (Ord)
+import Prelude
 
 import qualified Data.List  as X
 import qualified Data.Maybe as X

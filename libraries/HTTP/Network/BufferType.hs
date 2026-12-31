@@ -30,19 +30,7 @@ module Network.BufferType
        ) where
 
 
-import Prelude (fromInteger)
-
-import Data.List (concat, null, splitAt, (++))
-import Data.Bool (Bool(False), (&&), (||))
-import Data.Char (Char)
-import Data.Function (id, (.))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Eq (Eq((==)))
-import Data.Enum (Enum(toEnum))
-import Data.Int (Int)
-import Data.String (String)
-import System.IO (IO)
-import Prelude (fromIntegral)
+import Prelude
 
 import qualified Data.ByteString       as Strict hiding ( unpack, pack, span )
 import qualified Data.ByteString.Char8 as Strict ( unpack, pack, span )

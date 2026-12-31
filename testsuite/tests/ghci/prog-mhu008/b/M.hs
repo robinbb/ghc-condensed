@@ -5,8 +5,7 @@ module M
   , cmp
   ) where
 
-import Data.Bool (Bool)
-import Data.Ord (Ord((<=)))
+import Prelude
 
 import "a" M as Export
 

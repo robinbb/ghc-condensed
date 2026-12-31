@@ -15,17 +15,7 @@ module Benchmarks.Programs.StripTags
     ( benchmark
     ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Tuple (snd)
-import Data.Bool (otherwise, (||))
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import System.IO (FilePath)
-import Prelude (Num((+)))
+import Prelude
 
 import Test.Tasty.Bench (Benchmark, bgroup, bench, whnfIO)
 import System.IO (Handle)

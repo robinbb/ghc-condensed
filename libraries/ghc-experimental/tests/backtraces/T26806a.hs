@@ -1,12 +1,6 @@
 module Main where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True))
-import Data.Function (($))
-import Data.Int (Int)
-import System.IO (IO)
+import Prelude
 
 import GHC.Stack.Annotation.Experimental
 import Control.Exception

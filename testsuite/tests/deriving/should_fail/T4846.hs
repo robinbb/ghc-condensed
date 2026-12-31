@@ -2,15 +2,7 @@
 
 module Main where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Bool (Bool(True))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (print)
-import Prelude (undefined)
+import Prelude
 
 import Data.Typeable
 

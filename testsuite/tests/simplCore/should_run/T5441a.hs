@@ -1,11 +1,9 @@
 module T5441a where
 
-import Data.Char (Char)
-import Data.String (String)
+import Prelude
 
 import Unsafe.Coerce (unsafeCoerce)
 import GHC.Base (Any)
-import Prelude (error)
 
 listmap :: (a -> b) -> [a] -> [b]
 listmap _ []       = []

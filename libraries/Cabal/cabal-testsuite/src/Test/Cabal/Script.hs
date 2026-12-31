@@ -10,16 +10,7 @@ module Test.Cabal.Script
   , runghc
   ) where
 
-import Control.Monad ((>>=))
-import Data.List (map, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(True))
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return))
-import Data.String (String)
-import Text.Show (Show)
-import System.IO (FilePath, IO)
+import Prelude
 import Test.Cabal.Run
 import Test.Cabal.ScriptEnv0
 

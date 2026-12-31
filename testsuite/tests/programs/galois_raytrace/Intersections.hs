@@ -8,16 +8,7 @@ module Intersections
       quadratic
     ) where
 
-import Prelude (fromInteger, fromRational, negate)
-import Prelude (error)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(max, min, (<), (<=), (>)))
-import Prelude (Double, Floating(sqrt), Fractional((/)), Num((*), (+), (-)),
-                undefined)
+import Prelude
 
 import Construct
 import Geometry

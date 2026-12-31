@@ -4,11 +4,7 @@ module Text.XHtml.Extras where
 
 import Data.String (fromString)
 
-import Data.List (map, (++))
-import Data.Function ((.))
-import Data.Foldable (Foldable(foldMap))
-import Data.String (String)
-import Text.Show (Show)
+import Prelude
 
 import qualified Data.Text.Lazy as LText
 

@@ -2,11 +2,7 @@
 
 module Annrun01_Help where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool(True))
-import Data.Int (Int)
+import Prelude
 
 {-# ANN module "Module" #-}
 {-# ANN module "Annotations" #-}

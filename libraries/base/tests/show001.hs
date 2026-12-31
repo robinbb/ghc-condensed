@@ -1,13 +1,7 @@
 -- !!! Testing Show on Maybes and Eithers
 module Main(main) where
 
-import Control.Monad ((>>))
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Char (Char)
-import Data.Int (Int)
-import System.IO (IO, print)
+import Prelude
 
 x :: Maybe ()
 x = Nothing

@@ -10,9 +10,7 @@
 
 module ShouldCompile where
 
-import Prelude (error)
-import Data.Eq (Eq)
-import Data.Int (Int)
+import Prelude
 
 class Foo a where
   op :: Eq c => c -> (forall b. Eq b => b->b) -> a -> a

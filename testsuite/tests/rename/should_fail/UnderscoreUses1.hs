@@ -4,7 +4,7 @@
 -- is unused too.
 module UnderscoreUses1 (h) where
 
-import Prelude (Int, (+), fromInteger)
+import Prelude
 
 h :: Int -> Int
 h x = x + 1

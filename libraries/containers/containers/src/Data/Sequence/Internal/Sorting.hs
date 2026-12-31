@@ -70,14 +70,7 @@ module Data.Sequence.Internal.Sorting
   ,foldToMaybeWithIndexTree)
   where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Bool (otherwise)
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare, (<=)), Ordering(EQ, GT, LT))
-import Data.Int (Int)
-import Prelude (Num((+)), error)
+import Prelude
 
 import Data.Sequence.Internal
        (Elem(..), Seq(..), Node(..), Digit(..), Sized(..), FingerTree(..),

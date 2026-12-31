@@ -3,7 +3,7 @@
 
 module T20040 where
 
-import Data.Function (($))
+import Prelude
 
 data Nat = Z | S Nat
 

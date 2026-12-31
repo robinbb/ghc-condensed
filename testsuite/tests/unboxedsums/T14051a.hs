@@ -2,7 +2,7 @@
 
 module T14051a where
 
-import Data.Bool (Bool(True))
+import Prelude
 
 func :: s -> (# Bool | Bool #)
 func _ = (# True | #)

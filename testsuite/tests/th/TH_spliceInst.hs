@@ -4,7 +4,7 @@
 
 module ShouldCompile where
 
-import Data.Function (id)
+import Prelude
 
 class Foo a where
     foo :: a -> a

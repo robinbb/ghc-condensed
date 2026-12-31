@@ -2,9 +2,7 @@
 {-# LANGUAGE PatternSynonyms #-}
 module Main where
 
-import Control.Monad ((>>))
-
-import System.IO (putStrLn)
+import Prelude
 
 type Maybe' t = (# t | () #)
 

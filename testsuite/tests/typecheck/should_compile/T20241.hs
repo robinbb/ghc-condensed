@@ -1,8 +1,7 @@
 
 module ShouldCompile where
 
-import Data.Bool (Bool(True))
-import Data.Int (Int)
+import Prelude
 
 import Data.Kind
   ( Type, Constraint )

@@ -51,9 +51,7 @@ module System.Win32.Security (
         getFileSecurity,
   ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 import Foreign
 -- import Foreign.C

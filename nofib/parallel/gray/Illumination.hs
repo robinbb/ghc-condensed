@@ -13,24 +13,7 @@ module Illumination
     , render
     , showBitmapA, showBitmap, scalePixel, avg, contrast) where
 
-import Data.Eq ((==))
-import Control.Monad ((>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.List (any, concat, concatMap, length, map, take, unlines,
-                  unwords, (++))
-import Data.Bool (Bool(False, True), otherwise, (||))
-import Data.Char (Char)
-import Data.Function ((.))
-import Control.Monad (Monad(return))
-import Data.Ord (Ord((<), (<=), (>)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
-import Prelude (Double, Floating(acos, tan, (**)), Fractional((/)),
-                Num(abs, (*), (+), (-)), RealFrac(floor),
-                fromIntegral)
+import Prelude hiding (exp)
 
 import Control.Parallel
 import Control.Parallel.Strategies (withStrategy, parBuffer,  rseq)

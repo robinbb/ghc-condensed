@@ -3,9 +3,7 @@ module MaybeM
        failM, orM, guardM, filterM, theM, existsM, useM)
       where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True))
-import Prelude (error)
+import Prelude
 
 --1.3: data  Maybe x  =  Just x | Nothing
 returnM               ::  x -> Maybe x

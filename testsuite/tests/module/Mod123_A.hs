@@ -1,7 +1,6 @@
 module Mod123_A (f1) where
 
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
+import Prelude
 
 data T = MkT { f1 :: Int }
 

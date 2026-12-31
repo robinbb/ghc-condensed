@@ -3,6 +3,6 @@
 -- Negative control for #27380: with the extension explicitly disabled,
 -- the ImportQualifiedPost suggestion must still appear.
 import qualified System.IO
-import System.IO (IO)
+import Prelude
 main :: IO ()
 main = System.IO.print "hi"

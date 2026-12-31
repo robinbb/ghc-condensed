@@ -1,7 +1,6 @@
 module Mod172_C( f,g ) where
 
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
+import Prelude
 
 class A a where f :: a
 data R = R { g :: Int }

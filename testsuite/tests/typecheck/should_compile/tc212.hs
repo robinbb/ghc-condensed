@@ -3,10 +3,7 @@
 
 module ShouldCompile where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 -- A specialise pragma with no type signature
 -- fac :: Num a => a -> a

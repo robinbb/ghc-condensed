@@ -1,13 +1,7 @@
 {-# LANGUAGE BangPatterns #-}
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False))
-import Data.Function (($))
-import System.IO (IO, putStrLn)
+import Prelude
 
 import GHC.Core.Opt.Monad
 import GHC
@@ -17,8 +11,6 @@ import GHC.Runtime.Heap.Inspect
 import GHC.Tc.Utils.Env
 import GHC.Types.Name (getOccString)
 import Unsafe.Coerce
-import Control.Monad
-import Data.Maybe
 import GHC.Driver.Monad
 import X
 

@@ -1,6 +1,6 @@
 module ShouldCompile where
 
-import Prelude (Num)
+import Prelude
 
 data A 
   = A 

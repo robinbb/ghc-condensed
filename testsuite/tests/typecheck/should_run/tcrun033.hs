@@ -6,12 +6,7 @@
 
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.Function (const, id)
-import Data.Int (Int)
-import Data.String (String)
-import System.IO (print)
+import Prelude
 
 class (Sat (a -> b -> String), ClassB b) => ClassA a b
 

@@ -3,11 +3,7 @@
 
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.Functor (Functor(fmap))
-import System.IO (print)
-import Prelude (Num((*)), undefined)
+import Prelude
 
 data Foo x y = Foo {foo1 :: x, foo2 :: y}
 instance Functor (Foo x) where

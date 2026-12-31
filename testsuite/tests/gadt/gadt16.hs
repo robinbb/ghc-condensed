@@ -13,11 +13,8 @@
 
 module Sample where
 
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>=)))
-import System.IO (IO)
+import Prelude
 
-import Control.Applicative (Applicative(..))
 import Control.Monad (liftM, ap)
 
 data Safe

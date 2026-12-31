@@ -2,8 +2,7 @@
 
 module T25825 where
 
-import Data.Bool (Bool(False))
-import Data.Int (Int)
+import Prelude
 
 import Data.Coerce ( coerce )
 

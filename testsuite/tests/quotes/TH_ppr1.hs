@@ -1,12 +1,7 @@
 
 module Main (main) where
 
-import Control.Monad ((>>))
-
-import Data.Function ((.))
-import Control.Monad (Monad((>>=)))
-import System.IO (IO, putStrLn)
-import Prelude (undefined)
+import Prelude hiding ((+))
 
 import Language.Haskell.TH
 

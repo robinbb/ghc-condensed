@@ -1,8 +1,6 @@
 module Callee where
 
-import Data.Function (id)
-import Data.Int (Int)
-import Prelude (error)
+import Prelude
 
 import Mid ()
 

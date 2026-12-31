@@ -1,16 +1,7 @@
 -- !!! Testing NumExts
 module Main(main) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger, fromRational)
-
-import Data.List (map, (++))
-import Data.Function (($), (.))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show), ShowS, showChar)
-import System.IO (IO, putStrLn)
-import Prelude (Double, Float, Integer, realToFrac)
+import Prelude
 
 import Numeric
 

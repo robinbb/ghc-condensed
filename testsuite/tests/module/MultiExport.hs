@@ -1,7 +1,7 @@
 {-# LANGUAGE PatternSynonyms #-}
 module Foo ( A(x, x) ) where
 
-import Data.Int (Int)
+import Prelude
 
 data A = A  Int
 

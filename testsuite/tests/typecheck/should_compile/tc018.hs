@@ -1,6 +1,6 @@
 module ShouldSucceed where
 
-import Prelude (fromInteger)
+import Prelude
 
 w = a where a = y
             y = 2

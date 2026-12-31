@@ -4,11 +4,7 @@
 
 module ShouldCompile where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True))
-import Data.Eq (Eq)
-import Data.Int (Int)
+import Prelude
 
 foo :: Eq a => a -> b -> b
 foo _ y = y

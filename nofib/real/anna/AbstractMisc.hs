@@ -5,18 +5,13 @@
 -- ==========================================================--
 
 module AbstractMisc where
-import Data.List (concat, iterate, map, null, takeWhile, (++))
-import Data.Bool (Bool(False, True), not, (||))
-import Data.Function ((.))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
+import Prelude
 import BaseDefs
 import MyUtils
 import AbstractVals2
 import SuccsAndPreds2
 
 import Data.List(nub) -- 1.3
-import Prelude (error)
 
 -- ==========================================================--
 --

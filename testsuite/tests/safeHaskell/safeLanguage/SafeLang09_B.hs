@@ -3,11 +3,7 @@
 -- trusted code
 module SafeLang09_B where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False))
-import Data.Int (Int)
-import Prelude (error)
+import Prelude
 
 import SafeLang09_A
 

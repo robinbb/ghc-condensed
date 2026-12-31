@@ -1,9 +1,6 @@
 {-# LANGUAGE MagicHash, UnboxedTuples, ExtendedLiterals #-}
 
-import Control.Monad ((>>))
-import Data.Function (($))
-import Text.Show (Show(show))
-import System.IO (IO, print)
+import Prelude
 import GHC.Prim
 import GHC.Int
 

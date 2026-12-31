@@ -2,10 +2,7 @@
 
 module Main where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import System.IO (IO, putStrLn)
+import Prelude
 
 import Foreign
 import GHC.ForeignPtr

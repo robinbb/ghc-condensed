@@ -1,9 +1,6 @@
 module Main where
 
-import Data.Int (Int)
-import Text.Read (Read, read)
-import Text.Show (Show)
-import System.IO (IO, print)
+import Prelude
 
 import Data.Proxy
 

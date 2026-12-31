@@ -1,10 +1,5 @@
 -- Check that nothing goes wrong with UNPACK in recursive case.
-import Prelude (fromInteger)
-import Data.List (take)
-import Data.Maybe (Maybe(Just))
-import Data.Function (($))
-import Text.Show (Show(show))
-import System.IO (print)
+import Prelude
 data T = MkT {-# UNPACK #-} !(Maybe T)
   deriving Show
 

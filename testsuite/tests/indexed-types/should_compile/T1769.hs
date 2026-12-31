@@ -2,7 +2,7 @@
 
 module T1769 where
 
-import Data.Eq (Eq)
+import Prelude
 
 
 data family T a

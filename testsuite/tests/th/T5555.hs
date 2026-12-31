@@ -1,6 +1,5 @@
 {-# LANGUAGE TemplateHaskell, QuasiQuotes #-}
-import Data.String (String)
-import System.IO (IO, putStrLn)
+import Prelude
 import qualified T5555_Lib as L
 
 test :: String

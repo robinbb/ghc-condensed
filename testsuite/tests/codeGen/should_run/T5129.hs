@@ -1,15 +1,4 @@
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-import Data.Maybe (Maybe(Just))
-import Data.Bool (otherwise)
-import Data.Function (const)
-import Control.Monad (Monad(return))
-import Data.Ord (Ord((<)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show)
-import System.IO (IO)
-import Prelude (error)
+import Prelude
 import Control.Exception as E
 
 throwIfNegative :: Int -> String

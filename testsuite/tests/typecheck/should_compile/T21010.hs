@@ -1,7 +1,7 @@
 {-# LANGUAGE Haskell2010 #-}
 
 module T21010 ( CBind(..) ) where
-import Prelude (undefined)
+import Prelude
 import T21010A ( WrapMono, Constrained(Dom), withMonoCoercible )
 
 class CBind m where

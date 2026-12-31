@@ -1,5 +1,5 @@
 module T13208 where
 
-import Data.Bool (Bool(True))
+import Prelude
 
 f _x = let g = \x -> x in g True

@@ -23,20 +23,7 @@
 -- carried on running.
 module Main (main) where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Right))
-import Data.Bool (otherwise)
-import Data.Function (flip, ($))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<=)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Integral(div), Num(negate, (*), (-)), fromIntegral)
+import Prelude
 
 import Control.Concurrent
 import Control.Exception

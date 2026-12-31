@@ -2,8 +2,7 @@
 
 module T17819 where
 
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 {-# NOINLINE foo #-}
 foo :: Int -> Int -> Int -> Int -> Int -> Int -> Int -> Int -> Int -> Int -> Int -> Int

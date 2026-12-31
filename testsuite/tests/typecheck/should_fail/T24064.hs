@@ -2,13 +2,7 @@
 
 module T24064 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Control.Applicative (Applicative(pure))
-import System.IO (IO)
-import Prelude (undefined, type (~))
+import Prelude
 
 import Data.Kind (Type)
 

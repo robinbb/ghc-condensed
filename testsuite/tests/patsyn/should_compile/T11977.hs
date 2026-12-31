@@ -2,8 +2,7 @@
 
 module T11977 where
 
-import Data.Char (Char)
-import Data.Function (($))
+import Prelude
 
 -- A pattern synonym for a /function/
 

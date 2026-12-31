@@ -1,10 +1,6 @@
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Control.Applicative (Applicative(pure))
-import System.IO (IO)
+import Prelude
 
 import Control.Monad
 import Control.Monad.Trans.State.Strict

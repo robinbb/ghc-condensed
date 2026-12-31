@@ -1,10 +1,6 @@
 module T19790 where
 
-import Prelude (fromInteger)
-
-import Data.List (length, map)
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 newtype Stream = MkStream { unStream :: Int -> Int }
 

@@ -1,8 +1,7 @@
 {-# LANGUAGE ViewPatterns #-}
 module A where
 
-import Data.Function (($), (.))
-import Prelude (Num((*)), error)
+import Prelude
 
 import Language.Haskell.TH.Quote
 import Language.Haskell.TH

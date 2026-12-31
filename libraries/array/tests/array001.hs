@@ -1,9 +1,7 @@
 -- !!! Testing that #4827 is fixed (hPutArray/hGetArray use count argument)
 module Main(main) where
 
-import Prelude (fromInteger)
-
-import Control.Monad
+import Prelude
 
 import Data.Array.MArray
 import Data.Array.IO

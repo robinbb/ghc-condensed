@@ -1,7 +1,6 @@
 module T12526 where
 
-import Data.Bool (Bool)
-import Prelude (Float, undefined, type (~))
+import Prelude
 
 import Data.Kind (Type)
 

@@ -2,12 +2,7 @@
 
 module Data.Time.Calendar.CalendarDiffDays where
 
-import Prelude (fromInteger)
-
-import Data.Eq (Eq)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mappend, mempty))
-import Prelude (Integer, Num((*), (+)), seq)
+import Prelude
 
 import Control.DeepSeq
 import Data.Data

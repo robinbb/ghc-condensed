@@ -9,18 +9,10 @@
 
 module EvalTest where
 
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Ord (Ord((<=)))
-import Prelude (Integer, Integral(quot), Num((+), (-)))
+import Prelude hiding (max, min)
 
 import GHC.Conc
 
-import Control.Applicative (Applicative(..))
 import Control.Monad (liftM, ap)
 
 data Eval a = Done a

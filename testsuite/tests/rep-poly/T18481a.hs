@@ -2,10 +2,7 @@
 
 module T18481a where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool)
-import Data.Int (Int)
+import Prelude
 
 import GHC.Types( Levity(..), RuntimeRep(..), TYPE )
 

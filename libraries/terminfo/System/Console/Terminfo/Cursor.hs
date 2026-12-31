@@ -49,14 +49,7 @@ module System.Console.Terminfo.Cursor(
                         columnAddress
                         ) where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.List (replicate)
-import Data.Bool (Bool)
-import Data.Function (($))
-import Data.Eq (Eq((/=)))
-import Data.Int (Int)
+import Prelude
 
 import System.Console.Terminfo.Base
 import Control.Monad

@@ -1,10 +1,7 @@
 module T4029b where
 
 
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Text.Read (Read)
-import Text.Show (Show)
+import Prelude
 
 data A01 = A01 deriving (Eq,Ord,Show,Read)
 data A02 = A02 deriving (Eq,Ord,Show,Read)

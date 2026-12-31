@@ -4,7 +4,7 @@ module SH_Overlap11_A (
     C(..)
   ) where
 
-import Data.Int (Int)
+import Prelude
 
 import SH_Overlap11_B
 

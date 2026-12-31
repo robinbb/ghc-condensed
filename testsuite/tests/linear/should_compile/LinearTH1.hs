@@ -2,6 +2,6 @@
 
 module LinearTH1 where
 
-import Data.Int (Int)
+import Prelude
 
 x1 = [t|Int -> Int|]

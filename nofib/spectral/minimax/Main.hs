@@ -1,12 +1,6 @@
 module Main where
 
-import Control.Monad (fail, (>>=))
-
-import Data.List (length)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Text.Read (read)
-import Prelude (seq)
+import Prelude
 
 import Control.Monad (replicateM_)
 import System.Environment (getArgs)

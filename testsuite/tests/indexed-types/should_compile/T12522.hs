@@ -4,10 +4,7 @@
 
 module T12522 where
 
-import Data.Maybe (Maybe(Just))
-import Data.Char (Char)
-import Data.Int (Int)
-import Prelude (Float)
+import Prelude
 
 foo = f (Just 'c')
 

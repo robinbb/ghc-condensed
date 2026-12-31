@@ -1,11 +1,6 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T5037 where
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($), const)
-import Control.Monad (Monad(return, (>>)))
-import Data.Int (Int)
+import Prelude
 import Language.Haskell.TH
 import System.IO
 

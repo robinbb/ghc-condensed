@@ -3,7 +3,7 @@
 
 module T14885c where
 
-import Data.Maybe (Maybe(Just))
+import Prelude
 
 pattern P1 :: forall a. a -> Maybe a
 pattern P1 x <- Just x where

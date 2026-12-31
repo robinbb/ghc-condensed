@@ -3,7 +3,7 @@ module VersionGraphClient(
 
    ) where
 
-import Data.Int (Int)
+import Prelude
 
 import ViewType ()
 newtype VersionGraphClient = VersionGraphClient Int

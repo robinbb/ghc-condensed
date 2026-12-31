@@ -5,8 +5,7 @@
 -- only export bar!
 module T25177 (bar) where
 
-import Control.Applicative (Applicative(pure))
-import System.IO (IO)
+import Prelude
 
 import GHC.Exts
 

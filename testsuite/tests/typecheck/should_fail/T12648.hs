@@ -5,15 +5,7 @@
 {-# LANGUAGE UndecidableSuperClasses #-}
 module T12648 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Function (id, ($))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative)
-import System.IO (IO)
-import Prelude (type (~))
+import Prelude
 
 import Data.Kind (Type, Constraint)
 import Unsafe.Coerce (unsafeCoerce)

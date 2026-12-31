@@ -21,12 +21,7 @@ module Text.Parsec.Expr
     , buildExpressionParser
     ) where
 
-import Control.Monad ((>>=))
-
-import Data.List (foldl, foldr, (++))
-import Data.Function (id, ($))
-import Control.Monad (Monad(return), MonadFail(fail))
-
+import Prelude
 
 import Text.Parsec.Prim
 import Text.Parsec.Combinator

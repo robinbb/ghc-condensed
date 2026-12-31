@@ -1,12 +1,6 @@
 {-# LANGUAGE FunctionalDependencies #-}
 module T9612 where
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-import Prelude (error)
-import Control.Monad (Monad(return))
-import Data.Eq (Eq)
-import Data.Int (Int)
+import Prelude
 import Data.Monoid
 import Control.Monad.Trans.Writer.Lazy( Writer, WriterT )
 import Data.Functor.Identity( Identity )

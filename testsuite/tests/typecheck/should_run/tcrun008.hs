@@ -3,13 +3,7 @@
 
 module Main where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (replicate)
-import Data.Bool (Bool(True), not)
-import Data.Int (Int)
-import System.IO (print)
+import Prelude
 
 class Foo a where
   bar :: a -> [a]

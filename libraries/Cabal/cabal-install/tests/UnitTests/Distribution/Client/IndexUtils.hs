@@ -1,10 +1,6 @@
 module UnitTests.Distribution.Client.IndexUtils where
 
-import Prelude (fromInteger, (>>))
-
-import Data.Either (Either(Left, Right))
-import Data.Function (($), const, (.))
-import Data.Monoid (Monoid(mconcat), mempty)
+import Prelude
 
 import Distribution.Client.IndexUtils
 import Distribution.Client.IndexUtils.ActiveRepos
@@ -21,8 +17,6 @@ import qualified Data.Map.Strict as Map
 
 import Test.Tasty
 import Test.Tasty.HUnit
-import Data.Bool (otherwise)
-import Data.Eq ((==))
 
 tests :: [TestTree]
 tests =

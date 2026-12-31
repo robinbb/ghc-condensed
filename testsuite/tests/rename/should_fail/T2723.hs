@@ -1,10 +1,7 @@
 {-# OPTIONS_GHC -XRecordWildCards #-}
 module WildCard where
 
-import Prelude (fromInteger, fromRational)
-
-import Data.Int (Int)
-import Prelude (Double)
+import Prelude
 
 data Record = Record {field1 :: Int, field2 :: Double}
 

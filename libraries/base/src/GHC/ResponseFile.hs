@@ -21,23 +21,13 @@ module GHC.ResponseFile (
   ) where
 
 
-import GHC.Internal.Classes ((==))
-import GHC.Internal.Control.Monad ((>>=), (>>))
-
 import qualified GHC.Essentials as Rebindable
 
-import Control.Monad      (return, mapM)
+import Prelude
 import Control.Exception  (IOException, catch)
-import Data.Function      (($), (.))
-import Data.Bool          (Bool (False, True), otherwise, not, (||))
-import Data.Char          (Char, isSpace)
-import Data.List          ((++), map, filter, concat, reverse)
-import Data.String        (String, unlines)
-import Data.Functor       (fmap)
-import Data.Foldable      (null, foldl')
-import Text.Show          (show)
+import Data.Char (isSpace)
 import System.Environment (getArgs)
-import System.IO          (IO, hPutStrLn, readFile, stderr)
+import System.IO (hPutStrLn, stderr)
 import System.Exit        (exitFailure)
 
 {-|

@@ -4,14 +4,7 @@
 module ShouldCompile where
 
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True))
-import Data.Function (const)
-import Control.Monad (Monad)
-import Data.Eq (Eq((==)))
-import Text.Show (Show(show))
-import Prelude (Num((+), (*), (-), abs, signum), error)
+import Prelude
 
 instance Eq (a -> b) where
      _ == _ = error "whoops"

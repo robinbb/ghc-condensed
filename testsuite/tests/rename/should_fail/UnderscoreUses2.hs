@@ -3,7 +3,7 @@
 -- effect belongs in the body (a seq). g1 and g2 are unused.
 module UnderscoreUses2 (f1, f2) where
 
-import Prelude (Int, (+), fromInteger)
+import Prelude
 
 f1 :: Int -> Int
 f1 x = let !_y = g1 x

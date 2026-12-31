@@ -17,16 +17,7 @@ module System.Console.Terminfo.Color(
                     restoreDefaultColors
                     ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Text.Show (Show)
+import Prelude
 
 import System.Console.Terminfo.Base
 import Control.Monad (mplus)

@@ -1,5 +1,4 @@
-import Prelude (fromRational)
-import System.IO (IO)
+import Prelude
 import Foreign.C.Types
 
 foreign import ccall "many_floats" many :: CFloat -> CFloat ->

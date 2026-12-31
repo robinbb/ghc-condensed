@@ -3,8 +3,7 @@
 
 module T6134 where
 
-import Data.Int (Int)
-import Prelude (undefined)
+import Prelude
 
 class C a b | a -> b 
 

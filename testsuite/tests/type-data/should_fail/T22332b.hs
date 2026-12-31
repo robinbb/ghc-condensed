@@ -1,9 +1,7 @@
 {-# LANGUAGE TypeData #-}
 module T22332b where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 type data X1 = T
 data X2 = T

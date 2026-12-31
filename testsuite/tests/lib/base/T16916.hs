@@ -1,19 +1,7 @@
 {-# LANGUAGE BangPatterns #-}
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.List (drop, sum)
-import Data.Maybe (Maybe(Just))
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Data.Ord (Ord((>)))
-import Data.Monoid (Monoid(mconcat))
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
-import Prelude (Fractional((/)), Integer, Integral(div),
-                Num(abs, (*), (+), (-)), RealFrac(round), fromIntegral,
-                ($!))
+import Prelude
 
 import Control.Concurrent
 import Foreign.C

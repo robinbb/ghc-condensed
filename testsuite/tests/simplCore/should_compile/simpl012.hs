@@ -7,10 +7,7 @@
 
 module ShouldSucceed where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Prelude (error)
+import Prelude
 
 happyParse = happyFail 7 7 (error "reading EOF!") (HappyState happyFail) [] [] []
 

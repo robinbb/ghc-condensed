@@ -12,14 +12,7 @@ module T27121_aux
   , TRequestMessage(..), FromServerMessage'(..), TResponseMessage(..), Text)
  where
 
-import Data.Bool (Bool(False), otherwise)
-import Data.Function (const, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>=)))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.String (String)
-import System.IO (IO)
-import Prelude (undefined, type (~))
+import Prelude
 
 -- base
 import Control.Monad.IO.Class ( MonadIO, liftIO )

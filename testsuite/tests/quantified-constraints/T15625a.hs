@@ -2,8 +2,7 @@
 
 module T15625a where
 
-import Control.Monad (Monad)
-import Prelude (undefined, type (~))
+import Prelude
 
 import Data.Kind
 

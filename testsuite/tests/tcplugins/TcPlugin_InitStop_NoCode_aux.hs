@@ -2,7 +2,7 @@
 
 module TcPlugin_InitStop_NoCode_aux where
 
-import Prelude (Num((+)))
+import Prelude
 
 import {-# SOURCE #-} TcPlugin_InitStop_NoCode ( f, g )
 

@@ -2,7 +2,7 @@
 {-# OPTIONS_GHC -ddump-splices #-}
 module T17394 where
 
-import Data.Maybe (Maybe(Nothing))
+import Prelude
 
 import GHC.Generics
 import Language.Haskell.TH

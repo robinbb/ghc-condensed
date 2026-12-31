@@ -1,7 +1,6 @@
 {-# LANGUAGE UnliftedDatatypes  #-}
 module Lib where
-import Data.Char (Char)
-import System.IO (IO, putChar)
+import Prelude
 import Data.Kind (Type)
 import GHC.Exts (UnliftedType)
 

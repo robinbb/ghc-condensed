@@ -3,18 +3,7 @@
 
 module Vta1 where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Nothing))
-import Data.Either (Either)
-import Data.Bool (Bool(False, True))
-import Data.Char (Char)
-import Data.Function (id)
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (read)
-import Text.Show (Show(show))
-import Prelude (Integer, Num, undefined)
+import Prelude
 
 import Data.Kind (Type)
 

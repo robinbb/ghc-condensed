@@ -1,11 +1,6 @@
 module Main (main) where
 
-import Prelude (fromInteger)
-
-import Data.Bool ((&&))
-import Data.Eq (Eq((==)))
-import System.IO (IO, putStrLn)
-import Prelude ((^))
+import Prelude
 
 import Data.Ix
 

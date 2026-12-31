@@ -2,12 +2,7 @@
 
 -- !!! returning a Bool from a foreign export confused GHCi 6.0.1.
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Data.Bool (Bool)
-import Control.Monad (Monad(return, (>>=)))
-import Data.Eq (Eq((==)))
-import System.IO (IO, print)
+import Prelude
 import Foreign
 
 foreign import ccall "wrapper" 

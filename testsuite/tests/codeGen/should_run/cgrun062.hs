@@ -1,13 +1,7 @@
 
 module Main where
 
-import Control.Monad ((>>))
-
-import Data.Bool (Bool(True))
-import Data.Function (($))
-import Data.String (String)
-import System.IO (print)
-import Prelude (undefined)
+import Prelude
 
 newtype T = C { f :: String }
 

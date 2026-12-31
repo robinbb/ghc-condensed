@@ -22,23 +22,10 @@
 
 -- This program uses CnC to calculate the accelerations of the bodies in a 3D system.
 
-import Prelude (fromInteger, fromRational)
-import Prelude (error)
-import Data.List (concat, foldl, map)
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(min, (>)))
-import Text.Read (read)
-import Text.Show (Show(show))
-import System.IO (putStrLn)
-import Prelude (Floating(sqrt), Fractional((/)), Integral(quot),
-                Num((*), (+), (-)), fromIntegral, (^))
+import Prelude hiding (sum)
 import System.Environment
-import Data.Int
 import Control.Monad hiding (join)
 
-import GHC.Exts
 import GHC.Conc (numCapabilities)
 import Control.Seq as Seq
 

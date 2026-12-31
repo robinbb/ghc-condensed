@@ -1,6 +1,6 @@
 module B where
 
-import Data.String (String)
+import Prelude
 
 -- Don't inline otherwise B.o may not be needed by Main.o
 {-# NOINLINE b #-}

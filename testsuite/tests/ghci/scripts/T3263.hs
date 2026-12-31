@@ -4,10 +4,7 @@
 
 module T3263 where
 
-import Control.Monad ((>>))
-
-import Control.Monad (Monad(return))
-import System.IO (IO, getChar)
+import Prelude
 
 foo :: IO ()
 foo = do { getChar

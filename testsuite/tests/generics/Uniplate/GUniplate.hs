@@ -3,11 +3,7 @@
 
 module GUniplate where
 
-import Data.List ((++))
-import Data.Char (Char)
-import Data.Function ((.))
-import Data.Int (Int)
-import Prelude (Float)
+import Prelude
 
 import GHC.Generics
 

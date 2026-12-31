@@ -1,3 +1,3 @@
-import System.IO (IO, putStrLn)
+import Prelude
 main :: IO ()
 main = putStrLn "T15261a"

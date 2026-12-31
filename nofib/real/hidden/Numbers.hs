@@ -1,12 +1,5 @@
 module Numbers(Number) where
-import Prelude (fromRational)
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<), (<=), (>)))
-import Text.Read (Read(readsPrec))
-import Text.Show (Show(showsPrec))
-import Prelude (Float, Floating(sqrt, pi, exp, log, sin, cos, asin, acos, atan, sinh, cosh, asinh, acosh, atanh), Fractional((/)),
-                Num(abs, fromInteger, negate, (*), (+), (-), signum))
-import Prelude (error)
+import Prelude
 data Number = Tolerant Float
 -- if you are not using the Chalmers Haskell B compiler then remove the @
 {- Number is the same as Float except that Number uses a comparison

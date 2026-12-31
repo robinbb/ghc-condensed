@@ -1,8 +1,6 @@
 module E where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 import System.IO.Unsafe ()
 a :: Int

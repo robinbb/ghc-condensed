@@ -1,7 +1,4 @@
 
-import Prelude (fromRational)
-import Data.Enum (Enum(succ))
-import System.IO (IO, print)
-import Prelude (Double)
+import Prelude
 main :: IO ()
 main = print (succ (1.0e20 :: Double))

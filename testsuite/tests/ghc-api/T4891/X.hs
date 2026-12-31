@@ -1,6 +1,6 @@
 module X where
 
-import Data.Int (Int)
+import Prelude
 
 data X =  Int :-> Int
        |  Int :->. Int

@@ -4,12 +4,7 @@
 
 module T2715 where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool)
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord)
-import Data.Enum (Enum(toEnum))
+import Prelude
 
 import Data.Kind (Type)
 

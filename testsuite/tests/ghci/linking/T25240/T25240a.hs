@@ -6,7 +6,7 @@ module T25240a
   ) where
 
 
-import Data.Int (Int)
+import Prelude
 
 foo :: [a]
 foo = []

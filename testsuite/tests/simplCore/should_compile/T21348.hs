@@ -5,13 +5,7 @@
 
 module T21348 where
 
-import Data.Bool (Bool(False))
-import Data.Function (id, ($))
-import Data.Functor (Functor, (<$>))
-import Control.Applicative (Applicative(pure, (*>), (<*>)))
-import Data.Int (Int)
-import Data.String (String)
-import Prelude (undefined)
+import Prelude
 
 import qualified Data.Map as M
 import Data.Kind (Type)

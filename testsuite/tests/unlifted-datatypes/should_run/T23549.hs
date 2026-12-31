@@ -1,10 +1,7 @@
 {-# LANGUAGE TypeData #-}
 module Main where
 
-import Data.Function (id, ($))
-import Data.Int (Int)
-import Prelude (seq)
-import System.IO (IO, putStrLn)
+import Prelude
 
 import GHC.Types (Type)
 

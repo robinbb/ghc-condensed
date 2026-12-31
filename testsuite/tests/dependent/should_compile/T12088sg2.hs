@@ -3,8 +3,7 @@
 -- Based on singletons-gadts
 module T12088sg2 where
 
-import Data.Either (Either)
-import Control.Monad (Monad(return))
+import Prelude
 
 import Data.Kind
 

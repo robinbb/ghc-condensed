@@ -2,7 +2,7 @@
 
 module ShouldSucceed where
 
-import Data.Bool (otherwise)
+import Prelude
 
 f _ | otherwise = ()
 

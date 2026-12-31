@@ -2,11 +2,7 @@ module Utils.Random
   ( shuffle
   ) where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (otherwise)
-import Prelude (Num((-)))
+import Prelude
 
 import Data.List (unfoldr)
 import qualified Data.Sequence as Seq

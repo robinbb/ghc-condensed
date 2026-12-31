@@ -2,17 +2,7 @@
 {-# LANGUAGE ViewPatterns #-}
 module Main where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.List (all)
-import Data.Bool (Bool(True, False))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import System.IO (IO, putStr, putStrLn)
-import Prelude (Num((+)), error)
+import Prelude
 
 import Control.Exception
 import System.IO.Error

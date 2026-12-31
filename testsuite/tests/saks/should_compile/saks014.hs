@@ -1,7 +1,7 @@
 
 module SAKS_014 where
 
-import Data.Maybe (Maybe)
+import Prelude
 
 import Data.Kind (Type)
 

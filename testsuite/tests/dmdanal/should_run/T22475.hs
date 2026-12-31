@@ -4,13 +4,7 @@
 
 module Main (main, Config(..)) where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-import Data.Maybe (Maybe(Just))
-import Data.Function (($))
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (Integer, Num((+)), seq)
+import Prelude
 import Control.Monad
 import GHC.Conc
 import System.Timeout

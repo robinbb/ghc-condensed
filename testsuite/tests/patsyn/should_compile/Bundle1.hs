@@ -1,6 +1,6 @@
 module Associated1(A(..), qux, foo, baz) where
 
-import Prelude (fromInteger)
+import Prelude
 
 import BundleInternal1 (A(..))
 

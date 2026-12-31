@@ -3,10 +3,7 @@
 
 module Main where
 
-import Prelude (fromInteger, fromRational)
-
-import Control.Monad (mapM_)
-import System.IO (print)
+import Prelude
 
 import Data.Kind
 import GHC.Exts

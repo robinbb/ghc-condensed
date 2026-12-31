@@ -121,12 +121,11 @@ module Data.Text.Internal.Fusion.Common
     , zipWith
     ) where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
+import Prelude hiding (all, any, concat, concatMap, drop, dropWhile, elem,
+                       filter, foldl, foldl', foldl1, foldr, foldr1, map,
+                       maximum, minimum, null, scanl, take, takeWhile,
+                       zipWith)
 
-import Prelude (Bool(..), Char, Eq, Int, Integral, Maybe(..),
-                Ord(..), Ordering(..), String, (.), ($), (+), (-), (*), (++),
-                (&&), fromIntegral, otherwise)
 import qualified Data.List as L
 import qualified Prelude as P
 import Data.Bits (shiftL, shiftR, (.&.))

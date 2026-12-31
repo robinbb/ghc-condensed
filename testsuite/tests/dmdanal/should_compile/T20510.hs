@@ -1,10 +1,6 @@
 module T20510 where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Prelude (Num((*), (+), (-)))
+import Prelude
 
 small :: Int -> Int
 small x = go 0 x

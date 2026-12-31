@@ -1,12 +1,7 @@
 {-# LANGUAGE CPP,ForeignFunctionInterface,InterruptibleFFI #-}
 module Main where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.Function (($))
-import Control.Monad (Monad((>>)))
+import Prelude
 
 import Control.Concurrent
 import Control.Exception

@@ -1,7 +1,6 @@
 module ConstructorFields where
 
-import Data.Int (Int)
-import Data.String (String)
+import Prelude
 
 data Foo
   = Bar Int String  -- ^ doc on `Bar` constructor

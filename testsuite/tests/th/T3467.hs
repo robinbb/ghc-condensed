@@ -4,7 +4,7 @@
 
 module T3467 where
 
-import Prelude (undefined)
+import Prelude
 
 import Language.Haskell.TH
 import Foreign

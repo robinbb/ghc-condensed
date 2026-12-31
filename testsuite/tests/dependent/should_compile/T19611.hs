@@ -1,7 +1,7 @@
 
 module T19611 where
 
-import Data.Int (Int)
+import Prelude
 
 import Data.Kind
 

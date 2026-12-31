@@ -2,7 +2,7 @@
 {-# LANGUAGE GeneralisedNewtypeDeriving #-}
 module T15637 where
 
-import Data.String (String)
+import Prelude
 
 class C a where f :: String
 

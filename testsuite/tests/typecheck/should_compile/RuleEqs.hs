@@ -2,8 +2,7 @@
 
 module RuleEqs where
 
-import Data.Function (id, (.))
-import Data.Monoid (Monoid(mconcat))
+import Prelude
 
 import qualified Data.List
 

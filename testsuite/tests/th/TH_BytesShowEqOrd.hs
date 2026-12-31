@@ -3,14 +3,7 @@
 
 module Main where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Function (($))
-import Data.Ord (Ord(compare))
-import Text.Show (Show(show))
-import System.IO (IO, putStr, putStrLn)
+import Prelude
 
 import Language.Haskell.TH.Lib
 import GHC.Ptr

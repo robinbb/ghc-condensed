@@ -2,9 +2,7 @@
 
 module T8832 where
 
-import Prelude (fromInteger)
-
-import Prelude (Integer)
+import Prelude
 
 import Data.Bits
 import Data.Int

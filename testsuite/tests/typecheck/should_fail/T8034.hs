@@ -1,9 +1,7 @@
 {-# LANGUAGE Haskell2010 #-}
 module T8034 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 class C a where
   type F a

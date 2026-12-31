@@ -2,10 +2,7 @@
 {-# LANGUAGE TypeData #-}
 module T22818 where
 
-import Control.Monad ((>>), (>>=))
-
-import Data.Function (($))
-import Control.Applicative (Applicative(pure))
+import Prelude
 
 import Language.Haskell.TH
 import System.IO

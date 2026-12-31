@@ -1,6 +1,6 @@
 module TransAssociated(A(..), qux, foo, baz) where
 
-import Prelude (fromInteger)
+import Prelude
 
 import Bundle (A(..))
 

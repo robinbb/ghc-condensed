@@ -1,6 +1,4 @@
-import Control.Monad (fail, (>>=), (>>))
-import Data.Maybe (Maybe(Just))
-import Data.Function (($))
+import Prelude
 import GHC
 import System.Environment
 

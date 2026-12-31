@@ -8,9 +8,7 @@
 -- just checking that GHC can parse %fetch_fooXX
 -- and %load/%store with explicit ordering
 
-import Control.Monad ((>>))
-import Data.Function (($))
-import System.IO (print)
+import Prelude
 import GHC.Exts
 import GHC.Int
 import GHC.ST

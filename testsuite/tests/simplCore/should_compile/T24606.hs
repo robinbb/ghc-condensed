@@ -4,12 +4,9 @@
 -- grepping for occurrences of the 'Applicative' dictionary.
 module RWST where
 
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
+import Prelude
 
 import Data.Functor.Identity
-import Control.Applicative
-import Control.Monad
 
 newtype RWST r w s m a = RWST { runRWST :: r -> s -> m (w, s, a) }
 

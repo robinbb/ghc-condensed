@@ -4,11 +4,7 @@
 
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.List (concatMap, map, repeat, take)
-import Data.Int (Int)
-import System.IO (print)
+import Prelude
 
 data Expr a b = One a | Many [b]
 newtype Pat a   = InP (Expr a (Pat a), Int)

@@ -4,17 +4,7 @@
 {-# OPTIONS_GHC -Wall #-}
 module Bug (go_fast_end) where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Int (Int)
-import Data.Word (Word)
-import Data.String (String)
-import Prelude (($!))
+import Prelude
 
 import Control.Monad.ST (ST)
 import qualified Data.ByteString.Internal as BS

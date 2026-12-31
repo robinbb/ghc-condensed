@@ -1,6 +1,6 @@
 module Foo where
 
-import Data.Int (Int)
+import Prelude
 
 data A = A1 { a, b :: Int }
        | A2 { a, b :: Int }

@@ -4,11 +4,7 @@
 -- even if their argument count exceeds -fmax-worker-args.
 module T14003 (pat1, pat2, pat3, pat4) where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Prelude (Num((+)))
+import Prelude
 
 import GHC.Exts
 

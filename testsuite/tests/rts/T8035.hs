@@ -1,6 +1,5 @@
 
-import Data.Function (($))
-import System.IO (putStrLn)
+import Prelude
 import Control.Exception
 import Control.Monad
 import GHC.Conc

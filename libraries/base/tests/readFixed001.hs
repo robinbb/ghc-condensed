@@ -1,8 +1,5 @@
 
-import Control.Monad ((>>))
-import Data.String (String)
-import Text.Read (reads)
-import System.IO (IO, print)
+import Prelude
 import Data.Fixed
 
 main :: IO ()

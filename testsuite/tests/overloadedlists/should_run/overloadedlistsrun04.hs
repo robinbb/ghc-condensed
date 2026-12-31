@@ -1,10 +1,6 @@
 {-# LANGUAGE OverloadedLists #-}
 
-import Data.Eq ((==))
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Data.String (String)
-import System.IO (putStrLn)
+import Prelude
 import qualified Data.Set as S
 import GHC.Exts
 

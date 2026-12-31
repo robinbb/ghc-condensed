@@ -2,7 +2,7 @@
 
 module TH_foreign where
 
-import Control.Monad (Monad(return))
+import Prelude
 
 import Foreign.Ptr
 import Language.Haskell.TH

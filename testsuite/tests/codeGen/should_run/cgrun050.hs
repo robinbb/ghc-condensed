@@ -9,14 +9,7 @@
 
 module Main ( main ) where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.Function (($))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (print)
-import Prelude (Num((+)))
+import Prelude
 
 newtype F = F (Int -> Val)      -- NB: F and Val are
 data Val = VFn !F |  VInt !Int  -- mutually recursive

@@ -1,13 +1,6 @@
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just))
-import Data.Either (Either(Left))
-import Data.Function (($))
-import System.IO (IO)
-import Prelude (Num((+)))
+import Prelude
 
 import GHC.Driver.Session
 import GHC

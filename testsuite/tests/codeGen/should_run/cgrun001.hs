@@ -1,8 +1,6 @@
 -- !! cg001: main = -42 -- take 1
 
-import Prelude (fromInteger)
-import Data.Int (Int)
-import System.IO (print)
+import Prelude
 main = print ( f () )
      where
        f :: a -> Int

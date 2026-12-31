@@ -1,7 +1,7 @@
 
 module T6011 where
 
-import Prelude (Integer)
+import Prelude
 
 import Data.Kind (Type)
 

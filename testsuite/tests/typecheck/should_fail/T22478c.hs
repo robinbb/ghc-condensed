@@ -3,9 +3,7 @@
 module T22478c where
 
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 import Data.Kind (Type, Constraint)
 import GHC.Exts (Multiplicity(Many))

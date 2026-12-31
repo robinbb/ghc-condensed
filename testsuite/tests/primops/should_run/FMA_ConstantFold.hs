@@ -4,17 +4,7 @@
 
 module Main where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.List (unlines, (++))
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
-import Prelude (Double, Float)
+import Prelude
 
 import Control.Monad
   ( unless )

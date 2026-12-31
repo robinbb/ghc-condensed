@@ -1,6 +1,6 @@
 module T7312 where
 
-import Prelude (Double, Num((*), (+)))
+import Prelude
 
 -- this works
 mac :: Double -> (Double->Double) -> (Double-> Double)

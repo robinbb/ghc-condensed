@@ -11,18 +11,8 @@ module Benchmarks.Programs.BigTable
     ( benchmark
     ) where
 
-import Data.Eq ((==))
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (map, replicate)
-import Data.Function (($), (.))
-import Control.Monad (Monad(return), (=<<))
-import Data.Int (Int)
-import Data.Monoid (Monoid(mappend, mconcat))
-import Text.Show (Show(show))
-import System.IO (IO)
 
 import Test.Tasty.Bench (Benchmark, bench, whnfIO)
 import Data.Text.Lazy.Builder (Builder, fromText, toLazyText)

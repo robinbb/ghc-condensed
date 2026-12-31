@@ -2,13 +2,7 @@
              UndecidableInstances, ConstraintKinds #-}
 module KindSubstitutions where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True))
-import Data.Function ((.))
-import Data.Ord (Ord, Ordering(EQ, LT))
-import System.IO (IO, print)
-import Prelude (Integer)
+import Prelude
 
 import GHC.TypeLits as L
 import Data.Type.Bool

@@ -1,7 +1,7 @@
 {-# LANGUAGE PartialTypeSignatures, NamedWildCards #-}
 module GenNamed where
 
-import Data.Bool (not)
+import Prelude
 
 bar :: _a -> _a
 bar x = not x

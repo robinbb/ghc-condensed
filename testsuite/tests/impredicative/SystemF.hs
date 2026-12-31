@@ -1,9 +1,6 @@
 
 module SystemF where
-import Prelude (fromInteger)
-import Data.Bool (Bool(True))
-import Data.Function (id)
-import Data.Int (Int)
+import Prelude
 -- System-F examples
 
 

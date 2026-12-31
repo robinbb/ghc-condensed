@@ -1,5 +1,4 @@
 -- !!! Testing duplicate type synonyms
-import Control.Monad (Monad(return))
-import System.IO (IO)
+import Prelude
 type T = Int
 type T = Float

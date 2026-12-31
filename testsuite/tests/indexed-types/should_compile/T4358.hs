@@ -1,7 +1,7 @@
 
 module T4358 where
 
-import Prelude (undefined, type (~))
+import Prelude
 
 type family T a
 

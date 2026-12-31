@@ -2,7 +2,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module Q where
 
-import Control.Monad (Monad((>>)))
+import Prelude
 
 import "p2" P
 import Control.Monad.IO.Class

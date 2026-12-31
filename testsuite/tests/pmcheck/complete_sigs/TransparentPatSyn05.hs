@@ -4,7 +4,7 @@
 -- would otherwise make a match that misses that value pass the checker.
 module TransparentPatSyn05 where
 
-import Prelude (Bool(..), Int, type (~))
+import Prelude
 
 data Choice a = Choice Bool a
 

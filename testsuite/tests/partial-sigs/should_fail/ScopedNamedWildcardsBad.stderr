@@ -1,14 +1,13 @@
-ScopedNamedWildcardsBad.hs:13:8: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
-    • Found type wildcard ‘_a’ standing for ‘GHC.Internal.Types.Bool’
+ScopedNamedWildcardsBad.hs:9:8: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
+    • Found type wildcard ‘_a’ standing for ‘Bool’
     • In the type signature: foo :: _a -> _
 
-ScopedNamedWildcardsBad.hs:13:14: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
-    • Found type wildcard ‘_’ standing for ‘GHC.Internal.Types.Bool’
+ScopedNamedWildcardsBad.hs:9:14: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
+    • Found type wildcard ‘_’ standing for ‘Bool’
     • In the type signature: foo :: _a -> _
 
-ScopedNamedWildcardsBad.hs:17:15: error: [GHC-83865]
-    • Couldn't match expected type ‘GHC.Internal.Types.Bool’
-                  with actual type ‘GHC.Internal.Types.Char’
+ScopedNamedWildcardsBad.hs:13:15: error: [GHC-83865]
+    • Couldn't match expected type ‘Bool’ with actual type ‘Char’
     • In the first argument of ‘g’, namely ‘'x'’
       In the expression: g 'x'
       In the expression:

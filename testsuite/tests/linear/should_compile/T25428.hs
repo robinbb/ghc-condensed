@@ -2,9 +2,7 @@
 
 module T25428 where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 f :: () %1 -> Int
 f x = let !() = x in 0

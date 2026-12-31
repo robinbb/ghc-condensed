@@ -1,11 +1,6 @@
 module Utilities (toBinary, fl) where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.List ((++))
-import Prelude (Integer, Integral(div, mod))
+import Prelude
 
 import Stream
 

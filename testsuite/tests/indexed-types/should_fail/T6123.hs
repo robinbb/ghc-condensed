@@ -1,7 +1,7 @@
 
 module T6123 where
 
-import Prelude (undefined, type (~))
+import Prelude
 
 type family Id a
 

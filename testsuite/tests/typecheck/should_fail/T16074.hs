@@ -2,9 +2,7 @@
 
 module T16074 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 import GHC.Types
 

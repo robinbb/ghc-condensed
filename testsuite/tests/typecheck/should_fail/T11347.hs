@@ -2,9 +2,7 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving, AllowAmbiguousTypes #-}
 module T11347 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 newtype Id1 a = MkId1 a
 newtype Id2 a = MkId2 (Id1 a) deriving (UnsafeCast b)

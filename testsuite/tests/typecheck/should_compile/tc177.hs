@@ -11,7 +11,7 @@ module ShouldCompile where
 
 
 
-import Text.Show (Show)
+import Prelude
 
 -- This is the offending definition.  It falls under
 -- the monomorphism restriction, so tcSimplifyRestricted applies

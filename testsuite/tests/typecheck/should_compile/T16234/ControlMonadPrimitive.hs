@@ -1,6 +1,6 @@
 module ControlMonadPrimitive (PrimMonad(..)) where
 
-import Control.Monad (Monad)
+import Prelude
 
 import Control.Monad.Trans.State (StateT)
 

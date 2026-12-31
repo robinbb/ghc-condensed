@@ -1,4 +1,3 @@
 {-# OPTIONS -O -g #-}
-import Prelude (fromInteger)
-import System.IO (print)
+import Prelude
 main = print (4, "foo")

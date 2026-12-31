@@ -1,6 +1,6 @@
 module Main where
 
-import Control.Monad ((>>))
+import Prelude
 
 import Util
 import ManyQueue

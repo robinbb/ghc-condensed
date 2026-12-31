@@ -26,10 +26,9 @@ module Control.Concurrent.Chan.Strict
   , writeList2Chan
   ) where
 
-import Data.Foldable (mapM_)
-import Data.Functor
-import GHC.Base
+import Prelude
 import qualified Control.Concurrent.Chan as Lazy
+import qualified GHC.Essentials as Rebindable
 
 -- | An unbounded FIFO channel, wrapping @Chan@ from "Control.Concurrent.Chan".
 --

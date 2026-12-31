@@ -1,3 +1,3 @@
 module T14953_A where
-import Data.Int (Int)
+import Prelude
 data R = R {unR :: Int}

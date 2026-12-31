@@ -5,13 +5,7 @@
 
 module T19336 where
 
-import Prelude (fromInteger)
-
-import Data.Function (id)
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (error)
+import Prelude
 
 import GHC.TypeLits
 

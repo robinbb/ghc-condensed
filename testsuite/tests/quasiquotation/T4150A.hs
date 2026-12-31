@@ -1,7 +1,7 @@
 
 module T4150A where
 
-import Prelude (error)
+import Prelude
 
 import Language.Haskell.TH
 import Language.Haskell.TH.Quote

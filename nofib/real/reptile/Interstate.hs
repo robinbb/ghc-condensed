@@ -3,8 +3,7 @@
 
 module Interstate(inter) where
 
-import Data.List ((++))
-import Data.Bool (Bool)
+import Prelude
 
 inter :: (a->[b]) -> (a->c->Bool) -> (a->c->([b],a,c)) -> (a->c->[b])
 inter prompt endp transact =

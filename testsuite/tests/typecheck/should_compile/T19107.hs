@@ -1,7 +1,7 @@
 
 module T19107 where
 
-import Text.Show (Show(show))
+import Prelude
 
 data T a where
   MkT :: Show a => [a] -> T a

@@ -1,5 +1,5 @@
 module Foo (T(..)) where
 
-import Data.Int (Int)
+import Prelude
 
 type T = Int

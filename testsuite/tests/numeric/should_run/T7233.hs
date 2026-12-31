@@ -1,8 +1,4 @@
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Data.Bounded (Bounded(minBound))
-import System.IO (print)
-import Prelude (Integral(div, quot), Num((+)))
+import Prelude
 import Data.Int
 
 main = do

@@ -3,7 +3,7 @@
 
 module RAE_T32b where
 
-import Control.Monad (Monad(return))
+import Prelude
 
 import Data.Kind
 

@@ -1,15 +1,6 @@
 module Board where
 
-import Prelude (fromInteger, negate)
-import Prelude (error)
-
-import Data.List (and, concat, map, sum, (++))
-import Data.Bool (Bool(False, True), not)
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show)
-import Prelude (Num((+)))
+import Prelude
 
 import Wins
 

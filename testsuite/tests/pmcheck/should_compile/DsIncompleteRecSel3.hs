@@ -1,8 +1,6 @@
 module DsIncompleteRecSel3 where
 
-import Data.Bool (Bool(True))
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 -- For exponentially specified nablas (with all combinations of True/False)
 data T = T1{ x :: Bool }

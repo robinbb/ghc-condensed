@@ -1,6 +1,4 @@
-import Control.Monad ((>>))
-import Data.Bool (Bool(True))
-import Data.Function (($))
+import Prelude
 import System.IO
 import Foreign.C
 

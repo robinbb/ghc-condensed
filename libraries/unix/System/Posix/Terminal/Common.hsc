@@ -147,20 +147,7 @@ module System.Posix.Terminal.Common (
   queryTerminal,
   ) where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool, not)
-import Data.Function (($), (.))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord)
-import Data.Enum (Enum(fromEnum))
-import Data.Int (Int)
-import Text.Show (Show)
-import System.IO (IO)
-import Prelude (Num, Real, error, fromIntegral, ($!))
+import Prelude
 
 #include "HsUnix.h"
 

@@ -1,16 +1,6 @@
 module Problem(readProblem) where
 
-import Prelude (fromInteger, maybe)
-import Prelude (error)
-
-import Data.List (concat, filter, foldr, lines, reverse,
-                  splitAt, take, words, zipWith)
-import Data.Bool (not, (||))
-import Data.Function ((.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (read)
+import Prelude
 
 import Data.Char(isUpper,toLower)
 import Board

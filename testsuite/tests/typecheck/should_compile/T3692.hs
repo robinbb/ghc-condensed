@@ -2,8 +2,7 @@
 
 module T3692 where
 
-import Data.Function (id)
-import Prelude (undefined)
+import Prelude
 
 type Foo a b = () -> (Bar a => a)
 

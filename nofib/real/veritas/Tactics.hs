@@ -1,8 +1,6 @@
 module Tactics where
 
-import Data.List (map, zip)
-import Data.Bool (Bool(True))
-import Data.String (String)
+import Prelude hiding (exp)
 
 import Core_datatype ()
 import X_interface ()
@@ -24,7 +22,6 @@ import Tags ()
 import Tree
 
 import Type_defs
-import Prelude (error)
 
 data TACTIC
         = Tactic String         

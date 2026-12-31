@@ -2,7 +2,7 @@
 -- declarations, rather than clashing with them.
 module TH_bracket1 where
 
-import Prelude (fromInteger)
+import Prelude
 
 foo = 1
 bar = [d| foo = 1 |]

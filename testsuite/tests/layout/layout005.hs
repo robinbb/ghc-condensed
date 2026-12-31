@@ -1,7 +1,7 @@
 
 module M where
 
-import Data.Bool (Bool(True))
+import Prelude
 
 -- GHC's Lexer.x had a piece of code like this
 

@@ -1,6 +1,6 @@
 module T8639 where
 
-import Data.Bool (Bool(True))
+import Prelude
 
 it = True
 bit = 'c'

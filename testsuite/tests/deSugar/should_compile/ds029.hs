@@ -3,10 +3,7 @@
 
 module ShouldCompile where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True))
-import Data.Ord (Ord((<), (>)))
+import Prelude
 
 f _ = y
     where (y,z) | y < z     = (0,1)

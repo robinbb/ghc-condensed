@@ -2,13 +2,7 @@
 -- Main.hs
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO, print)
+import Prelude
 
 import GHC.StaticPtr
 

@@ -2,7 +2,6 @@
 
 module T11456 where
 
-import Data.Int (Int)
-import Text.Show (Show(show))
+import Prelude
 
 a = show @Int

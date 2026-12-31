@@ -1,10 +1,7 @@
 {-# OPTIONS_GHC -Wno-redundant-constraints #-}
 {-# LANGUAGE FunctionalDependencies #-} module Main where
 
-import Data.Bool (Bool(True))
-import Control.Monad (Monad(return))
-import Data.Int (Int)
-import Prelude (undefined, maybe, error)
+import Prelude
 import qualified Data.List.NonEmpty as NE
 class C a where
 

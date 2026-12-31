@@ -2,8 +2,7 @@
 
 module T20974 where
 
-import Control.Monad (Monad)
-import Control.Applicative (Applicative(pure))
+import Prelude
 
 import Data.Kind
 

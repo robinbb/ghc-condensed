@@ -1,15 +1,6 @@
 {-# LANGUAGE BangPatterns #-}
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-import Data.List (concat)
-import Data.Function (($))
-import Control.Monad (Monad(return, (>>)))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import System.IO (print)
-import Prelude (Double, Num((*), (+), (-)), seq)
+import Prelude
 import Data.Array.Base
 import Data.Array.IArray
 import Control.Monad.ST

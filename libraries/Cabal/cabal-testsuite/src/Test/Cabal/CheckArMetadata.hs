@@ -12,15 +12,8 @@
 -- contents to facilitate deterministic builds.
 module Test.Cabal.CheckArMetadata (checkMetadata) where
 
-import Data.String (String, fromString)
-import Prelude (fromInteger)
-import Data.List (all, (++))
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare), Ordering(EQ, GT, LT))
-import Text.Read (reads)
-import Text.Show (Show(show))
-import Prelude (Integer, Integral(toInteger), Num((+)), odd, undefined)
+import Prelude
+import Data.String (fromString)
 import Test.Cabal.Prelude
 
 import qualified Data.ByteString as BS

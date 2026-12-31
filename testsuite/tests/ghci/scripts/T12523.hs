@@ -1,6 +1,4 @@
-import Data.Function ((.))
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 import Unsafe.Coerce
 
 data D1 a = C11 a deriving Show

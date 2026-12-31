@@ -3,7 +3,7 @@
 --
 module ShouldSucceed where
 
-import Data.Bool (Bool(True))
+import Prelude
 
 x = [[True]]
 xs :: [Bool]

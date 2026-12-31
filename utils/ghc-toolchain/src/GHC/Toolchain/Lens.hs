@@ -7,7 +7,7 @@ module GHC.Toolchain.Lens
     , (&)
     ) where
 
-import Prelude ((.), ($), (++))
+import Prelude
 import Data.Function ((&))
 
 data Lens a b = Lens { view :: (a -> b), set :: (b -> a -> a) }

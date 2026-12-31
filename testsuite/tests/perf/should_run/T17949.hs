@@ -1,9 +1,6 @@
 module Main where
 
-import Prelude (fromInteger)
-
-import Text.Show (Show(show))
-import System.IO (IO)
+import Prelude
 
 import Debug.Trace
 

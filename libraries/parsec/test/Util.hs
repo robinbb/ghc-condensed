@@ -1,13 +1,7 @@
 
 module Util where
 
-import Prelude (fromInteger)
-
-import Data.List (drop, lines)
-import Data.Either (Either(Left, Right))
-import Data.Function (($))
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 import Text.Parsec
 import Text.Parsec.String ( Parser )

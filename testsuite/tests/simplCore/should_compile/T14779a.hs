@@ -20,9 +20,7 @@
 --     Binder's demand info: <L,U>
 module T14779a where
 
-import Data.Bool (Bool(False, True))
-import Data.String (String)
-import Prelude (seq)
+import Prelude
 
 mkConstr :: String -> String
 mkConstr str = r

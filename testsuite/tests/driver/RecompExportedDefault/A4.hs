@@ -7,10 +7,7 @@ module A (
     default Bingify
   ) where
 
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Int (Int)
-import Data.String (String)
+import Prelude
 
 class Stringify a where
   stringify :: a -> String

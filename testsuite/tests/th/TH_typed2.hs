@@ -2,8 +2,7 @@
 
 module Main where
 
-import Data.Function (($))
-import System.IO (print)
+import Prelude
 
 import Language.Haskell.TH
 

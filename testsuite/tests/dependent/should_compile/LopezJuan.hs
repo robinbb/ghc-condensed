@@ -18,8 +18,7 @@ type unification.
 
 module LopezJuan where
 
-import Data.Bool (Bool(False, True))
-import Data.Int (Int)
+import Prelude
 
 import Data.Type.Equality ( (:~~:)(..) )
 import Data.Kind ( Type )

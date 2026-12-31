@@ -3,8 +3,7 @@
 --
 module Mod102_AuxA where
 
-import Data.Bool (Bool)
-import Data.Int (Int)
+import Prelude
 
 class ClassA a where
   methA :: Int  -> a

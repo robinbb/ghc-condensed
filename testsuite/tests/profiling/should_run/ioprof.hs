@@ -1,11 +1,5 @@
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad((>>=)), mapM)
-import Data.String (String)
-import System.IO (print)
-import Prelude (error)
+import Prelude
 import Control.Monad (ap, liftM)
-import Control.Applicative
 
 
 

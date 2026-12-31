@@ -1,4 +1,4 @@
-dsrun005.hs:46:5: error: [GHC-62161]
+dsrun005.hs:44:5: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In a lambda abstraction:
         Patterns of type ‘a’, ‘[b]’, ‘[b]’ not matched:

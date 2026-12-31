@@ -5,12 +5,7 @@
 
 module T27844 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Function (const)
-import Text.Show (Show(show))
+import Prelude
 
 type family F a
 

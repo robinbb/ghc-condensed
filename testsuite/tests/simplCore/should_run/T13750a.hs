@@ -3,13 +3,7 @@
 {-# LANGUAGE ViewPatterns #-}
 module T13750a where
 
-import Prelude (fromInteger, maybe, error)
-
-import Data.List (null)
-import Data.Bool (otherwise)
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Prelude (Num((-)), type (~))
+import Prelude
 
 import Data.Kind (Type)
 import Unsafe.Coerce

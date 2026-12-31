@@ -3,8 +3,7 @@
 
 module T15398 where
 
-import Data.Eq (Eq)
-import Data.Ord (Ord)
+import Prelude
 
 newtype Radius a = Radius a deriving (Eq, Ord)
 

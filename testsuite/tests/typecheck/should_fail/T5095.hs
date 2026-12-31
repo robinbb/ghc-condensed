@@ -2,15 +2,7 @@
 
 module Test where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.List (length)
-import Data.Bool (Bool)
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Text.Show (Show(show))
+import Prelude
 
 instance {-# OVERLAPPABLE #-} Show a => Eq a where
    x == y =  length (show x) == length (show y)

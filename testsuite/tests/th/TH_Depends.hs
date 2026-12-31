@@ -3,7 +3,7 @@
 
 module Main where
 
-import System.IO (IO, putStrLn)
+import Prelude
 
 import TH_Depends_External (loadStringFromFile)
 

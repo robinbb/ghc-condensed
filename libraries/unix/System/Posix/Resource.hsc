@@ -22,16 +22,7 @@ module System.Posix.Resource (
     setResourceLimit,
   ) where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((/=), (==)))
-import Text.Show (Show)
-import System.IO (IO)
-import Prelude (Integer, fromIntegral)
+import Prelude
 
 #include "HsUnix.h"
 

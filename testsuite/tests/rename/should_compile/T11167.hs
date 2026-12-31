@@ -1,7 +1,6 @@
 module T11167 where
 
-import System.IO (IO)
-import Prelude (undefined)
+import Prelude
 
 data SomeException
 

@@ -4,9 +4,7 @@
 
 module ShouldCompile where
 
-  import Data.Bool (Bool(True), (||))
-  import Data.Eq (Eq((==)))
-  import Data.Ord (Ord((<=)))
+  import Prelude
 
   f1 :: Eq a => a -> Bool
   f1 x = (x == x) || g1 True || g1 "Yes"

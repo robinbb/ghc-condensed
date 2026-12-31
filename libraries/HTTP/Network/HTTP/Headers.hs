@@ -41,20 +41,7 @@ module Network.HTTP.Headers
    , HeaderSetter
    ) where
 
-import Prelude (fromInteger, maybe)
-
-import Data.List (drop, elem, filter, map, reverse, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), otherwise, (||))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((/=), (==)))
-import Data.String (String)
-import Text.Show (Show(show), shows)
-import Prelude (error)
+import Prelude
 
 import Data.Char (toLower)
 import Network.Stream (Result, failParse)

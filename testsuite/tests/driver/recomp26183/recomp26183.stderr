@@ -1,5 +1,5 @@
 M.hs:6:5: error: [GHC-83865]
-    • Couldn't match type ‘Bool’ with ‘GHC.Internal.Types.Int’
+    • Couldn't match type ‘Bool’ with ‘Int’
       Expected: AT ()
         Actual: Bool
     • In the expression: True

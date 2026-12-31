@@ -1,7 +1,7 @@
 
 module Col  where 
 
-import Data.Function (flip)
+import Prelude
 
 type family Elem c
 

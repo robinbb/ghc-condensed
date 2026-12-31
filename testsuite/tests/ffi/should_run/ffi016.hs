@@ -1,10 +1,6 @@
 -- Tests Foreign.Concurrent finalizers
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import System.IO (IO)
+import Prelude
 import Text.Printf
 import Foreign.Concurrent as Conc
 import Foreign

@@ -1,10 +1,7 @@
 
 module T17469A where
 
-import Data.Bool (Bool)
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show)
+import Prelude
 
 data Foo = MkFoo { foo :: String } deriving Show
 

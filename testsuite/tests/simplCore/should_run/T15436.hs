@@ -1,13 +1,6 @@
 module Main where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Text.Show (Show)
-import System.IO (print)
-import Prelude (Num((+), (-)))
-
-import GHC.Enum
+import Prelude
 
 data XXX = AL | AK | AZ | AR | CA | CO | CT | DE | FL
     deriving (Enum, Bounded, Show)

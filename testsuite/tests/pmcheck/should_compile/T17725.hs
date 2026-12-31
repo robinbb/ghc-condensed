@@ -2,11 +2,7 @@
 {-# LANGUAGE BangPatterns #-}
 module Lib where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True))
-import Data.Int (Int)
+import Prelude
 
 newtype IInt = IInt Int
 

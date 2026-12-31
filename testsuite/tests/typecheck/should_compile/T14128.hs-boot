@@ -1,6 +1,6 @@
 module T14128 where
 
-import Text.Show (Show)
+import Prelude
 
 import T14128Type
 

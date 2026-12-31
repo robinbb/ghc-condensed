@@ -1,7 +1,7 @@
 {-# LANGUAGE LinearTypes #-}
 module GuardTup where
 
-import Data.Bool (otherwise)
+import Prelude
 
 data Q = Q ()
 

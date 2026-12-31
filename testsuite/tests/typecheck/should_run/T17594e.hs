@@ -1,9 +1,6 @@
 {-# LANGUAGE TypeAbstractions #-}
 
-import Prelude (fromInteger)
-import Data.Bounded (Bounded(maxBound))
-import System.IO (print)
-import Prelude (Num((-)))
+import Prelude
 import Data.Int
 
 higherRank :: (forall a. (Num a, Bounded a) => a -> a) -> (Int8, Int16)

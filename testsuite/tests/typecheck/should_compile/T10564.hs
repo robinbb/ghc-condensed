@@ -4,7 +4,7 @@
 
 module T10564 where
 
-import Data.Maybe (Maybe)
+import Prelude
 
 import Data.Kind (Type)
 

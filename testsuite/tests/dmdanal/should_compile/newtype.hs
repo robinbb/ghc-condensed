@@ -5,7 +5,7 @@
 
 module ShouldCompile where
 
-import Data.Function (($))
+import Prelude
 
 newtype T a = T { unT :: a }
 

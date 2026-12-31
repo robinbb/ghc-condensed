@@ -4,7 +4,7 @@
 
 module Simple13 where
 
-import Prelude (undefined, type (~))
+import Prelude
 
 type family F a
 

@@ -9,7 +9,7 @@
 
 module Main (main, MyType, MyType2) where
 
-import System.IO (IO, print)
+import Prelude
 
 data MyType
 data MyType2

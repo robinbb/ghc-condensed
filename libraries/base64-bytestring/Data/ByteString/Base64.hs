@@ -21,13 +21,7 @@ module Data.ByteString.Base64
   , decodeLenient
   ) where
 
-import Prelude (fromInteger)
-
-import Data.List (replicate, (++))
-import Data.Either (Either)
-import Data.Function (($))
-import Data.String (String)
-import Prelude (Integral)
+import Prelude
 
 import Data.ByteString.Base64.Internal
 import qualified Data.ByteString as B

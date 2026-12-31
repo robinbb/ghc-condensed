@@ -1,9 +1,6 @@
 module T17752 where
 
-import Prelude (fromInteger)
-
-import Data.List (elem, notElem)
-import Data.Int (Int)
+import Prelude
 
 -- All occurrences of elem should be optimized away.
 -- For strings these should result in loops after inlining foldCString.

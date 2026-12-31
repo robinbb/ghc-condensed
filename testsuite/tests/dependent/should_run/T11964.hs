@@ -1,6 +1,6 @@
 module T11964 where
 
-import Data.Int (Int)
+import Prelude
 
 import Data.Kind
 import T11964a

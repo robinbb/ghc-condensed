@@ -4,10 +4,7 @@
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UndecidableInstances #-}
 
-import Prelude (fromInteger)
-import Data.Function (($))
-import System.IO (putStrLn)
-import Prelude (type (~))
+import Prelude
 import Data.Kind (Type)
 infixr 7 :*, .*
 infix  8 :*:, .*.

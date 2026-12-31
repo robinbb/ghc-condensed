@@ -4,7 +4,7 @@
 -- pattern cannot fail.
 module TransparentPatSyn03 where
 
-import Prelude (Int, pure, (>>=), fromInteger)
+import Prelude
 import Data.Functor.Identity (Identity)
 import TransparentPatSyn03A
 

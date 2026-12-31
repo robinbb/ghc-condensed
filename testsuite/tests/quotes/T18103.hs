@@ -1,7 +1,7 @@
 {-# LANGUAGE TemplateHaskellQuotes #-}
 module T18103 where
 
-import System.IO (IO)
+import Prelude
 
 import Language.Haskell.TH
 

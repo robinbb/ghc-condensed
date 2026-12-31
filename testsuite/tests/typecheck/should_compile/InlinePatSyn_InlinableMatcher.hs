@@ -3,7 +3,7 @@
 module InlinePatSyn_InlinableMatcher where
 
 -- Pattern with "INLINE" pragma, both builder and matcher should be inlined
-import Prelude (fromInteger)
+import Prelude
 
 pattern InlinablePattern a = [[[[a]]]]
 {-# INLINEABLE InlinablePattern #-}

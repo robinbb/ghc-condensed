@@ -2,16 +2,7 @@
 -- !!! GHC 5.00.  It involves multiple blocking takes & puts on the
 -- !!! same MVar.
 
-import Data.Eq ((==))
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger, maybe)
-import Prelude (error)
-import Data.List (length, map)
-import Data.Bool (Bool(False, True), otherwise)
-import Control.Monad (Monad(return), sequence)
-import Text.Show (Show(show))
-import System.IO (putStrLn)
-import Prelude (sequence_, Num((-)), odd)
+import Prelude
 import Control.Concurrent
 import System.IO.Unsafe
 import qualified Data.List.NonEmpty as NE

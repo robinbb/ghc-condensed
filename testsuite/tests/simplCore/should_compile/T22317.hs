@@ -2,8 +2,7 @@
 
 module T22317 where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool)
+import Prelude
 
 data T = T (Maybe Bool) (Maybe Bool) (Maybe Bool) (Maybe Bool)
 

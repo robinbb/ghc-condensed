@@ -1,8 +1,7 @@
 
 module A where
 
-import Data.Int (Int)
-import Text.Show (Show)
+import Prelude
 
 import Data.Data
 

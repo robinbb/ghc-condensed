@@ -1,4 +1,4 @@
-too-many.hs:17:10: error: [GHC-83865]
+too-many.hs:11:10: error: [GHC-83865]
     • Couldn't match type ‘Bool’ with ‘Int -> Bool’
       Expected: Int -> Int -> Bool
         Actual: Int -> Bool
@@ -6,7 +6,7 @@ too-many.hs:17:10: error: [GHC-83865]
       In the expression: foo (f1 2 3)
       In an equation for ‘g1’: g1 = foo (f1 2 3)
 
-too-many.hs:24:10: error: [GHC-83865]
+too-many.hs:18:10: error: [GHC-83865]
     • Couldn't match expected type ‘Int -> Int -> Bool’
                   with actual type ‘Bool’
     • In the first argument of ‘foo’, namely ‘(f2 2)’

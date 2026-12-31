@@ -6,20 +6,7 @@
 module Bug (await, bug, pPred, HList(..), (.*), (.*.), hListWitness, HListInst(..), hListInst, hHead, hTail, HDropInst(..), hDrop, hNextDropInst) where
 
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True), not, (||))
-import Data.Function (($), (.))
-import Control.Monad (Monad(return), (=<<))
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show, showsPrec), showParen, showString)
-import System.IO (IO)
-import Prelude (Num((+)), undefined, type (~))
+import Prelude
 
 import Data.Kind (Type)
 import Data.Typeable

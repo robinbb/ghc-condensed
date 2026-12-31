@@ -3,9 +3,7 @@
 
 module DoAndIfThenElse where
 
-import Data.Bool (Bool(True))
-import Control.Monad (Monad(return))
-import System.IO (IO)
+import Prelude
 
 foo :: IO ()
 foo = do if True

@@ -34,13 +34,7 @@ module Data.Array.Storable.Internals (
     unsafeForeignPtrToStorableArray,
   ) where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Control.Monad (Monad(return), sequence_)
-import System.IO (IO)
-import Prelude (Num((-)))
+import Prelude
 
 import Data.Array.Base
 import Data.Array.MArray

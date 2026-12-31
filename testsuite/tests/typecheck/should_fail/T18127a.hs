@@ -1,7 +1,6 @@
 module T18127a where
 
-import Text.Show (Show)
-import Prelude (undefined)
+import Prelude
 
 a :: (forall a. a) -> ()
 a = undefined

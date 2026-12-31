@@ -1,8 +1,7 @@
 
 module T22849 where
 
-import Data.Int (Int)
-import Text.Show (Show(show))
+import Prelude
 
 data Foo a where
   Foo :: Foo Int

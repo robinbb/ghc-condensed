@@ -1,7 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T15783B(f) where
 
-import Prelude (fromInteger)
+import Prelude
 
 d = 0
 

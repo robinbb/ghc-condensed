@@ -3,7 +3,7 @@
 -- !! all binders in first pass of the simplifier).
 module ShouldCompile where
 
-import Data.Eq (Eq)
+import Prelude
 
 f,g :: Eq a => (a,b)
 f = g

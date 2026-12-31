@@ -5,19 +5,7 @@
 -- ==========================================================--
 
 module TypeCheck5 where
-import Prelude (fromInteger, maybe)
-import Prelude (error)
-import Data.List (concat, elem, foldr, length, map, notElem, zip,
-                  (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True), not, otherwise)
-import Data.Char (Char)
-import Data.Function ((.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<), (>)))
-import Data.Enum (Enum(toEnum))
-import Data.Int (Int)
-import Prelude (Num((*), (+), (-)), (^))
+import Prelude hiding (lookup)
 import BaseDefs
 import Utils
 import MyUtils

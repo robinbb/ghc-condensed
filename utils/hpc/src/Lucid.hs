@@ -36,13 +36,7 @@ module Lucid
 
 import Data.String (fromString)
 
-import Data.List (map)
-import Data.Bool (not, otherwise, (&&))
-import Data.Function (($))
-import Data.Foldable (Foldable(foldMap))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mconcat))
+import Prelude
 
 import qualified Data.Text as T
 import qualified Data.Text.Lazy as TL

@@ -4,7 +4,7 @@ module T14547 where
 
 import GHC.IsList (fromListN, toList)
 
-import Text.Show (Show)
+import Prelude
 
 class Foo f where
         type It f

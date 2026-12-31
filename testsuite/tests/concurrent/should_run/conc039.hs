@@ -1,7 +1,6 @@
 {-# LANGUAGE ForeignFunctionInterface #-}
 
-import Control.Monad ((>>=), (>>))
-import System.IO (IO)
+import Prelude
 import System.IO.Unsafe
 import System.Mem
 import Control.Concurrent

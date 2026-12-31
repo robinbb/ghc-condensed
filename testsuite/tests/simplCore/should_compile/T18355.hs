@@ -1,6 +1,6 @@
 module T18355 where
 
-import Prelude (Num((+), (-)))
+import Prelude
 
 import GHC.Exts
 

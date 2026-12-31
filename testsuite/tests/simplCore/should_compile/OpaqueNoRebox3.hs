@@ -1,10 +1,6 @@
 module OpaqueNoRebox3 where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True))
-import Data.Int (Int)
-import Prelude (Num((+)), error, seq)
+import Prelude
 
 f :: Int -> Int
 f x = x `seq` (x + 1)

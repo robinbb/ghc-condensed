@@ -1,9 +1,4 @@
-import Prelude (fromInteger)
-import Data.List (concatMap, (++))
-import Data.Tuple (snd)
-import Data.Function (($))
-import Data.Eq (Eq((/=)))
-import Prelude (Num((+)), fromIntegral)
+import Prelude
 import Control.Monad
 import System.IO
 import Data.Bits

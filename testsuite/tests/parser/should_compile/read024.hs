@@ -1,7 +1,7 @@
 -- !!! checking that special ids are correctly handled.
 module ShouldCompile where
 import qualified Data.List.NonEmpty as NE
-import Prelude (maybe, error)
+import Prelude
 
 
 as :: [as]

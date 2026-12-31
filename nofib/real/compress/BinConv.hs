@@ -10,15 +10,7 @@
 
 module BinConv (codes_to_ascii, ascii_to_codes, dec_to_binx) where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.List (length, reverse, take, (++))
-import Data.Function ((.))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Data.String (String)
-import Prelude (Integral(div, rem), Num((*), (+), (-)))
+import Prelude
 
 zeroes = '0' : zeroes
 

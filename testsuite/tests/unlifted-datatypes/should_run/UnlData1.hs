@@ -1,9 +1,6 @@
 {-# LANGUAGE UnliftedDatatypes #-}
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Data.List (foldl, foldr)
-import System.IO (print)
+import Prelude
 import GHC.Exts
 import GHC.Types
 

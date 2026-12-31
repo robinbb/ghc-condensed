@@ -2,9 +2,7 @@
 -- top-level.
 module Bug where
 
-import Data.Function ((.))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Semigroup (Semigroup((<>)))
+import Prelude
 
 import Control.Monad.Trans.State.Strict (State, modify')
 import Data.Text (Text)

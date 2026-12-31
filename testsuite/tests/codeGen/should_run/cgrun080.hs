@@ -8,15 +8,9 @@
 
 module Main ( main ) where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import System.IO (print)
-import Prelude (Num((-)))
+import Prelude
 
 import GHC.Exts
-import Control.Monad
 import Control.Concurrent
 import Foreign.Marshal.Alloc
 import Foreign.Storable

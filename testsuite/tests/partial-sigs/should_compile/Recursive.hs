@@ -1,8 +1,7 @@
 {-# LANGUAGE PartialTypeSignatures #-}
 module Recursive where
 
-import Data.Bool (Bool(True))
-import Prelude (undefined)
+import Prelude
 
 orr :: a -> a -> a
 orr = undefined

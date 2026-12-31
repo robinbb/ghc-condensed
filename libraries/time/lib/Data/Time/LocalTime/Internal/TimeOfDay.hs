@@ -2,22 +2,7 @@
 
 module Data.Time.LocalTime.Internal.TimeOfDay where
 
-import Control.Monad ((>>=))
-
-import Prelude (fromRational)
-
-import Data.List ((++))
-import Data.Maybe (Maybe)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq)
-import Data.Ord (Ord((>=)))
-import Data.Int (Int)
-import Data.Ratio (Rational)
-import Text.Show (Show(show))
-import Prelude (Fractional((/)), Integer, Integral(div, mod),
-                Num(fromInteger, negate, (*), (+), (-)), fromIntegral,
-                realToFrac, seq)
+import Prelude
 
 import Control.DeepSeq
 import Data.Data

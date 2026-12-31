@@ -1,7 +1,6 @@
 module T17140a where
 
-import Data.Function (id)
-import Data.Int (Int)
+import Prelude
 
 import {-# SOURCE #-} T17140
 

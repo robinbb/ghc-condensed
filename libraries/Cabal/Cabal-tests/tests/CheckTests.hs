@@ -2,16 +2,7 @@ module Main
     ( main
     ) where
 
-import Control.Monad ((>>), (>>=))
-
-import Data.List (concatMap, map, unlines, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Function (($), (.))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Text.Show (Show(show))
-import System.IO (FilePath, IO)
+import Prelude
 
 import Test.Tasty
 import Test.Tasty.Golden.Advanced (goldenTest)
@@ -30,7 +21,6 @@ import System.FilePath                        (replaceExtension, (</>))
 import qualified Data.ByteString       as BS
 import qualified Data.ByteString.Char8 as BS8
 import qualified Data.List.NonEmpty    as NE
-import Data.Functor (fmap)
 
 tests :: TestTree
 tests = checkTests

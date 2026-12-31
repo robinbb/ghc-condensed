@@ -1,6 +1,6 @@
 
 module T1133 where
 
-import Data.Int (Int)
+import Prelude
 
 newtype X = X Int

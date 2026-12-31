@@ -1,13 +1,7 @@
 {-# LANGUAGE ForeignFunctionInterface #-}
 module Main where
 
-import Control.Monad ((>>=))
-
-import Data.Function (($))
-import Data.Bounded (Bounded(maxBound))
-import System.IO (IO)
-import Prelude (Integral(div), Num(fromInteger, (+), (-)), fromIntegral,
-                undefined)
+import Prelude
 
 import Foreign
 

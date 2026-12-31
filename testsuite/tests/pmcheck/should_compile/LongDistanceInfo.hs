@@ -1,8 +1,6 @@
 module Lib where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 data T = A | B | C
 

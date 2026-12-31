@@ -2,7 +2,7 @@
 
 module T18834b where
 
-import Prelude (Num((+)))
+import Prelude
 
 f a b = a+ b
 g a b = a +b

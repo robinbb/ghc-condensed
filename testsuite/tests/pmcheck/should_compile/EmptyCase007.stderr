@@ -1,29 +1,29 @@
 
-EmptyCase007.hs:24:7: error: [GHC-62161]
+EmptyCase007.hs:22:7: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In a \case alternative:
         Patterns of type ‘Foo2 a’ not matched: Foo2 _
 
-EmptyCase007.hs:28:7: error: [GHC-62161]
+EmptyCase007.hs:26:7: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In a \case alternative:
         Patterns of type ‘Foo2 (a, a)’ not matched: Foo2 _
 
-EmptyCase007.hs:36:7: error: [GHC-62161]
+EmptyCase007.hs:34:7: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In a \case alternative:
         Patterns of type ‘Foo2 Int’ not matched: Foo2 (_, _)
 
-EmptyCase007.hs:40:7: error: [GHC-62161]
+EmptyCase007.hs:38:7: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In a \case alternative:
         Patterns of type ‘Foo2 Char’ not matched: Foo2 _
 
-EmptyCase007.hs:47:17: error: [GHC-62161]
+EmptyCase007.hs:45:17: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In a case alternative: Patterns of type ‘FA Char’ not matched: _
 
-EmptyCase007.hs:51:7: error: [GHC-62161]
+EmptyCase007.hs:49:7: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In a \case alternative:
         Patterns of type ‘Foo2 [Int]’ not matched:

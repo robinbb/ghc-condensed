@@ -7,21 +7,10 @@
 
 module Main
 where
-import Prelude (fromInteger)
-import Prelude (error)
-import Data.List (filter, length, (++))
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True))
-import Data.Eq (Eq((/=), (==)))
-import Data.Int (Int)
-import Text.Read (read)
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
-import Prelude (Num((*), (+), (-)))
+import Prelude
 import Control.Concurrent
 import Control.Concurrent.STM
 import System.Environment
-import Control.Monad
 
 type Key = Int
 

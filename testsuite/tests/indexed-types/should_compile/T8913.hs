@@ -2,7 +2,7 @@
 
 module T8913 where
 
-import Data.Int (Int)
+import Prelude
 
 import Data.Kind (Type)
 

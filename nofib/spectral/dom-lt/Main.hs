@@ -2,21 +2,12 @@
 
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.List (length, lines, map, sum)
-import Data.Function (flip, ($), (.))
-import Data.Functor ((<$>))
-import Data.Int (Int)
-import Text.Read (read)
-import System.IO (IO, print, readFile)
-import Prelude (Num((+)))
+import Prelude
 
 import System.Environment
 import Data.Bifunctor
 
 import Dom
-import Control.Monad
 
 -- Take a filename as input.
 -- Each line is expected to be a graph of the form (root, [(vertex, [successors])])

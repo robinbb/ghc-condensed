@@ -1,5 +1,5 @@
 module T11970A1 where
 
-import Data.Int (Int)
+import Prelude
 
 data Fail = Fail { a :: Int, b :: Int }

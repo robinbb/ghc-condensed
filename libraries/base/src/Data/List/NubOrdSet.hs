@@ -11,9 +11,7 @@ module Data.List.NubOrdSet (
   insert,
 ) where
 
-import Data.Bool (Bool(..))
-import GHC.Internal.Data.Function ((.))
-import GHC.Internal.Data.Ord (Ordering(..))
+import Prelude
 import qualified GHC.Essentials as Rebindable
 
 -- | Implemented as a red-black tree, a la Okasaki.

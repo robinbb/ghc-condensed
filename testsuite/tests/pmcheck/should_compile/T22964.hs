@@ -1,7 +1,7 @@
 {-# LANGUAGE TypeData #-}
 module X where
 
-import Data.Int (Int)
+import Prelude
 
 type data T1 a where
   A1 :: T1 Int

@@ -2,13 +2,7 @@ module Test.LocalTime.CalendarDiffTime (
     testCalendarDiffTime,
 ) where
 
-import Prelude (fromInteger, negate)
-
-import Data.Function (($))
-import Data.Eq (Eq)
-import Data.String (String)
-import Text.Read (Read, read)
-import Text.Show (Show(show))
+import Prelude
 
 import Data.Time
 import Test.Arbitrary ()

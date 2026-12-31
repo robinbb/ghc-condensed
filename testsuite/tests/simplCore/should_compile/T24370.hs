@@ -5,11 +5,7 @@
 
 module T24370 where
 
-import Data.Maybe (Maybe)
-import Data.Bool (Bool(False))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Prelude (error)
+import Prelude
 
 f :: (Eq a, Eq a) => a -> b -> Int
 f = error "urk"

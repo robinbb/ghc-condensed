@@ -2,8 +2,7 @@
 
 module Foo (A(B, C)) where
 
-import Data.Int (Int)
-import Data.String (String)
+import Prelude
 
 data A a = A
 

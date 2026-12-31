@@ -3,12 +3,7 @@ module Main where
 -- datatypes share field names
 
 
-import Prelude (fromInteger)
-import Data.Bool (Bool(False, True), not)
-import Data.Function (id)
-import Data.Int (Int)
-import Text.Show (Show)
-import System.IO (print)
+import Prelude
 data S = MkS { x :: Int }
   deriving Show
 

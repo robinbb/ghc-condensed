@@ -2,16 +2,7 @@
 
 module Main where
 
-import Control.Monad ((>>), (>>=))
-
-import Data.List ((++))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Show (Show)
-import System.IO (FilePath, IO, print)
-import Prelude (error)
+import Prelude
 
 import System.Directory
 

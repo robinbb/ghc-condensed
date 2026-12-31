@@ -1,6 +1,6 @@
 module ShouldCompile where
 
-import Prelude (error)
+import Prelude
 
 --              Killed GHC 6.0 in isCrossDllArg
 --

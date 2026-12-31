@@ -2,12 +2,7 @@
 
 module T20584b where
 
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Bool (otherwise)
-import Data.Ord (Ord((<), (>=)))
-import Data.String (String)
-import Prelude (Double, Num((*)))
+import Prelude
 
 import Text.Printf ( printf )
 

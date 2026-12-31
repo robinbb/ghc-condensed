@@ -1,7 +1,6 @@
 module T9580a( Dimensional ) where
 
-import Data.Int (Int)
-import Data.Eq (Eq((==)))
+import Prelude
 
 import Data.Kind (Type)
 

@@ -19,9 +19,7 @@ module System.Win32.Utils
   , fromTimeFormatPicture
   ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 import Control.Monad               ( unless )
 import Foreign.C.Types             ( CInt )

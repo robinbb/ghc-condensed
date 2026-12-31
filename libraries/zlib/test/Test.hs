@@ -1,20 +1,8 @@
 {-# LANGUAGE CPP #-}
 module Main where
 
-import Prelude (fromInteger, maybe, error)
+import Prelude
 import qualified Data.List.NonEmpty as NE
-
-import Data.List (all, map, replicate, zip, zipWith, (++))
-import Data.Maybe (Maybe(Just))
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (Bool(False, True), (&&), (||))
-import Data.Function (id, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((>), (>=)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Integral(div), Num((+)))
 
 import Codec.Compression.Zlib.Internal
 import qualified Codec.Compression.Zlib     as Zlib

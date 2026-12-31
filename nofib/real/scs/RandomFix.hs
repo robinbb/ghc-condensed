@@ -23,14 +23,7 @@
 module RandomFix(random) where
 
 
-import Prelude (fromInteger, negate)
-
-import Data.List (foldr, splitAt)
-import Data.Bool ((&&))
-import Data.Ord (Ord((<), (<=), (>)))
-import Data.Int (Int)
-import Prelude (Integer, Integral(div, divMod, mod, quot),
-                Num((*), (+), (-)), error, fromIntegral)
+import Prelude
 
 random :: (Integer, Integer) -> Integer -> [Integer]
 random (l, h) s =

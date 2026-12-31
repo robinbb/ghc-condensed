@@ -1,6 +1,4 @@
-import Data.Bool (Bool)
-import Prelude (Num((+), (*), abs, signum, fromInteger, negate))
-import Prelude (error)
+import Prelude
 instance Num Bool where
   (+) = error "+: not implemented"
   (*) = error "*: not implemented"

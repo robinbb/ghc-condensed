@@ -1,4 +1,2 @@
-import Prelude (fromInteger)
-import System.IO (print)
-import Prelude (Floating(cos))
+import Prelude
 main = print (cos 0)

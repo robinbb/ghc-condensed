@@ -1,8 +1,7 @@
 
 module T7641 where
 
-import Data.Function (($))
-import Text.Show (Show)
+import Prelude
 
 data Foo b = Foo deriving Show
 

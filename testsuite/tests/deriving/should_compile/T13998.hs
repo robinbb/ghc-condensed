@@ -2,11 +2,7 @@
 
 module T13998 where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Data.String (String)
+import Prelude
 
 import Data.Type.Equality
 

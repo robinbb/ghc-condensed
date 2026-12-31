@@ -18,9 +18,7 @@
 -----------------------------------------------------------------------------
 module System.Win32.Time.Internal where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 import System.Win32.Types   ( BOOL, DDWORD, DWORD, HANDLE, LARGE_INTEGER, LCID
                             , LONG, LPCTSTR, LPCWSTR, LPTSTR, LPWSTR, UINT, WORD

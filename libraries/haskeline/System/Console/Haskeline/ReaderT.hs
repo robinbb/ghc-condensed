@@ -10,7 +10,7 @@ module System.Console.Haskeline.ReaderT
       mapInputTEnv,
     ) where
 
-import Data.Function (flip, ($), (.))
+import Prelude
 
 import Control.Monad.Trans.Reader (ReaderT (ReaderT, runReaderT))
 import Data.IORef (IORef)

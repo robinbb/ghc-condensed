@@ -24,13 +24,7 @@ module Control.Concurrent.STM.TSem
   , signalTSemN
   ) where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.Eq (Eq)
-import Data.Ord (Ord((<=)))
-import System.IO (IO)
-import Prelude (Integer, Integral(toInteger), Num((+), (-)), ($!))
+import Prelude
 
 import Control.Concurrent.STM
 import Control.Monad

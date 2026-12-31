@@ -2,12 +2,7 @@
 {-# LANGUAGE PatternSynonyms #-}
 module DsIncompleteRecSel2 where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True))
-import Data.Char (Char)
-import Data.Int (Int)
+import Prelude
 
 data T a where
     T1 :: { x :: Bool } -> T a

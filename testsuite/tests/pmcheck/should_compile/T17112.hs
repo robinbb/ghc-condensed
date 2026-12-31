@@ -2,8 +2,7 @@
 {-# LANGUAGE ViewPatterns #-}
 {-# LANGUAGE FunctionalDependencies #-} module Main where
 
-import Data.Bool (Bool(True))
-import System.IO (IO, print)
+import Prelude
 import Data.Functor.Identity
 
 data HideArg f where

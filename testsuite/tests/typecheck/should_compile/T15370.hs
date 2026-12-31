@@ -2,8 +2,7 @@
 {-# LANGUAGE TypeOperators #-}
 module Bug where
 
-import Data.Either (Either)
-import Prelude (Num((+)))
+import Prelude
 
 import Data.Type.Equality
 

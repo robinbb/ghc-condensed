@@ -4,9 +4,7 @@ module Main where
 
 import Data.String (fromString)
 
-import Data.Maybe (Maybe)
-import Data.Function (($))
-import System.IO (IO, print)
+import Prelude
 
 import T17744A
 

@@ -11,13 +11,7 @@ module Distribution.Client.SetupHooks.CallHooksExe.Errors
   ) where
 
 -- Cabal
-import Prelude (fromInteger)
-
-import Data.List (concat,
-                  (++))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 import Distribution.Compat.Binary
   ( Binary )

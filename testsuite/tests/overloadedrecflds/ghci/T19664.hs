@@ -2,13 +2,7 @@
 
 module T19664 where
 
-import Data.Function (($), (.))
-import Data.Functor (Functor((<$)))
-import Control.Monad ((=<<))
-import Data.Int (Int)
-import Text.Show (Show)
-import System.IO (print)
-import Prelude (undefined)
+import Prelude
 
 import Language.Haskell.TH
 

@@ -1,12 +1,6 @@
 module Main where
 
-import Control.Monad ((>>))
-
-import Data.List (null)
-import Control.Monad (mapM_)
-import Data.Eq (Eq((/=)))
-import Data.Bounded (Bounded(maxBound, minBound))
-import System.IO (IO, print, putStrLn)
+import Prelude
 
 import GHC.Types.Unique
 

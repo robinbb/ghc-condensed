@@ -2,15 +2,9 @@
 
 module T13784 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show(show))
+import Prelude
 
 import Data.Kind (Type)
-import Data.Monoid ((<>))
 
 data Product :: [Type] -> Type where
     (:*) :: a -> Product as -> Product (a : as)

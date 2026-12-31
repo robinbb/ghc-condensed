@@ -3,9 +3,7 @@
 
 module T11342d where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Char (Char)
-import Data.Ord (Ordering(EQ, LT))
+import Prelude
 
 import GHC.TypeLits
 import Data.Type.Equality

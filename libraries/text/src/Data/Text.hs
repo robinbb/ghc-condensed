@@ -222,14 +222,13 @@ module Data.Text
     , measureOff
     ) where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
+import Prelude hiding (all, any, break, concat, concatMap, drop, dropWhile,
+                       elem, filter, foldl, foldl', foldl1, foldr, foldr1,
+                       length, lines, map, maximum, minimum, null,
+                       replicate, reverse, scanl, scanl1, scanr, scanr1,
+                       show, span, splitAt, take, takeWhile, unlines,
+                       unwords, words, zip, zipWith)
 
-import Prelude (Char, Bool(..), Int, Maybe(..), String,
-                Eq, (/=), Ord(..), Ordering(..), (++),
-                Monad(..), pure, Read(..), Show,
-                (&&), (||), (+), (-), (.), ($), ($!), (>>),
-                not, return, otherwise, quot)
 import Control.DeepSeq (NFData(rnf))
 #if defined(ASSERTS)
 import Control.Exception (assert)
@@ -245,7 +244,6 @@ import qualified Data.List as L
 import qualified Data.List.NonEmpty as NonEmptyList
 import Data.Binary (Binary(get, put))
 import Data.Binary.Put (putBuilder)
-import Data.Monoid (Monoid(..))
 import Data.Semigroup (Semigroup(..))
 import Data.String (IsString(..))
 import Data.Text.Internal.ArrayUtils (memchr)

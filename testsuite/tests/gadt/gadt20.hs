@@ -5,10 +5,7 @@
 
 module Foo where
 
-import Data.Bool (Bool)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Integer)
+import Prelude
 
 import Data.Kind (Type)
 

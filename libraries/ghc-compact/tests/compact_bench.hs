@@ -1,13 +1,5 @@
-import Control.Monad (fail, (>>))
-import Prelude (fromInteger)
-import Data.List (map)
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Control.Monad (void, Monad(return, (>>=)))
-import Data.String (String)
-import Text.Read (read)
-import System.IO (IO, print)
-import Prelude (Double, Integer, Num((*), (+)), realToFrac)
+import Prelude
+import Control.Monad (void)
 import Control.Exception
 import GHC.Compact
 import qualified Data.Map as Map

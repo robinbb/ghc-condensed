@@ -6,9 +6,7 @@
 --
 module ShouldSucceed where
 
-import Data.Bool (Bool(True), (&&))
-import Data.Ord (Ord((<)))
-import Data.Int (Int)
+import Prelude
 
 class Foo a where
     op1 :: a -> Bool

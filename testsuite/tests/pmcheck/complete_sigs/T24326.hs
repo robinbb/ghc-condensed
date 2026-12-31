@@ -3,10 +3,7 @@
 
 module T24326 where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True))
-import Data.Int (Int)
+import Prelude
 
 data family Foo
 data instance Foo = A | B

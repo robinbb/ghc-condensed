@@ -5,13 +5,7 @@
 -- #23021 was opened because we had fusion rules in place that did not maintain
 -- this property.
 
-import Control.Monad ((>>))
-import Prelude (fromInteger, maybe, error)
-import Data.List (drop, dropWhile)
-import Data.Function (($), (.))
-import Data.Ord (Ord((<)))
-import Data.Int (Int)
-import System.IO (IO, print)
+import Prelude
 import qualified Data.List.NonEmpty as NE
 dropWhile2 :: Int -> [Int] -> [Int]
 dropWhile2 n = dropWhile (< n) . dropWhile (< n)

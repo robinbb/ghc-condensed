@@ -5,7 +5,7 @@
 
 module Main (main) where
 
-import System.IO (IO, putStrLn)
+import Prelude hiding (exp)
 
 class Sat a where
     dict :: a -- Holds a default value

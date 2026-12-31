@@ -1,7 +1,7 @@
 
 module T13988 where
 
-import Prelude (type (~))
+import Prelude
 
 import Data.Kind
 

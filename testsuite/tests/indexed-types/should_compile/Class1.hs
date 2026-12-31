@@ -3,10 +3,9 @@
 
 module Class1 where
 
-import Data.Maybe (Maybe(Nothing))
+import Prelude
 
 import Data.Kind (Type)
-import Prelude (error)
 
 class C a where
   foo :: a x -> a y

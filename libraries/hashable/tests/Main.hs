@@ -3,8 +3,7 @@
 
 module Main (main) where
 
-import Data.Function (($))
-import System.IO (IO)
+import Prelude
 
 import Properties (properties)
 import Regress (regressions)

@@ -2,9 +2,7 @@
 
 module Foo where
 
-import Data.Char (Char)
-import Control.Monad (mapM_)
-import System.IO (IO, putChar)
+import Prelude
 
 newtype Foo x = Foo x
 -- data Foo x = Foo x -- this works

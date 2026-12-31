@@ -3,7 +3,7 @@
 {-# LANGUAGE MagicHash #-}
 module Data.Text.Internal.ByteStringCompat (mkBS, withBS) where
 
-import Data.Int (Int)
+import Prelude
 
 import Data.ByteString.Internal (ByteString (..))
 import Data.Word (Word8)

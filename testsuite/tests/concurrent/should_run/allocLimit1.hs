@@ -1,11 +1,6 @@
 module Main (main) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (length)
-import System.IO (print)
-import Prelude (Num((*)))
+import Prelude
 
 import GHC.Conc
 

@@ -7,9 +7,7 @@
 
 module Main where
 
-import Control.Monad ((>>=))
-
-import System.IO (readFile)
+import Prelude
 
 import Parse
 import Eval

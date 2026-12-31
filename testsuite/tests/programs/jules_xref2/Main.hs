@@ -2,20 +2,7 @@
 
 module Main where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.List (foldl, lines, (++))
-import Data.Bool (otherwise, (&&), (||))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (<=), (>), (>=)))
-import Data.Enum (Enum(fromEnum, toEnum))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (getContents, putStr, readFile)
-import Prelude (Num((+), (-)), error)
+import Prelude
 
 import Control.Exception (IOException, catch)
 

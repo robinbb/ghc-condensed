@@ -3,7 +3,7 @@
 
 module Lib where
 
-import Data.String (String)
+import Prelude
 
 type List = []
 

@@ -1,9 +1,7 @@
 -- This is nofib/smp/threads006.  It fails in GHC 7.8.2 with a GC crash.
 
 {-# OPTIONS_GHC -O2 #-}
-import Data.List (map)
-import Data.Function (($))
-import Text.Read (read)
+import Prelude
 import System.IO
 import System.Environment
 import Control.Monad

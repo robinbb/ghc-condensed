@@ -1,8 +1,6 @@
 module T26642 ( saveClobberedTemps , Loc(..)) where
 
-import Control.Monad ((>>=))
-
-import Prelude   ( IO, Bool(..), Int, return )
+import Prelude
 
 -------------------------------------------------------------------------------
 

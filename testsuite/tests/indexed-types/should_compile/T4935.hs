@@ -1,8 +1,6 @@
 module T4935 where
 
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Prelude (type (~))
+import Prelude
 
 data TFalse
 data TTrue

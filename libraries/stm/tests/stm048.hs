@@ -1,14 +1,6 @@
 module Main where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import Prelude (Num((+), (-)))
+import Prelude
 
 import GHC.Conc
 import Control.Exception

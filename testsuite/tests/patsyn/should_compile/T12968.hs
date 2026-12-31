@@ -3,7 +3,7 @@
 
 module T12968 where
 
-import Prelude (undefined, type (~))
+import Prelude
 
 data TypeRep (a :: k)
 

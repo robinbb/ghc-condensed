@@ -1,6 +1,6 @@
 module T24806 ( go ) where
 
-import Prelude (undefined)
+import Prelude
 
 data List a = Nil | Cons a !(List a) -- deriving Show
 

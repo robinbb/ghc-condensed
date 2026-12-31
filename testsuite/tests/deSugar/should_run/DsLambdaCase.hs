@@ -1,14 +1,7 @@
 
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (curry)
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import System.IO (print)
+import Prelude
 
 f = curry $ \case (Just x,  Left y)            -> Just (x, y)
                   (Nothing, Right y) | y == 99 -> Just (0, "99")

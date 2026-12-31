@@ -1,6 +1,6 @@
 module Lib where
 
-import Data.Bool (Bool(False), otherwise)
+import Prelude
 
 f :: () -> ()
 f _

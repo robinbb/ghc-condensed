@@ -3,7 +3,7 @@
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE UnboxedSums #-}
 
-import System.IO (print)
+import Prelude
 import GHC.Exts (Int#)
 import GHC.Types
 import Data.Coerce (coerce)

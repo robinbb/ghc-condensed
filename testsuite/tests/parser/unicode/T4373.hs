@@ -1,7 +1,5 @@
 module ShouldCompile where
 
-import Prelude (fromInteger)
-
-import Prelude (Num((+)))
+import Prelude
 
 test = let v₂ = (+) in v₂ 1 3

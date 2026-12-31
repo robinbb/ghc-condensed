@@ -2,10 +2,7 @@
 
 module InlinePatSyn_NoInlineBuilder where
 
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left))
-import Prelude (Num((+)))
+import Prelude
 
 -- Pattern with "NOINLINE" pragma, neither builder nor matcher should be inlined
 pattern NonInlinablePattern a = Left a

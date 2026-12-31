@@ -4,7 +4,7 @@
 
 module Foo where
 
-import Prelude (undefined)
+import Prelude
 
 foo :: (forall a. a -> b) -> b
 foo (f :: forall a. a -> b) = f undefined :: b

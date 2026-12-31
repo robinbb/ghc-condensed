@@ -2,10 +2,7 @@
 
 module T21115b where
 
-import Prelude (fromInteger, fromRational)
-
-import Data.Function (($))
-import Control.Monad (Monad(return))
+import Prelude
 
 import GHC.Exts (Double#, Int#)
 import Language.Haskell.TH.Syntax

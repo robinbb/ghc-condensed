@@ -1,8 +1,7 @@
 
 module ClassEqContext  where 
 
-import Data.Char (Char)
-import Prelude (type (~))
+import Prelude
 
 class a ~ b => C a b
 

@@ -1,7 +1,5 @@
 -- !!! tests for large character values in literals
-import Control.Monad ((>>))
-import Data.List (map)
-import System.IO (print)
+import Prelude
 import Data.Char
 main = do
   print (ord '\xffff')

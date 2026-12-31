@@ -2,9 +2,7 @@
 -- without standalone kind signatures: warnings
 module T22826 where
 
-import Data.Bool (Bool)
-import Data.Functor (Functor)
-import Data.Int (Int)
+import Prelude
 
 import Data.Kind (Type)
 

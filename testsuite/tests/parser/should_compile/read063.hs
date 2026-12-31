@@ -2,7 +2,7 @@
 
 --module Foo where
 
-import System.IO (print)
+import Prelude
 import GHC.Exts
 
 --you can use this if you want to test running it...

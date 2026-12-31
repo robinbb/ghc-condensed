@@ -38,19 +38,7 @@ module GenUtils (
       combinePairs,
       formatText , deSucc) where
 
-import Prelude (fromInteger, maybe)
-
-import Data.List (elem, foldr, iterate, length, map, maximum, minimum,
-                  null, reverse, take, unwords, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True), otherwise, (&&), (||))
-import Data.Function ((.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(max, (<=)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show)
-import Prelude (Integral(div), Num((+), (-)), error)
+import Prelude
 
 import Data.Array -- 1.3
 

@@ -2,15 +2,7 @@
 -- (got this in mid-1993; don't remember why.  WDP 95/02)
 --
 
-import Prelude (fromInteger)
-import Data.List (iterate, map, take)
-import Data.Tuple (snd)
-import Data.Function ((.))
-import Data.Int (Int)
-import Text.Show (Show(showsPrec), showChar, showString)
-import System.IO (putStr)
-import Prelude (Float, Fractional((/)), Integral(mod), Num((*), (+)),
-                RealFrac(properFraction), fromIntegral)
+import Prelude
 random_numbers :: (Int, Int, Int) -> [Float]
 random_numbers (s1,s2,s3)
     =  map (snd . properFraction . combine) (iterate f (s1,s2,s3))

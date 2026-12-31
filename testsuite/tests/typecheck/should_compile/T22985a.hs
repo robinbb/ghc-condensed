@@ -1,6 +1,6 @@
 module T22985a where
 
-import Data.Eq (Eq)
+import Prelude
 
 type Phase n = n
 

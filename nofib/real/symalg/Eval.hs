@@ -1,15 +1,6 @@
 module Eval (eval,getPrec) where
 
-import Prelude (fromInteger, negate)
-import Prelude (error)
-
-import Data.List (map)
-import Data.Bool (Bool(False, True))
-import Data.String (String)
-import Text.Read (read)
-import Text.Show (Show(show))
-import Prelude (Floating(sqrt), Fractional((/)), Integer,
-                Num((*), (+), (-)))
+import Prelude hiding (elem)
 
 import BasicNumber
 import BasicNumberApprox

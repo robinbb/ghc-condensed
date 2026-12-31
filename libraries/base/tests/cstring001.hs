@@ -1,10 +1,4 @@
-import Prelude (fromInteger)
-import Data.List (replicate, (++))
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (error)
+import Prelude
 import Control.Monad
 import Foreign.C.String
 

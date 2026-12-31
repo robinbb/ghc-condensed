@@ -1,15 +1,15 @@
-T7857.hs:15:11: error: [GHC-39999]
+T7857.hs:10:11: error: [GHC-39999]
     • Could not deduce ‘PrintfType a0’ arising from a use of ‘printf’
       from the context: PrintfArg p
         bound by the inferred type of g :: PrintfArg p => p -> b
-        at T7857.hs:15:1-21
+        at T7857.hs:10:1-21
       The type variable ‘a0’ is ambiguous
       Potentially matching instances:
+        instance [safe] (a ~ ()) => PrintfType (IO a)
+          -- Defined in ‘Text.Printf’
         instance [safe] (PrintfArg a, PrintfType r) => PrintfType (a -> r)
           -- Defined in ‘Text.Printf’
-        instance [safe] IsChar c => PrintfType [c]
-          -- Defined in ‘Text.Printf’
-        ...plus one instance involving out-of-scope types
+        ...plus one other
         (use -fprint-potential-instances to see them all)
     • In the second argument of ‘($)’, namely ‘printf "" i’
       In the expression: f $ printf "" i

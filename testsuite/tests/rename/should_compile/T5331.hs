@@ -2,9 +2,7 @@
 
 module Foo where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 data T a 
 

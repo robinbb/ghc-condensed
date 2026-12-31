@@ -1,6 +1,6 @@
 module T8329_Com where
 
-import Data.String (String)
+import Prelude
 
 import Data.String (fromString)
 

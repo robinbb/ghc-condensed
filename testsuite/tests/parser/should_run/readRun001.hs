@@ -4,14 +4,7 @@
 -- Make sure the parsing is actually the correct
 -- one by running this after it's compiled.
 
-import Data.Eq ((==))
-import Control.Monad ((>>))
-import Prelude (fromInteger, negate)
-import Prelude (error)
-import Data.Bool (Bool(True))
-import System.IO (print)
-import Data.Function (const)
-import Prelude (Num((*), (+), abs), undefined, (^))
+import Prelude hiding ((-))
 import qualified Prelude (Num((-)))
 negatedExpression = -(3 + 4)
 

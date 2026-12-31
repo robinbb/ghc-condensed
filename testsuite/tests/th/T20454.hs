@@ -1,11 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module Main where
 
-import Data.Function (($), (.))
-import Control.Monad (Monad((>>), (>>=)))
-import Control.Applicative (Applicative(pure))
-import System.IO (putStrLn)
-import Prelude (Fractional((/)))
+import Prelude
 
 import Language.Haskell.TH
 

@@ -1,16 +1,6 @@
 module Main where
 
-import Control.Monad ((>>))
-
-import Data.List (repeat, take)
-import Data.Bool (Bool(False, True))
-import Data.Function (($), (.))
-import Data.Bounded (Bounded(minBound))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show(show), shows)
-import System.IO (IO, putStrLn)
+import Prelude
 
 import Data.Char
 import Data.Foldable

@@ -1,14 +1,7 @@
 
 module ShouldCompile where
 
-import Data.Eq ((==))
-import Prelude (fromInteger, fromRational)
-import Prelude (error)
-
-import Data.Bool (Bool(False, True))
-import Data.Char (Char)
-import Data.Int (Int)
-import Prelude (Float, undefined)
+import Prelude
 
 class C3 a where
   data S3  a            -- kind is optional

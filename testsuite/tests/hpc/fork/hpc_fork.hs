@@ -1,10 +1,6 @@
 module Main where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import System.IO (print)
+import Prelude
 
 import System.Posix.Process
 import Control.Concurrent

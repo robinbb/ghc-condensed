@@ -4,18 +4,7 @@ module UnitTests.Distribution.Client.Init.Golden
   ( tests
   ) where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True))
-import Data.Function (($), (.))
-import Control.Monad (Monad(return))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show(show))
-import System.IO (IO)
+import Prelude
 
 import Test.Tasty
 import Test.Tasty.Golden
@@ -24,9 +13,6 @@ import Test.Tasty.HUnit
 import qualified Data.ByteString.Lazy.Char8 as BS8
 import Data.List.NonEmpty (fromList)
 import Data.List.NonEmpty as NEL (NonEmpty, drop)
-#if __GLASGOW_HASKELL__ < 804
-import Data.Semigroup ((<>))
-#endif
 
 import Distribution.CabalSpecVersion
 import Distribution.Client.Init.FlagExtractors

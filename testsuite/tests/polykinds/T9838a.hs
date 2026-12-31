@@ -2,10 +2,7 @@
 
 module T9838a where
 
-import Data.Bool (Bool)
-import Data.Eq (Eq)
-import Data.Int (Int)
-import Text.Show (Show)
+import Prelude
 
 type EqShow a = (Eq a, Show a)
 

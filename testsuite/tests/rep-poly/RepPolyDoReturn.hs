@@ -2,7 +2,7 @@
 module RepPolyDoReturn where
 
 import GHC.Exts
-import Prelude ( undefined )
+import Prelude hiding (return)
 
 return :: forall rep (ma :: TYPE rep). () -> ma
 return = undefined

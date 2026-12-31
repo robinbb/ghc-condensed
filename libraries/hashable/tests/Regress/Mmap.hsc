@@ -2,15 +2,7 @@
 
 module Regress.Mmap (regressions) where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.Function (flip, ($))
-import Data.Functor (Functor(fmap))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (Num((*), (-)), fromIntegral)
+import Prelude
 
 #include <sys/mman.h>
 

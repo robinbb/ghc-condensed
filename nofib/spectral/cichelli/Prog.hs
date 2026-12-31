@@ -1,17 +1,6 @@
 module Prog(prog) where
 
-import Prelude (fromInteger)
-
-import Data.List (map, take, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function ((.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>=)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show, showList, showsPrec), showChar, showParen,
-                  showString, shows)
-import Prelude (Integral(mod), Num((+)))
+import Prelude
 
 -- ************** SeqSer *************
 

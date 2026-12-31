@@ -1,9 +1,7 @@
 {-# OPTIONS_GHC -fdefer-type-errors -Wno-deferred-type-errors #-}
 
 module T9834 where
-import Data.Function ((.))
-import Data.Functor (Functor)
-import Control.Applicative
+import Prelude
 import Data.Functor.Identity
 
 type Nat f g = forall a. f a -> g a

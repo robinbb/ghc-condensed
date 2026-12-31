@@ -2,7 +2,7 @@
 
 module T18572 where
 
-import Data.Bool (Bool(False, True))
+import Prelude
 
 True = True -- no warning
 

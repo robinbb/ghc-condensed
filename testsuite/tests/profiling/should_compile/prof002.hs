@@ -3,12 +3,7 @@
 
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.List (zip)
-import Data.Bool (Bool(False, True))
-import Text.Show (Show(show))
-import System.IO (print)
+import Prelude
 
 x = f [1..5] (f [2..] [3..])
 

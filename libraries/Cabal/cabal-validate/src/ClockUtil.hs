@@ -8,13 +8,7 @@ module ClockUtil
   ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Functor ((<$>))
-import Data.Ord (Ord((>=)))
-import Data.String (String)
-import System.IO (IO)
-import Prelude (Num((*)))
+import Prelude
 
 import Data.Time.Clock (DiffTime, secondsToDiffTime)
 import Data.Time.Clock.System (getSystemTime, systemToTAITime)

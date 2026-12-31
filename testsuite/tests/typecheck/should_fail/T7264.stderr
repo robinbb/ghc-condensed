@@ -1,4 +1,4 @@
-T7264.hs:19:23: error: [GHC-91028]
+T7264.hs:14:23: error: [GHC-91028]
     • Couldn't match type ‘p’ with ‘forall r. r -> String’
       Expected: Maybe (forall r. r -> String)
         Actual: Maybe p
@@ -6,11 +6,11 @@ T7264.hs:19:23: error: [GHC-91028]
       with a type involving polytypes: forall r. r -> String
       ‘p’ is a rigid type variable bound by
         the inferred type of mkFoo2 :: p -> Maybe Foo
-        at T7264.hs:19:1-32
+        at T7264.hs:14:1-32
     • In the second argument of ‘mmap’, namely ‘(Just val)’
       In the expression: mmap Foo (Just val)
       In an equation for ‘mkFoo2’: mkFoo2 val = mmap Foo (Just val)
     • Relevant bindings include
-        val :: p (bound at T7264.hs:19:8)
-        mkFoo2 :: p -> Maybe Foo (bound at T7264.hs:19:1)
+        val :: p (bound at T7264.hs:14:8)
+        mkFoo2 :: p -> Maybe Foo (bound at T7264.hs:14:1)
 

@@ -1,9 +1,7 @@
 
 module T7804 where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 type family F f a
 

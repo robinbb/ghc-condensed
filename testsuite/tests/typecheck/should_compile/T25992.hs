@@ -2,8 +2,7 @@
 
 module T25992 where
 
-import Data.Eq (Eq)
-import Data.Semigroup (Semigroup((<>)))
+import Prelude
 
 data P a = P
 

@@ -1,9 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T13642 where
 
-import Control.Monad (Monad((>>=)))
-import Data.Int (Int)
-import System.IO (IO, putStrLn)
+import Prelude
 
 import Data.Kind (Type)
 import Language.Haskell.TH (stringE, pprint)

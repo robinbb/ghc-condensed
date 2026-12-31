@@ -3,13 +3,7 @@
 
 module T21720 where
 
-import Control.Monad ((>>=))
-
-import Data.Maybe (Maybe(Nothing))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure, (<*>)))
-import System.IO (IO)
-import Prelude (Integer)
+import Prelude
 
 import Language.Haskell.TH
 

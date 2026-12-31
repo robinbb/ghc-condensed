@@ -1,9 +1,6 @@
 module Main (main) where
 
-import Prelude (fromInteger)
-
-import System.IO (IO, print)
-import Prelude (Num((-)))
+import Prelude
 
 import Numeric.Natural
 

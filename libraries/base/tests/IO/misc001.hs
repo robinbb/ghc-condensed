@@ -1,5 +1,4 @@
-import Control.Monad (fail, (>>=), (>>))
-import Control.Monad (Monad(return))
+import Prelude
 import System.IO
 
 import Data.Char          (toUpper)

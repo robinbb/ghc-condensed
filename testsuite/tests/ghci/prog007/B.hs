@@ -1,6 +1,6 @@
 module B where
 
-import Text.Show (Show)
+import Prelude
 
 import A
 

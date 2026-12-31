@@ -1,13 +1,6 @@
 -- This test is a very simple exercise of continuation capture and restore.
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-import Data.List ((++))
-import Data.Function (($))
-import Control.Monad ((=<<))
-import Control.Applicative (Applicative(pure))
-import System.IO (IO, print)
-import Prelude (Integer)
+import Prelude
 import ContIO
 
 example :: IO [Integer]

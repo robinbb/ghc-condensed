@@ -1,15 +1,7 @@
 {-# LANGUAGE PatternSynonyms #-}
 module T11667 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool)
-import Data.Eq (Eq)
-import Text.Show (Show)
-import Prelude (Num, type (~))
+import Prelude
 
 {-
 The following four pattern synonym declarations should give valid

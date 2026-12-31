@@ -12,17 +12,7 @@ module Main (
   main
 ) where
 
-import Prelude (fromInteger)
-
-import Data.List (or)
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Bool (Bool(False))
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import System.IO (print)
-import Prelude (Integral(mod))
+import Prelude
 
 import Data.List (find)
 

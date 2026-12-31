@@ -2,7 +2,7 @@ module Cpr001
     (intpInstr) where
 
 import Cpr001_imp
-import Prelude (error)
+import Prelude
 
 -- -------------------------------------------------------------------
 

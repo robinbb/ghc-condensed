@@ -1,15 +1,7 @@
 {-# LANGUAGE RecordWildCards #-}
 module T15957 where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Ord (Ord((<)))
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (Num((+)))
+import Prelude
 
 data P = P { x :: Int, y :: Int }
 

@@ -2,11 +2,7 @@
 
 module T14045b where
 
-import Data.Functor (Functor)
-import Control.Monad (Monad)
-import Control.Applicative (Applicative)
-import Data.Int (Int)
-import System.IO (IO)
+import Prelude
 
 import Data.Kind ( Type )
 

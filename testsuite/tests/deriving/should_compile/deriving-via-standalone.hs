@@ -4,13 +4,11 @@
 {-# LANGUAGE StandaloneDeriving #-}
 module DerivingViaStandalone where
 
-import Data.Functor (Functor)
+import Prelude
 
 import Data.Kind (Type)
-import Control.Applicative
 import Data.Functor.Compose
 import Data.Proxy
-import Data.Semigroup
 
 newtype App (f :: Type -> Type) a = App (f a)
   deriving newtype

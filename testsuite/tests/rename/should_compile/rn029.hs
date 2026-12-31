@@ -1,9 +1,7 @@
 -- !!! Checking that lazy name clashing works.
 module ShouldCompile where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 import Data.List ( reverse )
 

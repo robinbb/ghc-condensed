@@ -1,6 +1,6 @@
 module A (message) where
 
-import Data.String (String)
+import Prelude
 
 message :: String
 message = "Hello!!"

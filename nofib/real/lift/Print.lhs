@@ -1,16 +1,7 @@
 > module Print where
 
 
-> import Data.Eq ((==))
-> import Prelude (fromInteger)
-> import Prelude (error)
-> import Data.List (foldr, map)
-> import Data.Bool (Bool(False, True), otherwise)
-> import Data.Char (Char)
-> import Data.Function ((.))
-> import Data.Int (Int)
-> import Text.Show (Show(show))
-> import Prelude (Integer, Num((+), (-)))
+> import Prelude hiding (foldr1)
 > import LambdaLift
 
 This section gives a small pretty-printer for the language.

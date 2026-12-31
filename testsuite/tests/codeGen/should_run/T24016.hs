@@ -1,10 +1,6 @@
 module Main (main) where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
+import Prelude
 
 data Command
   = Command1

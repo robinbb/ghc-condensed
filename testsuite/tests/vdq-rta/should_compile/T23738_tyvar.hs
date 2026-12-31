@@ -2,7 +2,7 @@
 
 module T23738_tyvar where
 
-import Prelude (type (~))
+import Prelude
 
 import Data.Kind (Type)
 

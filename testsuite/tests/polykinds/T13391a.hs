@@ -1,7 +1,6 @@
 module T13391a where
 
-import Data.Int (Int)
-import Prelude (type (~))
+import Prelude
 
 -- this caused a panic during the work on T13391.
 

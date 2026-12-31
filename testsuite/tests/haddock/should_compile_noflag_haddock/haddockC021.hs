@@ -20,7 +20,7 @@ z
 
 ) where
 
-import Data.Bool (Bool(False, True))
+import Prelude
 
 x = True
 y = False

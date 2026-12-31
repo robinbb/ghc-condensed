@@ -1,4 +1,4 @@
-T21906.hs:18:34: error: [GHC-55287]
+T21906.hs:16:34: error: [GHC-55287]
     • The result of the third argument of the primop ‘keepAlive#’
       does not have a fixed runtime representation.
       Its type is:
@@ -12,7 +12,7 @@ T21906.hs:18:34: error: [GHC-55287]
       In the expression: keepAlive# val s f
       In an equation for ‘test1’: test1 val s f = keepAlive# val s f
 
-T21906.hs:25:32: error: [GHC-55287]
+T21906.hs:23:32: error: [GHC-55287]
     • The result of the first argument of the primop ‘catch#’
       does not have a fixed runtime representation.
       Its type is:
@@ -27,7 +27,7 @@ T21906.hs:25:32: error: [GHC-55287]
       In an equation for ‘test2’:
           test2 action handle s = catch# action handle s
 
-T21906.hs:34:31: error: [GHC-55287]
+T21906.hs:32:31: error: [GHC-55287]
     • The result of the first argument of the first argument of the second argument of the primop ‘control0#’
       does not have a fixed runtime representation.
       Its type is:
@@ -41,7 +41,7 @@ T21906.hs:34:31: error: [GHC-55287]
       In the expression: control0# tag f s
       In an equation for ‘test3’: test3 tag f s = control0# tag f s
 
-T21906.hs:39:19: error: [GHC-55287]
+T21906.hs:37:19: error: [GHC-55287]
     • The result of the first argument of the primop ‘fork#’
       does not have a fixed runtime representation.
       Its type is:

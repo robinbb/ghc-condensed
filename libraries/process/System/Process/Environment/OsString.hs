@@ -10,8 +10,7 @@ module System.Process.Environment.OsString (
     getEnvironment,
     ) where
 
-import Data.Maybe (Maybe)
-import System.IO (IO)
+import Prelude
 
 import Data.Coerce (coerce)
 -- filepath is 1.5 or later here, where the type lives in os-string

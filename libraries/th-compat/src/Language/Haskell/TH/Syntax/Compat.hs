@@ -71,13 +71,7 @@ module Language.Haskell.TH.Syntax.Compat (
   , makeRelativeToProject
   ) where
 
-import Data.List ((++))
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor)
-import Control.Monad (Monad, MonadFail(fail))
-import Control.Applicative (Applicative(pure))
-import Data.String (String)
-import Prelude (error, type (~))
+import Prelude
 
 import qualified Control.Monad.Fail as Fail
 import Control.Monad.IO.Class (MonadIO(..))

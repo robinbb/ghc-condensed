@@ -5,20 +5,11 @@ module UnitTests.Options
   )
 where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return))
-import Data.Int (Int)
+import Prelude
 
 import Data.Proxy
 
 import Test.Tasty.Options
-import Text.Show (show)
 
 {-------------------------------------------------------------------------------
   Test options

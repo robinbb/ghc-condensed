@@ -1,12 +1,6 @@
 module Main where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Data.Int (Int)
-import System.IO (print)
-import Prelude (Integer, Num((+)))
+import Prelude
 
 -- Stack overflow if the tail recursion does not work
 

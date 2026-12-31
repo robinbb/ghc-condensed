@@ -1,6 +1,6 @@
 module ShouldSucceed where
 
-import Data.Bool (Bool(True))
+import Prelude
 
 h x = f (f True x) x 
 f x y = if x then y else (g y x)

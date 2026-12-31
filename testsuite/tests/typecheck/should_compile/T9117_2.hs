@@ -1,7 +1,7 @@
 module T9117_2 where
 
 
-import Data.Int (Int)
+import Prelude
 
 import Data.Coerce
 

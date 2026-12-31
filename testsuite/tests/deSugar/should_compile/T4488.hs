@@ -2,10 +2,7 @@
 
 module T4488 where
 
-import Data.Int (Int)
-import Data.Ratio (Rational)
-import Prelude (Float, Integer, Integral(toInteger), Real(toRational),
-                fromIntegral, realToFrac)
+import Prelude
 
 -- ok1 :: Int -> Float
 ok1 x = fromIntegral x

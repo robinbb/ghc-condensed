@@ -1,15 +1,8 @@
 {-# LANGUAGE Haskell2010 #-}
 {-# LANGUAGE ViewPatterns #-}
 
-import Control.Monad (fail, (>>=), (>>))
-import Data.List (map, takeWhile, unlines, (++))
+import Prelude hiding (mod)
 import qualified Data.List.NonEmpty as NE
-import Data.Bool (Bool(False))
-import Data.Function (($), (.))
-import Control.Monad (mapM_)
-import Data.Eq (Eq((/=)))
-import Data.String (String)
-import Prelude (error)
 import GHC
 import GHC.Driver.Make
 import GHC.Driver.Session
@@ -19,7 +12,6 @@ import GHC.Unit.Finder
 
 import Control.Monad.IO.Class (liftIO)
 import Data.List (sort, stripPrefix)
-import Data.Maybe
 
 import System.Environment
 import System.Directory

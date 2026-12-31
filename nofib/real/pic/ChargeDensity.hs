@@ -5,11 +5,7 @@
 --
 module ChargeDensity (chargeDensity) where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Prelude (Integral(rem), Num((*), (+), (-)), RealFrac(truncate),
-                fromIntegral)
+import Prelude
 
 import  PicType
 import  Consts

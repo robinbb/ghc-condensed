@@ -1,10 +1,6 @@
 {-# LANGUAGE AllowAmbiguousTypes, TypeOperators #-}
 
-import Prelude (fromInteger)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Int (Int)
-import System.IO (IO, print)
-import Prelude (Double, error)
+import Prelude
 import Data.Kind
 import Data.Typeable
 

@@ -1,12 +1,6 @@
 module Main (main) where
 
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import System.IO (IO, print)
-import Prelude (Integral(toInteger))
+import Prelude
 
 import Data.Bits
 import Data.Word

@@ -1,10 +1,7 @@
 {-# OPTIONS_GHC -O2 -ddump-simpl -dno-typeable-binds -dsuppress-all -dsuppress-uniques #-}
 module T22152b where
 
-import Prelude (fromInteger)
-
-import Data.Bounded (Bounded(maxBound))
-import Prelude (Integral(quot))
+import Prelude
 
 import Data.Int
 import Data.Word

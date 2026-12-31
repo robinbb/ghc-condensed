@@ -2,13 +2,7 @@
 
 module Main where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.Function (id, ($))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (IO, print)
+import Prelude
 
 main :: IO ()
 main =  do

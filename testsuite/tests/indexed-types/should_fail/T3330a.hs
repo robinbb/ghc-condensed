@@ -4,12 +4,7 @@
 
 module T3330a where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Tuple (snd)
-import Prelude (error)
+import Prelude
 
 import Data.Kind (Type)
 

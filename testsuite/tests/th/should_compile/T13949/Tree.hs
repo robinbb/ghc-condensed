@@ -1,7 +1,6 @@
 module Tree where
 
-import Data.Maybe (Maybe)
-import Data.Int (Int)
+import Prelude
 
 import These
 

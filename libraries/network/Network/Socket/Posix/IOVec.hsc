@@ -6,11 +6,7 @@ module Network.Socket.Posix.IOVec
     , withIOVec
     ) where
 
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import System.IO (IO)
-import Prelude (fromIntegral)
+import Prelude
 
 import Foreign.Marshal.Array (allocaArray)
 

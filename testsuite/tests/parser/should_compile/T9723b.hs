@@ -5,7 +5,7 @@
 
 module ShouldCompile where
 
-import Data.Bool (Bool(True))
+import Prelude
 
 -- tab in middle of line
 tab1	= 'a'

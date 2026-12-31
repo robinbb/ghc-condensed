@@ -2,7 +2,7 @@
 
 module T6031 where
 
-import Text.Show (Show)
+import Prelude
 
 import T6031a
 

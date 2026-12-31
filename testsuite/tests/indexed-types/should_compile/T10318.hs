@@ -2,9 +2,7 @@
 
 module T10318 where
 
-import Data.Function (id)
-import Data.Ratio (Rational)
-import Prelude (Fractional, Integer, Num(fromInteger), type (~))
+import Prelude
 
 import Data.Kind (Type)
 

@@ -2,13 +2,7 @@
 --
 module ShouldFail where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Prelude (Double)
+import Prelude
 
 data Foo a b
   = C1 a Int

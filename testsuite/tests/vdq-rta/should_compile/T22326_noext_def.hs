@@ -5,7 +5,7 @@
 
 module T22326_noext_def (id_vdq) where
 
-import Data.Function (id)
+import Prelude
 
 id_vdq :: forall a -> a -> a
 id_vdq = \(type _) -> id

@@ -1,8 +1,4 @@
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import System.IO (print)
+import Prelude
 import Control.Concurrent.STM
 
 main = do

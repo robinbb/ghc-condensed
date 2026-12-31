@@ -5,22 +5,8 @@
 
 module Main where
 
-import Control.Monad (fail, (>>=), (>>))
+import Prelude
 
-import Data.List (foldr, take)
-import Data.Bool (Bool(True), (&&))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(min))
-import Data.Int (Int)
-import Text.Read (read)
-import Text.Show (Show(showsPrec))
-import Prelude (Double, Floating(sqrt, pi, exp, log, sin, cos, asin, acos, atan, sinh, cosh, asinh, acosh, atanh), Fractional(recip, (/), fromRational), Integer,
-                Num(fromInteger, negate, (*), (+), (-), abs, signum), error,
-                fromIntegral, seq, (^))
-
-import Data.Ratio
 import Control.Monad (replicateM_)
 import System.Environment (getArgs)
 

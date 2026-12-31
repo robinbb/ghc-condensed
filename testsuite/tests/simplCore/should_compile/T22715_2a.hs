@@ -1,9 +1,7 @@
 
 module T22715_2a where
 
-import Prelude (error)
-import Data.Functor (Functor)
-import System.IO (IO)
+import Prelude
 
 newtype IdentityT m a = IdentityT (m a) deriving Functor
 newtype IdT m a = IdT {runIdT :: m a} deriving Functor

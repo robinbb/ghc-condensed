@@ -2,7 +2,7 @@
 {-# LANGUAGE UndecidableInstances #-}
 module T15453 where
 
-import Data.Int (Int)
+import Prelude
 
 import Data.Kind
 import Data.Proxy

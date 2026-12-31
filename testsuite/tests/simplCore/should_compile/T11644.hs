@@ -1,13 +1,7 @@
 
 module T11644 where
 
-import Prelude (fromInteger)
-
-import Data.Either (Either(Right), either)
-import Data.Function (($))
-import Data.Int (Int)
-import System.IO (print)
-import Prelude (Float, Num((*), (+)), type (~))
+import Prelude
 
 import Data.Kind (Type)
 

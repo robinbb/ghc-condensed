@@ -1,11 +1,7 @@
 {-# LANGUAGE TypeApplications #-}
 module T13848 where
 
-import Prelude (fromInteger)
-
-import Data.Char (Char)
-import Data.Int (Int)
-import Prelude (type (~))
+import Prelude
 
 data N = Z | S N
 

@@ -3,7 +3,7 @@
 
 module T22623 where
 
-import Data.Function (const)
+import Prelude
 
 import T22623a
 

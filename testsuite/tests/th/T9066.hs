@@ -2,8 +2,7 @@
 
 module T9066 where
 
-import Data.Either (Either)
-import Data.Int (Int)
+import Prelude
 
 $([d| data Blargh = (:<=>) Int Int
       infix 4 :<=>

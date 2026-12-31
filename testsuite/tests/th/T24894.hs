@@ -3,6 +3,6 @@
 {-# LANGUAGE ViewPatterns #-}
 module T24894 where
 
-import Data.Function (id)
+import Prelude
 
 $([d| pattern P x <- (id -> x) |])

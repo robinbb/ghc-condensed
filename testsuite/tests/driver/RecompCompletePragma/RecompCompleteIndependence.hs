@@ -1,6 +1,6 @@
 module RecompCompleteIndependence where
 
-import Data.Bool (Bool(False, True))
+import Prelude
 
 import RecompCompletePragmaC
 

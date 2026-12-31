@@ -3,7 +3,7 @@
 
 module T12484 where
 
-import Data.Bool (Bool(True))
+import Prelude
 
 pattern RP x = (x, True)
 

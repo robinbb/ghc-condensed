@@ -1,7 +1,6 @@
 {-# LANGUAGE TypeOperators #-}
 module TcTypeNatSimple where
-import Data.Bool (Bool(False, True))
-import Data.Function (id)
+import Prelude
 import GHC.TypeLits as L
 import Data.Proxy
 

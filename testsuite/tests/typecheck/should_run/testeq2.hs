@@ -11,13 +11,7 @@
 module Main where
 
 
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (print)
-import Prelude (undefined)
+import Prelude
 
 --
 -- Type-level Booleans; nothing weird

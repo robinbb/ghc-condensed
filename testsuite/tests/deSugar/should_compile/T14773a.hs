@@ -2,10 +2,7 @@
 
 module T14773a where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool, otherwise)
-import Data.Int (Int)
+import Prelude
 
 foo :: Bool -> Int
 foo b = if | b -> 1

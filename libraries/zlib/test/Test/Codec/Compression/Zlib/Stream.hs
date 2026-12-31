@@ -4,11 +4,7 @@
 --
 module Test.Codec.Compression.Zlib.Stream where
 
-import Prelude (fromInteger)
-
-import Data.List (map, (++))
-import Data.Function (($))
-import Control.Monad (Monad(return))
+import Prelude
 
 import Codec.Compression.Zlib.Internal
 import Test.QuickCheck

@@ -8,12 +8,7 @@
 {-# LANGUAGE PatternSynonyms #-}
 module Test where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.Bool (Bool)
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 -- | This is the haddock comment of a data declaration for Data1.
 data Data1 = Val1a | Val1b

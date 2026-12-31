@@ -1,6 +1,6 @@
 module T5455 where
 
-import Data.String (String)
+import Prelude
 
 -- We should get just one error message here (the pattern binding)
 

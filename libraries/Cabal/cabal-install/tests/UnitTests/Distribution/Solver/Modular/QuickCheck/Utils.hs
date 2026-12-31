@@ -6,18 +6,7 @@ module UnitTests.Distribution.Solver.Modular.QuickCheck.Utils
   , ArbitraryOrd (..)
   ) where
 
-import Control.Monad ((>>=), (>>))
-
-import Data.List ((++))
-import Data.Bool ((&&))
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative(pure))
-import Data.Ord (Ord(compare, max, min, (<=), (>=)), Ordering(EQ, GT, LT))
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 import Data.Tagged (Tagged, retag)
 import GHC.Generics

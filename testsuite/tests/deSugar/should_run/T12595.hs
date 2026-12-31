@@ -1,8 +1,7 @@
 {-# LANGUAGE BangPatterns #-}
 module Main where
 
-import System.IO (print)
-import Prelude (even)
+import Prelude
 
 import GHC.Base
 

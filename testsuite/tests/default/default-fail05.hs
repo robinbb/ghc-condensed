@@ -2,16 +2,8 @@
 
 {-# LANGUAGE Haskell2010, NamedDefaults #-}
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-import Data.Maybe (Maybe)
-import Data.Function (($))
-import Data.Functor (Functor)
-import Control.Applicative (Applicative(pure))
-import Data.Traversable (Traversable(traverse))
-import System.IO (print)
-import Data.Foldable (Foldable, toList)
+import Prelude
+import Data.Foldable (toList)
 
 default Foldable (Maybe, [])
 default Functor ([], Maybe)

@@ -6,20 +6,7 @@ module Board(
   emptyAtAll, kingSquare, forcesColoured,
   colourOf, kindOf, opponent, onboard)  where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.List (foldr, map, reverse, unlines, (++), (!!))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(True), not, (&&))
-import Data.Char (Char)
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<=)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (Read)
-import Text.Show (Show(show))
-import Prelude (Num((-)))
+import Prelude
 
 import Data.Char(toLower)
 

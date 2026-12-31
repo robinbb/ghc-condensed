@@ -1,10 +1,6 @@
 -- test for trac #8532
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Data.Function (($))
-import System.IO (IO, print)
-import Prelude (Double, Float, Floating(acosh))
+import Prelude
 import Data.Complex
 
 main :: IO ()

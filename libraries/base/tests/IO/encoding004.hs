@@ -1,14 +1,4 @@
-import Prelude (fromInteger)
-import Data.List (length, map, (++))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (uncurry)
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Data.Eq (Eq((/=), (==)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Integral(div, mod), Num((*), (+), (-)), error, fromIntegral)
+import Prelude
 import System.IO
 import Control.Monad
 import qualified Data.ByteString as BS

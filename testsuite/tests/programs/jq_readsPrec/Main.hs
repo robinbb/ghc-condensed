@@ -1,14 +1,6 @@
 module Main where
 
-import Control.Monad ((>>=))
-
-import Data.List (lines)
-import Data.Function ((.))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (Read, reads)
-import Text.Show (Show(show), showString, shows)
-import System.IO (IO, getContents, putStr)
+import Prelude
 
 data Vertex = V Int deriving (Read, Show)
 

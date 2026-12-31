@@ -1,6 +1,4 @@
-import Data.Maybe (Maybe)
-import Data.Int (Int)
-import Text.Show (Show)
+import Prelude
 newtype MkT2 a = MkT2 [Maybe a] deriving Show
 
 f :: t Int -> t Int

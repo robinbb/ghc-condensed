@@ -8,7 +8,7 @@
 
 module ShouldCompile where
 
-import Text.Show (Show(show))
+import Prelude
 
 class HasConverter a b | a -> b where
    convert :: a -> b

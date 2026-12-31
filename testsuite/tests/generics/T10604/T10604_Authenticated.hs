@@ -2,8 +2,7 @@
 {-# LANGUAGE TypeOperators #-}
 module T10604_Authenticated where
 
-import Data.Function ((.))
-import Prelude (undefined)
+import Prelude
 
 import GHC.Generics
 

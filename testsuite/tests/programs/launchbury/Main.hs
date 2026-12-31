@@ -1,19 +1,5 @@
 module Main where
-import Prelude (fromInteger)
-import Prelude (error)
-import Data.List (concat, drop, foldr, lines, map, splitAt, take, unlines,
-                  (++))
-import Data.Bool (Bool)
-import Data.Function ((.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>)))
-import Data.Enum (Enum(fromEnum, toEnum))
-import Data.String (String)
-import Text.Read (read)
-import Text.Show (Show(show))
-import System.IO (interact)
-import Prelude (Integer, Integral(div, mod), Num((*), (+), (-)), even,
-                fromIntegral)
+import Prelude
 e=181021504832735228091659724090293195791121747536890433
 
 u(f,m)x=i(m(x),       [],let(a,b)=f(x)       in(a:u(f,m)b))

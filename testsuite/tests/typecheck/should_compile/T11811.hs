@@ -2,9 +2,7 @@
 
 module T11811 where
 
-import Data.Bool (Bool)
-import Data.Int (Int)
-import Prelude (Double)
+import Prelude
 
 import Data.Kind
 

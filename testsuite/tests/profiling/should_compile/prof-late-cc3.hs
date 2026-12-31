@@ -1,9 +1,6 @@
 module M where
 
-import Control.Monad ((>>))
-
-import Control.Monad (Monad(return))
-import System.IO (print)
+import Prelude
 
 -- There should be a cost center in core prep output but not in
 -- -ddump-simpl output with -fprof-late

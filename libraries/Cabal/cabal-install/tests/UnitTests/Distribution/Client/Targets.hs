@@ -2,16 +2,7 @@ module UnitTests.Distribution.Client.Targets
   ( tests
   ) where
 
-import Prelude (fromInteger)
-
-import Data.List (map, take, unzip, zipWith, (++))
-import Data.Either (Either(Right))
-import Data.Tuple (uncurry)
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Integer, error)
+import Prelude
 
 import Distribution.Client.Targets
   ( UserConstraint (..)

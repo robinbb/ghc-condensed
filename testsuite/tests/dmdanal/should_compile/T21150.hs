@@ -6,14 +6,7 @@
 -- to preserve lambda groups.
 module T21150 where
 
-import Prelude (fromInteger)
-
-import Data.List (sum)
-import Data.Maybe (Maybe(Just))
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative((<*>)))
-import Prelude (Num((+)))
+import Prelude
 
 import GHC.Exts
 

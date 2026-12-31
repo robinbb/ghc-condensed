@@ -1,7 +1,6 @@
 module T14373c where
 
-import Data.Bool (Bool(False, True))
-import Prelude (error)
+import Prelude
 
 data BigFam = A | B | C | D | E | F | G | H | I | J | K | L | M | N | O | P
 

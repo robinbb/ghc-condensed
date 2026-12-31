@@ -1,11 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module TH where
 
-import Control.Monad ((>>=))
-
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure))
+import Prelude
 
 import Data.Maybe
 import Language.Haskell.TH

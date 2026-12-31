@@ -4,8 +4,7 @@
 module Records where
 
 
-import Data.Int (Int)
-import Prelude (Num((*), (+)))
+import Prelude
 
 data Point = Point
     { x :: !Int

@@ -1,15 +1,6 @@
 module Main where
 
-import Data.Eq ((==))
-
-import Data.Function ((.))
-import Data.Eq (Eq)
-import Data.Enum (Enum(fromEnum, pred, succ, toEnum))
-import Text.Show (Show)
-import System.IO (print)
-import Prelude (Integer, Integral(toInteger),
-                Num(fromInteger, (*), (+), (-), abs, signum))
-import Prelude (error)
+import Prelude
 
 main = print (fib' 100)
         -- This will time out unless memoing works properly

@@ -4,17 +4,7 @@
 
 module Main where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.List (length, map, null, unlines, (++))
-import Data.Bool (Bool(False, True), otherwise, (&&))
-import Data.Function (($))
-import Data.Ord (Ord((>)))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
-import Prelude (error)
+import Prelude
 
 -- base
 import Control.Monad

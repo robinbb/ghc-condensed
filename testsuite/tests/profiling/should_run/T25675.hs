@@ -1,9 +1,6 @@
 module Main where
 
-import Data.Tuple (snd)
-import Data.Int (Int)
-import System.IO (IO, print)
-import Prelude (error)
+import Prelude
 
 import GHC.Exts (withDict)
 import GHC.IsList

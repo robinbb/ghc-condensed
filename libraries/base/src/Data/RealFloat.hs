@@ -23,12 +23,7 @@ module Data.RealFloat (
   data NaN,
 ) where
 
-import GHC.Internal.Num (fromInteger)
-
-import Data.Bool (Bool (..), (&&))
-import GHC.Internal.Data.Ord ((<), (>))
-import GHC.Internal.Float (RealFloat (..))
-import GHC.Internal.Real ((/))
+import Prelude
 import qualified GHC.Essentials as Rebindable
 
 pattern Infinity :: (RealFloat a) => a

@@ -1,5 +1,5 @@
 module A where
 
-import Data.Eq (Eq)
+import Prelude
 
 data ADT a b = Z a b deriving Eq

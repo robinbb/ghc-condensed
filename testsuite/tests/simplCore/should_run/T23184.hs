@@ -1,13 +1,7 @@
 {-# LANGUAGE BangPatterns #-}
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.List (sum)
-import Data.Bool (Bool(True))
-import Data.Function (($))
-import Data.Int (Int)
-import System.IO (IO, print)
+import Prelude
 
 import GHC.Magic
 

@@ -2,12 +2,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T16293b where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Text.Show (Show(show))
+import Prelude
 
 import Control.Monad
 import GHC.Exts

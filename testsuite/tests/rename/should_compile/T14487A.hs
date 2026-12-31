@@ -1,7 +1,7 @@
 
 module T14487A where
 
-import Data.Int (Int)
+import Prelude
 
 data X = X {
     duplicateName :: Int

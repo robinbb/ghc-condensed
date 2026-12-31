@@ -1,7 +1,7 @@
 
 module PMC005 where
 
-import Data.Bool (Bool)
+import Prelude
 
 data T a where
   TList :: T [a]

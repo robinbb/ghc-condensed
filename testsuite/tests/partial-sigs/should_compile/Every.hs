@@ -1,7 +1,7 @@
 {-# LANGUAGE PartialTypeSignatures #-}
 module Every where
 
-import Data.Bool (Bool(True), (&&))
+import Prelude
 
 every :: _ -> _ -> Bool
 every _ [] = True

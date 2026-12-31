@@ -2,8 +2,7 @@
 -- Main.hs
 module Main (main) where
 
-import Data.Function (($))
-import System.IO (IO)
+import Prelude
 
 import NetworkRequestHeader
 

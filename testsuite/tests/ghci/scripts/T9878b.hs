@@ -1,7 +1,7 @@
 {-# LANGUAGE StaticPointers #-}
 module T9878b where
 
-import Data.Bool (Bool(True))
+import Prelude
 
 import GHC.StaticPtr
 

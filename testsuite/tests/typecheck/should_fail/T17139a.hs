@@ -4,7 +4,7 @@
 -- A stripped-down version of singletons
 module T17139a where
 
-import Prelude (undefined)
+import Prelude
 
 import Data.Kind (Type)
 import Data.Proxy (Proxy)

@@ -1,7 +1,6 @@
 module T22913 where
 
-import Data.Maybe (Maybe)
-import Prelude (undefined)
+import Prelude
 
 class FromSourceIO a where
     fromSourceIO :: a

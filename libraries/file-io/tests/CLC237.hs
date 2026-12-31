@@ -4,15 +4,8 @@
 
 module Main where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Function (($))
-import Control.Applicative (Applicative(pure))
 
 import Control.Exception
 import System.OsPath ((</>), osp)

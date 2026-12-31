@@ -2,7 +2,7 @@
 
 module T14158_vdq where
 
-import Control.Monad (Monad((>>=)))
+import Prelude
 
 import Data.Kind
 import qualified Control.Category as Cat

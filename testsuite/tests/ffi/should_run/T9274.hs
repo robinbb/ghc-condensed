@@ -6,11 +6,7 @@
 
 module Main where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Eq (Eq((==)))
-import System.IO (IO, print)
+import Prelude
 
 import qualified Data.ByteString.Short.Internal as SBS
 import           Foreign.C.Types

@@ -1,6 +1,5 @@
 
-import Data.Bool (Bool(True))
-import System.IO (IO, print)
+import Prelude
 import T23146_liftedA
 
 fieldsSam :: NP xs -> NP xs -> Bool

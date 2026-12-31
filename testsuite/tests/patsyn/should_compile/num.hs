@@ -3,7 +3,6 @@
 {-# LANGUAGE PatternSynonyms #-}
 module ShouldCompile where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
+import Prelude
 
 pattern P = 42

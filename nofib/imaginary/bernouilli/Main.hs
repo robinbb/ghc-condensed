@@ -5,16 +5,7 @@
 -- It's not a very good test, I suspect, because it manipulates big integers,
 -- and so probably spends most of its time in GMP.
 
-import Data.Eq ((==))
-import Prelude (fromInteger, negate, maybe, error)
-import Data.List (iterate, map, sum, zip, zipWith, (++), (!!))
-import Data.Bool (Bool(True), not)
-import Data.Function (($))
-import Data.Int (Int)
-import Text.Read (read)
-import Text.Show (Show(show))
-import System.IO (print)
-import Prelude (Integer, Num((*), (+), (-)), fromIntegral, odd)
+import Prelude
 import Data.Ratio
 import System.Environment
 import Control.Monad

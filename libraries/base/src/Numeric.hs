@@ -52,38 +52,21 @@ module Numeric
      Floating(..)
      ) where
 
-import GHC.Internal.Control.Monad ((>>=))
-import GHC.Internal.Control.Monad.Fail (fail)
-import GHC.Internal.Num (fromInteger, negate)
-import Control.Monad (return)
+import Prelude
 
 import GHC.Internal.Numeric
 
 
 import qualified GHC.Essentials as Rebindable
 import GHC.Types (Char (C#))
-import GHC.Err (error, errorWithoutStackTrace)
 import GHC.Base (unsafeChr)
-import GHC.Num (Num, (+), (-), (*))
 import GHC.Real
        (
-           Integral,
-           Real,
-           RealFrac,
-           fromIntegral,
-           fromRational,
-           quotRem,
            showSigned
        )
 import GHC.Float
        (
            Floating (..),
-           RealFloat,
-           Float,
-           Double,
-           isNegativeZero,
-           isInfinite,
-           isNaN,
            fromRat,
            floatToDigits,
            FFFormat (FFExponent, FFFixed, FFGeneric),
@@ -92,16 +75,8 @@ import GHC.Float
            showFloat
        )
 import GHC.Read (lexDigits)
-import Data.Eq (Eq, (==))
-import Data.Ord ((<))
-import Data.Function (($), (.))
-import Data.Bool (Bool (False, True), otherwise, (||), (&&))
-import Data.Maybe (Maybe)
-import Data.List ((++))
 import Data.Char (ord, intToDigit)
-import Data.Int (Int)
 import Text.ParserCombinators.ReadP (ReadP, pfail, readP_to_S)
-import Text.Read (ReadS, readParen, lex)
 import Text.Read.Lex qualified as L
        (
            Lexeme (Number),
@@ -113,7 +88,6 @@ import Text.Read.Lex qualified as L
            readDecP,
            readHexP
        )
-import Text.Show (ShowS, show, showString)
 
 -- $setup
 -- >>> import Prelude

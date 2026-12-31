@@ -4,15 +4,7 @@
 
 module A where
 
-import Prelude (fromInteger)
-
-import Data.List (take)
-import Data.Function (($))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Int (Int)
-import System.IO (IO, print)
-import Prelude (Num, undefined)
+import Prelude
 
 data PSum a b = Empty | Tree a b [(PSum a b)]
 

@@ -2,13 +2,7 @@
 
 module T6018failclosed2 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Int (Int)
+import Prelude
 
 -- this one is a strange beast. Last equation is unreachable, an error here
 -- reported before barapp is typechecked; the ambiguity error barapp would

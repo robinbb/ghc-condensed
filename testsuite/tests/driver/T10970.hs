@@ -1,7 +1,5 @@
 {-# LANGUAGE CPP #-}
-import Control.Monad ((>>))
-import Data.List ((++))
-import System.IO (putStrLn)
+import Prelude
 main = do
     putStrLn ("containers-" ++ VERSION_containers)
 #if MIN_VERSION_base(3,0,0)

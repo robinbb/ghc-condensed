@@ -1,10 +1,6 @@
 module T13873 where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True))
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 data ST s = MkST
 

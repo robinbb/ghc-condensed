@@ -1,4 +1,4 @@
-dsrun007.hs:9:23: error: [GHC-20125]
+dsrun007.hs:6:23: error: [GHC-20125]
     • Fields of ‘C’ not initialised
     • In the first argument of ‘unpick’, namely ‘(C {})’
       In the first argument of ‘print’, namely ‘(unpick (C {}))’

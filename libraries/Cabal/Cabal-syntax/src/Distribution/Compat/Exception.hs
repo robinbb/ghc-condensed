@@ -5,8 +5,7 @@ module Distribution.Compat.Exception
   , displayException
   ) where
 
-import Data.Either (Either)
-import System.IO (IO)
+import Prelude
 
 import Control.Exception (displayException)
 import qualified Control.Exception as Exception

@@ -2,13 +2,7 @@
 
 module ClosedFam1 where
 
-import Control.Monad ((>>), (>>=))
-
-import Data.Maybe (Maybe)
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Control.Monad (Monad(return))
-import Data.Int (Int)
+import Prelude
 
 import Language.Haskell.TH
 

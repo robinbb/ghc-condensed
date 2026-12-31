@@ -2,7 +2,7 @@
 module A where
 
 
-import Data.Eq (Eq)
+import Prelude
 
 import Data.Kind (Type)
 data HsExpr (i :: Type)

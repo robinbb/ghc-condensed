@@ -2,18 +2,8 @@
 
 module T7919A where
 
-import Prelude (fromInteger)
+import Prelude
 
-import Data.List (foldl, map, replicate, (++))
-import Data.Maybe (Maybe(Nothing))
-import Data.Bool (otherwise)
-import Data.Function (const, ($))
-import Data.Ord (Ord((<=)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import Prelude (Integral(mod), Num((*), (+), (-)))
-
-import Control.Applicative
 import Control.Monad
 import Language.Haskell.TH
 

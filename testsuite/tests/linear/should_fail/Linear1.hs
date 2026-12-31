@@ -4,9 +4,7 @@ module Linear1 where
 
 
 -- Must fail:
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 incorrectDup :: a ⊸ (a,a)
 incorrectDup x = (x,x)

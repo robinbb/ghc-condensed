@@ -7,17 +7,7 @@ module T22358
   , TraversableWithIndex(..)
   ) where
 
-import Prelude (fromInteger)
-
-import Data.List (zip)
-import Data.Function (flip, (.))
-import Data.Functor (Functor)
-import Control.Applicative (Applicative)
-import Data.Foldable (Foldable)
-import Data.Traversable (Traversable(traverse))
-import Data.Int (Int)
-import Data.Monoid (Monoid(mappend))
-import Prelude (Num((+)))
+import Prelude
 
 import Control.Applicative (Const(..))
 import Data.Coerce (Coercible, coerce)

@@ -3,8 +3,7 @@
 module PolyKinds08 where
 
 
-import Data.Functor (Functor(fmap))
-import Text.Show (Show(show))
+import Prelude
 
 data U a = U
 

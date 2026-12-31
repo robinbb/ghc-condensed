@@ -1,15 +1,6 @@
 {-# LANGUAGE RoleAnnotations, StandaloneDeriving, UndecidableInstances #-}
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Data.Maybe (Maybe(Just))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(True))
-import Data.Function (id, ($))
-import Data.Int (Int)
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show)
-import System.IO (print)
+import Prelude
 import Data.Coerce (coerce)
 import Data.Monoid (First(First), Last())
 

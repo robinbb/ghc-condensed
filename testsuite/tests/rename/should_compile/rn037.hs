@@ -1,5 +1,4 @@
 -- !!! test unused import warning
-import Control.Monad (Monad(return))
-import System.IO (IO)
+import Prelude
 import Data.Tuple
 main = return () :: IO ()

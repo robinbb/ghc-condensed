@@ -1,11 +1,6 @@
 module Main where
 
-import Control.Monad ((>>), (>>=))
-
-import Data.List ((++))
-import Control.Monad (Monad(return))
-import Data.String (String)
-import System.IO (putStr)
+import Prelude
 
 import GHC.Conc
 import Control.Exception

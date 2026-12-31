@@ -1,7 +1,6 @@
 module B where
 
-import Data.List ((++))
-import Data.String (String)
+import Prelude
 
 f :: String -> String
 f = ("a" ++)

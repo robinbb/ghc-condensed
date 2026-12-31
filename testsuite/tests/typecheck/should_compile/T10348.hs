@@ -2,8 +2,7 @@
 
 module T10348 where
 
-import Data.Maybe (Maybe)
-import Text.Show (Show)
+import Prelude
 
 import GHC.TypeLits
 import Data.Typeable

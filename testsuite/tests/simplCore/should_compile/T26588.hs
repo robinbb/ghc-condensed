@@ -1,12 +1,6 @@
 module T26588 ( getOptionSettingFromText ) where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function ((.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return))
-import Data.Int (Int)
-import Data.Monoid (Monoid(mempty))
-import System.IO (IO)
+import Prelude
 
 import           Control.Applicative ( Const(..) )
 import           Data.Map (Map)

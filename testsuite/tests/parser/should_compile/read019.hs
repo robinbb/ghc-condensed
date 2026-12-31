@@ -1,9 +1,7 @@
 -- !!! Checking what's legal in the body of a class declaration.
 module ShouldCompile where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 class Foo a where {
   (--<>--) :: a -> a -> Int  ;

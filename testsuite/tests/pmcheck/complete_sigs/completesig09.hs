@@ -2,8 +2,7 @@
 {-# OPTIONS_GHC -Wall #-}
 module Completesig08 where
 
-import Data.Bool (Bool(True, False))
-import Data.Maybe (Maybe(Just, Nothing))
+import Prelude
 
 -- The COMPLETE pragmas name opaque synonyms, views that can fail, whose
 -- claims the checker trusts: a pragma over data constructors would be

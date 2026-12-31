@@ -1,8 +1,7 @@
 {-# LANGUAGE Haskell2010 #-}
 module T16110_Compile where
 
-import Data.Either (Either)
-import Data.Int (Int)
+import Prelude
 
 import Data.Kind (Type)
 

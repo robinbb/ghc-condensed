@@ -1,7 +1,6 @@
 module T25125 where
 
-import Data.String (String)
-import Prelude (undefined)
+import Prelude
 
 import GHC.TypeNats
 

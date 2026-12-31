@@ -1,8 +1,7 @@
 {-# LANGUAGE TypeAbstractions #-}
 module T23514b where
 
-import Data.Maybe (Maybe(Just))
-import Data.Either (Either)
+import Prelude
 
 import GHC.Types
 

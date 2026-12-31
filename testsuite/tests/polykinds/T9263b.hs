@@ -1,7 +1,6 @@
 module T9263b where
 
-import Data.Bool (Bool(False))
-import Prelude (type (~))
+import Prelude
 
 import Data.Proxy
 

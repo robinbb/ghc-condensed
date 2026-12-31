@@ -1,9 +1,6 @@
 module B where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Prelude (Num((*)))
+import Prelude
 
 g :: Int -> Int
 g x = x * 2

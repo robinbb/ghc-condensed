@@ -2,11 +2,7 @@
 {-# LANGUAGE ConstraintKinds #-}
 module Mid where
 
-import Prelude (fromInteger)
-
-import Data.List (length)
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 import Ty
 import {-# SOURCE #-} Callee ()

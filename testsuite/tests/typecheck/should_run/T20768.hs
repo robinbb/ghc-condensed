@@ -4,17 +4,7 @@
 
 module Main where
 
-import Data.Eq ((==))
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (otherwise)
-import Data.Ord (Ord((<)))
-import Text.Show (Show(show))
-import System.IO (IO, print, putStrLn)
-import Prelude (Num((+)), error)
+import Prelude
 
 import Data.Function
 import GHC.Exts

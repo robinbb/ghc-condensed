@@ -3,10 +3,7 @@
 module Polymorphism where
 
 
-import Control.Monad (Monad)
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Prelude (Num, undefined)
+import Prelude
 
 foo :: a -> a -> a
 foo = undefined

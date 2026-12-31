@@ -1,7 +1,6 @@
 {-# LANGUAGE OverloadedLists #-}
 
-import Control.Monad ((>>))
-import System.IO (print)
+import Prelude
 import qualified Data.Set as S
 import GHC.Exts
 

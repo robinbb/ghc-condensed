@@ -1,8 +1,6 @@
 module T13257 where
 
-  import Prelude (fromInteger)
-
-  import Data.Word (Word)
+  import Prelude
 
   import Data.Int
 

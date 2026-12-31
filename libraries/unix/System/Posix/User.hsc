@@ -57,19 +57,7 @@ module System.Posix.User (
 
   ) where
 
-import Prelude (fromInteger)
-
-import Data.List (reverse, (++))
-import Data.Maybe (Maybe(Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool ((&&))
-import Data.Function (const, flip, id, ($), (.))
-import Data.Functor ((<$>))
-import Data.Eq (Eq((/=), (==)))
-import Data.Int (Int)
-import Data.String (String)
-import System.IO (IO)
-import Prelude (Num((*)), fromIntegral)
+import Prelude
 
 #include "HsUnix.h"
 

@@ -2,7 +2,7 @@
 
 module THBug1 where
 
-import Data.Int (Int)
+import Prelude
 
 import Language.Haskell.TH
 

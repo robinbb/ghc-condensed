@@ -1,13 +1,6 @@
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.List (foldr)
-import Data.Foldable (Foldable)
-import Data.Eq (Eq)
-import Data.Int (Int)
-import System.IO (print)
-import Prelude (Num((+)))
+import Prelude
 
 data T t a where
   T :: (Foldable t, Eq a) => t a -> T t a

@@ -1,6 +1,6 @@
 module D where
 
-import System.IO (IO)
+import Prelude
 
 import A
 

@@ -1,6 +1,6 @@
 module Main (main, foo) where
 
-import Control.Monad (Monad(return))
+import Prelude
 
 import A
 

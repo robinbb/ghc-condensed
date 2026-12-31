@@ -1,9 +1,6 @@
 module T25109 where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import System.IO (IO, print)
+import Prelude
 
 data R = R { fld :: Int }
 

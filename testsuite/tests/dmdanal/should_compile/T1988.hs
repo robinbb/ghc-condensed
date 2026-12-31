@@ -5,9 +5,7 @@
 
 module ShouldCompile where
 
-import Data.List (concatMap)
-import Data.String (String)
-import Prelude (error)
+import Prelude
 
 newtype CFTree = CFTree (String, [CFTree])
 

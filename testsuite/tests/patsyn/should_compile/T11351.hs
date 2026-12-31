@@ -3,9 +3,7 @@
 
 module T11351 where
 
-import Data.Bool (Bool(True))
-import Data.Eq (Eq((==)))
-import Data.String (String)
+import Prelude
 
 import GHC.TypeLits
 import Data.Proxy

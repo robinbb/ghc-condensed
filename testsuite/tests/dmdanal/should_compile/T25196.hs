@@ -2,7 +2,7 @@
 
 module T25196 where
 
-import Prelude (fromInteger)
+import Prelude
 
 import T25196_aux
 

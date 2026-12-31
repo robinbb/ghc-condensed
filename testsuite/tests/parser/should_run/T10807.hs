@@ -2,13 +2,7 @@
 
 module Main where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Eq (Eq((/=)))
-import System.IO (IO, print)
-import Prelude (error, even)
+import Prelude
 
 -- This is how we had to use multi-way if previously. Not indenting lines after
 -- `|` was causing a parse error.

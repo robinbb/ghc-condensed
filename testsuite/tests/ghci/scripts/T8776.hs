@@ -1,7 +1,5 @@
 {-# LANGUAGE PatternSynonyms #-}
-import Data.Eq (Eq)
-import Data.Int (Int)
-import Prelude (Num)
+import Prelude
 data A x y = (Num x, Eq y) => B
 
 data R = R{ rX :: Int }

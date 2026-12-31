@@ -1,10 +1,7 @@
 {- # LANGUAGE MonoLocalBinds # -}
 module Main where
 
-import Control.Monad ((>>=), (>>))
-
-import Data.Maybe (Maybe(Nothing))
-import System.IO (IO, print)
+import Prelude
 
 import T4809_IdentityT (IdentityT(..), XML, runIdentityT)
 import T4809_XMLGenerator (XMLGenT(..), XMLGen(genElement), EmbedAsChild(..), unXMLGenT)

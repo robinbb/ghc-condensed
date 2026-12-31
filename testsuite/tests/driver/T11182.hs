@@ -2,8 +2,7 @@
 -- | Strict should imply StrictData
 module Main where
 
-import System.IO (IO, putStrLn)
-import Prelude (undefined)
+import Prelude
 
 data Lazy a = Lazy ~a
 

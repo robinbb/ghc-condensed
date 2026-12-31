@@ -1,14 +1,7 @@
 
 module Main (main) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger, fromRational)
-
-import Data.Maybe (Maybe(Just))
-import Data.Function (($))
-import Text.Read (read)
-import Text.Show (Show(show))
-import System.IO (IO, print, putStrLn)
+import Prelude
 
 import Data.Fixed
 

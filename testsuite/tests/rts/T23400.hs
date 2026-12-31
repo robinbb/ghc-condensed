@@ -3,17 +3,10 @@
 
 module Main (main) where
 
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show(show))
-import System.IO (print, putStrLn)
-import Prelude (Num((*), (-)))
+import Prelude
 
 import Control.Monad
 import Data.Array.Byte
-import Data.Int
 import GHC.Exts
 import GHC.IO
 

@@ -1,7 +1,7 @@
 {-# LANGUAGE PatternSynonyms #-}
 module DifferentExportWarningsA (x, y, z) where
 
-import Prelude (undefined)
+import Prelude
 
 x = undefined
 y = undefined

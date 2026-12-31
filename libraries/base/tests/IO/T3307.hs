@@ -1,9 +1,4 @@
-import Control.Monad (fail, (>>))
-import Data.Bool (not)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad((>>=)))
-import Data.String (String)
+import Prelude
 
 import System.Directory
 import System.Environment

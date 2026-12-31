@@ -1,7 +1,6 @@
 module T23208_Lib (g) where
 
-import Data.Int (Int)
-import Prelude (error)
+import Prelude
 
 err :: Int -> b
 err = error "really important message"

@@ -2,13 +2,7 @@
 
 module T19766 where
 
-import Prelude (fromInteger)
-
-import Data.List (reverse)
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 data T a b = T !a !b
 

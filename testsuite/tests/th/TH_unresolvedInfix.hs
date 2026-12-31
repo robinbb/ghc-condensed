@@ -3,15 +3,7 @@
 
 module Main where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(True))
-import Data.Function (($))
-import Control.Monad (Monad((>>=)), mapM_)
-import Data.Int (Int)
-import System.IO (print, putStrLn)
+import Prelude
 
 import TH_unresolvedInfix_Lib
 import Language.Haskell.TH

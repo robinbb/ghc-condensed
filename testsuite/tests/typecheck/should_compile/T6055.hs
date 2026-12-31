@@ -4,7 +4,7 @@
 {-# LANGUAGE EmptyDataDecls #-}
 module T6055 where
 
-import Prelude (undefined)
+import Prelude
 
 data Int1  = Int1
 data Word1 = Word1

@@ -19,11 +19,7 @@
 
 module Csg(calc) where
 
-import Prelude (fromInteger, negate)
-
-import Data.Bool (Bool(False, True), not, otherwise, (||))
-import Data.Ord (Ord(max, min, (<), (>)))
-import Prelude (Floating(cos, sin), Num((+), (-)), error, realToFrac)
+import Prelude
 
 import Matrix
 import Types

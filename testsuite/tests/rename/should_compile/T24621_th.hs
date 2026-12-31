@@ -1,10 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T24621_th where
 
-import Data.Int (Int)
-import Prelude (Num((*), (+)))
-
-import Data.Function
+import Prelude
 
 foo :: a -> a
 foo x = x

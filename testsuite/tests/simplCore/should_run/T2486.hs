@@ -7,19 +7,7 @@
 
 module Main where
 
-import Data.Eq ((==))
-import Prelude (fromInteger, maybe)
-import Prelude (error)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just))
-import Data.Function (($), (.))
-import Control.Monad (Monad((>>=)))
-import Data.Ord (Ord((<), (>=)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (putStr, readIO)
-import Prelude (Double, Num((*), (+), (-)), fromIntegral)
+import Prelude
 
 import System.Environment
 import Numeric

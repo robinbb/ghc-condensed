@@ -1,5 +1,4 @@
-import Control.Monad ((>>))
-import System.IO (IO, print)
+import Prelude
 main :: IO ()
 main = do
   -- force an "unrecognized pragma" warning

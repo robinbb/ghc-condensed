@@ -9,11 +9,7 @@ module Unfold
 
 where
 
-import Control.Monad ((>>=))
-
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import qualified Prelude ((.))
+import Prelude
 
 import Step (Step(..))
 #if defined(FUSION_PLUGIN)

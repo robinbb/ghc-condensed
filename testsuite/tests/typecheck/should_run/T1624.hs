@@ -2,11 +2,7 @@
 
 module Main where
 
-import Control.Monad ((>>))
-
-import Data.Maybe (Maybe(Just, Nothing))
-import System.IO (print)
-import Prelude (error)
+import Prelude
 
 class Foo a b | a -> b where
     foo :: a -> Maybe b

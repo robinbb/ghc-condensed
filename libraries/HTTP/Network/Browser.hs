@@ -119,28 +119,7 @@ module Network.Browser
        , FormVar
        ) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (any, elem, filter, foldl, length, map, null,
-                  or, span, unlines, unwords, zip, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Function (const, flip, id, ($), (.))
-import Data.Functor (Functor, (<$>))
-import Control.Monad (Monad(return, (>>=)), MonadFail, mapM, mapM_)
-import Control.Applicative (Applicative)
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<), (<=), (>)))
-import Data.Enum (Enum(succ))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show), shows)
-import System.IO (IO, putStrLn)
-import Prelude (error, seq)
-import qualified Prelude (MonadFail(fail))
+import Prelude
 
 import Network.URI
    ( URI(..)

@@ -1,7 +1,7 @@
 {-# LANGUAGE FunctionalDependencies #-}
 module Token where
 
-import Prelude (undefined)
+import Prelude
 
 class S s t | s -> t
 

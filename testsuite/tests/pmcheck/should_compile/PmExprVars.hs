@@ -1,9 +1,6 @@
 module PmExprVars where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool)
-import Data.Int (Int)
+import Prelude
 
 data D a = A | B
 

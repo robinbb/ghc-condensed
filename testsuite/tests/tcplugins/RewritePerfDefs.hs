@@ -9,7 +9,7 @@
 
 module RewritePerfDefs where
 
-import Data.Bool (Bool(False, True))
+import Prelude
 
 data Color = R | G | B | W
 

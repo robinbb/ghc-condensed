@@ -3,9 +3,7 @@
 
 module T21667 where
 
-import Control.Monad (Monad)
-import Control.Applicative (Applicative)
-import Prelude (undefined)
+import Prelude
 
 import GHC.TypeLits
 import Data.Kind

@@ -5,13 +5,12 @@
 -- ==========================================================--
 
 module AbstractEval2 where
-import Data.List (foldr1, map)
+import Prelude
 import BaseDefs
 import Utils
 import MyUtils
 import AbstractVals2
 import Apply
-import Prelude (error)
 
 -- ==========================================================--
 --

@@ -1,5 +1,5 @@
 module T2182ghci_A where
-import Text.Show (Show(show))
+import Prelude
 data T = T deriving (Show)
 instance Show (a -> b) where
     show _ = "MyFunction"

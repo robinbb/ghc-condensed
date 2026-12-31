@@ -1,7 +1,6 @@
 {-# OPTIONS_GHC -Wall #-}
 
-import Data.String (String)
-import System.IO (IO, putStrLn)
+import Prelude
 nomain :: IO ()
 nomain = putStrLn used
 

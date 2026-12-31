@@ -1,8 +1,6 @@
 module T6056a where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (otherwise)
-import Data.Ord (Ord((<)))
+import Prelude
 
 smallerAndRest :: Ord a => a -> [a] -> (Maybe a, [a])
 smallerAndRest _ [] = (Nothing, [])

@@ -1,2 +1,2 @@
-import System.IO (putStrLn)
+import Prelude
 main = putStrLn "Hello World"

@@ -1,6 +1,6 @@
 module T3823A where
 
-import Data.Bool (Bool)
+import Prelude
 
 data A = X { x :: Bool } | Y
 

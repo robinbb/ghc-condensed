@@ -1,8 +1,7 @@
 \begin{code}
 {-# LANGUAGE MagicHash #-}
 
-import Text.Show (Show(show))
-import System.IO (putStr)
+import Prelude
 import GHC.Exts
 import Types
 import Append

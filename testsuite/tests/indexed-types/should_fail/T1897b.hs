@@ -1,11 +1,7 @@
 
 module T1897b where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Function (($))
+import Prelude
 
 import Control.Monad
 import Data.Maybe

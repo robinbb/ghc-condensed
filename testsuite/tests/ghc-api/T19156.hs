@@ -2,16 +2,8 @@
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE UndecidableInstances #-}
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-import Data.List (any, concat, filter)
-import Data.Bool (Bool(False))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import Data.Traversable (Traversable(traverse))
-import Data.Eq (Eq((==)))
-import System.IO (IO, print)
 import GHC.Exts.Heap
 import GHC.Types.SrcLoc
 import qualified GHC.Data.Strict as Strict

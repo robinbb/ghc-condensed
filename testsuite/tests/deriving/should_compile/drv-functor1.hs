@@ -4,10 +4,7 @@
 module ShouldCompile where
 
 
-import Data.Bool (Bool)
-import Data.Functor (Functor)
-import Data.Eq (Eq)
-import Data.Int (Int)
+import Prelude
 
 import Data.Kind (Type)
 data Trivial a = Trivial

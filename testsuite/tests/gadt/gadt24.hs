@@ -3,7 +3,7 @@
 -- Panics in GHC 6.6.1
 
 module ShouldCompile where
-import Prelude (error)
+import Prelude
 
 data Right provides final where
   RightNull :: Right final final

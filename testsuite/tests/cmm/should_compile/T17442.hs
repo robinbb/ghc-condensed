@@ -1,17 +1,7 @@
 {-# LANGUAGE MagicHash #-}
 module T17442 where
 
-import Prelude (fromInteger)
-
-import Data.List (elem, length, map, (++), (!!))
-import Data.Bool ((&&))
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord)
-import Data.Enum (Enum(enumFromTo))
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Num((-)))
+import Prelude
 
 import Control.Monad
 import GHC.Arr (Ix(..))

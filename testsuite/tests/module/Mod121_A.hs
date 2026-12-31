@@ -1,7 +1,6 @@
 module Mod121_A(C(m1)) where
 
-import Data.Bool (Bool)
-import Data.Int (Int)
+import Prelude
 
 class C a where
   m1 :: a -> Int

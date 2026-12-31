@@ -1,7 +1,7 @@
 
 module T18809 where
 
-import Data.Int (Int)
+import Prelude
 
 -- Ordinary
 data F2 s where

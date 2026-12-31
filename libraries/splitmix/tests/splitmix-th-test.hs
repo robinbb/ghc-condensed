@@ -1,12 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module Main (main) where
 
-import Prelude (fromRational)
-
-import Data.Tuple (fst)
-import Control.Monad (Monad(return, (>>=)))
-import System.IO (IO, print)
-import Prelude (Double)
+import Prelude
 
 import Language.Haskell.TH.Syntax
 

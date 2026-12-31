@@ -8,7 +8,7 @@
 {-# OPTIONS_GHC -Wno-partial-type-signatures #-}
 module T13154b where
 
-import Data.Function (id)
+import Prelude
 
 import Data.Kind
 import Data.Typeable

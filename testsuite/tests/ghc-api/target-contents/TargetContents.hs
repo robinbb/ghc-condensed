@@ -2,15 +2,7 @@
 module Main where
 
 import Data.Char (isDigit)
-import Data.List (any, elem, map, unlines, words, (++))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False), not)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Data.String (String)
-import Prelude (error)
-import Text.Show (Show(show))
+import Prelude hiding (mod)
 
 import GHC.Driver.Session
 import GHC

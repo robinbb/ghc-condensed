@@ -1,14 +1,6 @@
 module Goals where
 
-import Prelude (fromInteger, maybe, (.))
-
-import Data.List (map, (++))
-import Data.Bool (Bool(False, True))
-import Data.Function (id)
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Data.String (String)
-import Prelude (Num((+), (-)), error)
+import Prelude hiding (exp)
 
 import Unparse
 

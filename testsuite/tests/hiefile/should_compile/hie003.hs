@@ -1,11 +1,7 @@
 module Classes where
 
 
-import Data.List (length, map, sum, (++))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (uncurry)
-import Data.Function (const, id, ($), (.))
-import Data.Int (Int)
+import Prelude
 
 class Foo a where
     bar :: a -> Int

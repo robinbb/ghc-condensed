@@ -1,7 +1,7 @@
 
 module ColInference  where
 
-import Data.Bool (Bool, otherwise)
+import Prelude
 
 type family Elem c
 

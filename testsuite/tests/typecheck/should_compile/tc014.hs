@@ -1,7 +1,5 @@
 module ShouldSucceed where
 
-import Prelude (fromInteger)
-
-import Prelude (Num((+)))
+import Prelude
 
 t = 1+t

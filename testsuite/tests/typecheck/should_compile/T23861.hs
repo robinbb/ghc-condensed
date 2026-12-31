@@ -1,6 +1,6 @@
 module M where
 
-import Data.Either (Either)
+import Prelude
 
 newtype GetDiscardingUnlift a = MkGetDiscardingUnlift
     { unGetDiscardingUnlift :: forall m. Either a m

@@ -44,21 +44,7 @@
 
 
 module Main where
-import Control.Monad (fail, (>>=))
-import Prelude (fromInteger, fromRational, negate, maybe, error)
-import Data.List (foldl, foldr, map, (++))
-import Data.Tuple (fst, snd)
-import Data.Bool (not, (&&), (||))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(max, min, (<), (<=), (>), (>=)))
-import Data.Int (Int)
-import Text.Read (read)
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
-import Prelude (Double, Floating(cos, pi, sin, sqrt, (**)), Fractional((/)),
-                Num(abs, (*), (+), (-)), fromIntegral, seq, (^))
+import Prelude hiding (length)
 import Data.Array
 import System.Environment (getArgs)
 import qualified Data.List.NonEmpty as NE

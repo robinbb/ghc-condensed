@@ -1,17 +1,6 @@
 module Main where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import Data.Bounded (Bounded(maxBound, minBound))
-import Data.Enum (Enum)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO, print, putStrLn)
+import Prelude
 
 import GHC.Exts.Heap.Closures
 import Control.Exception (evaluate)

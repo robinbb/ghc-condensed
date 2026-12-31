@@ -1,8 +1,7 @@
 module Operators where
 
 
-import Data.List (concatMap, zipWith, (++))
-import Data.Function (const, ($))
+import Prelude
 
 (+++) :: [a] -> [a] -> [a]
 a +++ b = a ++ b ++ a

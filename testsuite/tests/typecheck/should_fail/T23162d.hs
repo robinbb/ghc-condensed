@@ -2,8 +2,7 @@
 
 module T23162d where
 
-import Data.Int (Int)
-import Prelude (type (~))
+import Prelude
 
 import GHC.TypeNats
 import Data.Kind

@@ -40,16 +40,7 @@ module Distribution.Client.Init.Defaults
   , myTestHs
   ) where
 
-import Prelude (fromInteger)
-
-import Data.List (unlines)
-import Data.Either (Either(Left, Right))
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Data.Ord (Ord((<)))
-import Data.String (String)
-import Data.Monoid (Monoid(mempty))
-import System.IO (FilePath)
+import Prelude
 
 import Distribution.CabalSpecVersion (CabalSpecVersion (..))
 import Distribution.Client.Init.Types (HsFilePath, InitFlags (..), PackageType (..), toHsFilePath)

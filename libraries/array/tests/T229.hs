@@ -2,12 +2,7 @@
 
 #include "MachDeps.h"
 
-import Prelude (fromInteger)
-import Data.Function (($))
-import Control.Monad (Monad((>>=)))
-import Data.Int (Int)
-import System.IO (IO, print)
-import Prelude (Num((-)), (^))
+import Prelude
 import Control.Exception
 import Data.Array.MArray
 import Data.Array.IO

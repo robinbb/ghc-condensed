@@ -7,18 +7,7 @@
 
 module Main (main) where
 
-import Control.Monad ((>>=))
-
-import Data.Bool ((&&))
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative((<*>)))
-import Data.Eq (Eq((==)))
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Integral(mod),
-                Num(abs, fromInteger, negate, signum, (*), (+), (-)), error)
+import Prelude
 
 import Data.Coerce
 import Data.Word

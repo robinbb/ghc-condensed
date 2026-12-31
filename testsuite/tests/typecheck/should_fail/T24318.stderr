@@ -1,9 +1,9 @@
-T24318.hs:14:1: error: [GHC-25897]
+T24318.hs:10:1: error: [GHC-25897]
     • Couldn't match expected type ‘a’ with actual type ‘t0 -> Bool’
       ‘a’ is a rigid type variable bound by
         the type signature for:
           f :: forall a -> a
-        at T24318.hs:14:1-19
+        at T24318.hs:10:1-19
     • The equation for ‘f’ has two visible arguments,
         but its type ‘forall a -> a’ has only one
 

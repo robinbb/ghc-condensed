@@ -1,8 +1,7 @@
 
 module T15438 where
 
-import Data.Int (Int)
-import Prelude (error)
+import Prelude
 
 class C a b
 

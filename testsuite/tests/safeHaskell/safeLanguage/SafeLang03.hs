@@ -5,10 +5,7 @@
 -- | Test SafeLanguage disables things
 module SafeLang03 where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Prelude (undefined)
+import Prelude
 
 {-# RULES "f" f = undefined #-}
 f :: Int

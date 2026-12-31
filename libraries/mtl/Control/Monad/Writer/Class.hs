@@ -28,11 +28,7 @@ module Control.Monad.Writer.Class (
     censor,
   ) where
 
-import Control.Monad ((>>=), (>>))
-
-import Data.Function (($), (.))
-import Control.Monad (Monad(return))
-import Data.Monoid (Monoid)
+import Prelude
 
 import Control.Monad.Trans.Except (ExceptT)
 import qualified Control.Monad.Trans.Except as Except

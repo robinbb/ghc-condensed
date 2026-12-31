@@ -12,10 +12,7 @@
 
 module L_matrix ( l_mat, l_mat' ) where
 
-import Prelude (fromInteger, fromRational)
-
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 import Defs
 import S_Array  -- not needed w/ proper module handling

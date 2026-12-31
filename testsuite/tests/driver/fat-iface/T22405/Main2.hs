@@ -1,7 +1,6 @@
 module Main2 where
 
-import Control.Monad (Monad(return))
-import System.IO (IO)
+import Prelude
 
 main :: IO ()
 main = return ()

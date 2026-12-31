@@ -1,7 +1,6 @@
 module Main where
 
-import Data.Function (($))
-import System.IO (putStrLn)
+import Prelude
 
 import T22042a
 

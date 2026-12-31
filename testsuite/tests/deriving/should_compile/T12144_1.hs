@@ -1,7 +1,7 @@
 {-# LANGUAGE DeriveAnyClass #-}
 module T12144_1 where
 
-import Data.Int (Int)
+import Prelude
 
 import Data.Kind (Type)
 

@@ -1,11 +1,6 @@
 module T24327A where
 
-import Prelude (fromInteger)
-
-import Data.List (length)
-import Data.Char (Char)
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 {-# INLINE foo1 #-}
 foo1 :: Char -> Int -> Int

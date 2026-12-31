@@ -1,15 +1,6 @@
 module T21848( wombat, main, dummy, op)  where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Bool (Bool(True), otherwise)
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (putStrLn)
-import Prelude (Num((-)))
+import Prelude
 
 wombat :: Show b => Int -> b -> String
 wombat a b | a>0       = wombat (a-1) b

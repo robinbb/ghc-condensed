@@ -4,23 +4,8 @@
 
 module EncodingSpec where
 
-import Control.Monad ((>>=), (>>))
+import Prelude
 import qualified Data.List.NonEmpty as NE
-import Prelude (fromInteger, maybe, error)
-
-import Data.List (length)
-import Data.Maybe (Maybe(Nothing))
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (Bool(True), otherwise)
-import Data.Function (const, ($), (.))
-import Data.Functor ((<$>))
-import Control.Monad ((=<<))
-import Control.Applicative (Applicative(pure))
-import Data.Enum (Enum(toEnum))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show(show))
-import Prelude (even)
 
 import Data.ByteString ( ByteString )
 import qualified Data.ByteString as BS

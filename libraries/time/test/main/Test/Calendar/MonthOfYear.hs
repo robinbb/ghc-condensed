@@ -2,11 +2,7 @@ module Test.Calendar.MonthOfYear (
     testMonthOfYear,
 ) where
 
-import Prelude (error, fromInteger)
-
-import Data.Function (($))
-import Data.Int (Int)
-import Text.Show (Show(show))
+import Prelude
 
 import Data.Foldable
 import Data.Time.Calendar

@@ -1,7 +1,7 @@
 {-# LANGUAGE BangPatterns #-}
 module T13215 where
 
-import Data.Int (Int)
+import Prelude
 
 newtype F = F Int
 

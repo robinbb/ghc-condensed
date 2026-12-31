@@ -1,8 +1,7 @@
 {-# LANGUAGE UndecidableInstances #-}
 module T22151 where
 
-import Control.Monad (Monad)
-import Control.Applicative (Applicative(pure))
+import Prelude
 
 import Control.Monad.IO.Class (MonadIO(liftIO))
 

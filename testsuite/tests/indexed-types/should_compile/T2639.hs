@@ -2,7 +2,7 @@
 
 module T2639 where
 
-import Prelude (type (~))
+import Prelude
 
 data Eps
 

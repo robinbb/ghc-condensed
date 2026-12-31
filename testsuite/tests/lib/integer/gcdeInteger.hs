@@ -4,13 +4,8 @@
 
 module Main (main) where
 
-import Prelude (fromInteger, negate)
+import Prelude
 
-import Text.Show (Show(show))
-import System.IO (putStrLn)
-import Prelude (Integral(div), Num(abs, (*), (+)), (^))
-
-import GHC.Base
 import GHC.Num.Integer
 import Control.Monad
 import System.Exit

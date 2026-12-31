@@ -2,9 +2,7 @@
 
 module Test where
 
-import Data.Eq (Eq)
-import Text.Show (Show)
-import Prelude (Num(abs, fromInteger, negate, signum, (*), (+)), error)
+import Prelude
 
 default (T)
 

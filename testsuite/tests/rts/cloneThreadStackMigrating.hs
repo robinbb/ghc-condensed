@@ -1,13 +1,6 @@
 module Main where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.Function (($), (.))
-import Control.Applicative (Applicative(pure))
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (Num((+), (-)), seq)
+import Prelude
 
 import Control.Concurrent
 import Control.Monad

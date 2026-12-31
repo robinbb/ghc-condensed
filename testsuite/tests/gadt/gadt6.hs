@@ -1,7 +1,7 @@
 
 module ShouldCompile where
 
-import Data.Int (Int)
+import Prelude
 
 data T a where
   T :: b -> (b->Int) -> a -> T a

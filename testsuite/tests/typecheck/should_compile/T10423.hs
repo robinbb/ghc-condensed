@@ -1,9 +1,7 @@
 
 module T10423 where
 
-import Control.Monad (Monad)
-import Data.Int (Int)
-import Prelude (type (~))
+import Prelude
 
 class Monad m => Testable m a
 

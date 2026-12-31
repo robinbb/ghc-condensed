@@ -1,2 +1,2 @@
-import Data.Int ( Int )
+import Prelude ( Int )
 import T4240B ( m )

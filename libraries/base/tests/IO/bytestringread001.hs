@@ -1,9 +1,4 @@
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger, maybe, error)
-import Data.List (replicate, (++))
-import Text.Show (Show(show))
-import System.IO (IO, print, writeFile)
-import Prelude (Num((*), (+)))
+import Prelude
 import System.Environment
 import qualified Data.ByteString.Lazy as BL
 import qualified Data.List.NonEmpty as NE

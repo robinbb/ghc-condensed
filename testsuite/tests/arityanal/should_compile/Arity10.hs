@@ -1,9 +1,6 @@
 module F10 where
 
-import Prelude (fromInteger)
-
-import Data.Tuple (fst, snd)
-import Prelude (Num((+)))
+import Prelude
 
 f10f = \h -> (h 1 2, h 3)
 f10g = \x -> \y -> x+y

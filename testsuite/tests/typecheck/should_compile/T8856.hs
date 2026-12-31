@@ -1,6 +1,6 @@
 module T8856 where
 
-import Prelude (undefined)
+import Prelude
 
 import Data.Proxy
 

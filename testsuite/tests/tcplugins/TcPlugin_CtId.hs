@@ -3,10 +3,7 @@
 
 module TcPlugin_CtId where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Prelude (Num)
+import Prelude
 
 import Definitions
   ( CtId )

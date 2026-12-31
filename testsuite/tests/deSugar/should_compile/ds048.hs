@@ -1,9 +1,7 @@
 -- !!! newtypes with a labelled field.
 module ShouldCompile where
 
-import Data.Eq (Eq)
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 newtype Foo = Foo { x :: Int } deriving (Eq)
 

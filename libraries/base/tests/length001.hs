@@ -1,12 +1,7 @@
 
 module Main (main) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import System.IO (IO, print)
-import Prelude (Integer)
+import Prelude
 
 import Data.List (genericLength)
 

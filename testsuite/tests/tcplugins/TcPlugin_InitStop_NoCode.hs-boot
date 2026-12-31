@@ -2,8 +2,7 @@
 
 module TcPlugin_InitStop_NoCode where
 
-import Data.Bool (Bool)
-import Data.Int (Int)
+import Prelude
 
 f :: Bool -> Int
 

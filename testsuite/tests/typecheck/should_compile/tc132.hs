@@ -3,7 +3,7 @@
 -- Fails with GHC 5.00.1
 
 module Test where
-import Control.Monad (Monad(return, (>>)))
+import Prelude
 import Control.Monad.ST
 import Data.STRef
 

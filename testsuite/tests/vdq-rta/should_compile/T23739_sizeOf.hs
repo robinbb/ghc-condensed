@@ -2,8 +2,7 @@
 
 module T23739_sizeOf where
 
-import Data.Int (Int)
-import Prelude (undefined)
+import Prelude
 
 import Foreign.Storable
 

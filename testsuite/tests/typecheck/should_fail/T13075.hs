@@ -2,8 +2,7 @@
 
 module Main where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import System.IO (putStrLn)
+import Prelude
 
 !(Just x) = Nothing
 

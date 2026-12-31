@@ -2,7 +2,7 @@
 {-# LANGUAGE TypeApplications #-}
 module T15346 where
 
-import Prelude (seq, undefined)
+import Prelude
 
 import Data.Kind
 import Data.Proxy

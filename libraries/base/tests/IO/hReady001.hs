@@ -2,8 +2,7 @@
 
  -- hReady should throw and EOF exception at the end of a file. #1063.
 
-import Prelude (fromInteger)
-import Control.Monad (Monad(return, (>>), (>>=)))
+import Prelude
 import System.IO
 import System.IO.Error
 

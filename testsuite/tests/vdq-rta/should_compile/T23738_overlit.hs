@@ -10,9 +10,7 @@ module T23738_overlit where
 
 import Data.String (fromString)
 import GHC.IsList (fromListN)
-import Prelude (fromInteger)
-
-import Prelude (type (~))
+import Prelude
 
 checkEq :: forall a b -> (a ~ b) => ()
 checkEq (type _) (type _) = ()

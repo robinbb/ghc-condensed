@@ -1,10 +1,7 @@
 module Main (main) where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-import Prelude (error)
+import Prelude
 
-import System.IO (IO, print)
 import Prelude (Num((-)))  -- in scope on purpose: the warning below is about it
 
 -- !!! test shadowing of a global name

@@ -1,6 +1,6 @@
 module Test where
 
-import Data.Bool (Bool(True))
+import Prelude
 
 data A = A | B | C
 

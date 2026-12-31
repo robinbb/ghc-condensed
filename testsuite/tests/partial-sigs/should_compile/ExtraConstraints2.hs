@@ -1,7 +1,7 @@
 {-# LANGUAGE PartialTypeSignatures #-}
 module ExtraConstraints2 where
 
-import Data.String (String)
+import Prelude
 
 foo :: _ => String
 foo = "x"

@@ -2,29 +2,11 @@
 
 module Main where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (all,
-                  map)
-import Data.List (reverse)
-import Data.Bool (Bool(False, True))
-import Data.Function (const, flip, ($), (.))
-import Data.Functor (Functor(fmap))
-import Data.Foldable (Foldable(foldMap))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Integral(div, mod),
-                Num(negate, (+), (-)),
-                seq, (^))
+import Prelude
 
 import Control.DeepSeq (rnf)
 import Control.Exception (evaluate)
 import Test.Tasty.Bench (bench, bgroup, defaultMain, whnf)
-import Data.List (foldl')
 import qualified Data.Set as S
 
 import Utils.Fold (foldBenchmarks)

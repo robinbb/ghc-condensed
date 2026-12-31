@@ -2,11 +2,7 @@
 --
 module ShouldCompile where
 
-import Prelude (fromInteger)
-
-import Data.Tuple (fst)
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 f x y = (fst (g y x), x+(1::Int))
 g x y = (fst (f x y), y+(1::Int))

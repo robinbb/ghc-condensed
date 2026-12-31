@@ -5,10 +5,7 @@
 {-# LANGUAGE TypeApplications #-}
 module T14270 (data App, SomeTypeRep(..)) where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Prelude (undefined, type (~))
+import Prelude
 
 import Data.Kind (Type)
 import GHC.Fingerprint (Fingerprint, fingerprintFingerprints)

@@ -1,13 +1,7 @@
 {-# LANGUAGE BangPatterns #-}
 module T13043 (foo, bar, SCServerState(..)) where
 
-import Control.Monad ((>>))
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (undefined)
+import Prelude
 
 import Data.IORef (IORef, readIORef, writeIORef)
 import System.IO.Unsafe (unsafePerformIO)

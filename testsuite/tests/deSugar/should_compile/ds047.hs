@@ -2,9 +2,7 @@
 -- !!! fields is legal Haskell, and requires extra care in the desugarer.
 module ShouldCompile where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 data X = X Int [Int]
 

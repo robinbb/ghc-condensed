@@ -2,8 +2,7 @@
 
 module T1476 where
 
-import Data.Function (($))
-import Control.Monad (Monad(return))
+import Prelude
 
 import Language.Haskell.TH
 

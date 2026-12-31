@@ -2,19 +2,9 @@
 
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.List (any, filter, length, map, null, (++))
-import Data.Bool (Bool(False), not)
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>=)))
-import Text.Show (Show(show))
-import System.IO (IO, print)
-import Prelude (Num((-)))
-import Prelude (error)
+import Prelude
 
 import Control.Monad
-import Data.Bool (Bool (True))
 import GHC.Exts.Heap
 import GHC.Exts.Heap.Closures
 import GHC.Stack (HasCallStack)

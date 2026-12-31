@@ -2,9 +2,7 @@
 
 module T1087 where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False))
+import Prelude
 
 prefix_1 = let at _ !_ = False in at 1 2
 prefix_2 = let (.!.) _ !_ = False in 1 .!. 2

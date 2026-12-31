@@ -2,8 +2,7 @@
 
 module T11633 where
 
-import Data.Int (Int)
-import Data.String (String)
+import Prelude
 
 data ARecord = ARecord {anInt :: Int, aString :: String}
 

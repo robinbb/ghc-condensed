@@ -1,11 +1,5 @@
-import Prelude (fromInteger, maybe)
-import Data.List (concat, concatMap, lines, map, words, (++))
+import Prelude
 import qualified Data.List.NonEmpty as NE
-import Data.Function (flip, ($), (.))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (read)
-import Prelude (Integral(mod), Num((+)), error)
 import qualified Data.IntSet as IntSet
 import Data.Array
 

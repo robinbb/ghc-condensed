@@ -2,9 +2,7 @@
 
 module T24572a where
 
-import Data.Bool (Bool)
-import Data.Int (Int)
-import Prelude (type (~))
+import Prelude
 
 idee :: forall a -> a -> a
 idee _ x = x

@@ -41,21 +41,7 @@ module System.Console.Terminfo.Base(
                             ) where
 
 
-import Prelude (fromInteger)
-
-import Data.List (map, null, repeat, reverse, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True), not, otherwise, (||))
-import Data.Char (Char)
-import Data.Function (const, id, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((>), (>=)))
-import Data.Enum (Enum(fromEnum, toEnum))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Monoid (Monoid(mappend, mconcat, mempty))
-import Text.Show (Show(show))
-import Prelude (undefined)
+import Prelude
 
 import Control.Applicative
 import Control.Monad

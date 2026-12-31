@@ -1,7 +1,7 @@
 {-# LANGUAGE MagicHash #-}
 module T25718a where
 
-import Data.Bool (not)
+import Prelude
 
 import GHC.Exts
 

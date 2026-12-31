@@ -5,8 +5,7 @@
 
 module T10421_Y where
 
-import System.IO (IO)
-import Prelude (undefined)
+import Prelude
 
 import T10421_Form
 

@@ -3,13 +3,7 @@
 
 module Main where
 
-import Control.Monad ((>>))
-
-import Data.List (map, (++))
-import Data.Function ((.))
-import Control.Monad (Monad((>>=)))
-import Text.Show (Show(show))
-import System.IO (putStrLn)
+import Prelude hiding (id)
 
 import Language.Haskell.TH
 

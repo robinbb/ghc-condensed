@@ -1,14 +1,8 @@
 module Main (main) where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (Num((-)))
+import Prelude
 
 import Control.Concurrent
-import Control.Monad
 
 -----------------------------------------------------------------------------
 -- test MVar throughput between the main thread and a child thread

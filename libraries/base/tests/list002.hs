@@ -1,9 +1,6 @@
 -- !!! Test that List.sortBy is stable.
 
-import Prelude (fromInteger)
-import Data.List (zip)
-import Data.Ord (Ord(compare))
-import System.IO (print)
+import Prelude
 import Data.List (sortBy)
 
 main = print (sortBy (\(a,_) (a',_)->compare a a')

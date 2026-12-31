@@ -2,10 +2,6 @@
 
 module T8262 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Maybe (Maybe(Just))
+import Prelude
 
 foo _x = Just (1#)

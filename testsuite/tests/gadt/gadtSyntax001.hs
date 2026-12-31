@@ -2,8 +2,7 @@
 
 module GadtSyntax001 where
 
-import Data.Char (Char)
-import Data.Int (Int)
+import Prelude
 
 data Foo a b where
     C1 :: a -> Int -> b -> Foo b a

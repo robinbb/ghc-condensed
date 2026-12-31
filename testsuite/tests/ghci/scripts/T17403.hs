@@ -1,7 +1,7 @@
 {-# LANGUAGE ConstraintKinds #-}
 module T17403 where
 
-import Data.String (String)
+import Prelude
 
 import Data.Kind
 

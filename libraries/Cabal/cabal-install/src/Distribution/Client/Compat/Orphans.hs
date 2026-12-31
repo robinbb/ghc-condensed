@@ -3,15 +3,13 @@
 
 module Distribution.Client.Compat.Orphans () where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
+import Prelude
 
 import Control.Exception (SomeException)
 import Data.Typeable (typeRep)
 import Distribution.Compat.Binary (Binary (..))
 import Distribution.Utils.Structured (Structure (Nominal), Structured (..))
 import Network.URI (URI (..), URIAuth (..))
-import Prelude (error, return)
 
 -------------------------------------------------------------------------------
 -- network-uri

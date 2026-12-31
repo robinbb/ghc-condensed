@@ -2,11 +2,7 @@
 
 module Lib where
 
-import Prelude (fromInteger)
-
-import Data.Eq (Eq)
-import Data.Int (Int)
-import Prelude (error)
+import Prelude
 
 data Boolean = F | T
   deriving Eq

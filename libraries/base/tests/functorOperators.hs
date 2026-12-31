@@ -1,13 +1,6 @@
 -- Test infix operators of 'Functor'
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Data.Maybe (Maybe(Just))
-import Data.Either (Either(Right))
-import Data.Function (($))
-import Data.Int (Int)
-import System.IO (IO, print)
-import Prelude (Num((+)))
+import Prelude
 import Data.Functor
 
 main :: IO ()

@@ -1,6 +1,6 @@
 {-# LANGUAGE LinearTypes, TemplateHaskell #-}
 module LinearTH2 where
 
-import Data.Int (Int)
+import Prelude
 
 x1 = [t|forall p. Int %p -> Int|]

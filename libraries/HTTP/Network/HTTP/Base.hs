@@ -100,27 +100,7 @@ module Network.HTTP.Base
 
        ) where
 
-import Prelude (fromInteger)
-
-import Data.List (break, concat, concatMap, elem, filter, foldl, foldr,
-                  length, lookup, map, notElem, null, reverse, span,
-                  words, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right), either)
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Char (Char)
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>), (>>=)), MonadFail(fail))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<), (<=), (>=)))
-import Data.Enum (Enum(fromEnum, toEnum))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Integral(div, mod), Num((*), (+), (-)), error, fromIntegral)
+import Prelude
 
 import Network.URI
    ( URI(uriAuthority, uriPath, uriScheme)

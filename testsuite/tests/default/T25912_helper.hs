@@ -2,10 +2,7 @@
 
 module T25912_helper ( default C, C(c), default B, b ) where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Data.String (String)
+import Prelude
 
 class C a where
   c :: a

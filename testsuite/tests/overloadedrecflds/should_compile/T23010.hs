@@ -1,7 +1,7 @@
 
 module T23010 ( A(..) ) where
 
-import Data.Eq (Eq((==)))
+import Prelude
 import T23010_aux ( X )
 
 data A = MkA { fld :: A, other :: X }

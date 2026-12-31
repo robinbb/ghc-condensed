@@ -4,11 +4,7 @@
 -- ==========================================================--
 
 module Dependancy where
-import Data.List (foldl, foldr, map, zip)
-import Data.Bool (Bool(False, True), not, otherwise, (||))
-import Data.Function ((.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord)
+import Prelude hiding (sequence)
 import BaseDefs
 import Utils
 

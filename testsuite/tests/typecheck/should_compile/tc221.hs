@@ -3,7 +3,7 @@
 
 module Foo where
 
-import Data.Bool (Bool(False, True))
+import Prelude
 
 data PatchSeq p a b where
     Nil   :: PatchSeq p a b

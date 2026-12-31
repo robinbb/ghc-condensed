@@ -4,9 +4,7 @@
 --import PrelBase --ghc1.3
 module Main (main, Response(..), Bar(..)) where
 
-import Prelude (fromInteger)
-import Text.Show (shows)
-import System.IO (putStr)
+import Prelude
 import GHC.Base
 
 main = putStr (shows (I# (foo bar1 bar2)) "\n")

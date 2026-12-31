@@ -1,8 +1,7 @@
 
 module RelaxedExamples where
 
-import Data.Bool (Bool)
-import Data.Char (Char)
+import Prelude
 
 type family F1 a
 type family F2 a

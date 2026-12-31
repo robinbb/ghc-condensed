@@ -2,12 +2,7 @@
 
 module Main (main) where
 
-import Prelude (fromInteger)
-
-import Data.List (map)
-import Data.Function (($), (.))
-import System.IO (IO, print)
-import Prelude (Num((+)))
+import Prelude
 
 main :: IO ()
 main = print $ map (+1) (map (+1) [1, 2, 3])

@@ -1,8 +1,4 @@
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-import Data.Function (($))
-import System.IO (IO, print)
-import Prelude (Integral(div))
+import Prelude
 import Foreign
 import Foreign.C
 

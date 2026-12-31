@@ -22,8 +22,7 @@ module Text.XHtml.Strict (
 
 import Data.String (fromString)
 
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
+import Prelude
 
 import qualified Data.Text.Lazy as LText
 

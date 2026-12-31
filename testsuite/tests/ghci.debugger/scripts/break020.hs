@@ -1,6 +1,4 @@
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Control.Monad (Monad(return))
+import Prelude
 import Break020b
 
 line1 _ = return ()

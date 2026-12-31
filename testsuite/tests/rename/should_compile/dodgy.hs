@@ -1,6 +1,6 @@
 module Dodgy where
 
-import Prelude (Bool (True), Int)
+import Prelude
 import DodgyA (X(..))
 
 -- the import is the test: X(..) of a data family brings the instance

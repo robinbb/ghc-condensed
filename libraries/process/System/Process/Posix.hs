@@ -23,18 +23,7 @@ module System.Process.Posix
     , runInteractiveProcess_lock
     ) where
 
-import Prelude (fromInteger, negate)
-
-import Data.List (all, elem, foldr, length, map, (++))
-import Data.Ord (Ord((>=)))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool, otherwise, (||))
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (showChar, showString)
-import Prelude (Num((+), (-)), fromIntegral)
+import Prelude
 
 import Control.Concurrent
 import Control.Exception

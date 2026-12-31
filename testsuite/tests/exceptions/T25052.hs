@@ -1,5 +1,4 @@
-import Control.Monad (MonadFail(fail))
-import System.IO (IO, putStrLn)
+import Prelude
 import Control.Exception
 
 main :: IO ()

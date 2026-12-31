@@ -2,7 +2,7 @@
 
 module NFSExport (T(foo), def) where
 
-import Data.Bool (Bool(False))
+import Prelude
 
 data T = MkT { foo :: Bool }
 

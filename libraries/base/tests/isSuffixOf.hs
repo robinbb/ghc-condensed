@@ -1,7 +1,5 @@
 module Main (main) where
-import Data.Function (($))
-import Control.Monad (mapM_)
-import System.IO (IO, print)
+import Prelude
 import Data.List (isSuffixOf)
 
 needles = ["","1","2","12","123","1234"]

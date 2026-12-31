@@ -1,12 +1,6 @@
 module T14270 (mkTrApp) where
 
-import Prelude (fromInteger)
-
-import Data.List (sum)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (const)
-import Data.Eq (Eq((==)))
-import Prelude (undefined)
+import Prelude
 
 import Data.Kind (Type)
 

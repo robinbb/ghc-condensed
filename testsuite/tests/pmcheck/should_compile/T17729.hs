@@ -1,10 +1,7 @@
 {-# LANGUAGE PatternSynonyms #-}
 {-# OPTIONS_GHC -fforce-recomp #-} module Main where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False))
-import Data.Function (($))
-import System.IO (IO, print)
+import Prelude
 incomplete :: Maybe a -> Bool
 incomplete ma = case (ma, ()) of
   (Nothing, _) -> False

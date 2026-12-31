@@ -2,15 +2,7 @@
 
 module KindEqualities2 where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.Maybe (Maybe(Nothing))
-import Data.Bool (Bool(False))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Int (Int)
-import System.IO (print)
+import Prelude
 
 import Data.Kind
 

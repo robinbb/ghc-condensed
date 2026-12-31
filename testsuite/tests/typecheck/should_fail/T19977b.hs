@@ -4,11 +4,7 @@
 
 module T19977b where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Prelude (undefined)
+import Prelude
 
 -- See Note [Inferring principal types] in Ghc.Tc.Solver
 

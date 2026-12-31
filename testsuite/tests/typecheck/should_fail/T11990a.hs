@@ -3,13 +3,7 @@
 
 module T11990a where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Bool (Bool)
-import Data.Int (Int)
-import Data.String (String)
+import Prelude
 
 import GHC.TypeLits
 import Data.Proxy

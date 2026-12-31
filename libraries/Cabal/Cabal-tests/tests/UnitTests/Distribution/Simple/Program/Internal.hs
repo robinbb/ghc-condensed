@@ -2,8 +2,7 @@ module UnitTests.Distribution.Simple.Program.Internal
     ( tests
     ) where
 
-import Data.Function (($))
-import Data.String (String)
+import Prelude
 
 import Distribution.Simple.Program.Internal ( stripExtractVersion )
 

@@ -7,16 +7,8 @@
 {-# LANGUAGE BangPatterns, OverloadedStrings #-}
 
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, maybe, error)
-import Data.List (scanl1)
+import Prelude
 import qualified Data.List.NonEmpty as NE
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
-import Data.Ord (Ord(min, (>), (>=)))
-import Data.Int (Int)
-import System.IO (readIO)
-import Prelude (Float, Integral(rem), Num((*), (+), (-)), RealFrac(floor),
-                fromIntegral)
 import Control.Monad
 import Data.ByteString.Unsafe
 import Foreign.Ptr

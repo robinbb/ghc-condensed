@@ -1,7 +1,7 @@
 -- !!! cc008 -- foreign export dynamic returning newtype of Addr
 module ShouldCompile where
 
-import System.IO (IO)
+import Prelude
 
 import Foreign
 type Addr = FunPtr (IO ())

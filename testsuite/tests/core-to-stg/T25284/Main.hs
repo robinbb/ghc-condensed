@@ -12,17 +12,7 @@
  -}
 module Main where
 
-import Prelude (fromInteger, fromRational)
-
-import Data.List ((++))
-import Data.Bool (otherwise)
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure))
-import Data.Ord (Ord((<)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
-import Prelude (Double, Fractional((/)), Num((+), (-)), fromIntegral)
+import Prelude
 
 import qualified A
 import qualified B
@@ -31,7 +21,6 @@ import qualified Cls
 import Data.Word
 import System.Mem (performGC)
 import GHC.Stats
-import Control.Monad
 
 {-# NOINLINE getAllocated #-}
 getAllocated :: IO Word64

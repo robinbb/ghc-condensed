@@ -1,4 +1,4 @@
 module X where
-  import Prelude (fromInteger)
+  import Prelude
   import Data.Text (pattern Y)
   x = 3

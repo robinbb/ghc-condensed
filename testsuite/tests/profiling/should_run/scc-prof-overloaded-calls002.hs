@@ -8,17 +8,7 @@
 
 module Main where
 
-import Control.Monad ((>>))
-
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare))
-import Data.Enum (Enum(toEnum, fromEnum))
-import Data.String (String)
-import Text.Show (Show(showsPrec))
-import System.IO (IO, putStrLn)
-import Prelude (Integral(quotRem, toInteger), Num((+), (*), abs, signum, fromInteger, negate), Real(toRational))
-import Prelude (error)
+import Prelude
 
 data X = X
 

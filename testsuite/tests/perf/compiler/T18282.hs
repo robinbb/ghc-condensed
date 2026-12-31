@@ -2,14 +2,7 @@ module M
   ( mkB2
   ) where
 
-import Control.Monad ((>>=))
-
-import Data.List (lookup)
-import Data.Either (Either)
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure))
-import Data.String (String)
+import Prelude
 
 import Control.Monad.Reader
 import Data.Maybe

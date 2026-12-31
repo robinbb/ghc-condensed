@@ -5,10 +5,8 @@ module Lists where
 --     * first item
 --
 --     * second item
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
+import Prelude
 import GHC.Records (getField)
-import Prelude (fromInteger, fromRational, negate)
 
 data Bulleted
 

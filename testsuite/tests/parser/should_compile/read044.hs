@@ -1,6 +1,5 @@
 -- test case from #1091
-import Data.Bool (Bool(False, True))
-import System.IO (putStrLn)
+import Prelude
 main =
           case True of {- | -}
             True  -> putStrLn "Hello World\n"

@@ -32,9 +32,7 @@ module Text.ParserCombinators.Parsec.Error
       mergeError
     ) where
 
-import Data.Bool (Bool)
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare), Ordering)
+import Prelude
 
 import Text.Parsec.Error
 

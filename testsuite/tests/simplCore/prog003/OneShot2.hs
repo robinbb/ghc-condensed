@@ -1,12 +1,4 @@
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-import Data.List (length, map, sum)
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import System.IO (print)
-import Prelude (Num((+)))
+import Prelude
 import OneShot1
 import System.Environment
 import Debug.Trace

@@ -3,12 +3,7 @@
 {-# LANGUAGE PatternSynonyms #-}
 module Main where
 
-import Control.Monad ((>>))
-
-import Data.Bool (Bool(False, True), (&&))
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import System.IO (print)
+import Prelude
 
 data T a where
         MkT :: (Eq b) => a -> b -> T a

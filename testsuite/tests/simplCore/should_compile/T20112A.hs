@@ -4,9 +4,7 @@ module T20112A (
 
     ) where
 
-import Data.List (map)
-import Data.Function (const, ($), (.))
-import Data.Ord (Ord)
+import Prelude
 
 import Data.Map.Strict (Map)
 import qualified Data.Map.Strict as Map

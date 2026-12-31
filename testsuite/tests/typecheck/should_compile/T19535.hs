@@ -4,7 +4,7 @@
 
 module T19535 where
 
-import Data.Char (Char)
+import Prelude
 
 import GHC.TypeNats (natVal)
 import GHC.TypeLits hiding (natVal)

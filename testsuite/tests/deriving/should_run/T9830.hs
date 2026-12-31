@@ -1,13 +1,7 @@
 {-# LANGUAGE StandaloneDeriving #-}
 module Main where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Function (($))
-import Text.Show (Show(showsPrec))
-import System.IO (IO, putStrLn)
+import Prelude
 
 import T9830a
 

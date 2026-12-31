@@ -1,8 +1,6 @@
 module T14098 where
 
-import Data.Maybe (Maybe)
-import Data.Bool (Bool)
-import Data.Int (Int)
+import Prelude
 
 data App f a where
   App :: f a -> App f (Maybe a)

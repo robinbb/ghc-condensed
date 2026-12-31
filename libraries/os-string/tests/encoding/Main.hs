@@ -2,7 +2,7 @@
 
 module Main (main) where
 
-import System.IO (IO)
+import Prelude
 
 import qualified EncodingSpec as Spec
 import TestUtil

@@ -1,4 +1,4 @@
-import System.IO (IO)
+import Prelude
 foreign import ccall unsafe "traverseHeapRunTests" c_traverseHeapRunTests
     :: IO ()
 

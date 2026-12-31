@@ -1,8 +1,6 @@
 module ShouldSucceed where
 
-import Data.Bool (Bool(False, True))
-import Data.Int (Int)
-import Prelude (error)
+import Prelude
 
 class Eq1 a where
  deq :: a -> a -> Bool

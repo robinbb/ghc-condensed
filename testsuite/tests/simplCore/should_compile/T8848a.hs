@@ -1,8 +1,7 @@
 {-# OPTIONS_GHC -Wno-redundant-constraints #-}
 module T8848a where
 
-import Data.Ord (Ord)
-import Data.Int (Int)
+import Prelude
 
 f :: Ord a => b -> a -> a
 f _ x = x

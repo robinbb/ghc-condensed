@@ -2,7 +2,7 @@
 
 module T7269 where
 
-import Data.Int (Int)
+import Prelude
 
 class C (a :: k)
 

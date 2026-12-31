@@ -2,27 +2,17 @@
 -- argument.
 module Main where
 
-import Control.Monad (fail, (>>=), (>>))
-
-import Data.List (foldl, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Bool (Bool(True))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 import Language.Haskell.Syntax.Text
 import GHC.Data.FastString
 import GHC.Types.SourceText
 import Data.Data
 import Data.List (intercalate)
-import System.IO
 import GHC
 import GHC.Driver.Ppr
 import GHC.Unit.Types (GenUnit(..), Definite(..))
 import System.Environment( getArgs )
-import Prelude (error)
 
 main::IO()
 main = do

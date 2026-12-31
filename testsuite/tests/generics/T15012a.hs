@@ -1,7 +1,7 @@
 {-# LANGUAGE DeriveGeneric #-}
 module T15012a where
 
-import Data.Int (Int)
+import Prelude
 
 import GHC.Generics
 

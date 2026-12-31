@@ -1,15 +1,6 @@
 -- Test gcd
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Data.List (reverse)
-import Data.Bool ((||))
-import Control.Monad (mapM_)
-import Data.Eq (Eq((/=)))
-import Data.Int (Int)
-import Text.Show (Show)
-import System.IO (IO, print)
-import Prelude (Integer, Integral, gcd)
+import Prelude
 main :: IO ()
 main = do
    test gcd ([                       -42, 0, 105             ] :: [Int])

@@ -5,18 +5,7 @@
 
 module Main ( main ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.List (length, (++))
-import Data.Bool (otherwise, (||))
-import Data.Function (($), (.))
-import Control.Monad (Monad(return, (>>)))
-import Data.Ord (Ord((<), (>=)))
-import Data.String (String)
-import Text.Show (Show(show), showChar, shows)
-import System.IO (IO, putStr)
-import Prelude (Num((*), (+), (-)), error, ($!))
+import Prelude
 
 import GHC.Exts hiding (IsList(..))
 import GHC.ST

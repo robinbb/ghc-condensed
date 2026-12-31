@@ -4,5 +4,5 @@ Throw error
 
 IPE backtrace:
 HasCallStack backtrace:
-  throwIO, called at T26507.hs:7:3 in main:Main
+  throwIO, called at T26507.hs:4:3 in main:Main
 

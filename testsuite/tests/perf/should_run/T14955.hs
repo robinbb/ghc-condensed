@@ -1,10 +1,6 @@
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.List (replicate)
-import Data.Bool (Bool(False))
-import System.IO (print)
+import Prelude
 
 import T14955a
 

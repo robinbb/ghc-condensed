@@ -1,9 +1,7 @@
 
 module Main where
 
-import Data.Bool (Bool, not)
-import Data.Function ((.))
-import System.IO (IO, print)
+import Prelude
 
 import GHC.TypeError
 

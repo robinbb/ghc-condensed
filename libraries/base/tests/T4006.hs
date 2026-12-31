@@ -1,7 +1,4 @@
-import Control.Monad ((>>))
-import Control.Monad (Monad((>>=)))
-import Data.String (String)
-import System.IO (IO, putStrLn)
+import Prelude
 import System.Process
 
 testUnicode :: String -> IO String

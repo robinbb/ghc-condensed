@@ -1,14 +1,7 @@
 -- !!! Testing hGetPosn and hSetPosn
 module Main(main) where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Text.Show (Show(show))
-import Prelude (Num(negate, (+)))
+import Prelude
 
 import System.IO
 

@@ -1,10 +1,7 @@
 {-# OPTIONS_GHC -Wno-deprecations #-}
 module C where
 
- import Data.Eq (Eq)
- import Text.Show (Show)
- import Prelude (Double, Float, Num((+), (*), abs, signum, fromInteger, negate), RealFloat)
- import Prelude (error)
+ import Prelude
 
  data Complex a = !a :+ !a
      deriving (Eq, Show)

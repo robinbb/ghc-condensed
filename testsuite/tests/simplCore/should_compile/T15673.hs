@@ -1,11 +1,6 @@
 module T14573 where
 
-import Prelude (fromInteger)
-
-import Data.List (sum, zipWith)
-import Data.Function (($))
-import Data.Int (Int)
-import Prelude (Integer)
+import Prelude
 
 import Data.Bits (shift)
 

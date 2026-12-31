@@ -5,21 +5,8 @@
 
 module Main where
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.Bool (Bool, (||))
-import Data.Char (Char)
-import Data.Function (($))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show)
-import System.IO (IO)
 
 import qualified Data.Set  as Set
 import qualified Data.Text as Text

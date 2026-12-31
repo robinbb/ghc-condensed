@@ -1,17 +1,12 @@
 module ShouldSucceed where
 
-import Data.List (elem, map, (++))
-import Data.Tuple (snd)
-import Data.Bool (Bool(True), otherwise)
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord)
+import Prelude
 
 -- import TheUtils
 import qualified Data.Set as Set
 import Data.Set (Set)
 import Data.List (partition )
 import qualified Data.List.NonEmpty as NE
-import Prelude (maybe, error)
 
 data Digraph vertex = MkDigraph [vertex]
 

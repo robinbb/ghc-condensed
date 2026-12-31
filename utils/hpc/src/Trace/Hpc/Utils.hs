@@ -5,21 +5,7 @@
 -- License            : BSD-3-Clause
 module Trace.Hpc.Utils where
 
-import Prelude (fromInteger)
-
-import Data.List (concatMap, drop, foldr, length, map, null, replicate,
-                  take, zipWith, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool, otherwise, (&&), (||))
-import Data.Function (($))
-import Data.Eq (Eq((/=)))
-import Data.Ord (Ord((<), (>=)))
-import Data.Enum (Enum(fromEnum))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Integer, Num((+), (-)), error)
+import Prelude
 
 import Data.Char (isControl)
 import Data.List (intercalate)

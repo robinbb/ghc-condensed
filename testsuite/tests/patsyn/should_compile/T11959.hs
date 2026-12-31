@@ -1,10 +1,9 @@
 {-# LANGUAGE PatternSynonyms #-}
 module Main where
 
-import Control.Monad (Monad(return))
+import Prelude
 
 import T11959Lib (Vec2(..), data (:>))
-import Prelude (error)
 
 main = return ()
 

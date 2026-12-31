@@ -1,14 +1,7 @@
 {-# OPTIONS_GHC -fdicts-strict #-}
 module T23398 where
 
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Num((-)), type (~))
+import Prelude
 
 type PairDict a = (Eq a, Show a)
 

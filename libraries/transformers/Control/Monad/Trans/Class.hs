@@ -42,7 +42,7 @@ module Control.Monad.Trans.Class (
     -- $example3
   ) where
 
-import Control.Monad (Monad)
+import Prelude
 
 -- | The class of monad transformers.
 -- For any monad @m@, the result @t m@ should also be a monad,

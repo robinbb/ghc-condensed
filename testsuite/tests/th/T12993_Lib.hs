@@ -1,5 +1,5 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T12993_Lib (q, X(..)) where
-import Data.Int (Int)
+import Prelude
 data X = X { x :: Int }
 q = [|x|]

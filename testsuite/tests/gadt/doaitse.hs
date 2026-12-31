@@ -9,8 +9,7 @@
 
 module ShouldCompile where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(True))
+import Prelude
 
 data Exists f = forall a . Exists (f a)
 

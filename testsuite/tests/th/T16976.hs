@@ -3,14 +3,7 @@
 
 module T16976 where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Nothing))
-import Data.Bool (not)
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor)
-import Control.Monad (Monad(return))
+import Prelude
 
 import Language.Haskell.TH (reifyType, runIO)
 import Language.Haskell.TH.Ppr (ppr_sig)

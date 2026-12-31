@@ -4,8 +4,7 @@
 
 module T11319 where
 
-import Data.Maybe (Maybe(Nothing))
-import Control.Monad (Monad(return))
+import Prelude
 
 f :: Monad m => m (Maybe a)
 f = return Nothing

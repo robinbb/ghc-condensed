@@ -22,7 +22,7 @@ module Distribution.Client.Init.Licenses
   , isc
   ) where
 
-import Prelude (String, unlines, (++))
+import Prelude
 
 type License = String
 

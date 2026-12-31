@@ -1,9 +1,7 @@
 
 module GHCBug (field) where
 
-import Data.Maybe (Maybe)
-import Data.Function (const, id)
-import Data.Functor (Functor(fmap))
+import Prelude
 
 import MiniLens ((^.), Getting, Lens', lens, view)
 

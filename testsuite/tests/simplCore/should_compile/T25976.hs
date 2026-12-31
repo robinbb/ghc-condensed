@@ -2,8 +2,7 @@
 
 module T25976 where
 
-import Data.Bool (Bool(False, True))
-import System.IO (print)
+import Prelude
 
 import GHC.PrimOps (tagToEnum#)
 

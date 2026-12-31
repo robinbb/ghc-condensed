@@ -2,7 +2,7 @@
 
 module SplicesUsed where
 
-import Data.List (filter)
+import Prelude
 
 import Splices
 

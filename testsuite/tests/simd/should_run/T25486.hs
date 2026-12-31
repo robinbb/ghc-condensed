@@ -2,17 +2,12 @@
 
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import System.IO (print)
-import Prelude (Num((-)))
+import Prelude
 
 import GHC.Exts
 import GHC.IO
 import Data.Array.Base
 import Data.Array.IO.Internals
-import Control.Monad
 import Foreign.Marshal.Array
 
 writeFloatX4OffAddr :: Ptr Float -> Int -> FloatX4# -> IO ()

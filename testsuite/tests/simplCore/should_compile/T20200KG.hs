@@ -1,8 +1,6 @@
 module T20200KG where
 
-import Data.Maybe (Maybe)
-import Data.Int (Int)
-import Prelude (undefined)
+import Prelude
 
 import T20200KGa
 

@@ -5,11 +5,7 @@
 -- ==========================================================--
 
 module Inverse where
-import Data.List (filter, foldr1, map, null, take)
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Eq (Eq((==)))
-import Prelude (Num((-)))
-import Prelude (error)
+import Prelude hiding (max, min)
 import BaseDefs
 import Utils
 import MyUtils

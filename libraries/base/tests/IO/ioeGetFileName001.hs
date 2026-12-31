@@ -1,8 +1,6 @@
 -- !!! test ioeGetFileName
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-import Control.Monad (Monad(return, (>>)))
+import Prelude
 import System.IO
 import System.IO.Error
 

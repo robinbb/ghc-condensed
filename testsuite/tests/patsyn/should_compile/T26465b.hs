@@ -2,11 +2,7 @@
 
 module T26465b where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Eq (Eq)
-import Data.Int (Int)
+import Prelude
 
 -- Variant of T26465 which should be accepted
 

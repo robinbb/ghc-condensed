@@ -2,8 +2,7 @@
 
 module A where
 
-import Data.Bool (Bool)
-import Data.Int (Int)
+import Prelude
 
 data T = T !Int !Bool
 

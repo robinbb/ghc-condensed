@@ -2,7 +2,7 @@
 
 module T4903a where
 
-import Data.Bool (Bool, (&&))
+import Prelude
 
 import Data.Kind
 

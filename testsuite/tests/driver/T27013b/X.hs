@@ -1,3 +1,3 @@
 module X where
-import Prelude (fromInteger)
+import Prelude
 x = 3

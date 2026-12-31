@@ -24,16 +24,7 @@ module Main
 
 import Data.String (fromString)
 
-import Data.Bool (not, otherwise)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare, (<)))
-import Data.Bounded (Bounded(minBound))
-import Data.Enum (Enum(fromEnum))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Integer, Integral(div, mod, toInteger),
-                Num(fromInteger, (*), (+), (-)), error, (^))
+import Prelude
 
 import Data.Bits       (Bits((.&.), bit))
 import Data.Function   (on)

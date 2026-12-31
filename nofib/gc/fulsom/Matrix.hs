@@ -19,7 +19,7 @@
 
 module Matrix where
 
-import Prelude (Fractional, Num((*), (+)), realToFrac)
+import Prelude
 
 import Types
 

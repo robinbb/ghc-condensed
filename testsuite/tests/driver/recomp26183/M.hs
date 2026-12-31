@@ -1,5 +1,5 @@
 module M where
-import Data.Bool (Bool(True))
+import Prelude
 import M2
 
 x :: AT ()

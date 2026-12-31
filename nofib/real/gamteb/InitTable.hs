@@ -5,11 +5,7 @@
 --
 module InitTable (ergs, xComp, xPair, xPhot) where
 
-import Prelude (fromInteger, fromRational)
-
-import Data.List (map, zipWith)
-import Data.Ord (Ord((<)))
-import Prelude (Floating(log), Num((*)))
+import Prelude
 
 import GamtebType
 import Consts

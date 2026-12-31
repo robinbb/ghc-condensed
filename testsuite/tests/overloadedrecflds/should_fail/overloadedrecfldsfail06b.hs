@@ -4,11 +4,7 @@
 -- it), and each update follows a match on its constructor, so the
 -- desugarer reports no non-exhaustive update beside the errors
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Prelude (error)
-import Data.Bool (Bool(True))
-import System.IO (print)
+import Prelude
 import OverloadedRecFldsFail06_A (U(MkU, x, y), V(MkV, MkV2, x, y), u, getY)
 import qualified OverloadedRecFldsFail06_A as P (V(x))
 

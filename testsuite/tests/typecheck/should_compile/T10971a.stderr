@@ -1,15 +1,12 @@
 T10971a.hs:9:1: warning: [GHC-38417] [-Wmissing-signatures (in -Wall)]
     Top-level binding with no type signature:
-      f :: GHC.Internal.Data.Foldable.Foldable t =>
-           t a -> GHC.Internal.Types.Int
+      f :: Foldable t => t a -> Int
 
 T10971a.hs:10:1: warning: [GHC-38417] [-Wmissing-signatures (in -Wall)]
     Top-level binding with no type signature:
-      g :: GHC.Internal.Data.Traversable.Traversable t =>
-           (a -> b) -> t a -> t b
+      g :: Traversable t => (a -> b) -> t a -> t b
 
 T10971a.hs:11:1: warning: [GHC-38417] [-Wmissing-signatures (in -Wall)]
     Top-level binding with no type signature:
-      h :: GHC.Internal.Data.Traversable.Traversable t =>
-           (a -> b) -> t a -> (t b, GHC.Internal.Types.Int)
+      h :: Traversable t => (a -> b) -> t a -> (t b, Int)
 

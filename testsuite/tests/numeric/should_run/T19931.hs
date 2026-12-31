@@ -3,12 +3,7 @@
 
 module Main where
 
-import Prelude (error)
-import Control.Monad ((>>=))
-
-import Data.Function (($))
-import Data.Eq (Eq((/=), (==)))
-import System.IO (print)
+import Prelude
 
 import GHC.Exts
 import GHC.Types

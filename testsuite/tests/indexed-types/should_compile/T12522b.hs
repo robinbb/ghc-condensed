@@ -4,9 +4,7 @@
 
 module T12522b where
 
-import Data.Bool ((&&))
-import Data.Function (($))
-import Prelude (undefined)
+import Prelude
 
 import Data.Kind (Type)
 

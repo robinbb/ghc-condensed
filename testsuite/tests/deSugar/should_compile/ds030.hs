@@ -2,8 +2,6 @@
 --
 module ShouldCompile where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 f x = case x of [] -> (3::Int) ; _ -> (4::Int)

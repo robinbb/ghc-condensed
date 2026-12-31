@@ -2,10 +2,7 @@
 
 module TcPlugin_InitStop_NoCode where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True))
-import Data.Int (Int)
+import Prelude
 
 import TcPlugin_InitStop_NoCode_aux ( h )
 

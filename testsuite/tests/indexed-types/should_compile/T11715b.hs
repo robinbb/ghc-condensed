@@ -3,8 +3,7 @@
 
 module T11715b where
 
-import Data.Bool (Bool)
-import Data.Eq (Eq)
+import Prelude
 
 import Data.Kind ( Constraint )
 

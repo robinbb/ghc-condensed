@@ -1,10 +1,7 @@
 {-# LANGUAGE PatternSynonyms #-}
 module T17176 (Foo(..), data Woz, foo, woo) where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.Int (Int)
+import Prelude
 
 data Foo =
     Bar    { bar :: Int }

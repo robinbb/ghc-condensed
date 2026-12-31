@@ -2,7 +2,7 @@
 
 module T20356 where
 
-import Data.Eq (Eq)
+import Prelude
 
 import GHC.Types
 

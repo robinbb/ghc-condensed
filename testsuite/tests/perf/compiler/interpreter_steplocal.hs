@@ -1,11 +1,6 @@
 module Main where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import System.IO (print)
-import Prelude (Num((+), (-)))
+import Prelude
 
 main = print $ fib 20
 

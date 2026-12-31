@@ -1,4 +1,4 @@
-RepPolyArgument.hs:16:17: error: [GHC-55287]
+RepPolyArgument.hs:12:17: error: [GHC-55287]
     • The argument ‘(undefined @(R @RuntimeRep))’ of ‘undefined’
       does not have a fixed runtime representation.
       Its type is:

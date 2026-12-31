@@ -1,14 +1,6 @@
 {-# LANGUAGE DeriveTraversable #-}
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-import Data.List (sum)
-import Data.Function (($))
-import Data.Functor (Functor((<$)))
-import Control.Applicative (Applicative(pure))
-import Data.Foldable (Foldable(foldMap))
-import Data.Int (Int)
-import System.IO (IO)
+import Prelude
 import Data.Monoid (Endo (..))
 import Control.Exception (evaluate)
 

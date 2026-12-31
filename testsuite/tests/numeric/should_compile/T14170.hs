@@ -2,8 +2,7 @@
 
 module NatVal where
 
-import Data.Function (($))
-import Prelude (Integer)
+import Prelude
 
 import Data.Proxy
 import GHC.TypeLits

@@ -2,14 +2,7 @@
 
 module Arbitrary where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True), not, (&&))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Data.String (String)
-import Text.Show (Show)
+import Prelude
 
 import Data.Char
 import Data.Maybe

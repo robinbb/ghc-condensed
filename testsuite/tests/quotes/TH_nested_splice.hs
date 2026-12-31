@@ -1,7 +1,7 @@
 {-# LANGUAGE TemplateHaskellQuotes #-}
 module TH_nested_splice where
 
-import Prelude (fromInteger)
+import Prelude
 
 a = [| 5 |]
 

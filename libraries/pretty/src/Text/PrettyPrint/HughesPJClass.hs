@@ -28,21 +28,7 @@ module Text.PrettyPrint.HughesPJClass (
     module Text.PrettyPrint.HughesPJ
   ) where
 
-import Prelude (fromInteger)
-
-import Data.List (map)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Data.Eq (Eq)
-import Data.Ord (Ord((>)), Ordering)
-import Data.Int (Int)
-import Data.String (String)
-import Data.Ratio (Rational)
-import Text.Show (Show(show))
-import Prelude (Double, Float, Integer, Num((+)))
+import Prelude
 
 import Text.PrettyPrint.HughesPJ
 

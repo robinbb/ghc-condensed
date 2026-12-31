@@ -3,9 +3,7 @@
 -- !! into Int# -- WRONG
 
 --import PrelBase --ghc1.3
-import Data.List (null)
-import Text.Show (shows)
-import System.IO (putStr)
+import Prelude
 import GHC.Base
 
 main = putStr (shows true_or_false "\n")

@@ -4,11 +4,8 @@
 
 module B (bernoulli) where
 
-import Prelude (fromInteger, maybe, error)
+import Prelude
 
-import Data.List (iterate, map, zip)
-import Data.Bool (Bool(True))
-import Data.Function (id)
 import qualified Data.List.NonEmpty as NE
 
 powers = [2..] : powers 

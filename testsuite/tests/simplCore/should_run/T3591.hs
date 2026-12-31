@@ -41,16 +41,7 @@
 
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True))
-import Data.Function (flip, id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>=)), MonadFail(fail))
-import Control.Applicative (Applicative(pure, (<*>)))
-import System.IO (print)
-import Prelude (error, type (~))
+import Prelude
 
 import Data.Kind (Type)
 import Control.Monad (liftM, liftM2, ap)

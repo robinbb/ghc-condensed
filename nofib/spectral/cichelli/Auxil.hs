@@ -1,17 +1,6 @@
 module Auxil where
 
-import Prelude (fromInteger, maybe)
-import Prelude (error)
-
-import Data.List (all, concat, foldr, length, map, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False), not, otherwise, (||))
-import Data.Char (Char)
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(max, min, (>)))
-import Data.Int (Int)
-import Data.String (String)
-import Prelude (Num((+), (-)))
+import Prelude
 
 import Key
 import qualified Data.List.NonEmpty as NE

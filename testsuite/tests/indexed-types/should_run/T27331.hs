@@ -7,10 +7,7 @@
 
 module Main where
 
-import Control.Monad ((>>))
-
-import Data.Function (($))
-import System.IO (IO, print, putStrLn)
+import Prelude
 
 import GHC.Exts
 import GHC.Internal.Box ( Box )

@@ -1,9 +1,7 @@
 
 module T3303A where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 {-# DEPRECATED foo
          ["This is a multi-line",

@@ -5,7 +5,7 @@
 -- synonyms as opaque.
 module TransparentPatSyn01 where
 
-import Prelude (Int, Bool(..), Maybe(..), Either(..), (+), fromInteger)
+import Prelude
 import Data.List.NonEmpty (NonEmpty(..))
 
 data Choice a = Choice Bool a

@@ -1,8 +1,8 @@
-TyAppPat_ScopedTyVarConflict.hs:13:15: error: [GHC-63397]
+TyAppPat_ScopedTyVarConflict.hs:10:15: error: [GHC-63397]
     This binding for ‘a’ shadows the existing binding
-      bound at TyAppPat_ScopedTyVarConflict.hs:12:15
+      bound at TyAppPat_ScopedTyVarConflict.hs:9:15
 
-TyAppPat_ScopedTyVarConflict.hs:14:12: error: [GHC-63397]
+TyAppPat_ScopedTyVarConflict.hs:11:12: error: [GHC-63397]
     This binding for ‘a’ shadows the existing binding
-      bound at TyAppPat_ScopedTyVarConflict.hs:12:15
+      bound at TyAppPat_ScopedTyVarConflict.hs:9:15
 

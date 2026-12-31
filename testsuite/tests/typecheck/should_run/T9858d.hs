@@ -1,8 +1,6 @@
 module Main where
 
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import System.IO (print)
+import Prelude
 
 import Data.Typeable
 

@@ -1,7 +1,7 @@
 
 module T7156 where
 
-import Prelude (type (~))
+import Prelude
 
 data T a = (a ~ ()) => T
 

@@ -5,21 +5,7 @@ module System.Console.Haskeline.Command.Completion(
                             completionCmd
                             ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.List (foldl1, length, map, maximum, replicate, reverse, splitAt,
-                  (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Bool (Bool(False), otherwise)
-import Data.Function (const, ($), (.))
-import Control.Monad (Monad(return, (>>)))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(min, (<), (>=)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Integral(div, rem), Num((+), (-)))
+import Prelude
 
 import System.Console.Haskeline.Backend.WCWidth (gsWidth)
 import System.Console.Haskeline.Command

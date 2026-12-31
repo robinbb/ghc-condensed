@@ -1,6 +1,6 @@
 module A where
 
-import Data.Int (Int)
+import Prelude
 
 import DeprM -- here should be emitted deprecation warning
 

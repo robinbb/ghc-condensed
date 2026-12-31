@@ -1,8 +1,6 @@
 module C where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 b :: Int
 b = 1

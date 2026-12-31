@@ -3,8 +3,7 @@
 
 module SplitWD where
 
-import Text.Show (Show)
-import Prelude (undefined)
+import Prelude
 
 import Data.Kind ( Type )
 

@@ -2,7 +2,7 @@
 
 module T4497 where
 
-import Prelude (Double, Num, undefined)
+import Prelude
 
 norm2PropR a = twiddle (norm2 a) a
 

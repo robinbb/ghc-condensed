@@ -3,11 +3,7 @@ module Distribution.SPDX.LicenseListVersion
   , cabalSpecVersionToSPDXListVersion
   ) where
 
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Bounded (Bounded)
-import Data.Enum (Enum)
-import Text.Show (Show)
+import Prelude
 
 import Distribution.CabalSpecVersion
 

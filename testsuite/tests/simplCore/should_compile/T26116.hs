@@ -2,12 +2,7 @@
 
 module T26116 where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.Bool (Bool(True), otherwise)
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
+import Prelude
 
 data T a = MkT a
 

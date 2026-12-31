@@ -1,7 +1,6 @@
 module T9006a( T )where
 
-import Data.Bool (Bool(True))
-import Data.Eq (Eq((==)))
+import Prelude
 
 data T = T
 

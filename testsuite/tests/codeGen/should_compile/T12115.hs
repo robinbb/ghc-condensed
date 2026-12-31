@@ -2,7 +2,7 @@
 
 module T12115 where
 
-import Data.String (String)
+import Prelude
 
 f :: (# (# #), (# #) #) -> String
 f = f

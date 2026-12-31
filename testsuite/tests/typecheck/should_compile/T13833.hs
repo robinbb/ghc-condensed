@@ -1,6 +1,5 @@
 
-import Control.Monad (Monad(return))
-import System.IO (IO)
+import Prelude
 import GHC.TypeLits (Nat, Symbol)
 
 class A (n::Nat)

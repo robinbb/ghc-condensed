@@ -1,6 +1,6 @@
 module T11164b where
 
-import Data.Int (Int)
+import Prelude
 
 import T11164a
 

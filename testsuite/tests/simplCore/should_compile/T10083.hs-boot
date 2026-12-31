@@ -1,4 +1,4 @@
 module T10083 where
-  import Data.Bool (Bool)
+  import Prelude
   data RSR
   eqRSR :: RSR -> RSR -> Bool

@@ -1,12 +1,7 @@
 
 module ExPatFail where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Int (Int)
-import Prelude (Integral)
+import Prelude
 
 data T where
   MkT :: Integral a => a -> Int -> T

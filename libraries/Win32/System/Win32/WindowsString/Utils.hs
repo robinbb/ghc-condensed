@@ -14,9 +14,7 @@ module System.Win32.WindowsString.Utils
   , module System.Win32.Utils
   ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 import Foreign.C.Types             ( CInt )
 import Foreign.Marshal.Array       ( allocaArray )

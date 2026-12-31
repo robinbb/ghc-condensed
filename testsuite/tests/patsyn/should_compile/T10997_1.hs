@@ -1,10 +1,9 @@
 {-# LANGUAGE Haskell2010 #-}
 module T10997_1 where
 
-import Data.Maybe (Maybe)
+import Prelude
 
 import T10997_1a
-import Prelude (error)
 
 {- With ghc-7.10.2:
 

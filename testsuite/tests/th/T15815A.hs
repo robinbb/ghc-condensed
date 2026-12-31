@@ -1,7 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T15815A where
 
-import Prelude (undefined, type (~))
+import Prelude
 
 mkFoo tyQ = [d|
     foo :: a ~ $(tyQ) => a

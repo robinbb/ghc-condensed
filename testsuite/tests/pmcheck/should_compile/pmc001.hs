@@ -1,9 +1,7 @@
 
 module PMC001 where
 
-import Data.Bool (Bool(True))
-import Data.Char (Char)
-import Data.Int (Int)
+import Prelude
 
 data family T a
 

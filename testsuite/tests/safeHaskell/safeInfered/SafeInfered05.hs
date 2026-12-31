@@ -5,10 +5,7 @@
 -- `-XUnsafe`.
 module SafeInfered05 where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Data.String (String)
+import Prelude
 
 import safe SafeInfered05_A
 

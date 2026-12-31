@@ -2,9 +2,7 @@
 
 module T3990c where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 type family F a
 

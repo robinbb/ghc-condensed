@@ -1,52 +1,52 @@
-T19296.hs:12:6: warning: [GHC-30606] [-Wredundant-constraints]
+T19296.hs:8:6: warning: [GHC-30606] [-Wredundant-constraints]
     Redundant constraint: Eq a
     In the type signature for:
          f :: forall a. Eq a => a -> ()
-   |
-12 | f :: Eq a => a -> ()
-   |      ^^^^
+  |
+8 | f :: Eq a => a -> ()
+  |      ^^^^
 
-T19296.hs:16:22: warning: [GHC-30606] [-Wredundant-constraints]
+T19296.hs:12:22: warning: [GHC-30606] [-Wredundant-constraints]
     • Redundant constraint: Eq a
       In an expression type signature:
            forall a1. Eq a1 => a1 -> ()
     • In the expression: (\ _x -> ()) :: Eq a => a -> ()
       In an equation for ‘g’: g _ = (\ _x -> ()) :: Eq a => a -> ()
    |
-16 | g _ = (\_x -> ()) :: Eq a => a -> ()
+12 | g _ = (\_x -> ()) :: Eq a => a -> ()
    |                      ^^^^
 
-T19296.hs:19:6: warning: [GHC-30606] [-Wredundant-constraints]
+T19296.hs:15:6: warning: [GHC-30606] [-Wredundant-constraints]
     Redundant constraint: Eq a
     In the type signature for:
          h :: forall a b. (Eq a, Ord b) => a -> b -> b
    |
-19 | h :: (Eq a, Ord b) => a -> b -> b
+15 | h :: (Eq a, Ord b) => a -> b -> b
    |      ^^^^^^^^^^^^^
 
-T19296.hs:27:24: warning: [GHC-30606] [-Wredundant-constraints]
+T19296.hs:23:24: warning: [GHC-30606] [-Wredundant-constraints]
     • Redundant constraint: Eq a
       In an expression type signature:
            forall a. Eq a => a -> Int -> Int
     • In the expression: spec :: Eq a => a -> Int -> Int
    |
-27 | {-# SPECIALISE spec :: Eq a => a -> Int -> Int #-}
+23 | {-# SPECIALISE spec :: Eq a => a -> Int -> Int #-}
    |                        ^^^^
 
-T19296.hs:37:20: warning: [GHC-30606] [-Wredundant-constraints]
+T19296.hs:33:20: warning: [GHC-30606] [-Wredundant-constraints]
     Redundant constraint: Show a
     In the type signature for:
          foo :: Show a => [a]
    |
-37 |     default foo :: Show a => [a]
+33 |     default foo :: Show a => [a]
    |                    ^^^^^^
 
-T19296.hs:45:12: warning: [GHC-30606] [-Wredundant-constraints]
+T19296.hs:41:12: warning: [GHC-30606] [-Wredundant-constraints]
     • Redundant constraints: (Eq b, Ord b)
       In the type signature for:
            bar :: forall b. (Eq b, Ord b) => Int -> b -> Int
     • In the instance declaration for ‘Bar Int’
    |
-45 |     bar :: (Eq b, Ord b) => Int -> b -> Int
+41 |     bar :: (Eq b, Ord b) => Int -> b -> Int
    |            ^^^^^^^^^^^^^
 

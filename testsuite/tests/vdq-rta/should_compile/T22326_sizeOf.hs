@@ -2,10 +2,7 @@
 
 module T22326_sizeOf where
 
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Int (Int)
-import Prelude (Double, undefined)
+import Prelude
 
 import Foreign.Storable
 

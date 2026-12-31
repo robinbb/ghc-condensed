@@ -1,11 +1,7 @@
 {-# LANGUAGE UndecidableInstances #-}
 module Main where
 
-import Control.Monad ((>>))
-
-import Data.Function (id)
-import Text.Show (Show)
-import System.IO (print)
+import Prelude
 
 class         L0 a where l0 :: a -> a
 class L0 a => L1 a where l1 :: a -> a

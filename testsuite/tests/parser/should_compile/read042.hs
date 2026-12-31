@@ -4,10 +4,7 @@
 
 module ShouldCompile where
 
-import Prelude (fromInteger)
-
-import Control.Monad (Monad(return, (>>=)))
-import System.IO (IO)
+import Prelude
 
 main1,main2,main3,main4,main5,main6,main7 :: IO ()
 

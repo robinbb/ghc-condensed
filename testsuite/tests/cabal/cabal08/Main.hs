@@ -1,3 +1,3 @@
-import System.IO (putStrLn)
+import Prelude
 import P
 main = putStrLn p

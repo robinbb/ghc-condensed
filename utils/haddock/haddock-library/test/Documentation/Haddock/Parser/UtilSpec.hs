@@ -2,14 +2,8 @@
 
 module Documentation.Haddock.Parser.UtilSpec (main, spec) where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-
-import Data.Either (Either(Right))
-import Data.Tuple (snd)
-import Data.Function (($))
-import Data.Functor ((<$>))
-import System.IO (IO)
 
 import Data.Either (isLeft)
 import Test.Hspec

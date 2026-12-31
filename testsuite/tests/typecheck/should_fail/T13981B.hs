@@ -1,5 +1,5 @@
 module T13981B where
-import Data.Int (Int)
+import Prelude
 import {-# SOURCE #-} T13981A
 import T13981F
 type instance F T = Int

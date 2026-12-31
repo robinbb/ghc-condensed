@@ -1,7 +1,4 @@
-import Prelude (fromInteger)
-import Data.List (map, sum)
-import Control.Monad (Monad(return))
-import Prelude (Num((+)), seq)
+import Prelude
 import Debug.Trace
 
 g x expensive ys = let h = \y -> y + expensive x

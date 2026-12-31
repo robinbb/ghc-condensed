@@ -1,9 +1,4 @@
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Data.Function (($))
-import Data.Int (Int)
-import System.IO (IO, print)
-import Prelude (Float, Fractional((/)))
+import Prelude
 import Data.Ord
 
 doClampInt :: (Int, Int) -> Int -> IO ()

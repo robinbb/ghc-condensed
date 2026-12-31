@@ -1,17 +1,6 @@
 module Main where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Char (Char)
-import Data.Function (id, ($))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (putStr, putStrLn)
-import Prelude (error)
+import Prelude
 
 import TestUtils
 import Data.Foldable
@@ -25,10 +14,10 @@ foo _ = 'b'
 -- 4^
 
 p1,p2,p3,p4 :: (Int,Int)
-p1 = (20,6)
-p2 = (22,5)
-p3 = (22,11)
-p4 = (24,5)
+p1 = (9,6)
+p2 = (11,5)
+p3 = (11,11)
+p4 = (13,5)
 
 selectPoint' :: HieFile -> (Int,Int) -> HieAST Int
 selectPoint' hf loc =

@@ -1,11 +1,6 @@
 module C (f, g, h) where
 
-import Prelude (fromInteger)
-
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import Prelude (Integral(div), Num((+)))
+import Prelude
 
 import D
  

@@ -1,9 +1,6 @@
 module T19157 where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude hiding (sum)
 
 mySum :: [Int] -> Int
 mySum lst = go 0 lst

@@ -4,13 +4,7 @@
 
 module T17966 where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool(True))
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 class C a b where
   m :: Show c => a -> b -> c -> String

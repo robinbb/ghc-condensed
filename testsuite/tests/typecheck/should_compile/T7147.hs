@@ -2,10 +2,7 @@
 
 module Prog where
 
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Int (Int)
-import Prelude (Float, error)
+import Prelude
 
 class AddName i d | d->i where 
   addName :: d -> d

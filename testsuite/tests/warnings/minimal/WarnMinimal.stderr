@@ -1,61 +1,59 @@
-WarnMinimal.hs:29:10: error: [GHC-06201]
+WarnMinimal.hs:18:10: error: [GHC-06201]
     • No explicit implementation for
         either ‘foo1’ or ‘foo2’
     • In the instance declaration for ‘Foo Int’
 
-WarnMinimal.hs:73:10: error: [GHC-06201]
+WarnMinimal.hs:62:10: error: [GHC-06201]
     • No explicit implementation for
         either ‘join'’ or ‘bind'’
     • In the instance declaration for ‘Monad' ((->) e)’
 
-WarnMinimal.hs:79:10: error: [GHC-06201]
+WarnMinimal.hs:68:10: error: [GHC-06201]
     • No explicit implementation for
         ‘return'’
     • In the instance declaration for ‘Monad' Id’
 
-WarnMinimal.hs:85:10: error: [GHC-06201]
+WarnMinimal.hs:74:10: error: [GHC-06201]
     • No explicit implementation for
         ‘return'’
     • In the instance declaration for ‘Monad' Id2’
 
-WarnMinimal.hs:92:10: error: [GHC-06201]
+WarnMinimal.hs:81:10: error: [GHC-06201]
     • No explicit implementation for
         ‘return'’ and (either (‘fmap'’ and ‘join'’) or ‘bind'’)
     • In the instance declaration for ‘Monad' Id3’
 
-WarnMinimal.hs:97:1: warning: [GHC-13511]
+WarnMinimal.hs:86:1: warning: [GHC-13511]
     • The MINIMAL pragma does not require:
         ‘cheater’
       but there is no default implementation.
     • In the class declaration for ‘Cheater’
 
-WarnMinimal.hs:101:1: warning: [GHC-13511]
+WarnMinimal.hs:90:1: warning: [GHC-13511]
     • The MINIMAL pragma does not require:
         ‘_cheater2’
       but there is no default implementation.
     • In the class declaration for ‘Cheater2’
 
-WarnMinimal.hs:105:1: warning: [GHC-13511]
+WarnMinimal.hs:94:1: warning: [GHC-13511]
     • The MINIMAL pragma does not require:
         ‘cheater3b’
       but there is no default implementation.
     • In the class declaration for ‘Cheater3’
 
-WarnMinimal.hs:112:10: error: [GHC-06201]
+WarnMinimal.hs:101:10: error: [GHC-06201]
     • No explicit implementation for
-        ‘GHC.Internal.Num.+’, ‘GHC.Internal.Num.*’, ‘GHC.Internal.Num.abs’,
-        ‘GHC.Internal.Num.signum’,
-        ‘fromInteger’, and (either ‘GHC.Internal.Num.negate’
-                                   or
-                                   ‘GHC.Internal.Num.-’)
+        ‘+’, ‘*’, ‘abs’, ‘signum’, ‘fromInteger’, and (either ‘negate’
+                                                              or
+                                                              ‘-’)
     • In the instance declaration for ‘Num Bool’
 
-WarnMinimal.hs:118:10: error: [GHC-06201]
+WarnMinimal.hs:107:10: error: [GHC-06201]
     • No explicit implementation for
         ‘needed’ and ‘_alsoNeeded’
     • In the instance declaration for ‘NoExplicit Int’
 
-WarnMinimal.hs:129:10: error: [GHC-06201]
+WarnMinimal.hs:118:10: error: [GHC-06201]
     • No explicit implementation for
         either ‘===’ or ‘/==’
     • In the instance declaration for ‘Eq' Blarg’

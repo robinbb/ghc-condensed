@@ -2,13 +2,7 @@
 
 module T3613 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Maybe (Maybe)
-import System.IO (IO)
-import Prelude (undefined)
+import Prelude
 
 import Control.Monad
 

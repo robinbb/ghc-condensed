@@ -2,14 +2,7 @@
 {-# LANGUAGE StandaloneDeriving #-}
 module T15831 where
 
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Bounded (Bounded)
-import Data.Enum (Enum)
-import Data.Int (Int)
-import Text.Read (Read)
-import Text.Show (Show)
-import Prelude (Num)
+import Prelude
 
 import Data.Functor.Const (Const(..))
 import GHC.Exts (Any)

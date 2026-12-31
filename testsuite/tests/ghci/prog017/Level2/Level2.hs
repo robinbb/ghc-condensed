@@ -1,5 +1,5 @@
 module Level2.Level2 where
 
-import Prelude (undefined)
+import Prelude
 
 (..+=..) = undefined :: ()

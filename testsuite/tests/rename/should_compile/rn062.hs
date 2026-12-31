@@ -2,7 +2,7 @@
 
 module Foo where
 
-import Data.Bool (Bool(True))
+import Prelude
 
 foo genericReplicate = genericReplicate True
 

@@ -2,8 +2,7 @@
 {-# LANGUAGE TypeAbstractions #-}
 module T23510b where
 
-import Data.Maybe (Maybe(Nothing))
-import Data.Either (Either(Left))
+import Prelude
 
 type T1 :: forall k . Maybe k
 type T1 @a = 'Nothing :: Maybe a

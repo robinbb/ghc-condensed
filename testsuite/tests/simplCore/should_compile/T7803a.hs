@@ -11,12 +11,7 @@ module T7803a
     , Piecewise (..)
     ) where
 
-import Prelude (fromInteger, negate)
-
-import Data.List (map)
-import Data.Function (($))
-import Prelude (Double, Floating(log), Fractional((/)), Num((*), (+)),
-                error)
+import Prelude
 
 import Data.Kind (Constraint, Type)
 

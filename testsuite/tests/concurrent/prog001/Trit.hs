@@ -2,17 +2,7 @@ module Trit (Trit, rationalToTrit, getIntegral, getFraction, getFraction',
                 neg, addTrits, subTrits, shiftLeft, shiftRight, multiply
                 , start0, zo, start1) where
 
-import Prelude (fromInteger, maybe)
-import Prelude (error)
-
-import Data.List (take, (++))
-import Data.Tuple (fst, snd)
-import Data.Bool (otherwise)
-import Data.Function ((.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<)))
-import Data.Int (Int)
-import Prelude (Integer, Integral(div), Num((*), (-)), Real(toRational))
+import Prelude
 
 import Stream
 import Utilities

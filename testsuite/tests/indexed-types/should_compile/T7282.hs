@@ -1,7 +1,7 @@
 
 module T7282 where
 
-import Data.Int (Int)
+import Prelude
 
 import Data.Kind (Type)
 

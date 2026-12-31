@@ -2,9 +2,7 @@
 
 module T26400 where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 import GHC.Exts ( UnliftedType )
 import GHC.TypeLits ( TypeError, ErrorMessage(..) )

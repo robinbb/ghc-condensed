@@ -214,14 +214,13 @@ module Data.Text.Lazy
     -- , sort
     ) where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
+import Prelude hiding (all, any, break, concat, concatMap, cycle, drop,
+                       dropWhile, elem, filter, foldl, foldl', foldl1,
+                       foldr, foldr1, iterate, length, lines, map, maximum,
+                       minimum, null, repeat, replicate, reverse, scanl,
+                       scanl1, scanr, scanr1, show, span, splitAt, take,
+                       takeWhile, unlines, unwords, words, zip, zipWith)
 
-import Prelude (Char, Bool(..), Maybe(..), String,
-                Eq, Ord(..), Ordering(..), Read(..), Show(showsPrec),
-                Monad(..), pure, (<$>),
-                (&&), (+), (-), (.), ($), (++),
-                error, flip, fmap, fromIntegral, not, otherwise, quot)
 import qualified Prelude as P
 import Control.Arrow (first)
 import Control.DeepSeq (NFData(..))
@@ -235,7 +234,6 @@ import Data.Binary (Binary(get, put))
 import Data.Binary.Put (putBuilder)
 import Data.List.NonEmpty (NonEmpty(..))
 import qualified Data.List.NonEmpty as NE
-import Data.Monoid (Monoid(..))
 import Data.Semigroup (Semigroup(..))
 import Data.String (IsString(..))
 import qualified Data.Text as T

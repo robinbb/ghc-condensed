@@ -19,9 +19,7 @@
 
 module Shapes where
 
-import Prelude (fromInteger, fromRational)
-
-import Data.List (foldr1)
+import Prelude
 
 import Kolor
 import Types

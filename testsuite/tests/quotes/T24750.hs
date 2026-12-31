@@ -7,15 +7,7 @@
 -- TemplateHaskellQuotes.
 module Main (main) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (unlines, (++))
-import Data.Function (($))
-import Control.Monad (MonadFail(fail))
-import Data.Eq (Eq((==)))
-import Text.Show (Show(show))
-import System.IO (IO)
+import Prelude
 
 import Control.Monad (unless)
 import GHC.Tuple (Tuple2)

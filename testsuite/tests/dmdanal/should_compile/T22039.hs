@@ -1,19 +1,7 @@
 
 module Bug where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just))
-import Data.Either (Either(Left))
-import Data.Bool (Bool(False), (&&))
-import Control.Monad ((=<<))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO, print)
-import Prelude (Num((+)))
+import Prelude
 
 import Control.Exception
 import Data.Typeable

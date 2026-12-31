@@ -1,8 +1,6 @@
 module Main (main) where
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Data.Function (($))
-import System.IO (IO)
 import qualified Util as T
 import qualified CanonicalizePath
 import qualified CopyFile001

@@ -3,16 +3,7 @@
 
 module Data.Vector.Hybrid.Internal (Vector) where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return), (=<<))
-import Data.Ord (Ord((<)))
-import Data.Int (Int)
-import Text.Read (Read)
-import Prelude (Num((+)), seq, undefined, type (~))
+import Prelude
 
 import Control.Monad (liftM2)
 import Data.Functor.Identity (Identity(..))

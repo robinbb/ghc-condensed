@@ -2,9 +2,7 @@
 --
 module ShouldCompile where
 
-import Data.Bool (Bool(False, True))
-import Data.Eq (Eq((/=), (==)))
-import Prelude (error)
+import Prelude
 
 data Foo = Bar | Baz
 

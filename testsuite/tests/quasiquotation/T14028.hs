@@ -1,7 +1,6 @@
 {-# LANGUAGE QuasiQuotes #-}
 
-import Data.String (String)
-import System.IO (putStrLn)
+import Prelude
 import T14028Quote
 
 s :: String

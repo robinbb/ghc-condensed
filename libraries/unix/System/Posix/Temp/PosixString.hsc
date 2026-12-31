@@ -19,12 +19,7 @@ module System.Posix.Temp.PosixString (
         mkstemp, mkstemps, mkdtemp
     ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Prelude (fromIntegral)
+import Prelude
 
 #include "HsUnix.h"
 

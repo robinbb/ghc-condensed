@@ -1,8 +1,7 @@
 {-# LANGUAGE MagicHash #-}
 -- !!! move arguments around on the stacks, mainly the B stack
 
-import Data.Bool (Bool(True))
-import System.IO (print)
+import Prelude
 import GHC.Base ( Float#, Double#, Int#, Int(..) )
 
 

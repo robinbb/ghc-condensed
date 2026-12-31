@@ -4,9 +4,7 @@
 {-# LANGUAGE LazyFieldAnnotations #-}
 module T16836b where
 
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Int (Int)
+import Prelude
 
 -- fully annotated declarations don't warn
 data T a = MkT ~a !Bool

@@ -2,8 +2,7 @@
 {-# LANGUAGE DerivingStrategies #-}
 module T25148b where
 
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
+import Prelude
 
 import Data.Functor.Const
 import Data.Proxy

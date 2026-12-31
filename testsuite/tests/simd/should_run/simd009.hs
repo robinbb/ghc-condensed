@@ -4,9 +4,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 -- test shuffle instructions
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import System.IO (IO)
+import Prelude
 import GHC.Exts
 
 import Simd009b

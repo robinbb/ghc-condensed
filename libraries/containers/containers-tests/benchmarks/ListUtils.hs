@@ -1,14 +1,6 @@
 {-# LANGUAGE BangPatterns #-}
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Data.List (concatMap, filter, foldr, map, replicate)
-import Data.Function (id, ($), (.))
-import Data.Eq (Eq((/=)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Num((*)))
+import Prelude
 import Control.DeepSeq (rnf)
 import Control.Exception (evaluate)
 import qualified Data.Containers.ListUtils as LU

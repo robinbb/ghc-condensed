@@ -2,13 +2,7 @@
 
 module Main where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True))
-import Data.Int (Int)
-import System.IO (IO, print)
-import Prelude (Num((-)))
+import Prelude
 
 import GHC.Exts ( Int# )
 

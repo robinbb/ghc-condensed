@@ -1,15 +1,5 @@
 
-import Control.Monad (fail, (>>=))
-import Prelude (fromInteger, maybe, (.))
-import Prelude (error)
-import Data.List (filter, iterate, map, (!!))
-import Data.Bool (Bool)
-import Data.Function (const, ($))
-import Data.Eq (Eq((/=)))
-import Data.Int (Int)
-import Text.Read (read)
-import System.IO (print)
-import Prelude (Integral(mod), Num((*)))
+import Prelude
 import Control.Monad (forM_)
 import System.Environment
 import qualified Data.List.NonEmpty as NE

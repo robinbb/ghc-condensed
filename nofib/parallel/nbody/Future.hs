@@ -1,8 +1,6 @@
 module Future (Eval, Future, runEval, rseq, fork, join, deep) where
 
-import Control.Monad ((>>=))
-
-import Control.Monad (Monad(return))
+import Prelude
 
 import Control.DeepSeq
 import Control.Parallel

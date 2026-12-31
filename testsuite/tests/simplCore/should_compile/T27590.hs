@@ -2,9 +2,7 @@
 
 module Foo where
 
-import Data.Maybe (Maybe(Just))
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 wombat :: forall a -> a -> Maybe a
 {-# INLINE wombat #-}

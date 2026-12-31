@@ -1,7 +1,7 @@
 {-# LANGUAGE  MagicHash, BangPatterns #-}
 module ShouldCompile where
 
-import System.IO (putStr)
+import Prelude
 
 import GHC.Exts
 

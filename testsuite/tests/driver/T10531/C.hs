@@ -1,4 +1,4 @@
-import System.IO (IO, putStrLn)
+import Prelude
 import B ()
 
 main :: IO ()

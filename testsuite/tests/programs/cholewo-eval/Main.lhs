@@ -1,15 +1,6 @@
 \begin{code}
 module Main(main) where
-import Prelude (fromInteger, fromRational)
-import Data.List (iterate, (++), (!!))
-import Data.Bool (Bool(True), (&&))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (<=), (>=)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (print, putStrLn)
-import Prelude (Floating(sqrt), Fractional((/)), Integral(mod),
-                Num(abs, negate, (*), (+), (-)), (^))
+import Prelude
 import Arr
 \end{code}
 

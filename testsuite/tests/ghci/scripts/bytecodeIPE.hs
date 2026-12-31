@@ -1,8 +1,6 @@
 module BytecodeIPE where
 
-import Data.Bool (Bool)
-import Data.Functor ((<$>))
-import System.IO (IO)
+import Prelude
 
 import Data.Maybe (isJust)
 import GHC.InfoProv (whereFrom)

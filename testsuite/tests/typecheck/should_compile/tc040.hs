@@ -1,6 +1,6 @@
 module ShouldSucceed where
 
-import Data.Eq (Eq((==)))
+import Prelude
 
 -- !!! tests the deduction of contexts.
 

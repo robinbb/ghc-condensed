@@ -1,6 +1,6 @@
 module Main where
 
-import System.IO (putStrLn)
+import Prelude
 
 import T5441a
 

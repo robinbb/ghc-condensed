@@ -5,9 +5,7 @@
 
 module NoMatch where
 
-import Data.Int (Int)
-import Data.String (String)
-import Prelude (type (~))
+import Prelude
 
 data Tag
 data TagExtra

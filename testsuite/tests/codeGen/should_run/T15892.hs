@@ -3,20 +3,8 @@
 
 module Main (enumFromCallbackCatch, consume, next, main, Iteratee(..)) where
 
-import Prelude (fromInteger)
+import Prelude
 
-import Data.List (length)
-import Data.Bool (otherwise)
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Data.Enum (Enum(fromEnum, toEnum))
-import Text.Show (Show(show, showsPrec))
-import System.IO (print)
-import Prelude (Num((-)), seq, ($!))
-
-import Control.Monad
 import Foreign
 import GHC.IO
 

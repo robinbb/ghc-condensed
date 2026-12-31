@@ -1,9 +1,5 @@
 module Main (main) where
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-import Control.Monad (Monad((>>)))
-import Control.Applicative (Applicative(pure))
-import System.IO (IO, putStrLn)
+import Prelude
 import GHC.Exts.Heap (GenClosure(..), getClosureData)
 import T27005_aux (T(..), S(..), f)
 import System.Exit

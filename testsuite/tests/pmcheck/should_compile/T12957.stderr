@@ -1,8 +1,8 @@
-T12957.hs:7:5: error: [GHC-62161]
+T12957.hs:6:5: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In a case alternative: Patterns of type ‘[a_0]’ not matched: []
 
-T12957.hs:7:16: error: [GHC-53633]
+T12957.hs:6:16: error: [GHC-53633]
     Pattern match is redundant
     In a case alternative: (_ : _) -> ...
 

@@ -1,8 +1,7 @@
 
 module ShouldCompile where
 
-import Data.Int (Int)
-import Prelude (Num((+)), error)
+import Prelude
 
 f :: forall a. a -> forall b. b -> Int
 f _ = error "urk"

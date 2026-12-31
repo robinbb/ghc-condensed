@@ -2,7 +2,7 @@
 
 module Main where
 
-import System.IO (IO)
+import Prelude
 
 foreign import ccall "global.h printx"
   c_printx :: IO ()

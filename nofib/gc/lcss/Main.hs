@@ -13,19 +13,7 @@ optimisation here.
 
 module Main (main) where
 
-import Control.Monad (fail, (>>=))
-import Prelude (fromInteger)
-
-import Data.List (drop, elem, length, map, reverse, take, zip)
-import Data.Tuple (snd)
-import Data.Bool (otherwise)
-import Data.Function (id, (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(max, (>=)))
-import Data.Int (Int)
-import Text.Read (read)
-import System.IO (print)
-import Prelude (Integral(div), Num((+), (-)))
+import Prelude
 
 import System.Environment
 

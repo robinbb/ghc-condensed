@@ -32,10 +32,7 @@ module System.Console.Terminfo.Keys(
                     keyEnter,
                     ) where
 
-import Data.List ((++))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 import System.Console.Terminfo.Base
 

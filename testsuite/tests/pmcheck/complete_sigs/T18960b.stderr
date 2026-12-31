@@ -1,7 +1,7 @@
 T18960b.hs:12:7: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In a case alternative:
-        Patterns of type ‘((), GHC.Internal.Base.String)’ not matched:
+        Patterns of type ‘((), String)’ not matched:
             ((), [])
             ((), (p:_)) where p is not one of {'h'}
             ((), ['h'])
@@ -11,7 +11,7 @@ T18960b.hs:12:7: error: [GHC-62161]
 T18960b.hs:19:7: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In a case alternative:
-        Patterns of type ‘((), GHC.Internal.Base.String)’ not matched:
+        Patterns of type ‘((), String)’ not matched:
             ((), [])
             ((), (p:_)) where p is not one of {'h'}
             ((), ['h'])

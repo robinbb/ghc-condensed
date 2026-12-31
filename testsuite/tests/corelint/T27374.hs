@@ -9,16 +9,7 @@
 
 module Main (main) where
 
-import Control.Monad (fail, (>>=))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(True))
-import Data.Function (($))
-import Data.Int (Int)
-import Data.String (String)
-import System.IO (IO)
-import Prelude (fromIntegral)
+import Prelude
 
 -- base 
 import Control.Monad.IO.Class

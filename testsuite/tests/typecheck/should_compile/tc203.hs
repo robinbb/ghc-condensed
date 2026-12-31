@@ -4,9 +4,7 @@
 
 module Foo4 where
 
-import Data.Either (Either)
-import Control.Monad (Monad)
-import Prelude (undefined)
+import Prelude
 
 type AnyE a = forall err. Either err a
 

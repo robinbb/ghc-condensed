@@ -1,6 +1,4 @@
-import Data.Bool (Bool(False, True), (||))
-import Data.Int (Int)
-import Text.Read (read)
+import Prelude
 import GHC.Conc.Sync
 import Control.Monad
 import System.Environment

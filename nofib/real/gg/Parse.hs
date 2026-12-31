@@ -1,16 +1,7 @@
  module Parse(Parse(..),whiteSpace,seperatedBy) where
- import Prelude (fromInteger, maybe)
- import Prelude (($))
- import Data.List (all, dropWhile, map, (++))
- import Data.Bool (Bool(True))
- import Data.Function ((.))
- import Data.Eq (Eq((/=)))
- import Data.Ord (Ord((>=)))
- import Data.Int (Int)
- import Data.String (String)
+ import Prelude
  import Data.Char -- 1.3
  import StdLib
- import Prelude (error)
  import qualified Data.List.NonEmpty as NE
  class Parse a where
         parseFile :: String -> [a]

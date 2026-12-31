@@ -5,9 +5,7 @@
 {-# OPTIONS_GHC -O0 #-}
 module Main where
 
-import Data.Bool (Bool)
-import System.IO (IO, print, putStrLn)
-import Prelude (error)
+import Prelude
 
 import T11076A
 import Control.Exception

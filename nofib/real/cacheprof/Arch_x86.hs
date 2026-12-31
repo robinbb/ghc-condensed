@@ -38,11 +38,7 @@ module Arch_x86 (
 
 where
 
-import Prelude (fromInteger)
-
-import Data.Eq (Eq)
-import Data.Int (Int)
-import Text.Show (Show)
+import Prelude
 
 data Opcode
    = O_movl | O_movw | O_movb

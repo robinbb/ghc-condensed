@@ -3,8 +3,7 @@
 {-# LANGUAGE UndecidableInstances #-}
 module T16502b where
 
-import Text.Show (Show)
-import Prelude (type (~))
+import Prelude
 
 import Data.Kind
 

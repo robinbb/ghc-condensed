@@ -2,8 +2,7 @@
 
 module HO where
 
-import System.IO (IO)
-import Prelude (type (~))
+import Prelude
 
 import Data.IORef
 import Data.Kind

@@ -2,17 +2,7 @@
 {-# LANGUAGE StandaloneDeriving #-}
 module Main where
 
-import Control.Monad ((>>))
-
-import Data.List (foldr, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
+import Prelude hiding (exp, filter)
 
 import GHC.Core.Opt.CallerCC
 import GHC.Unit.Module.Name

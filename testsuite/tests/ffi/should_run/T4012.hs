@@ -1,9 +1,7 @@
 
 module Main (main) where
 
-import Control.Monad ((>>))
-
-import System.IO (IO)
+import Prelude
 
 import T4012_A
 import T4012_B

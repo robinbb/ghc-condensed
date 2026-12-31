@@ -1,6 +1,5 @@
 module T10110C (c) where
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 import T10110A (a)
 import T10110B (b)
 c :: Int

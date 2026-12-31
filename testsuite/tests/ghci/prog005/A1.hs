@@ -1,4 +1,3 @@
 module A where
-import Prelude (fromInteger)
-import Data.Int (Int)
+import Prelude
 x = 1 :: Int

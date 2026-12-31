@@ -7,9 +7,7 @@
 -- becauuse not doing the context switch allows a lot of data to build
 -- up in the Chan, making GC expensive.
 
-import Prelude (fromInteger)
-import Data.Function (($))
-import Text.Read (read)
+import Prelude
 import Control.Concurrent
 import System.Environment
 import Control.Monad

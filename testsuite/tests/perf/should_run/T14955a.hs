@@ -1,7 +1,7 @@
 {-# LANGUAGE AllowAmbiguousTypes #-}
 module T14955a where
 
-import Prelude (Bool(..), (||), (&&))
+import Prelude hiding (or)
 
 -- Implementation 1
 

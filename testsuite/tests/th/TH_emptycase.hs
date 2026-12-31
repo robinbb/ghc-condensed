@@ -4,9 +4,7 @@
 
 module Main where
 
-import Data.Function (($))
-import Data.Int (Int)
-import System.IO (print)
+import Prelude
 
 import Language.Haskell.TH
 

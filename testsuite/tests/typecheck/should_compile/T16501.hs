@@ -1,8 +1,7 @@
  -- Only uses Existentials
 module T16501 where
 
-import Data.Bool (Bool(True))
-import Text.Show (Show)
+import Prelude
 
 data T where
   Str :: Show s => { field :: s } -> T

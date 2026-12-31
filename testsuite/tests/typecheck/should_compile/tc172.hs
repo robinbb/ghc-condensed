@@ -1,7 +1,6 @@
 module Test where
 
-import Data.Int (Int)
-import Prelude (undefined)
+import Prelude
 
 class C s where
    foo :: (Int -> Int) -> s -> s

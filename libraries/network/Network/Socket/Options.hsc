@@ -31,16 +31,7 @@ module Network.Socket.Options (
   , SocketTimeout (..)
   ) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool, otherwise)
-import Data.Function (($))
-import Data.Eq (Eq((/=), (==)))
-import Data.String (String)
-import Text.Read (Read)
-import Text.Show (Show(showsPrec))
-import System.IO (IO)
-import Prelude (Integral(divMod), Num((*), (+)), fromIntegral, undefined)
+import Prelude
 
 import qualified Text.Read as P
 

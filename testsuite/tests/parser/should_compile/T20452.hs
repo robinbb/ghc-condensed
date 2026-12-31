@@ -1,8 +1,7 @@
 {-# OPTIONS -ddump-parsed-ast #-}
 module T20452 where
 
-import Data.Int (Int)
-import Data.String (String)
+import Prelude
 
 data Proxy1  (a :: k)  = Proxy1
 data Proxy2 ((a :: k)) = Proxy2

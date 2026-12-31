@@ -7,16 +7,7 @@
 
 module DsSpecPragmas where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Data.Word (Word)
-import Prelude (Num)
+import Prelude
 
 import Control.Monad.ST
   ( ST )

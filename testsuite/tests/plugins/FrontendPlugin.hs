@@ -1,13 +1,6 @@
 module FrontendPlugin where
 
-import Prelude (fromInteger)
-
-import Data.List (map, notElem, null, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True), (||))
-import Data.Function (($))
-import Data.String (String)
-import System.IO (print)
+import Prelude
 
 import GHC.Plugins
 import qualified GHC

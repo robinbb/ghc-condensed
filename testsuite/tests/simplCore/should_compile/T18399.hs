@@ -1,6 +1,6 @@
 module Bug where
 
-import Data.Function (const, (.))
+import Prelude
 
 f :: p b d -> (a -> b) -> (c -> d) -> p a c -> p b d
 {-# INLINE f #-}

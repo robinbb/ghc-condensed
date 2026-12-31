@@ -2,7 +2,7 @@
 
 module Main (main, T(..)) where
 
-import System.IO (IO, print)
+import Prelude
 import GHC.Exts
 
 main :: IO ()

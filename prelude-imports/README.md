@@ -215,6 +215,41 @@ Since 2026-11-30 an unused import is an error with no flag, so the
 still writes the dumps of the modules it compiles, since GHC writes them
 before the module fails, but the modules after a failing one get none.
 
+## The whole Prelude (`whole.rb`)
+
+Since 2026-12-31 a module imports the Prelude whole, in place of the lists
+that the preamble gave it:
+
+    ruby prelude-imports/whole.rb convert [--dry-run] [--json OUT] PATH...
+    ruby prelude-imports/whole.rb hide [--dry-run] --root DIR LOG...
+
+`convert` drops from every listed import the names that `homes.txt` gives
+for that module, which are the Prelude's own entities, and puts `import
+Prelude` in their place. A name used qualified (`Data.Word.Word`) keeps its
+item. It leaves alone the modules of base beneath the Prelude, a module
+that has a local prelude, is one, or imports `Prelude ()`, and a Prelude
+import under a preprocessor conditional.
+
+A clash is hidden, never renamed: typecheck the converted files, and `hide`
+adds to the import every name the log reports as shadowed (GHC-63397) or
+ambiguous (GHC-87543). Then `unused.rb` trims the imports that the whole
+Prelude made redundant, and the two repeat until neither changes a file; a
+clash can hide behind another, so expect three or four rounds.
+
+A corpus module whose package had turned the implicit Prelude off
+(`external-packages/no-implicit-prelude.txt`) is left alone unless it
+imports the Prelude whole already: such packages mostly have a prelude of
+their own. A clash in an included file (vector's `unbox-tuple-instances`)
+is hidden in the module that includes it.
+
+The typechecks need no build: `tools/oneshot-tree.rb` for the packages
+Hadrian builds (with `--stage stage0` and the bootstrap compiler for those
+that stage 0 compiles, since its Prelude still has `head`, `tail`, `init`
+and `last`), `external-packages/typecheck.rb` for the components of a
+corpus project, and `build-warnings/sweep.rb --only REGEX` for the test
+roots. Compare the messages with those of the original sources: a test
+about an import list loses its point, and keeps its lists.
+
 ## Unused imports (`unused.rb`)
 
 Since 2026-11-30 an unused import is an error with no flag (there is no

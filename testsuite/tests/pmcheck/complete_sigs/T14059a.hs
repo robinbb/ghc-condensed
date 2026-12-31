@@ -2,8 +2,7 @@
 {-# LANGUAGE TypeOperators #-}
 module T14059a where
 
-import Data.Bool (Bool(False, True))
-import Prelude (type (~))
+import Prelude
 
 data SBool (z :: Bool) where
   SFalse :: SBool False

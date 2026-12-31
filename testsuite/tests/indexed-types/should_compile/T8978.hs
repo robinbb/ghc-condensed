@@ -1,8 +1,6 @@
 module T8978 where
 
-import Data.Bool (Bool)
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
+import Prelude
 
 import Data.Kind (Type)
 

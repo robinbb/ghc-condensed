@@ -1,7 +1,6 @@
 module A where
 
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 import B
 

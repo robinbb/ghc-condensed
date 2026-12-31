@@ -3,8 +3,7 @@
 
 module T12845 where
 
-import Data.Bool (Bool(True))
-import Prelude (undefined, type (~))
+import Prelude
 
 import Data.Proxy
 

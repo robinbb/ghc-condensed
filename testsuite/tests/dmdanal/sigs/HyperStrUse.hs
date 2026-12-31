@@ -1,11 +1,6 @@
 module HyperStrUse where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import Prelude (Num((+)), error)
+import Prelude
 
 f :: (Int, Int) -> Bool -> Int
 f (x,_) True = error (show x)

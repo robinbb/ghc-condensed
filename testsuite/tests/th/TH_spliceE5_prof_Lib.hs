@@ -1,9 +1,7 @@
 
 module TH_spliceE5_prof_Lib where
 
-import Data.List (concat, map)
-import Control.Monad (Monad(return))
-import Data.String (String)
+import Prelude
 
 import Language.Haskell.TH
 

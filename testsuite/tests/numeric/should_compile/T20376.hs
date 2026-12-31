@@ -3,7 +3,7 @@
 
 module T20376 where
 
-import Prelude (fromInteger)
+import Prelude
 
 import GHC.Exts
 import GHC.Word

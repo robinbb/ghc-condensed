@@ -3,8 +3,7 @@
 {-# LANGUAGE StandaloneDeriving #-}
 module T13813 where
 
-import Data.Functor (Functor)
-import Text.Show (Show)
+import Prelude
 
 import GHC.Exts (Constraint)
 

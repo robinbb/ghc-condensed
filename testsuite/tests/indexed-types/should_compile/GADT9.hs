@@ -7,7 +7,7 @@
 
 module GADT2 where
 
-import Prelude (type (~))
+import Prelude
 
 data EQUAL x y where
   EQUAL :: x~y => EQUAL x y

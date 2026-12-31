@@ -1,10 +1,7 @@
 
 module GivenCheckDecomp where
 
-import Data.Char (Char)
-import Data.Eq (Eq((==)))
-import Prelude (undefined, type (~))
-import Prelude (error)
+import Prelude
 
 type family S x
 

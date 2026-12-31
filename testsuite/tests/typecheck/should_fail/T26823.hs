@@ -1,15 +1,7 @@
 
 module T26823 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (Num((+), (-)), seq)
+import Prelude hiding (rem)
 
 allocArray :: Int -> IO ()
 allocArray _ = do

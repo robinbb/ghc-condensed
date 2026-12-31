@@ -6,8 +6,7 @@
 
 module ShouldCompile where
 
-import Data.Int (Int)
-import Prelude (error)
+import Prelude
 
 type M3 a = forall r. (forall b. M3' b -> (b -> M3' a) -> r) -> r
 

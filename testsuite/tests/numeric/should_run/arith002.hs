@@ -1,10 +1,6 @@
 -- !!! basic Rational operations
 --
-import Prelude (fromInteger, negate)
-import Data.List (map, (++))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (putStr)
+import Prelude
 import Data.Ratio
 
 main

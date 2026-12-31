@@ -3,11 +3,7 @@
 --      Los Alamos National Laboratory
 --      1990 August
 --
-import Control.Monad (fail, (>>=))
-import Data.List (takeWhile, (++))
-import Data.Function (($))
-import Data.Eq (Eq((/=)))
-import Text.Read (read)
+import Prelude
 import  Pic
 import Control.Exception(evaluate)
 import Control.Monad(replicateM_)

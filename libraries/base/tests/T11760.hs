@@ -5,22 +5,13 @@
 -- Compile with -threaded -with-rtsopts=-N2
 
 {-# LANGUAGE BangPatterns #-}
-import Prelude (fromInteger, maybe, error)
-import Data.List (map)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Data.Eq (Eq((==)))
-import Data.Enum (Enum(pred))
-import Data.Int (Int)
-import System.IO (print)
-import Prelude (Num((+), (-)))
+import Prelude
 import Control.Concurrent
 import Control.Monad
 import Control.Monad.ST.Lazy
 import Control.Exception
 import Data.STRef
 import Data.IORef
-import Data.List (foldl')
 import qualified Data.List.NonEmpty as NE
 
 -- evil ST action that tries to synchronize (by busy waiting on the

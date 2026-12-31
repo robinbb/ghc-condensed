@@ -3,9 +3,7 @@
 
 module Bug where
 
-import Data.Maybe (Maybe)
-import Data.Bool (Bool)
-import Data.Eq (Eq((==)))
+import Prelude
 
 import Data.Coerce
 import Data.Kind

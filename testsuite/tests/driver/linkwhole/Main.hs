@@ -4,13 +4,7 @@
 module Main (main) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($))
-import Text.Show (Show(show))
-import System.IO (FilePath, IO, putStrLn)
+import Prelude
 
 import Control.Exception
 import Control.Monad

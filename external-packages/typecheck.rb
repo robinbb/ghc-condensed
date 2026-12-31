@@ -240,7 +240,9 @@ macros = File.join(autogen, 'cabal_macros.h')
 cabal_install_db = File.join(File.dirname(File.dirname(GHC)), 'lib', 'cabal-install.conf.d')
 argv = ['--make', '-fno-code', '-fforce-recomp', '-fkeep-going', '-hide-all-packages',
         *(File.directory?(cabal_install_db) ? ['-package-db', cabal_install_db] : []), '-package-db', db, *deps,
-        "-i#{mirror}", *srcdirs.map { |d| "-i#{File.join(src, d)}" }, "-i#{build}", "-i#{autogen}",
+        # a bare -i drops GHC's default `.`, as cabal does: the wrappers of
+        # libtests hold the library's own sources beside the tests
+        '-i', "-i#{mirror}", *srcdirs.map { |d| "-i#{File.join(src, d)}" }, "-i#{build}", "-i#{autogen}",
         *(File.file?(macros) ? ['-optP-include', "-optP#{macros}"] : []), "-I#{autogen}", "-I#{build}", *incs,
         *exts, *cpp, '-w', *flags, '-outputdir', odir, *present, *(main_file ? [main_file] : [])]
 # the build tools of the component (a preprocessor such as hspec-discover)

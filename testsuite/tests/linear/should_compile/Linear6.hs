@@ -2,8 +2,7 @@
 {-# LANGUAGE UnicodeSyntax #-}
 module Linear6 where
 
-import Data.Bool (Bool(False, True))
-import Data.Int (Int)
+import Prelude
 
 correctEqn :: Bool ⊸ Int ⊸ Int
 correctEqn True  n = n

@@ -1,10 +1,7 @@
 {-# LANGUAGE FunctionalDependencies #-}
 module Foo where
 
-import Prelude (fromInteger)
-
-import Data.Char (Char)
-import Data.Int (Int)
+import Prelude
 
 class C a b c | b -> c where
   op :: a -> b -> c

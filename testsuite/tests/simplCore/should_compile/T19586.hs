@@ -3,16 +3,7 @@
 {-# OPTIONS_GHC -O -Wall-missed-specialisations #-}
 module T19586 where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Data.Enum (Enum(succ))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Num((-)))
+import Prelude
 
 type MyConstraint a b = (Show a, Enum b, Show b)
 

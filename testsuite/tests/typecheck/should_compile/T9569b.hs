@@ -1,8 +1,6 @@
 module T9569a where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 g :: (Int -> Int) -> Int
 g f = f 4

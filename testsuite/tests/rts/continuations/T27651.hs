@@ -15,14 +15,7 @@
 -- continuation is captured while unmasked (inside mask/restore), so
 -- resuming it unmasks, and it is applied from a thread that is masked
 -- with an exception pending.
-import Prelude (fromInteger)
-import Data.Either (Either(Left, Right))
-import Data.Function (($))
-import Control.Applicative (Applicative(pure))
-import Data.Int (Int)
-import Text.Show (Show)
-import System.IO (IO, putStrLn)
-import Prelude (Num((*), (+)))
+import Prelude
 import Control.Concurrent
 import Control.Exception
 import Control.Monad

@@ -1,6 +1,6 @@
 module M where
 
-import Data.Bool (Bool)
+import Prelude
 
 data T a = MkT !Bool !a
 

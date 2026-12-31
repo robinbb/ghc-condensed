@@ -1,11 +1,6 @@
 module Test where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Prelude (Double)
+import Prelude
 
 foo :: Double -> Int
 foo x | x == 1 = 1

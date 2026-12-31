@@ -1,15 +1,7 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnboxedTuples #-}
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-import Data.List (length)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (otherwise)
-import Data.Function (flip, ($), (.))
-import Data.Ord (Ord((>)))
-import Text.Show (Show(show))
-import Prelude (Num((+)))
+import Prelude
 import Control.Exception
 import Control.Concurrent
 import System.Mem

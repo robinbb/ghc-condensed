@@ -1,6 +1,6 @@
 module ShouldCompile where
 
-import System.IO (print)
+import Prelude
 
 -- !!! Empty comments terminating a file..
 main = print "Hello" --

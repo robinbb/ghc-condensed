@@ -1,15 +1,7 @@
 {-# LANGUAGE TemplateHaskellQuotes, TypeApplications #-}
 module Main (main) where
 
-import Control.Monad ((>>))
-
-import Data.List (dropWhile)
-import Data.Function (id, (.))
-import Control.Monad (Monad((>>=)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
+import Prelude
 
 import Language.Haskell.TH
 import Data.Char

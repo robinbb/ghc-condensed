@@ -3,10 +3,7 @@
 
 module T13233_orig where
 
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad((>>=)))
-import Control.Applicative (Applicative(pure, (<*>)))
+import Prelude
 
 import Control.Monad ( ap )
 

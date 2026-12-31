@@ -4,9 +4,7 @@
 {-# LANGUAGE LinearTypes #-}
 module Foo where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude hiding (Either, Left, Right, either)
 
 data Either a b = Left a | Right b
 

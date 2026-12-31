@@ -1,6 +1,6 @@
 module T16351 where
 
-import Data.Int (Int)
+import Prelude
 
 import Data.Bits
 

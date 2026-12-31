@@ -28,9 +28,7 @@
 
 module System.Win32.MinTTY (isMinTTY, isMinTTYHandle) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 import Graphics.Win32.Misc
 import System.Win32.DLL

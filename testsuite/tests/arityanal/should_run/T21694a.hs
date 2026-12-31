@@ -1,12 +1,6 @@
 module Main (main) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import System.IO (IO)
-import Prelude (Num((+)), error, ($!))
+import Prelude
 
 import GHC.Exts
 import Control.DeepSeq

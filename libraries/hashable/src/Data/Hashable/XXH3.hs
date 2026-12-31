@@ -22,14 +22,7 @@ module Data.Hashable.XXH3 (
     xxh3_64bit_update_w32,
 ) where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (fromIntegral)
+import Prelude
 
 import Control.Monad.ST.Unsafe  (unsafeIOToST)
 import Data.Array.Byte          (ByteArray (..), MutableByteArray (..))

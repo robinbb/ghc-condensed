@@ -2,16 +2,7 @@ module InferMonad     (Infer, returnI, eachI, thenI, guardI, useI, getSubI,
                        substituteI, unifyI, freshI, freshesI)
                       where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (Maybe)
-import Data.Bool (Bool)
-import Data.Function ((.))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import Prelude (Num((+), (-)))
+import Prelude
 
 import MaybeM         (returnM, eachM, thenM, failM, theM, existsM, useM)
 import StateX         (StateX, returnSX, eachSX, thenSX, toSX, putSX, getSX, useSX)

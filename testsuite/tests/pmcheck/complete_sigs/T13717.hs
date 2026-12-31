@@ -4,9 +4,7 @@
 {-# LANGUAGE EmptyCase #-}
 
 module Fin (Nat (..), Fin (FZ, FS), finZAbsurd) where
-import Data.Eq ((==))
-import Prelude (fromInteger)
-import Prelude (Num((+), (-)), type (~))
+import Prelude
 import Numeric.Natural
 import Unsafe.Coerce
 

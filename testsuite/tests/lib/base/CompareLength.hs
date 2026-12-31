@@ -1,11 +1,6 @@
 module Main (main) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import System.IO (IO, print)
-import Prelude (undefined)
+import Prelude
 
 import qualified Data.List as L
 import Data.List.NonEmpty (NonEmpty(..))

@@ -1,15 +1,6 @@
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.List (length, (++), (!!))
-import Data.Tuple (snd)
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Num((-)), error)
+import Prelude
 
 import GHC.Stack.CloneStack
 import GHC.Internal.ClosureTypes
@@ -46,7 +37,7 @@ main = do
     StackEntry
       { functionName = "assertEqual",
         moduleName = "Main",
-        srcLoc = "decodeMyStack_underflowFrames.hs:35:11",
+        srcLoc = "decodeMyStack_underflowFrames.hs:26:11",
         closureType = STACK
       }
   assertEqual
@@ -54,7 +45,7 @@ main = do
     StackEntry
       { functionName = "main.(...)",
         moduleName = "Main",
-        srcLoc = "decodeMyStack_underflowFrames.hs:41:20-36",
+        srcLoc = "decodeMyStack_underflowFrames.hs:32:20-36",
         closureType = STACK
       }
   forM_
@@ -65,7 +56,7 @@ main = do
           StackEntry
             { functionName = "getDeepStack.getDeepStackCase",
               moduleName = "Main",
-              srcLoc = "decodeMyStack_underflowFrames.hs:31:26-28",
+              srcLoc = "decodeMyStack_underflowFrames.hs:22:26-28",
               closureType = STACK
             }
     )
@@ -74,6 +65,6 @@ main = do
     StackEntry
       { functionName = "getDeepStack.getDeepStackCase",
         moduleName = "Main",
-        srcLoc = "decodeMyStack_underflowFrames.hs:26:7-21",
+        srcLoc = "decodeMyStack_underflowFrames.hs:17:7-21",
         closureType = STACK
       }

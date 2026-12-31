@@ -1,10 +1,7 @@
 {-# OPTIONS_GHC -Wno-redundant-constraints #-}
 {-# LANGUAGE UndecidableInstances #-} module Main where
 
-import Data.Function (const, id, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Prelude (seq, undefined)
+import Prelude
 class A a
 class B a where b :: a -> ()
 instance A a => B a where b = undefined

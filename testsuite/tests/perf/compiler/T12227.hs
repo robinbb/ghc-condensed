@@ -6,16 +6,11 @@
 
 module Crash where
 
-import Prelude (fromInteger)
-
-import Data.Tuple (fst)
-import Data.Function (($))
-import Prelude (Num((+)))
+import Prelude
 
 import Data.Proxy (Proxy(..))
 import Data.Type.Equality (type (==))
 import Data.Kind
-import GHC.Exts
 import GHC.Generics
 
 data Dict :: Constraint -> Type where

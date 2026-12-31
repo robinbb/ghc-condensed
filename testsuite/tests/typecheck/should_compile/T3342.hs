@@ -2,7 +2,7 @@
 
 module T3342 where
 
-import Data.String (String)
+import Prelude
 
 data F = FT String [F]
 data G = GX F F | GY

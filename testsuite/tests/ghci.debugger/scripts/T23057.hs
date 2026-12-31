@@ -1,6 +1,6 @@
 module T23057 where
 
-import System.IO (IO, putStrLn)
+import Prelude
 
 main :: IO ()
 main = putStrLn "done"

@@ -19,10 +19,7 @@ module Data.Text.Internal.Encoding.Utf32
       validate
     ) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool, (&&), (||))
-import Data.Ord (Ord((<), (<=), (>)))
+import Prelude
 
 import Data.Word (Word32)
 

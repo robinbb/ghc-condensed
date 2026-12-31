@@ -12,15 +12,7 @@
 
 module Kernel where
 
-import Prelude (fromInteger)
-
-import Data.List (drop, filter, foldr, foldr1, length, map, reverse, zip,
-                  (++), (!!))
-import Data.Bool (Bool(False, True), not, (&&), (||))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(max, (<), (>=)))
-import Data.String (String)
-import Prelude (Num((+)), error)
+import Prelude hiding (fst)
 
 import Core_database ()
 

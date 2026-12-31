@@ -3,12 +3,7 @@
 {-# LANGUAGE StandaloneDeriving #-}
 module DerivingViaFail where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Eq (Eq)
-import Text.Show (Show)
+import Prelude
 
 import Control.Category
 import Data.Functor.Identity

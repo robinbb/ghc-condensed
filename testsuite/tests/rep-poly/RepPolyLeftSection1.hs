@@ -2,7 +2,7 @@
 
 module RepPolyLeftSection1 where
 
-import Prelude (undefined)
+import Prelude
 
 import GHC.Exts
 

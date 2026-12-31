@@ -1,8 +1,6 @@
 {-# OPTIONS_GHC -dcore-lint #-}
 
-import Prelude (fromInteger)
-import Data.Function (($))
-import System.IO (IO, putStrLn)
+import Prelude
 import GHC.Stack
 
 f1 :: HasCallStack => CallStack

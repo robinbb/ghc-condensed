@@ -5,7 +5,7 @@
 
 module T14933 where
 
-import Prelude (undefined, type (~))
+import Prelude
 
 import Data.Kind (Type)
 

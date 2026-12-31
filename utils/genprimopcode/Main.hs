@@ -6,28 +6,8 @@
 
 module Main where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate, maybe)
+import Prelude
 import qualified Data.List.NonEmpty as NE
-
-import Data.List (all, and, concat, concatMap, drop, elem, filter, foldr,
-                  length, map, notElem, replicate, take,
-                  takeWhile, unlines, unwords, zip, zipWith, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst)
-import Data.Bool (Bool(False), not, otherwise, (&&), (||))
-import Data.Function (($), (.))
-import Data.Functor (Functor((<$)), (<$>))
-import Control.Monad (Monad((>>=)))
-import Data.Eq (Eq((/=), (==)))
-import Data.Int (Int)
-import Data.Word (Word)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO, getContents, putStr)
-import Prelude (Num((-)), error, seq)
 
 import Parser
 import Syntax

@@ -2,7 +2,7 @@
 
 module Foo where
 
-import Data.Eq (Eq)
+import Prelude
 
 (Baz.f, x) = True
 

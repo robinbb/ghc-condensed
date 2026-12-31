@@ -2,9 +2,7 @@
 
 module T11148 where
 
-import Data.Functor (Functor)
-import Data.Int (Int)
-import Prelude (Float)
+import Prelude
 
 data family G a b c d
 data instance G Int _ Float _ = G deriving Functor

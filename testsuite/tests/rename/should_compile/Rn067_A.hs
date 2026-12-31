@@ -1,6 +1,6 @@
 module Rn067_A where
 
-import Data.Bool (Bool(True))
+import Prelude
 
 x = True
 

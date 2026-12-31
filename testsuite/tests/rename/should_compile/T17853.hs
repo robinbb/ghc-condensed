@@ -1,9 +1,6 @@
 module T17853 where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import System.IO (IO, print)
+import Prelude
 
 -- All the imports of T17853A are necessary, so they should not be reported as
 -- redundant.  The lookup of field labels in record construction has special

@@ -2,11 +2,7 @@
 
 module Network.Socket.Fcntl where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True))
-import Data.Eq (Eq((/=)))
-import System.IO (IO)
+import Prelude
 
 import qualified System.Posix.Internals
 

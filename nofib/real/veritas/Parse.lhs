@@ -1,16 +1,7 @@
 
 > module Parse where
 
-> import Prelude (fromInteger)
-> import Data.List (and, concat, elem, foldl1, foldr1, map, reverse, (++))
-> import Data.Bool (Bool(False, True), otherwise, (||))
-> import Data.Function ((.))
-> import Data.Eq (Eq((==)))
-> import Data.Ord (Ord((<=), (>)))
-> import Data.Int (Int)
-> import Data.String (String)
-> import Text.Read (read)
-> import Prelude (Num((+)), error)
+> import Prelude hiding (id)
 > import Data.Char(isDigit)--1.3
 > import Token
 

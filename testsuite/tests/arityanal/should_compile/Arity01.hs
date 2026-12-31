@@ -1,9 +1,6 @@
 module F1 where
 
-import Prelude (fromInteger)
-
-import Data.Ord (Ord((<)))
-import Prelude (Num((+)))
+import Prelude
 
 f1 = let h1 n x = if x<n then let v = h1 n (x+1)
                               in \y -> v (x+y)

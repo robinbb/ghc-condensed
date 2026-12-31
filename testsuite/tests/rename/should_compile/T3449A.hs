@@ -1,7 +1,7 @@
 
 module T3449A where
 
-import Data.Char (Char)
+import Prelude
 
 import {-# SOURCE #-} T3449
 

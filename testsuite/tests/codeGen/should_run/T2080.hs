@@ -1,6 +1,6 @@
 {-# OPTIONS_GHC -XMagicHash #-}
 module Main where
-import System.IO (print)
+import Prelude
 import GHC.Base
 
 utf8DecodeChar# :: Addr# -> Bool -> Bool

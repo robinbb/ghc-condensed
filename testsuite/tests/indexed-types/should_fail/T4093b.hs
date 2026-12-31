@@ -2,11 +2,7 @@
 
 module T4093b where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Prelude (undefined, type (~))
+import Prelude
 
 import Data.Kind (Type)
 

@@ -1,6 +1,6 @@
 module M where
 
-import Prelude (undefined, type (~))
+import Prelude
 
 class (a ~ b) => Aggregate a b where
 instance Aggregate a a where

@@ -3,7 +3,7 @@
 
 module ShouldCompile where
 
-import Data.List ((++))
+import Prelude
 
 a = 'a'
 b = "b"

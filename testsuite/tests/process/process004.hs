@@ -1,11 +1,6 @@
 module Main where
 
-import Control.Monad ((>>=), (>>))
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Text.Show (Show(show))
-import System.IO (IO, print, putStrLn)
+import Prelude
 
 import System.IO.Error
 import System.Process

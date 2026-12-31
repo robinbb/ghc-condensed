@@ -1,12 +1,7 @@
 module Main where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
+import Prelude
 
-import Data.Function (($))
-import Text.Show (Show(show))
-
-import System.IO
 import GHC
 import GHC.Data.FastString
 import GHC.Types.SrcLoc

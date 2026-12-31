@@ -2,8 +2,7 @@
 
 module InstanceGivenOverlap where
 
-import Data.Int (Int)
-import Prelude (undefined, type (~))
+import Prelude
 
 -- See Note [Instance and Given overlap] in GHC.Tc.Solver.Dict.
 -- This tests the Note when the Wanted contains a type family.

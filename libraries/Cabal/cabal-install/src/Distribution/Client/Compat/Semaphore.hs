@@ -7,9 +7,7 @@ module Distribution.Client.Compat.Semaphore
   , signalQSem
   ) where
 
-import Control.Monad ((>>=), (>>))
-
-import Prelude (Bool (..), Eq (..), IO, Int, Num (..), flip, return, ($), ($!))
+import Prelude
 
 import Control.Concurrent.STM
   ( TVar

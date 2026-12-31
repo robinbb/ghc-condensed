@@ -1,8 +1,5 @@
 module Solve(solve,alt) where
-import Prelude (fromInteger)
-import Prelude (error)
-import Data.Eq (Eq((==)))
-import Prelude (Fractional((/)), Num((*), (+), (-)))
+import Prelude
 import Numbers
 import Vectors
 import EdgePlate

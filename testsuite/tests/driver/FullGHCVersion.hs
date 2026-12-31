@@ -2,7 +2,7 @@
 
 module Main where
 
-import System.IO (IO, putStrLn)
+import Prelude
 
 main :: IO ()
 #if defined(__GLASGOW_HASKELL_FULL_VERSION__)

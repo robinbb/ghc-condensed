@@ -1,8 +1,5 @@
 module ShouldCompile where
 
-import Prelude (fromInteger, fromRational)
-
-import Data.Function (const)
-import Prelude (Num((+)))
+import Prelude
 
 x = const 1.0e+x where e = 3

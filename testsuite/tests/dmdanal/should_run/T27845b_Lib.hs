@@ -1,10 +1,6 @@
 module T27845b_Lib where
 
-import Prelude (fromInteger)
-
-import Data.List (replicate, (++))
-import Data.Int (Int)
-import Prelude (Num((+)), seq)
+import Prelude
 
 outer :: a -> Int -> [a]
 outer a n =

@@ -1,10 +1,7 @@
 {-# LANGUAGE GHC2021 #-}
 module DocsInHiFileTHExternal where
 
-import Prelude (fromInteger)
-
-import Data.Function (const)
-import Data.Int (Int)
+import Prelude
 
 -- |This is an external function
 externalFunc :: Int -- ^Some integer

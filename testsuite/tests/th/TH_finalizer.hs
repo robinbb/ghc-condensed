@@ -2,12 +2,7 @@
 
 module ShouldCompile where
 
-import Control.Monad ((>>=))
-
-import Data.Maybe (Maybe)
-import Data.Bool (Bool(True))
-import Control.Monad (Monad(return, (>>)))
-import Text.Show (Show(show))
+import Prelude
 
 import Language.Haskell.TH
 import Language.Haskell.TH.Syntax

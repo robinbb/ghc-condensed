@@ -3,9 +3,7 @@
 module Main where
 
 import GHC.IsList (fromList)
-import Prelude (fromInteger)
-
-import System.IO (print)
+import Prelude
 
 import Data.Array.Byte
 import Language.Haskell.TH.Syntax

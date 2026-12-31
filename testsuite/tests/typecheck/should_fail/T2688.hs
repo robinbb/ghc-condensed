@@ -2,11 +2,7 @@
 
 module T2688 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Prelude (Fractional((/)))
+import Prelude
 
 class VectorSpace v s | v -> s where
     (*^)    :: s -> v -> v

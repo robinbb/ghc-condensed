@@ -1,6 +1,6 @@
 module T23339B where
 
-import Data.Function (id)
+import Prelude
 
 import T23339 ()
 qux = id "abc"

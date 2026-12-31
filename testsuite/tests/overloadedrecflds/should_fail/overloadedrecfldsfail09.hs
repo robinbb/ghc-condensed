@@ -1,7 +1,6 @@
 {-# LANGUAGE TemplateHaskell #-} module Main where
 
-import Control.Monad (Monad(return))
-import Data.Int (Int)
+import Prelude
 data S = MkS { x :: Int }
 data T = MkT { x :: Int }
 

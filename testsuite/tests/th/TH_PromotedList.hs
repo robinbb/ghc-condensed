@@ -3,9 +3,7 @@
 
 module TH_PromotedList where
 
-import Data.Bool (Bool(False, True))
-import Control.Monad (Monad(return, (>>)))
-import Data.Int (Int)
+import Prelude
 
 import Language.Haskell.TH
 

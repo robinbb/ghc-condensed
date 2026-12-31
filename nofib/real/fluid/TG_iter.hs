@@ -30,15 +30,7 @@
 
 module TG_iter ( tg_iter ) where
 
-import Prelude (fromInteger)
-
-import Data.List (zipWith, (++))
-import Data.Bool (Bool(False), otherwise, (&&), (||))
-import Data.Ord (Ord(max, (<), (<=), (>)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (shows)
-import Prelude (Float, Fractional((/)), Num((+), (-)), error)
+import Prelude
 
 import Defs
 import S_Array  -- not needed w/ proper module handling

@@ -2,9 +2,7 @@
 -- is reflected by calling the monadic 'fail', not by a
 -- runtime exception
 
-import Data.Bool (Bool(False, True))
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
+import Prelude
 import Control.Monad
 import Data.Maybe
 

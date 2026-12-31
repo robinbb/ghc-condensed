@@ -21,7 +21,7 @@ This is chunk 2.
 This is chunk 3.
 -}
 
-import Prelude (fromInteger)
+import Prelude
 
 foo = 3
 bar = 7

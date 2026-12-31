@@ -1,11 +1,4 @@
-import Control.Monad ((>>))
-import Prelude (fromInteger, negate)
-import Data.List (unwords)
-import Control.Monad (MonadFail(fail))
-import Data.Eq (Eq((/=)))
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Integer, Integral, RealFrac(round))
+import Prelude
 import Control.Monad (when)
 import Data.Ratio (Ratio, (%))
 import Numeric.Natural (Natural)

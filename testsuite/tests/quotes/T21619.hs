@@ -2,7 +2,7 @@
 {-# OPTIONS_GHC -fwrite-ide-info #-}
 module M where
 
-import Data.Int (Int)
+import Prelude
 
 import Language.Haskell.TH.Syntax
 

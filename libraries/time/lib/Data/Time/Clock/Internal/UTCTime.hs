@@ -2,9 +2,7 @@
 
 module Data.Time.Clock.Internal.UTCTime where
 
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Prelude (seq)
+import Prelude
 
 import Control.DeepSeq
 import Data.Data

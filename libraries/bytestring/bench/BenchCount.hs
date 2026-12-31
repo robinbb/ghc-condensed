@@ -8,12 +8,7 @@
 
 module BenchCount (benchCount) where
 
-import Prelude (fromInteger)
-
-import Data.List (replicate, take, (++))
-import Data.Function (($))
-import Text.Show (Show(show))
-import Prelude (Integral(div))
+import Prelude
 
 import           Test.Tasty.Bench
 import qualified Data.ByteString.Char8 as B

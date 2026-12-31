@@ -1,10 +1,6 @@
 module Main where
 
-import Data.List (foldl)
-import Data.Bool (Bool(False, True))
-import Data.Function (id, ($))
-import Data.Eq (Eq((==)))
-import System.IO (IO, print)
+import Prelude
 
 main :: IO ()
 main = do

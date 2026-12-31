@@ -1,7 +1,6 @@
 module T13699 where
 
-import Data.Maybe (Maybe)
-import Data.Int (Int)
+import Prelude
 
 data Foo = Foo
   { foo1 :: Int

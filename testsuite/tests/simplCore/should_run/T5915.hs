@@ -1,10 +1,6 @@
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.Function (id)
-import System.IO (print)
-import Prelude (seq, undefined)
+import Prelude
 
 test = seq (seq id (\a -> undefined a)) 
 

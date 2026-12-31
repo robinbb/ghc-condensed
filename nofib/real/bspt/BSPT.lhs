@@ -9,15 +9,7 @@
 >               foldBSPT, Partitioning)
 
 > where
-> import Prelude (fromInteger)
-> import Prelude (error)
-> import Data.List (map, sum, (++))
-> import Data.Bool (otherwise, (&&))
-> import Data.Function ((.))
-> import Data.Eq (Eq((/=), (==)))
-> import Data.Int (Int)
-> import Text.Show (Show)
-> import Prelude (Num((+)))
+> import Prelude
 > import EuclidGMS (    Location(..),Partition,Region,
 >                        mkPart,getPart,newRegion,location,renderBorder,
 >                        bisect,toBack,findVertices,flip_YORK,

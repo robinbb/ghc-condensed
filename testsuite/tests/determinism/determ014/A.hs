@@ -5,7 +5,7 @@
 
 module KeyValue where
 
-import Data.Function (($))
+import Prelude
 
 import Data.Kind
 

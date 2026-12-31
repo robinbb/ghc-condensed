@@ -2,7 +2,7 @@
 
 module T9404 where
 
-import Prelude (seq)
+import Prelude
 
 foo _ = case seq () (# #) of (# #) -> ()
 foo2 _ = case () `seq` (# #) of (# #) -> ()

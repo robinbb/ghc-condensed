@@ -44,14 +44,7 @@ module Data.Text.Internal.Encoding.Utf8
     , utf8DecodeContinue
     ) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise, (&&), (||))
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (<=), (>=)))
-import Text.Show (Show)
-import Prelude (Num((+)), fromIntegral)
+import Prelude
 
 #if defined(ASSERTS)
 import Control.Exception (assert)

@@ -4,9 +4,7 @@ module Linear17 where
 
 -- Rebindable do notation
 
-import Data.Eq ((==))
-import Control.Monad ((>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude hiding (fail, (>>=))
 
 (>>=) :: a ⊸ (a ⊸ b) ⊸ b
 (>>=) x f = f x

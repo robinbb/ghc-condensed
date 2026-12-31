@@ -1,7 +1,6 @@
 module T5592a where
 
-import Data.String (String)
-import Text.Show (Show)
+import Prelude
 
 data MyRecord = MyRecord { field :: String } 
   deriving (Show)  

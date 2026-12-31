@@ -1,9 +1,4 @@
-import Prelude (fromInteger, maybe, error)
-import Data.List (concatMap, foldr1, (!!))
-import Data.Function (($))
-import Control.Monad (Monad((>>)))
-import System.IO (print)
-import Prelude (undefined)
+import Prelude
 import qualified Data.List.NonEmpty as NE
 foo :: (() -> () -> [()] -> [()]) -> () -> [()] -> [()]
 foo k1 =

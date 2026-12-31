@@ -1,9 +1,7 @@
 {-# LANGUAGE UndecidableInstances, UndecidableSuperClasses #-}
 module T27705_Inst where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 -- The two dictionaries are mutually recursive, and we have to ensure the specialiser
 -- doesn't loop when it's peaking through their unfoldings.

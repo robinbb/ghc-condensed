@@ -1,8 +1,4 @@
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Int (Int)
-import Data.String (String)
-import System.IO (IO)
+import Prelude
 two_args :: [String] -> IO String
 two_args _ = return "two_args> "
 

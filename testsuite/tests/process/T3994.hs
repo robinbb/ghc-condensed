@@ -1,10 +1,6 @@
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool(True))
-import Data.Function (($), (.))
+import Prelude
 
 import Control.Concurrent
 import Control.Exception

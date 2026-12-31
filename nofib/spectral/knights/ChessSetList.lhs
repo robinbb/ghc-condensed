@@ -42,14 +42,7 @@ trail alone, but adding the information prevents
 unnecessary traversal of the trail.
 
 \begin{code}
-import Prelude (fromInteger, maybe)
-import Data.List (length, notElem, take, (++), (!!))
-import Data.Bool (Bool(True), otherwise, (&&))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<=), (>)))
-import Data.Int (Int)
-import Text.Show (Show(show, showsPrec), showString)
-import Prelude (Integral(div, mod), Num((*), (+), (-)), error)
+import Prelude
 import Sort(quickSort)
 import qualified Data.List.NonEmpty as NE
 

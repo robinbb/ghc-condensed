@@ -15,21 +15,13 @@
 
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.List (map, (++))
-import Data.Function (($))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (print, putStrLn)
-import Prelude (fromIntegral)
+import Prelude
 
 import GHC.Types
 import GHC.Exts
 import GHC.Word
 import GHC.Int
 import Data.Bits
-import Control.Monad
 
 foreign import prim "test_lt" lt_s :: Int64# -> Int64# -> Int#
 foreign import prim "test_gt" gt_s :: Int64# -> Int64# -> Int#

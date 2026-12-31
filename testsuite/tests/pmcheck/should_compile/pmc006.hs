@@ -1,10 +1,7 @@
 
 module PMC006 where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 len :: [a] -> Int
 len xs = case xs of

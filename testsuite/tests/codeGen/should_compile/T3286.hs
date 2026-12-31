@@ -2,17 +2,10 @@
 
 module T3286 (train) where
 
-import Prelude (fromInteger, maybe, error)
-
-import Data.List (map)
-import Data.Tuple (fst, snd)
-import Data.Function (flip, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord)
-import Prelude (Fractional((/)), Num((+)), undefined)
+import Prelude
 
 import qualified Data.Map as M
-import Data.List (groupBy, foldl')
+import Data.List (groupBy)
 import Data.Maybe (fromMaybe, fromJust)
 import Data.Function (on)
 import T3286b

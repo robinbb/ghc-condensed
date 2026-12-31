@@ -1,7 +1,7 @@
 
 module T12176 where
 
-import Data.Bool (Bool)
+import Prelude
 
 import Data.Kind
 

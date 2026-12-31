@@ -1,10 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module TH_overlaps where
 
-import Prelude (fromInteger)
-
-import Data.Char (Char)
-import Data.Int (Int)
+import Prelude
 
 class C1 a where c1 :: a
 class C2 a where c2 :: a

@@ -3,13 +3,7 @@
 
 module T19398 where
 
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Prelude (even)
+import Prelude
 
 data T a = MkT !a !a
 

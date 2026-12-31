@@ -1,5 +1,5 @@
 module HaddockTySyn where
 
-import Data.Int (Int)
+import Prelude
 
 type T = Int -- ^ Comment on type synonym RHS

@@ -2,15 +2,7 @@
 
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True), (&&))
-import Data.Char (Char)
-import Control.Monad (mapM_)
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import System.IO (print)
-import Prelude (Float)
+import Prelude
 
 import GHC.Generics hiding (C, D)
 

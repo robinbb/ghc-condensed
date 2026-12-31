@@ -1,14 +1,8 @@
 module Main where
 
-import Control.Monad ((>>))
+import Prelude
 
-import Data.Tuple (fst)
-import Data.Eq (Eq)
-import Text.Read (Read, read, reads)
-import Text.Show (Show)
-import System.IO (print)
 import qualified Data.List.NonEmpty as NE
-import Prelude (maybe, error)
 
 {-
   If a fixity declaration hasn't been supplied for

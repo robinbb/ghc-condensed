@@ -27,16 +27,8 @@ Kevin
 --	Silver	60 points
 --	Bronze	50 points
 
-import Data.Eq ((==))
-import Prelude (fromInteger, maybe, error)
-import Data.List (filter, map, null, sum, (++))
+import Prelude
 import qualified Data.List.NonEmpty as NE
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Data.Ord (Ord((>=)))
-import Text.Read (read)
-import System.IO (print)
-import Prelude (Integral(mod), Num((-)))
 import QSort
 import Data.List((\\))
 import System.Environment

@@ -1,11 +1,7 @@
 {-# LANGUAGE UndecidableInstances #-}
 module T21558 where
 
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare))
-import Data.Int (Int)
-import Prelude (type (~))
-import Prelude (error)
+import Prelude
 
 import Data.Kind (Type)
 import Data.Map

@@ -3,7 +3,7 @@
 module ShouldCompile where
 
 
-import Data.Bool (Bool(False, True))
+import Prelude
 
 -- when the first row of pats doesn't have convenient
 -- variables to grab...

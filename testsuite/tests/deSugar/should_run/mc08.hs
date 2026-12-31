@@ -4,12 +4,7 @@
 
 module Main where
 
-import Control.Monad (fmap, return, (>>=))
-import Prelude (fromInteger)
-
-import Data.List (sum)
-import Text.Show (Show(show))
-import System.IO (putStrLn)
+import Prelude
 
 import GHC.Exts(the, groupWith)
 

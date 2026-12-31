@@ -1,13 +1,6 @@
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.List (concat, length, zip)
-import Data.Tuple (fst)
-import Data.Eq (Eq((==)))
-import Text.Show (Show(show))
-import System.IO (putStr)
-import Prelude (Num((-)))
+import Prelude
 
 --              GHC 4.04
 -- I've been having problems getting GHC to compile some code I'm working

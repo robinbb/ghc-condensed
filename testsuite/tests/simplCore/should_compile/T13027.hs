@@ -2,12 +2,7 @@
 {-# LANGUAGE MagicHash #-}
 module T13027 (insert) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool, otherwise)
-import Data.Ord (Ord(compare), Ordering(EQ, GT, LT))
-import Data.Int (Int)
-import Prelude (undefined)
+import Prelude
 
 import GHC.Exts (isTrue#, reallyUnsafePtrEquality#)
 

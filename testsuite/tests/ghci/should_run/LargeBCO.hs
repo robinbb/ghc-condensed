@@ -12,11 +12,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
+import Prelude
 
 import LargeBCO_A
 

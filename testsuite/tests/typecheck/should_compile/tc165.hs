@@ -6,7 +6,7 @@
 
 module Test where
 
-import Data.Eq (Eq)
+import Prelude
 
 class C a where
     f :: (Eq a) => a

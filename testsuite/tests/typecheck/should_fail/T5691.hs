@@ -1,13 +1,7 @@
 
 module GHCBug where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Function (const, ($))
-import Data.Int (Int)
-import Data.String (String)
+import Prelude
 
 import Control.Applicative as Ap
 import Control.Monad (MonadPlus, mplus, mzero)

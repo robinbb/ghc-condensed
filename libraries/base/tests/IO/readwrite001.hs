@@ -2,7 +2,7 @@
 
 module Main(main) where
 
-import Prelude (fromInteger)
+import Prelude
 
 import System.IO
 import System.Directory ( removeFile, doesFileExist )

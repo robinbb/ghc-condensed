@@ -1,8 +1,6 @@
 module InlineCheck where
 
-import Prelude (fromInteger)
-
-import Prelude (Num((+)))
+import Prelude
 
 foo = (+1)
 

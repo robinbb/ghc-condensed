@@ -2,7 +2,7 @@
 {-# LANGUAGE TypeAbstractions #-}
 module Bug where
 
-import Data.Bool (Bool(True))
+import Prelude
 
 import Data.Kind (Constraint, Type)
 

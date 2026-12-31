@@ -3,10 +3,7 @@
 
 module T22719 where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Prelude (Num((-)))
+import Prelude
 
 import GHC.Exts
 

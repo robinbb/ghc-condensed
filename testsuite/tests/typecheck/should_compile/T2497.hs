@@ -1,8 +1,7 @@
 
 module ShouldCompile() where
 
-import Data.Bool (Bool)
-import Data.Eq (Eq((==)))
+import Prelude
 
 foo x = x
 {-# NOINLINE [1] foo #-}

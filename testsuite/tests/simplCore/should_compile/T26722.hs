@@ -1,7 +1,6 @@
 module T26722 where
 
-import Data.Bool (Bool(False, True))
-import Data.Int (Int)
+import Prelude
 
 data T = MkT ![Int]
 

@@ -1,9 +1,6 @@
 module NoncanonicalMonoid where
 
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mappend, mempty))
-import Prelude (Num(fromInteger, (+)))
+import Prelude
 
 -- (<>) through mappend, and a mappend other than (<>): both errors.
 newtype S = S Int

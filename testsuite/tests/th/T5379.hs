@@ -1,11 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.Function (($), const)
-import Control.Monad (Monad(return))
-import System.IO (print)
+import Prelude
 
 import Language.Haskell.TH
 

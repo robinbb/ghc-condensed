@@ -1,6 +1,6 @@
 module T6025a (Other (..)) where
 
-import Data.Bool (Bool(False, True))
+import Prelude
 
 data Other a where
   OTrue :: Other True

@@ -4,11 +4,7 @@
 
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Int (Int)
-import System.IO (print)
+import Prelude
 
 f :: Maybe Int -> Int
 f (Just @_ x') = x'

@@ -1,8 +1,5 @@
 -- For testing +RTS -xc
-import Data.Either (Either)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (error)
+import Prelude
 import Control.Exception
 main = try (evaluate (f ())) :: IO (Either SomeException ())
 

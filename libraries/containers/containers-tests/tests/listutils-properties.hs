@@ -1,11 +1,6 @@
 module Main where
 
-import Data.List (
-                  map)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import System.IO (IO)
+import Prelude
 
 import Data.List (nub, nubBy)
 import Data.Containers.ListUtils

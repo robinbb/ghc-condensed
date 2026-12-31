@@ -2,12 +2,7 @@
 
 module Main where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Control.Monad (Monad(return))
-import System.IO (IO)
-import Prelude (fromIntegral)
+import Prelude hiding (id)
 
 import Data.Bits (setBit)
 import Data.Word (Word32)

@@ -47,20 +47,7 @@ module Text.Regex.Posix.String(
   execNotEOL     -- not at end of line
   ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=))
-import Prelude (fromInteger)
-
 import Prelude
-  ( Int, String, IO
-  , Either(Left, Right), either
-  , Maybe(Nothing, Just)
-  , Show(show)
-  , fromIntegral, pred
-  , (.), ($), otherwise
-  , (++), (-), return
-  , length, map
-  )
 
 import Data.Array(listArray, Array)
 import Data.List(genericDrop, genericTake)

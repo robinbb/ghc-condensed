@@ -1,10 +1,7 @@
 
 module T3738a where
 
-import Prelude (fromInteger)
-
-import Data.List (map, repeat)
-import Prelude (Num((+)))
+import Prelude
 
 {-# INLINE foo #-}
 foo :: Num a => a -> [a]

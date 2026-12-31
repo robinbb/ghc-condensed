@@ -1,13 +1,7 @@
 
 module Main(main) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Control.Monad (sequence_)
-import Data.Int (Int)
-import System.IO (IO, print, putStrLn)
-import Prelude (Double, Float, Integer, RealFloat(decodeFloat, encodeFloat))
+import Prelude
 
 main = sequence_ [ f x y | x <- [0,
                                  1000,

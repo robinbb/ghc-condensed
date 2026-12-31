@@ -1,11 +1,7 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 module T6147 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Int (Int)
+import Prelude
 
 data family T a
 data instance T Int = T_Int Int

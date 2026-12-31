@@ -4,8 +4,7 @@
 
 module Main where
 
-import Data.Maybe (Maybe(Just))
-import System.IO (print)
+import Prelude
 
 import Language.Haskell.TH
 

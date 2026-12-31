@@ -1,6 +1,5 @@
 module Simpl006Help( forever ) where
 
-import Data.List (repeat)
-import Control.Monad (sequence_)
+import Prelude
 
 forever c  = sequence_ (repeat c)

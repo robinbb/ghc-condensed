@@ -1,12 +1,4 @@
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((/=)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (IO, print)
-import Prelude (error)
+import Prelude
 import Control.Exception
 import Control.Concurrent
 import Text.Printf

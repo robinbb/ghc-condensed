@@ -1,8 +1,7 @@
 {-# LANGUAGE UnliftedDatatypes #-}
 module T23549a where
 
-import Data.Bool (Bool)
-import Data.Int (Int)
+import Prelude
 
 import GHC.Exts (UnliftedType)
 import GHC.Types (Type)

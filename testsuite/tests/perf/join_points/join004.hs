@@ -5,15 +5,7 @@
 
 module Main (main) where
 
-import Prelude (fromInteger, negate)
-
-import Data.List (sum)
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import Data.Ord (Ord((>=)))
-import Data.Int (Int)
-import System.IO (print)
-import Prelude (Num((+), (-)))
+import Prelude
 
 -- Calculate n `div` d `div` d by looping.
 

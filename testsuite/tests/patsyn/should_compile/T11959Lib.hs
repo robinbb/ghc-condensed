@@ -1,8 +1,7 @@
 {-# LANGUAGE PatternSynonyms, ViewPatterns #-}
 module T11959Lib (Vec2(Nil,(:>)), data (:>)) where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Prelude (error)
+import Prelude
 import qualified Data.List.NonEmpty as NE
 
 newtype Vec2 a = Vec2 {unvec2 :: [a]}

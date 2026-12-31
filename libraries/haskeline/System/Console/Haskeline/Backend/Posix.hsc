@@ -15,21 +15,7 @@ module System.Console.Haskeline.Backend.Posix (
                         fileRunTerm
                  ) where
 
-import Prelude (fromInteger)
-
-import Data.List (concatMap, filter, foldl', map, null, reverse, (++))
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True), not, otherwise, (&&))
-import Data.Char (Char)
-import Data.Function (flip, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>), (>=)))
-import Data.Enum (Enum(fromEnum))
-import Data.String (String)
-import Text.Read (read)
-import Text.Show (Show(show))
-import Prelude (error)
+import Prelude
 
 import Foreign
 import Foreign.C.Types

@@ -2,8 +2,7 @@
 
 module TH_TyInstWhere1 where
 
-import Data.Bool (Bool(False, True))
-import Data.Int (Int)
+import Prelude
 
 $([d| type family F (a :: k) (b :: k) :: Bool where
         F a a = True

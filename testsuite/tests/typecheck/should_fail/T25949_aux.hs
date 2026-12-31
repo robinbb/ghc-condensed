@@ -8,8 +8,7 @@ module T25949_aux
   )
   where
 
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
+import Prelude
 
 import Data.Kind
 

@@ -2,8 +2,7 @@
 {-# LANGUAGE UndecidableInstances #-}
 module Caller where
 
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 import Callee
 import Data.Kind (Constraint)

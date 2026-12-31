@@ -5,12 +5,7 @@
 
 module T3717 where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.Ord (Ord((<)))
-import Data.Int (Int)
-import Prelude (Num((-)), seq)
+import Prelude
 
 foo :: Int -> Int
 foo 0 = 0

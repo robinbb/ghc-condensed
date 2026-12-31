@@ -1,10 +1,9 @@
 {-# LANGUAGE ViewPatterns #-}
 module T4371 where
 
-import Data.Maybe (Maybe(Just))
+import Prelude
 
 import Data.Typeable
-import Prelude (error)
 
 data E1 = E1
 data E2 = E2

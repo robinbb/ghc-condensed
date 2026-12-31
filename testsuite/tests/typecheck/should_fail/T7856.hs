@@ -1,12 +1,6 @@
 module T7856 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Control.Monad (sequence_)
-import Data.String (String)
-import System.IO (IO, putStrLn)
+import Prelude
 
 tmp :: String -> IO ()
 tmp = sequence_ lst

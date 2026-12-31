@@ -1,8 +1,4 @@
-import Data.Eq ((==))
-import Prelude (fromInteger)
-import System.IO (print)
-import Prelude (Num((+), (-)))
-import Data.Word
+import Prelude
 fib :: Word -> Word
 fib 0 = 1
 fib 1 = 1

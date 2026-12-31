@@ -1,18 +1,6 @@
 module Test.TestUtil where
 
-import Data.Eq ((==))
-import Control.Monad ((>>=))
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (undefined)
+import Prelude
 
 import Test.QuickCheck.Property
 import Test.Tasty

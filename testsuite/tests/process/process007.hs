@@ -1,9 +1,5 @@
 
-import Control.Monad (return, (>>), (>>=))
-import Data.List ((++))
-import Data.Bool (Bool(False, True))
-import Control.Monad ((=<<))
-import Text.Show (Show(show))
+import Prelude
 import System.Process
 import System.IO
 import System.Posix

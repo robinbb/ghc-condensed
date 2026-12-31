@@ -1,9 +1,7 @@
 
 module T3972A (Expr(..), Token(..), spanning, getSpan) where
 
-import Data.Ord (Ord(compare), Ordering(LT))
-import Data.Int (Int)
-import Prelude (error, maybe)
+import Prelude
 import qualified Data.List.NonEmpty as NE
 
 class Span a where

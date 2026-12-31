@@ -3,12 +3,7 @@
 
 module Main where
 
-import Control.Monad ((>>=), (>>))
-
-import Data.List ((++))
-import Data.Function (($))
-import Text.Show (Show(show))
-import System.IO (putStrLn)
+import Prelude
 
 import Control.Concurrent
 import GHC.Conc

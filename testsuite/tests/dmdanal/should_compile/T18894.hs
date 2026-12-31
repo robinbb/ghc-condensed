@@ -4,13 +4,7 @@
 -- "whenever @g*@ is called, the second component of the pair is evaluated strictly".
 module T18894 (h1, h2) where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.Tuple (snd, uncurry)
-import Data.Bool (otherwise)
-import Data.Int (Int)
-import Prelude (Integral(div), Num((*), (+)), odd)
+import Prelude
 
 g1 :: Int -> (Int,Int)
 g1 1 = (15, 0)

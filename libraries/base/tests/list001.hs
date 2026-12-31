@@ -1,15 +1,7 @@
 {-# LANGUAGE CPP #-}
 module Main where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<)))
-import Data.Int (Int)
-import System.IO (print, putStr)
-import Prelude (Num((+)), error)
+import Prelude
 
 import Data.List
 import Control.Exception

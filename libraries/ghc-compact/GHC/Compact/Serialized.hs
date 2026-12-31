@@ -26,15 +26,7 @@ module GHC.Compact.Serialized(
   importCompactByteStrings,
 ) where
 
-import Control.Monad (fail, (>>))
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (not, (&&))
-import Data.Function (($))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Eq (Eq((==)))
-import System.IO (IO)
-import Prelude (fromIntegral)
+import Prelude
 
 import GHC.Exts
 import GHC.Word (Word8)

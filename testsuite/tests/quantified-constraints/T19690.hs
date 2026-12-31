@@ -3,9 +3,7 @@
 
 module T19690 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 class c => Hold c
 instance c => Hold c

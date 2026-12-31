@@ -1,19 +1,6 @@
 {-# LANGUAGE TypeApplications #-}
 
-import GHC.Internal.Classes ((==))
-import GHC.Internal.Base ((>>=), (>>))
-import GHC.Internal.Control.Monad.Fail (fail)
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (uncurry)
-import Data.Bool (Bool(True))
-import Data.Function (($), (.))
-import Control.Monad (mapM_)
-import Control.Applicative (Applicative(pure))
-import Data.String (String)
-import System.IO (IO, putStrLn)
-import Prelude (error, undefined)
+import Prelude
 import GHC.Internal.Control.Exception
 import GHC.Internal.Data.Foldable (traverse_)
 import GHC.Internal.Exception.Backtrace

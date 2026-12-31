@@ -1,9 +1,7 @@
 
 module Foo where
 
-import Prelude (fromInteger)
-
-import Prelude( Bool(..) )
+import Prelude hiding (ifThenElse)
 
 class Wombat a
 

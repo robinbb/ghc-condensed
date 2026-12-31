@@ -4,11 +4,7 @@
 
 module T3406 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Int (Int)
+import Prelude
 
 type ItemColID a b = Int  -- Discards a,b
 

@@ -3,8 +3,7 @@
 {-# OPTIONS_GHC -fdefer-type-errors #-}
 module T10403 where
 
-import Data.Function (const, (.))
-import Data.Functor (Functor(fmap))
+import Prelude
 
 data I a = I a
 instance Functor I where

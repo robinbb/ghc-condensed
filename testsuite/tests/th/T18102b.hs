@@ -1,8 +1,6 @@
 {-# LANGUAGE TemplateHaskell #-}
 
-import Prelude (fromInteger)
-import Data.Int (Int)
-import System.IO (IO, print)
+import Prelude hiding (ifThenElse)
 import T18102b_aux
 
 x :: Int

@@ -1,6 +1,4 @@
-import Data.Function (($), (.))
-import Text.Show (Show(show))
-import System.IO (IO, print)
+import Prelude
 import T25374A
 
 fieldsSam :: NP xs -> NP xs -> Bool

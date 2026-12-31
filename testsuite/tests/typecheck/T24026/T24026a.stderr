@@ -1,4 +1,4 @@
-T24026a.hs:9:37: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
+T24026a.hs:6:37: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
     • Couldn't match expected type ‘Int’ with actual type ‘Bool’
     • In the first argument of ‘f’, namely ‘x’
       In the expression: f x

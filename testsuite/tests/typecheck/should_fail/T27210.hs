@@ -3,9 +3,7 @@
 
 module T27210 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 data Parser a
   = forall x. BindP (Parser x) (x -> Parser a)

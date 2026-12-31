@@ -68,21 +68,7 @@ module System.Console.Haskeline.LineState(
                     deletePasswordChar,
                     ) where
 
-import Prelude (fromInteger)
-
-import Data.List (break, concatMap, dropWhile, length, map, null,
-                  replicate, reverse, span, takeWhile, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (snd)
-import Data.Bool (Bool(False), not, otherwise, (&&), (||))
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<=), (>=)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Num((*), (+), (-)))
+import Prelude
 
 import Data.Char
 

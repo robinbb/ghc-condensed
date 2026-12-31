@@ -2,7 +2,7 @@
 
 module Main where
 
-import System.IO (IO, putStrLn)
+import Prelude
 
 import GHC.Exts (Int#, Double#)
 

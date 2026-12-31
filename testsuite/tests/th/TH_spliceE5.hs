@@ -1,7 +1,7 @@
 
 module Main where
 
-import System.IO (putStrLn)
+import Prelude
 
 import TH_spliceE5_Lib
 

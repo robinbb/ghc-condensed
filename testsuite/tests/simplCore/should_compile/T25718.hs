@@ -1,11 +1,6 @@
 module T25718 where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool)
-import Data.Function ((.))
-import Data.Ord (Ord((<), (<=)))
-import Prelude (fromIntegral)
+import Prelude
 
 import Data.Char
 import Data.Word

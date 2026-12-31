@@ -3,7 +3,7 @@
 
 module Main where
 
-import Control.Monad (Monad(return))
+import Prelude
 
 data Proxy (a :: k) = Proxy
 

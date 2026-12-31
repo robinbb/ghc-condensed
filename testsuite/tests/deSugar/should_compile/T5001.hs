@@ -1,9 +1,7 @@
 
 module T5001 where
 
-import Data.Char (Char)
-import Data.Int (Int)
-import Prelude (Float)
+import Prelude
 
 import T5001a
 

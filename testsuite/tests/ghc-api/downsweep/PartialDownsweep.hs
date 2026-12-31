@@ -3,12 +3,7 @@
 -- | This test checks if 'downsweep can return partial results when various
 -- kinds of parse errors occur in modules.
 
-import Data.List (map, takeWhile, unlines, (++))
-import Data.Bool (Bool(False, True))
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.String (String)
+import Prelude hiding (mod)
 import GHC
 import GHC.Driver.Make
 import GHC.Driver.Session
@@ -21,13 +16,11 @@ import Control.Monad.IO.Class (liftIO)
 import Control.Exception
 import Data.IORef
 import Data.List (sort, find, stripPrefix, isPrefixOf)
-import Data.Maybe
 
 import System.Environment
 import System.Exit
 import System.IO
 import System.IO.Unsafe (unsafePerformIO)
-import Prelude (error)
 
 any_failed :: IORef Bool
 any_failed = unsafePerformIO $ newIORef False

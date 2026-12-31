@@ -1,9 +1,6 @@
 > module Type_defs where
 
-> import Prelude (error)
-> import Data.Eq (Eq)
-> import Data.String (String)
-> import Text.Show (Show(showsPrec))
+> import Prelude
 > import Core_datatype
 
 > import Kernel ()

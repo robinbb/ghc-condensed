@@ -4,14 +4,9 @@
 module Main
 where
 
-import Control.Monad ((>>=), (>>))
-
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Text.Show (Show(show))
+import Prelude
 
 import GHC.Exts
-import System.IO
 
 main :: IO ()
 main = do putStrLn $ show $ $( do e <- [| I# 20# |]

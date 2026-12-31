@@ -2,7 +2,7 @@
 
 module ShouldCompile where
 
-import Data.Functor (Functor)
+import Prelude
 
 -- Deriving Functor should still work with GeneralizedNewtypeDeriving instead of DeriveFunctor
 

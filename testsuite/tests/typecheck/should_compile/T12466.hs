@@ -1,8 +1,6 @@
 module T12466 where
 
-import Data.Char (Char)
-import Data.Int (Int)
-import Prelude (type (~))
+import Prelude
 
 class Foo a where
   foo :: (a ~ Int => Int) -> a -> a

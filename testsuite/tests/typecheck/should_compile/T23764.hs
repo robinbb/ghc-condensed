@@ -1,7 +1,6 @@
 module T23764 where
 
-import Data.Bool (Bool)
-import Data.Int (Int)
+import Prelude
 
 f :: a `op` b
 f = f

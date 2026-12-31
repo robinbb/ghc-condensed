@@ -1,12 +1,7 @@
 {-# LANGUAGE TupleSections, UnboxedTuples #-}
 module Main where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True), (||))
-import Data.Int (Int)
-import System.IO (print)
+import Prelude
 
 a :: Int -> (Int, Bool)
 a = ( , True)

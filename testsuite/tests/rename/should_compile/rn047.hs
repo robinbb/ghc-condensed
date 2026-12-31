@@ -6,10 +6,7 @@
 
 module ShouldCompile where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Prelude (Num((*)))
+import Prelude
 
 t :: [Int]
 t = [ q | _y <- [1..10] 

@@ -3,5 +3,5 @@ DsStrictFail: Uncaught exception ghc-internal:GHC.Internal.Exception.ErrorCall:
 main: unexpected value
 
 HasCallStack backtrace:
-  error, called at DsStrictFail.hs:8:56 in main:Main
+  error, called at DsStrictFail.hs:6:56 in main:Main
 

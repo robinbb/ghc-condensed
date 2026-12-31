@@ -1,10 +1,6 @@
 module Main where
 
-import Data.List ((++))
-import Text.Read (lex)
-import Text.Show (shows)
-import System.IO (interact)
-import Prelude (error)
+import Prelude
 
 main = interact ( \ s -> shows (lex' s) "\n")
      where lex' "" = []

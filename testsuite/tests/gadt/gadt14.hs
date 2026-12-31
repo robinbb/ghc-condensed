@@ -3,7 +3,7 @@
 
 module ShouldCompile where
 
-import Data.Int (Int)
+import Prelude
 
 data T where
    MkT :: Int -> (Int -> T)

@@ -2,12 +2,7 @@
 
 module T24159_th_type_syntax where
 
-import Prelude (fromInteger)
-
-import Data.Function (id, const)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Num((+)), undefined)
+import Prelude
 
 import GHC.Exts
 import Language.Haskell.TH

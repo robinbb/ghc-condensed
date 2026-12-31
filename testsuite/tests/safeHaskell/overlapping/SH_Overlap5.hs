@@ -5,12 +5,7 @@
 -- our heuristics.
 module SH_Overlap5 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Int (Int)
-import Data.String (String)
+import Prelude
 
 import safe SH_Overlap5_A
 

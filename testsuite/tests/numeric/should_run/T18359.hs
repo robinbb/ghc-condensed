@@ -1,12 +1,10 @@
 {-# LANGUAGE MagicHash #-}
 
-import Control.Monad ((>>))
-import System.IO (IO, print, putStrLn)
+import Prelude
 import GHC.Num.BigNat
 import GHC.Num.Primitives
 import GHC.Exts
 import Control.Exception
-import Prelude (error)
 
 main :: IO ()
 main = do

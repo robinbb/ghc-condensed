@@ -1,8 +1,5 @@
 module ShouldCompile where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 f (x :: Int) = x + 1

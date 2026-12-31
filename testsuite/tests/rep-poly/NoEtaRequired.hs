@@ -4,7 +4,7 @@
 
 module NoEtaRequired where
 
-import Prelude (undefined)
+import Prelude
 
 import Data.Type.Equality ( (:~~:)(..) )
 import GHC.Exts ( TYPE )

@@ -2,10 +2,7 @@
 
 module T26331a where
 
-import Data.Bool (Bool(True))
-import Data.Char (Char)
-import Data.Int (Int)
-import Prelude (error)
+import Prelude
 
 pair :: forall a. Bool -> a -> forall b. b -> (a,b)
 pair _ _ = error "urk"

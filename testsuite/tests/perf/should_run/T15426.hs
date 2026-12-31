@@ -3,11 +3,7 @@
     -- tests in this module, and we don't want them to interact.
     -- See #23925
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger, maybe, error)
-import Data.Function (($), (.))
-import Data.Ord (Ord((>=)))
-import Data.Int (Int)
+import Prelude
 import Control.Exception (evaluate)
 import qualified Data.List as L
 import qualified Data.List.NonEmpty as NE

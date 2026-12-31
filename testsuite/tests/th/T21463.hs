@@ -1,11 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import System.IO (IO, print)
-import Prelude (Num((+)))
+import Prelude
 
 main :: IO ()
 main = print

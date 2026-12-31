@@ -8,10 +8,7 @@
 
 module ShouldFail where
 
-import Prelude (fromInteger)
-
-import Data.Ord (Ord)
-import Data.Int (Int)
+import Prelude
 
 f :: (Ord d) => d -> d
 f c = g c

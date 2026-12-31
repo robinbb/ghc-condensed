@@ -1,7 +1,6 @@
 module T22513c where
 
-import Data.Function (id)
-import Data.Int (Int)
+import Prelude
 
 f :: Int -> Int 
 f a = g a 

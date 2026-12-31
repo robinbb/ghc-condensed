@@ -1,10 +1,4 @@
-import Control.Monad ((>>))
-import Data.List (map)
-import Data.Tuple (snd)
-import Data.Function ((.))
-import Data.Int (Int)
-import System.IO (IO, print)
-import Prelude (error)
+import Prelude
 import GHC.Exts (withDict)
 import GHC.Stack
 

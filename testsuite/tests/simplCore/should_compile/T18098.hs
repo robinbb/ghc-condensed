@@ -1,13 +1,6 @@
 module Bug where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True))
-import Data.Function (($), (.))
-import Control.Monad (Monad(return))
-import Data.Int (Int)
+import Prelude
 
 import Control.Monad.ST (runST, ST)
 import Data.Kind (Type)

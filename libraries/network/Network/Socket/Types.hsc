@@ -85,19 +85,7 @@ module Network.Socket.Types (
     , MulticastGroup(..)
     ) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True), otherwise, (&&))
-import Data.Function (id, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Bounded (Bounded)
-import Data.Enum (Enum)
-import Data.String (String)
-import Text.Read (Read)
-import Text.Show (Show(show, showsPrec), ShowS, showChar, showString, shows)
-import System.IO (IO)
-import Prelude (Integral, Num((*), (+), (-)), Real, error, fromIntegral,
-                ioError, userError)
+import Prelude
 
 import Data.IORef (IORef, newIORef, readIORef, atomicModifyIORef', mkWeakIORef)
 import Foreign.C.Error (throwErrno)

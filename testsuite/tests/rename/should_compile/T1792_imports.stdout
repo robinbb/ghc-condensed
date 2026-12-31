@@ -1,2 +1,2 @@
-import Data.List ( zipWith )
+import Prelude ( zipWith )
 import qualified Data.ByteString as B ( putStr, readFile )

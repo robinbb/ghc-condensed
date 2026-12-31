@@ -3,12 +3,7 @@
 -- Template Haskell type splices
 module T3177 where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe)
-import Data.Function (id)
-import Data.Functor (Functor(fmap))
-import Data.Int (Int)
+import Prelude
 
 f :: $(id [t| Int |])
 f = 3

@@ -5,18 +5,7 @@
 -- This module would usually infer safely, so it shouldn't be safe now.
 module UnsafeInfered11_A where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord)
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (putStrLn)
+import Prelude
 
 f :: Int
 f = 1

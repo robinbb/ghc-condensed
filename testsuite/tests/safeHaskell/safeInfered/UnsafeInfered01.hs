@@ -2,7 +2,7 @@
 {-# LANGUAGE Safe #-}
 module UnsafeInfered01 where
 
-import System.IO (IO)
+import Prelude
 
 import safe UnsafeInfered01_A
 

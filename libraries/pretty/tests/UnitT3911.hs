@@ -1,11 +1,6 @@
 module UnitT3911 where
 
-import Prelude (fromInteger)
-
-import Data.List (foldr, (++))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO)
+import Prelude
 
 import Text.PrettyPrint.HughesPJ
 

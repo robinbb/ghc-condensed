@@ -38,15 +38,7 @@ module Data.IntSet.Internal.IntTreeCommons
   , Order(..)
   ) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool, otherwise)
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(compare, (<), (<=)), Ordering(EQ, GT, LT))
-import Data.Bounded (Bounded(minBound))
-import Data.Int (Int)
-import Data.Word (Word)
-import Prelude (Num(negate, (-)), fromIntegral)
+import Prelude
 
 import Data.Bits (Bits(..), countLeadingZeros)
 import Utils.Containers.Internal.BitUtil (iShiftRL)

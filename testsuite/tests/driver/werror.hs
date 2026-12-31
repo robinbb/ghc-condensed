@@ -3,7 +3,7 @@
 -- check that all warnings are emitted before failing due to -Werror (#1666)
 
 -- missing type sig warning (type checker)
-import System.IO (putStrLn)
+import Prelude
 main = do
         let _main = _main
         putStrLn "hello" -- tab warning (lexer)

@@ -1,7 +1,4 @@
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Data.Int (Int)
-import Prelude (Double, Fractional((/)))
+import Prelude
 import Text.Printf
 
 main = do

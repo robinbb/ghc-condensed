@@ -1,7 +1,4 @@
-import Prelude (fromInteger)
-import Data.Int (Int)
-import Text.Show (Show)
-import System.IO (print)
+import Prelude
 data T6 = MkT6Bad {-# UNPACK #-} !Int | MkT6Good {-# UNPACK #-} !Int deriving Show
 
 {-# RULES

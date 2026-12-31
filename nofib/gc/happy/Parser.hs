@@ -1,14 +1,5 @@
 module Parser (ourParser,AbsSyn, action_1) where
-import Data.Eq ((==))
-import Prelude (fromInteger)
-import Data.List (reverse, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True))
-import Control.Monad (Monad(return, (>>=)), MonadFail(fail))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Num((-)), error, seq)
+import Prelude
 import ParseMonad
 import AbsSyn
 import Lexer

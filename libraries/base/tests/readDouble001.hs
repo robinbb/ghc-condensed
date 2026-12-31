@@ -1,9 +1,5 @@
 
-import Control.Monad ((>>))
-import Data.String (String)
-import Text.Read (reads)
-import System.IO (IO, print)
-import Prelude (Double)
+import Prelude
 main :: IO ()
 main = do f "Infinity"
           f "-Infinity"

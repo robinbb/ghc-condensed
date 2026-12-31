@@ -3,7 +3,7 @@
 
 module T18533 where
 
-import Data.Bool (Bool(False, True))
+import Prelude
 
 data SBool (b :: Bool) where
   STrue  :: SBool 'True

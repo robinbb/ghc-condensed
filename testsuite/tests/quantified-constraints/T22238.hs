@@ -1,7 +1,7 @@
 
 module T22238 where
 
-import Data.Eq (Eq)
+import Prelude
 
 import Data.Kind (Constraint)
 

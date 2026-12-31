@@ -21,16 +21,7 @@
 
 module T3787 where
 
-import Data.List (null)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (uncurry)
-import Data.Bool (Bool(False, True), (&&))
-import Data.Function (const, flip, id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>), (>>=)))
-import Control.Applicative (Applicative(pure, (<*>)))
-import System.IO (IO)
-import Prelude (error, type (~))
+import Prelude
 
 import Control.Concurrent (forkIO)
 import Control.Concurrent.MVar (newEmptyMVar, putMVar, takeMVar)
@@ -39,7 +30,6 @@ import Control.Monad.Identity
 import Control.Monad.Trans (MonadTrans(..))
 
 import Data.Foldable (toList)
-import Data.Maybe (maybe)
 import Data.Sequence (Seq, viewl)
 import Data.Kind (Type)
 

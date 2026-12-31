@@ -33,24 +33,7 @@ module Data.Text.Foreign
     , unsafeCopyToPtr
     ) where
 
-import Data.Eq ((==))
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.Tuple (fst, snd)
-import Data.Bool (otherwise, (||))
-import Data.Function (($), (.))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq)
-import Data.Ord (Ord((<), (<=), (>=)))
-import Data.Bounded (Bounded)
-import Data.Enum (Enum)
-import Data.Int (Int)
-import Text.Read (Read)
-import Text.Show (Show)
-import System.IO (IO)
-import Prelude (Integral, Num((+), (-)), Real, fromIntegral, ($!))
+import Prelude
 
 import Control.Monad.ST.Unsafe (unsafeSTToIO)
 import Data.ByteString.Unsafe (unsafePackCStringLen, unsafePackCString, unsafeUseAsCStringLen)

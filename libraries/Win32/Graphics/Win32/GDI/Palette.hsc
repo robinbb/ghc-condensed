@@ -19,9 +19,7 @@
 
 module Graphics.Win32.GDI.Palette where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 import System.Win32.Types
 import Graphics.Win32.GDI.Types

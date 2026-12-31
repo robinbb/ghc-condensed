@@ -1,6 +1,6 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T8577a where
-import Data.Int (Int)
+import Prelude
 import Language.Haskell.TH
 
 data A a = A

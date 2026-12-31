@@ -3,12 +3,7 @@
 -- Ensure that we do list fusion on `foldr f z [from..to]` for sized `Int` and
 -- `Word` types. Related tickets: #15185, #8763.
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-import Data.List (product)
-import Control.Applicative (Applicative(pure))
-import System.IO (IO)
-import Prelude (Integral)
+import Prelude
 import Control.Exception (evaluate)
 import Data.Int
 import Data.Word

@@ -5,12 +5,7 @@
 --
 module Potential (potential) where
 
-import Prelude (fromInteger, fromRational, negate)
-import Prelude (error)
-
-import Data.Bool (otherwise)
-import Data.Eq (Eq((==)))
-import Prelude (Integral(div), Num((*), (+), (-)))
+import Prelude
 
 import  PicType
 import  Consts

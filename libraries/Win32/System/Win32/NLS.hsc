@@ -26,17 +26,12 @@ module System.Win32.NLS  (
         mAKELANGID, pRIMARYLANGID, sUBLANGID
         ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 import System.Win32.String (withTStringBufferLen)
 import System.Win32.Types
 import System.Win32.Utils (trySized)
 
-#if !MIN_VERSION_base(4,8,0)
-import Control.Applicative ((<$>), (<*>))
-#endif
 import Control.Monad (when)
 import Data.IORef (modifyIORef, newIORef, readIORef)
 import Foreign

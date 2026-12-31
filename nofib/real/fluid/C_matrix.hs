@@ -20,12 +20,7 @@
 
 module C_matrix ( c_mat ) where
 
-import Prelude (fromInteger, negate)
-
-import Data.List (map, zipWith)
-import Data.Tuple (fst, snd)
-import Data.Int (Int)
-import Prelude (Num((*), (+)))
+import Prelude
 
 import Defs
 import S_Array  -- not needed w/ proper module handling

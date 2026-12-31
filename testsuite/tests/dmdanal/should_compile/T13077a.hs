@@ -1,10 +1,7 @@
 {-# LANGUAGE MagicHash  #-}
 module T13077a where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Prelude (Num((-)))
+import Prelude
 
 import GHC.Exts
 

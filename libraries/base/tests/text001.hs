@@ -8,10 +8,7 @@ expected. But compiled with ghc-pre-4.03 it yields this error message.
 
 module Main where
 
-import Data.Int (Int)
-import Text.Read (Read, read)
-import Text.Show (Show)
-import System.IO (print)
+import Prelude
 
 data Msg = Value Int | Inc   deriving (Show, Read)
 

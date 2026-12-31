@@ -1,12 +1,7 @@
 {-# LANGUAGE GHC2021, AllowAmbiguousTypes, MagicHash #-}
 module T23903 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Int (Int)
-import Prelude (Float)
+import Prelude
 
 import Data.Kind(Type)
 import GHC.Exts(Float#, Int#, RuntimeRep(FloatRep, IntRep), TYPE)

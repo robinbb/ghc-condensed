@@ -1,8 +1,4 @@
-import Control.Monad ((>>=))
-import Data.Bool (Bool(True), not)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import System.IO (IO)
+import Prelude
 import Control.Exception
 import Control.Concurrent
 import GHC.Conc

@@ -4,7 +4,7 @@
 
 module ShouldCompile where
 
-import Data.Char (Char)
+import Prelude
 
 t :: [(Char,Char)]
 t = [ (a,b) | a <- "foo" | b <- "bar" ]

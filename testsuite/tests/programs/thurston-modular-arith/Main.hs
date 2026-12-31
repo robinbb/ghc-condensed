@@ -30,13 +30,7 @@
 
 module Main where
 
-import Data.List (map)
-import Data.Eq (Eq)
-import Text.Show (Show)
-import System.IO (print)
-import Prelude (Integer, Integral(mod),
-                Num(fromInteger, negate, (*), (+), (-), abs, signum), undefined, (^))
-import Prelude (error)
+import Prelude
 
 import TypeVal
 

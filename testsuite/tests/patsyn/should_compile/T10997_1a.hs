@@ -1,10 +1,7 @@
 {-# LANGUAGE PatternSynonyms, ViewPatterns, ConstraintKinds #-}
 module T10997_1a where
 
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool(False, True))
-import Text.Show (Show)
-import Prelude (undefined)
+import Prelude
 
 import Data.Kind
 

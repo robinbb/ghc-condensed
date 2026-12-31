@@ -1,7 +1,7 @@
 {-# LANGUAGE BangPatterns, UnboxedTuples #-}
 module EnforceEpt004 where
 
-import Data.Int (Int)
+import Prelude
 
 x :: Int
 x = x

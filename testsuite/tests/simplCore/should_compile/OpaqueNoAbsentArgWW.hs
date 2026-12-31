@@ -1,10 +1,6 @@
 module OpaqueNoAbsentArgWW where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool)
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
+import Prelude
 
 f :: Int -> Int -> Bool
 f _ i = i == 0

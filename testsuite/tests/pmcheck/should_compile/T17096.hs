@@ -2,17 +2,7 @@
 -- Taken from the Dhall library
 module T17096 where
 
-import Prelude (fromInteger)
-
-import Data.List (all, map, null)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), not, (&&))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Data.String (String)
-import Prelude (Double, Integer, undefined)
+import Prelude
 
 data Expr s a
     = Const String

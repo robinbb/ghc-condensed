@@ -1,13 +1,7 @@
 {-# LANGUAGE PartialTypeSignatures #-}
 module AnnotatedConstraintNotForgotten where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Eq (Eq)
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 foo :: (Eq a, _) => a -> String
 foo x = show x

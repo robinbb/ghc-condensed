@@ -5,8 +5,7 @@ module T16745B
   , module T16745C
   ) where
 
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
+import Prelude
 
 import T16745C
 

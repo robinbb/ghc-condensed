@@ -1,14 +1,6 @@
 module Tree where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.List (map)
-import Data.Bool (otherwise)
-import Data.Ord (Ord((<)))
-import Data.Int (Int)
-import Text.Show (Show)
-import Prelude (Num((-)), error)
+import Prelude
 
 data Tree a = Branch a [Tree a] deriving Show{-was:Text-}
 

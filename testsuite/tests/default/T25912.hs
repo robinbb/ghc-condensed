@@ -2,8 +2,7 @@
 
 module Main where
 
-import Data.String (String)
-import System.IO (IO, print)
+import Prelude
 
 import T25912_helper
 

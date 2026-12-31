@@ -1,6 +1,6 @@
 module D (f) where
 
-import Data.Int (Int)
+import Prelude
 
 import E
 

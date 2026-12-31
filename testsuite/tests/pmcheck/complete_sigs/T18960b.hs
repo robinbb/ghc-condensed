@@ -3,7 +3,7 @@
 
 module T18960b where
 
-import Prelude (undefined)
+import Prelude
 
 pattern P :: a -> a
 pattern P x = x

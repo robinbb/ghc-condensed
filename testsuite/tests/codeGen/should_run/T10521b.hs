@@ -1,7 +1,6 @@
 {-# LANGUAGE MagicHash #-}
 
-import Prelude (fromRational)
-import System.IO (print)
+import Prelude
 import GHC.Exts
 
 f :: Float# -> Float#

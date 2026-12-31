@@ -1,9 +1,6 @@
 module T16979a where
 
-import Data.Bool (Bool(True))
-import Data.Functor (Functor(fmap))
-import Data.Int (Int)
-import Prelude (undefined)
+import Prelude
 
 data Id a
 instance Functor Id where fmap = undefined

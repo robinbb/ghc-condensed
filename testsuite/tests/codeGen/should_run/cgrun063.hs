@@ -7,9 +7,7 @@ http://gcc.gnu.org/onlinedocs/cpp/Initial-processing.html
 
 module Main where
 
-import Control.Monad ((>>))
-
-import System.IO (IO, putStrLn)
+import Prelude
 
 main :: IO ()
 main = do putStrLn "??("

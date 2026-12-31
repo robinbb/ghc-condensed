@@ -1,10 +1,7 @@
 
 module Col  where
 
-import Data.List (filter, length)
-import Data.Function ((.))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
+import Prelude
 
 type family Elem c
 

@@ -1,7 +1,7 @@
 
 module NewTyCo1 where
 
-import Data.Int (Int)
+import Prelude
 
 data family T a
 newtype instance T Int = TInt Int

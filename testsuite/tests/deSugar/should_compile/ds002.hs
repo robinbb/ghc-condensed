@@ -4,7 +4,7 @@
 
 module ShouldCompile where
 
-import Data.Bool (Bool(True))
+import Prelude
 
 f x = x
 f y = y

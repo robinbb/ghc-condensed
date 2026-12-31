@@ -1,8 +1,6 @@
 module T11311 where
 
-import Data.Function (id)
-import System.IO (print)
-import Prelude (seq, undefined)
+import Prelude
 
 import Data.Kind
 

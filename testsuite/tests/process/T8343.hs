@@ -1,8 +1,4 @@
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-import Data.Function (($))
-import Control.Monad ((=<<))
-import System.IO (print, putStrLn)
+import Prelude
 import System.Process
 import System.Timeout
 

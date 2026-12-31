@@ -1,8 +1,6 @@
 -- This file is generated from CmmSwitchTestGen! @generated
 {-# LANGUAGE MagicHash #-}
-import Data.Function (($), (.))
-import Text.Show (Show(show))
-import System.IO (IO, print)
+import Prelude
 import Control.Monad (unless, forM_)
 import GHC.Exts
 {-# NOINLINE aa #-}

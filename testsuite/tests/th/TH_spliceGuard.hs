@@ -4,11 +4,7 @@
 
 module ShouldCompile where
 
- import Control.Monad ((>>=))
-
- import Data.Bool (otherwise)
- import Control.Monad (Monad(return))
- import Data.Eq (Eq((==)))
+ import Prelude
 
  $(do e <- [d| f a b
                  | a == b = a

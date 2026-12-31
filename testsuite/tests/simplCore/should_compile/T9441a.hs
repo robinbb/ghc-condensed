@@ -1,9 +1,6 @@
 module T9441a where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Prelude (Integer, Num((*), (-)))
+import Prelude
 
 f1 :: Integer -> Integer
 f1 1 = 1

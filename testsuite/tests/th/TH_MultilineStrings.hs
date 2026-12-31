@@ -1,7 +1,6 @@
 {-# LANGUAGE TemplateHaskell #-}
 
-import Control.Monad ((=<<))
-import System.IO (IO, print)
+import Prelude
 import Language.Haskell.TH (runQ)
 
 {-

@@ -2,12 +2,7 @@
 
 module T22326_sig where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool(False, True))
-import Data.String (String)
-import Prelude (Integer)
+import Prelude
 
 import Data.Kind
 import Data.Type.Bool

@@ -1,13 +1,6 @@
 module Main where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (Num((-)))
+import Prelude
 
 import Control.Monad
 import Control.Monad.Trans.State

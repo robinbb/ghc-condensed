@@ -1,14 +1,5 @@
  module StdLib where
- import Prelude (fromInteger, maybe, error)
- import Data.List (length, null, (++))
- import Data.Bool (Bool, otherwise)
- import Data.Char (Char)
- import Data.Eq (Eq((/=), (==)))
- import Data.Ord (Ord((<), (>)))
- import Data.Enum (Enum(fromEnum))
- import Data.Int (Int)
- import Data.String (String)
- import Prelude (Num((*), (+), (-)), (^))
+ import Prelude
  import qualified Data.List.NonEmpty as NE
  pair :: a -> b -> (a,b)
  pair a b = (a,b)

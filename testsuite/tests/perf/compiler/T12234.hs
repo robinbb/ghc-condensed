@@ -4,7 +4,7 @@
 
 module T12234 () where
 
-import Prelude (Eq)
+import Prelude
 
 data ExprF rT = ExprF rT rT deriving Eq
 

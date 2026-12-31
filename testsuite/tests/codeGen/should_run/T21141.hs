@@ -2,10 +2,7 @@
 
 module Main where
 
-import Control.Monad ((>>))
-
-import Control.Applicative (Applicative(pure))
-import System.IO (IO, putStrLn)
+import Prelude
 
 import GHC.Prim.Exception
 import GHC.Exception.Type

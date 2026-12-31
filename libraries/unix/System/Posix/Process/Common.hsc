@@ -67,15 +67,7 @@ module System.Posix.Process.Common (
 
  ) where
 
-import Prelude (fromInteger, negate)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import Data.Eq (Eq((/=), (==)))
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (fromIntegral)
+import Prelude
 
 #include "HsUnix.h"
 

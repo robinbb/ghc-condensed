@@ -3,10 +3,7 @@
 
 module Main where
 
-import Prelude (fromInteger)
-
-import System.IO (IO, print)
-import Prelude (Num((+)))
+import Prelude
 
 import GHC.Exts
 

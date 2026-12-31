@@ -6,13 +6,7 @@
 
 module Data.Time.Clock.Internal.CTimeval where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import System.IO (IO)
-import Prelude (Num((*)), undefined)
+import Prelude
 
 #ifndef mingw32_HOST_OS
 -- All Unix-specific, this

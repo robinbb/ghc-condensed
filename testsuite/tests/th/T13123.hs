@@ -3,10 +3,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T13123 where
 
-import Data.Maybe (Maybe)
-import Data.Int (Int)
-import Text.Show (Show)
-import Prelude (undefined)
+import Prelude
 
 import Data.Kind (Type, Constraint)
 

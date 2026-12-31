@@ -1,7 +1,7 @@
 {-# LANGUAGE GHC2021 #-}
 
 module M where
-import Data.Int (Int)
+import Prelude
 import Data.Kind (Type)
 
 type F :: Type -> Type

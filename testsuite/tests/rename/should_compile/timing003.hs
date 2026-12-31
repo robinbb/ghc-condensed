@@ -1,7 +1,7 @@
 -- !!! 500 defns, not chained together
 module Main where
 
-import Prelude (undefined)
+import Prelude
 
 main = undefined
 a000 = []

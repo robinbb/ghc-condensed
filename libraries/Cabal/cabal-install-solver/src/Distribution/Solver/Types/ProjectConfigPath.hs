@@ -28,7 +28,7 @@ module Distribution.Solver.Types.ProjectConfigPath
 
 import Distribution.Solver.Compat.Prelude hiding (toList, (<>))
 import qualified Distribution.Solver.Compat.Prelude as P ((<>))
-import Prelude (sequence)
+import Prelude
 
 import Data.Coerce (coerce)
 import Data.List.NonEmpty ((<|))

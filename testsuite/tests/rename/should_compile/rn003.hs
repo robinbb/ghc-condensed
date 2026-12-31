@@ -1,7 +1,6 @@
 module Foo (f) where
 -- export food
-import Data.Eq ((==))
-import Prelude (fromInteger)
+import Prelude
 
 f x = x
 

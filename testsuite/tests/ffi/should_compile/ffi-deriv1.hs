@@ -6,12 +6,7 @@
 
 module ShouldCompile where
 
-import Data.Functor (Functor)
-import Control.Monad (Monad((>>=)))
-import Data.Int (Int)
-import System.IO (IO)
-
-import Control.Applicative (Applicative)
+import Prelude
 
 import Foreign.Ptr
 newtype RenderM a = RenderM (IO a) deriving (Functor, Applicative, Monad)

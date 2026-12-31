@@ -18,16 +18,7 @@
 
 module Main where
 
-import Control.Monad (fail, (>>=))
-import Prelude (fromRational)
-import Prelude (error)
-
-import Data.List (concat, sum, take, zipWith, (++))
-import Data.Int (Int)
-import Text.Read (read)
-import Text.Show (Show(show, showList), showString)
-import System.IO (putStr)
-import Prelude (Float, Num(fromInteger, negate, (*), (+), abs, signum))
+import Prelude
 
 import System.Environment
 

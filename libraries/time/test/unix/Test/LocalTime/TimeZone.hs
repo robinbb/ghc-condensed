@@ -2,11 +2,7 @@ module Test.LocalTime.TimeZone (
     testTimeZone,
 ) where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Data.Eq (Eq((/=)))
+import Prelude
 
 import Data.Time
 import System.Environment (setEnv)

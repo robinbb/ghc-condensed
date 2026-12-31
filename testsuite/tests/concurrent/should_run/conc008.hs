@@ -1,11 +1,7 @@
 
 module Main where
 
-import Control.Monad ((>>=))
-
-import Data.Function (($))
-import Text.Show (Show(show))
-import System.IO (putStr)
+import Prelude hiding (id)
 
 import Control.Concurrent
 import Control.Exception

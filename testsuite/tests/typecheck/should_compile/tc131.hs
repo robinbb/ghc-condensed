@@ -6,8 +6,7 @@
 
 module ShouldCompile where
 
-import Data.Int (Int)
-import Prelude (undefined)
+import Prelude
 
 class Split2 a b | a -> b, b -> a where
     combine2 :: (b,b) -> a

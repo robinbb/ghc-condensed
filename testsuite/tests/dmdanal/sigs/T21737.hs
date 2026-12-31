@@ -5,8 +5,7 @@
 -- See Note [Worker argument budget]
 module T21737 where
 
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 data T = MkT (# Int, Int, Int, Int #)
 

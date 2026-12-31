@@ -9,19 +9,7 @@ module TestUtil(
     module Data.Maybe
     ) where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.Either (either)
-import Data.Bool (Bool, not, (&&), (||))
-import Data.Function (id, ($), (.))
-import Data.Functor ((<$>))
-import Data.Eq (Eq((/=)))
-import Data.Ord (Ord((<), (>)))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (FilePath)
-import Prelude (error)
+import Prelude
 
 import Test.Tasty.QuickCheck hiding ((==>))
 import Data.ByteString.Short (ShortByteString)

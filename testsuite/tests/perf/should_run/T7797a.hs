@@ -1,11 +1,6 @@
 module T7797a where
 
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import Prelude (Num((+)), error)
+import Prelude
 
 class Size t where
   size :: t -> t -> Int

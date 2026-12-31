@@ -3,7 +3,7 @@
 
 module T13441 where
 
-import Prelude (type (~))
+import Prelude
 
 import Data.Functor.Identity
 

@@ -2,7 +2,7 @@
 
 module ShouldSucceed where
 
-import Data.Ord (Ord)
+import Prelude
 
 data Empty q                    =  Empty (forall a. Ord a => q a)
 q                               :: (Ord a) => [a]

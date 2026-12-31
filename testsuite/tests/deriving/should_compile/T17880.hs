@@ -1,8 +1,7 @@
 {-# LANGUAGE DeriveFunctor #-}
 module T17880 where
 
-import Data.Functor (Functor)
-import Data.Int (Int)
+import Prelude
 
 data T1 a = MkT1 (forall b. b -> (forall c. a -> c) -> a)
   deriving Functor

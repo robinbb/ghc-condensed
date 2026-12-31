@@ -3,12 +3,7 @@
 module Bug where
 
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe)
-import Data.Function (($))
-import Data.Int (Int)
-import Prelude (error, type (~))
+import Prelude
 
 -- This nasty example fails with quick-look
 -- (which here is switched on by ($))

@@ -2,13 +2,7 @@
 
 module ICFP20 where
 
-import Prelude (fromInteger, maybe)
-
-import Data.List (length, map, (++))
-import Data.Bool (Bool(True))
-import Data.Function (id, ($))
-import Data.Int (Int)
-import Prelude (Num((+)), error)
+import Prelude
 
 import Control.Monad.ST( ST, runST )
 import qualified Data.List.NonEmpty as NE

@@ -1,12 +1,8 @@
 module Main where
 
-import Data.Either (Either)
-import Data.Function (($))
-import Data.String (String)
+import Prelude
 
-import System.IO
 import System.Process
-import Control.Monad
 import Control.Exception
 
 main :: IO ()

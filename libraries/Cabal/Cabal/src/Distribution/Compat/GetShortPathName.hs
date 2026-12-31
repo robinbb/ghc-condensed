@@ -20,8 +20,7 @@
 -- https://hackage.haskell.org/package/stack-3.3.1/docs/src/Stack.Config.html#local-6989586621679973356
 module Distribution.Compat.GetShortPathName (getShortPathName)
 where
-import Control.Monad (Monad(return))
-import System.IO (FilePath, IO)
+import Prelude
 
 #ifdef mingw32_HOST_OS
 

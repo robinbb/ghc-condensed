@@ -1,10 +1,5 @@
 {-# LANGUAGE CPP #-}
-import Control.Monad ((>>=))
-import Prelude (fromInteger, maybe, error)
-import Data.List ((++))
-import Data.Either (Either)
-import Control.Monad (Monad(return))
-import System.IO (print)
+import Prelude
 import Control.Concurrent
 import Control.Exception
 import Foreign

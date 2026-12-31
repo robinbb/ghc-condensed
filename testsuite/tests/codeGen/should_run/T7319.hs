@@ -1,5 +1,5 @@
 {-# LANGUAGE BangPatterns, MagicHash #-}
-import Control.Monad ((>>=))
+import Prelude
 import Control.Exception
 import System.Environment
 import GHC.Exts

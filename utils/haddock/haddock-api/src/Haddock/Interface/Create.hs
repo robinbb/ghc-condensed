@@ -27,25 +27,7 @@ module Haddock.Interface.Create (IfM, runIfM, createInterface1, createInterface1
 
 import Data.String (fromString)
 import GHC.Records (getField)
-import Prelude (fromInteger)
-
-import Data.List (filter, map, repeat, words, zip, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), not, otherwise)
-import Data.Function (flip, id, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>), (>>=)), mapM, (=<<))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Traversable (Traversable(traverse))
-import Data.Eq (Eq((/=), (==)))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import System.IO (FilePath)
-import Prelude (Num((+)), seq, ($!))
+import Prelude
 
 import Control.Arrow (first, (&&&))
 import Control.DeepSeq

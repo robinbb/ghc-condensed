@@ -1,11 +1,6 @@
 module Main where
 
-import Control.Monad (fail, (>>=), (>>))
-
-import Data.List (map)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($))
-import Control.Monad (mapM)
+import Prelude
 
 import GHC
 import GHC.Driver.Monad

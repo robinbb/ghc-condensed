@@ -1,6 +1,6 @@
 module A where
 
-import Text.Show (Show)
+import Prelude
 
 import {-# SOURCE #-} C ()
 class Class1 a

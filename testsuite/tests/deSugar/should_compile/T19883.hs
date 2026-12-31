@@ -2,8 +2,7 @@
 module T19883 where
 
 import GHC.Types
-import qualified Prelude
-import Prelude (error)
+import Prelude hiding (Eq, Num, fromInteger, (==))
 
 class Eq (a :: TYPE r) where
   (==) :: a -> a -> Bool

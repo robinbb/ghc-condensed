@@ -1,6 +1,6 @@
 module B where
 
-import Data.Char (Char)
+import Prelude
 
 e :: Char
 

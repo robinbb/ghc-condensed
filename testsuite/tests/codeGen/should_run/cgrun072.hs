@@ -13,16 +13,7 @@
 
 module Main ( main ) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (dropWhile, map, (++))
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
-import Prelude (Num)
+import Prelude
 
 import Data.Bits
 import GHC.Exts

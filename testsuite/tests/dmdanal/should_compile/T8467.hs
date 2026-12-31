@@ -1,7 +1,6 @@
 module T8467 where
 
-import Data.Int (Int)
-import Prelude (undefined)
+import Prelude
 
 newtype Void = Void Void
 

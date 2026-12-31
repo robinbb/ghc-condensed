@@ -1,6 +1,6 @@
 module LongDistanceGRHS where
 
-import Data.Bool (Bool(False, True), otherwise)
+import Prelude
 
 data D = T1 | T2
 

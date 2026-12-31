@@ -39,10 +39,7 @@ module System.Console.Haskeline.IO(
                         queryInput
                         ) where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($), (.))
-import Control.Monad (Monad(return, (>>), (>>=)))
-import System.IO (IO)
+import Prelude
 
 import System.Console.Haskeline hiding (completeFilename)
 import Control.Concurrent

@@ -1,11 +1,6 @@
 {-# LANGUAGE ForeignFunctionInterface #-}
 
-import Prelude (fromInteger)
-import Data.List (replicate)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($))
-import System.IO (IO, putStrLn)
-import Prelude (Num((*), (+)))
+import Prelude
 import Control.Concurrent
 import Control.Monad
 import Foreign.C.Types

@@ -6,16 +6,7 @@
  -}
 
 module Main (main) where
-import Control.Monad (fail, (>>=), (>>))
-import Data.List (length)
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(max))
-import Data.Int (Int)
-import Text.Read (read)
-import System.IO (print)
-import Prelude (Fractional((/)), Integral(div), Num(fromInteger, (+), (-)),
-                RealFrac(ceiling), fromIntegral, odd)
+import Prelude
 import Data.Array
 import System.Environment
 import Control.Monad (replicateM_)

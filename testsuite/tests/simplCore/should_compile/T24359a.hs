@@ -2,8 +2,7 @@
 
 module T24359a where
 
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 data UA i = UA !i
 

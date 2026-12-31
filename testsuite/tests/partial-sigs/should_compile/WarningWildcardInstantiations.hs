@@ -2,8 +2,7 @@
 module WildcardInstantiations where
 
 
-import Data.Enum (Enum(succ))
-import Text.Show (Show(show))
+import Prelude
 
 foo :: (Show _a, _) => _a -> _
 foo x = show (succ x)

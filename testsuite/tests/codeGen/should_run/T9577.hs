@@ -1,7 +1,6 @@
 {-# LANGUAGE MagicHash #-}
 
-import Data.Eq (Eq((==)))
-import System.IO (print)
+import Prelude
 import T9577_A
 
 import GHC.Exts (Ptr(..))

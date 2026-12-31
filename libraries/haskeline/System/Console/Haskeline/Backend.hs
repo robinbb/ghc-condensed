@@ -1,6 +1,6 @@
 module System.Console.Haskeline.Backend where
 
-import System.IO (IO)
+import Prelude
 
 import System.Console.Haskeline.Term
 import System.Console.Haskeline.Monads

@@ -2,8 +2,7 @@
 
 module T25132 where
 
-import Data.Maybe (Maybe(Just))
-import Prelude (type (~))
+import Prelude
 
 import Data.Proxy
 import GHC.TypeLits

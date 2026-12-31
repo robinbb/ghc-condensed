@@ -1,10 +1,7 @@
 {-# LANGUAGE Haskell2010 #-}
 module Main (main) where
 
-import Control.Monad ((>>))
-
-import Data.Maybe (Maybe(Just))
-import System.IO (print)
+import Prelude
 
 import Data.Typeable
 import GHC.Types

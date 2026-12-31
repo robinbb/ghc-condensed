@@ -1,10 +1,5 @@
 module TupleN where
-import Prelude (fromInteger)
-import Data.List ((!!))
-import Data.Maybe (Maybe(Just))
-import Data.Function (id, ($))
-import Data.Int (Int)
-import Prelude (Integral(toInteger), Num((-)))
+import Prelude
 import Language.Haskell.TH
 
 tuple :: Int -> ExpQ

@@ -1,6 +1,6 @@
 module C where
 
-import Prelude (Num((*)))
+import Prelude
 
 import Foo
 

@@ -3,15 +3,7 @@
 
 module Main where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.List (map)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import System.IO (IO, print, putStrLn)
-import Prelude (Fractional(recip), Num(negate))
+import Prelude
 
 import GHC.Exts
 

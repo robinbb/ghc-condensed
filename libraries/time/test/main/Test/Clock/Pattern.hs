@@ -2,11 +2,7 @@ module Test.Clock.Pattern (
     testClockPatterns,
 ) where
 
-import Prelude (fromInteger, fromRational)
-
-import Data.Function (($))
-import Data.Eq (Eq)
-import Text.Show (Show)
+import Prelude
 
 import Data.Time.Clock
 import Test.Tasty

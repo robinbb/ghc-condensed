@@ -1,9 +1,6 @@
 module Q where
 
-import Prelude (fromInteger)
-
-import Data.Char (Char)
-import Data.Eq (Eq((/=)))
+import Prelude
 
 import Data.Bits
 import Data.Word

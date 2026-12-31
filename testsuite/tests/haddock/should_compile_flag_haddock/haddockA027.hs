@@ -2,8 +2,7 @@
 
 module ShouldCompile where
 
-import Data.Ord (Ord)
-import Prelude (Num)
+import Prelude
 
 test :: [a] -- ^ doc1
         -> forall b. (Ord b) => [b] {-^ doc2 -}

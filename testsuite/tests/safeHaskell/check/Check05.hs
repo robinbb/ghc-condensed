@@ -1,10 +1,7 @@
 {-# OPTIONS_GHC -fpackage-trust #-}
 module Check05 ( main' ) where
 
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import System.IO (print)
+import Prelude
 
 main' = do
     let n = 1

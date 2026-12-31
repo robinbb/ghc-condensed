@@ -5,15 +5,7 @@
 
 module FileStatus (main) where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Tuple (snd)
-import Data.Bool (Bool(False, True), not, (&&))
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=)))
-import System.IO (IO)
+import Prelude
 
 import System.Posix.Files
 import System.Posix.Directory

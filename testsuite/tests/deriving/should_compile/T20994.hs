@@ -1,7 +1,7 @@
 {-# LANGUAGE UndecidableInstances #-}
 module T20994 where
 
-import Prelude (type (~))
+import Prelude
 
 import Data.Kind (Constraint, Type)
 import GHC.Generics

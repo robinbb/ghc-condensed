@@ -1,7 +1,6 @@
 -- !!! Test System.Exit.exitWith called from a foreign import "wrapper"
 
-import Control.Monad ((>>=), (>>))
-import System.IO (IO, putStrLn)
+import Prelude
 import Foreign
 
 import System.Exit

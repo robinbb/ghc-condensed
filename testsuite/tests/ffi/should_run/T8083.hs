@@ -1,9 +1,5 @@
 
-import Data.Eq ((==))
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-import Control.Monad (Monad(return))
-import System.IO (IO)
+import Prelude
 import Foreign
 import Foreign.C
 -- import System.IO

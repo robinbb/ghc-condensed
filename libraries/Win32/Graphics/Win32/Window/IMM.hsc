@@ -11,9 +11,7 @@
    An FFI binding to the IMM (Input Method Manager) part of the Win32 API.
 -}
 module Graphics.Win32.Window.IMM where
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 import Foreign.Marshal.Alloc    ( alloca )
 import Foreign.Marshal.Utils    ( fromBool )
 import Foreign.Ptr              ( Ptr )

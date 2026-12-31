@@ -5,12 +5,7 @@
 
 module ShouldFail where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 data T a where
   T1 :: Int -> T Int

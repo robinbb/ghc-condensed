@@ -1,15 +1,7 @@
 
 module Main (main) where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger, maybe, error)
-
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Ord (Ord((>=)))
-import Data.Int (Int)
-import System.IO (IO, print)
-import Prelude (Num((*), (+)))
+import Prelude
 
 import Control.Monad (guard)
 import qualified Data.List.NonEmpty as NE

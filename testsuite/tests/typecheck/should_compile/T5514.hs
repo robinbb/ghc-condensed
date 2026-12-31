@@ -1,7 +1,7 @@
 {-# OPTIONS_GHC -Wno-redundant-constraints #-}
 module T5514 where
 
-import Data.Function (const, id)
+import Prelude
 
 class Foo a where
         foo :: a -> a

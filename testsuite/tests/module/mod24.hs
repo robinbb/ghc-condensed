@@ -1,7 +1,5 @@
 module ShouldFail where
 -- !!! Testing duplicate type variables
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 data T a a = K a a

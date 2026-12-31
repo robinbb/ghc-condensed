@@ -3,8 +3,7 @@
 
 module T20374 where
 
-import Data.Bounded (Bounded(maxBound))
-import Prelude (error)
+import Prelude
 
 import GHC.Exts
 

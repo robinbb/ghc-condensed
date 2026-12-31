@@ -1,12 +1,6 @@
 
 {-# LANGUAGE MagicHash, UnboxedTuples #-}
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Data.List ((++))
-import Data.Function (($))
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
-import Prelude (Integer, Num((+)), fromIntegral)
+import Prelude
 import GHC.Exts
 import Data.Bits
 

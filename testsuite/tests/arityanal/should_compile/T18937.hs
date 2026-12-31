@@ -2,12 +2,7 @@
 
 module T18937 where
 
-import Prelude (fromInteger)
-
-import Data.List (sum)
-import Data.Function (id)
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 f :: [Int] -> Int -> Int
 f []     = id

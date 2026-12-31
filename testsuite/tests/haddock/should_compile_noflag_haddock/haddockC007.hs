@@ -1,7 +1,7 @@
 
 module ShouldCompiler where
 
-import Prelude (undefined)
+import Prelude
 
 {- |asd-}
 main=undefined

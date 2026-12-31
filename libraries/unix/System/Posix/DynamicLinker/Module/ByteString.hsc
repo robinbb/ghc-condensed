@@ -55,12 +55,7 @@ module System.Posix.DynamicLinker.Module.ByteString (
     )
 where
 
-import Data.List ((++))
-import Data.Function (($))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Eq (Eq((==)))
-import System.IO (IO)
-import Prelude (ioError, userError)
+import Prelude
 
 #include "HsUnix.h"
 

@@ -4,10 +4,7 @@
 -- ==========================================================--
 
 module PrettyPrint where
-import Data.List (map, (++))
-import Data.Bool (otherwise)
-import Data.Char (Char)
-import Data.Function ((.))
+import Prelude
 import BaseDefs
 import Utils
 

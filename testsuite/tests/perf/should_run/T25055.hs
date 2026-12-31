@@ -2,14 +2,7 @@
 -- based on https://byorgey.github.io/blog/posts/2024/06/21/cpih-product-divisors.html
 
 
-import Prelude (fromInteger)
-import Data.List (map)
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(min))
-import System.IO (IO, print)
-import Prelude (Integral(div, rem), Num((+)), even)
+import Prelude
 import Control.Monad
 import Control.Monad.ST
 import Data.Array.ST

@@ -3,13 +3,7 @@ module T1 where
 
 
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Char (Char)
-import Data.Int (Int)
-import Text.Show (Show)
+import Prelude
 
 g :: Int -> Char
 

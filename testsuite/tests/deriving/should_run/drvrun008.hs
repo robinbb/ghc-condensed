@@ -3,12 +3,7 @@
 
 module Main( main ) where
 
-import Prelude (fromInteger)
-
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (putStrLn)
+import Prelude
 
 data X = X !Int deriving Eq
 

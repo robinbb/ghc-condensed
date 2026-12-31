@@ -1,7 +1,5 @@
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-import Control.Monad (Monad((>>)), sequence_)
+import Prelude
 import Control.Concurrent
 
 main = do

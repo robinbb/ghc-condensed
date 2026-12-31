@@ -4,17 +4,7 @@
 
 module Main where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Bool (Bool)
-import Data.Eq (Eq((/=)))
-import Data.Ord (Ord((<)))
-import Data.Int (Int)
-import Text.Show (Show)
-import System.IO (print)
-import Prelude (Num((*), (+), (-)))
+import Prelude
 
 data MInt = Zero | Succ MInt | Pred MInt deriving Show
 

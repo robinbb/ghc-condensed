@@ -5,15 +5,8 @@
 
 module Main where
 
-import Prelude (fromInteger)
+import Prelude
 
-import Data.List (map)
-import Data.Function (($))
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (fromIntegral)
-
-import Data.List (foldl')
 import Data.Bits
 import GHC.Ptr
 import Foreign.Ptr

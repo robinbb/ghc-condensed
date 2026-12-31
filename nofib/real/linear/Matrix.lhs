@@ -30,17 +30,7 @@ module Matrix
           showmatrix, showvector) where
 
 
-import Prelude (fromInteger, maybe)
-
-import Data.List (concat, drop, elem, filter, foldl1, length, map,
-                  take, (++), (!!))
-import Data.Bool (Bool, (&&))
-import Data.Char (Char)
-import Data.Function (id)
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<=)))
-import Data.Int (Int)
-import Prelude (Float, Num((+), (-)), error)
+import Prelude
 
 import AbsDensematrix
 import Utils

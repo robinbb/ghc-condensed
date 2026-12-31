@@ -1,13 +1,7 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnboxedTuples #-}
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-import Data.List (map)
-import Data.Function (($))
-import Data.Bounded (Bounded(maxBound))
-import System.IO (print)
-import Prelude (Num((+)), fromIntegral)
+import Prelude
 import GHC.Num.Natural
 import GHC.Num.BigNat
 import GHC.Exts

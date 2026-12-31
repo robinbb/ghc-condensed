@@ -5,16 +5,7 @@
 
 module Bug (reverseInPlace, Bit(..), UVector(..), ByteArray(..)) where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Control.Monad (Monad)
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (<=), (>=)))
-import Prelude (Num((+), (-)), error)
+import Prelude
 
 import Control.Monad.ST
 import Data.Bits

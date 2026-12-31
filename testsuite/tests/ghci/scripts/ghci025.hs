@@ -3,7 +3,7 @@
 
 module T where
 
-import Prelude (fromInteger)
+import Prelude
 
 import qualified Prelude as T(Integer)
 

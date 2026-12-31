@@ -2,10 +2,7 @@
 module PolyKinds13 where
 
 
-import Data.Maybe (Maybe)
-import Data.Functor (Functor(fmap))
-import Data.Int (Int)
-import Text.Show (Show(show))
+import Prelude
 
 data Proxy a = Proxy
 

@@ -1,7 +1,5 @@
 {-# LANGUAGE GHC2021 #-}
-import Prelude (fromInteger)
-import Data.Function (id)
-import Prelude (Num((+)))
+import Prelude
 g i = let a = i + 1
           b = id
           c = ()

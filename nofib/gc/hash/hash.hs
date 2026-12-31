@@ -1,8 +1,4 @@
-import Prelude (fromInteger)
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Text.Read (read)
-import System.IO (print)
+import Prelude
 import Control.Monad
 import qualified HashTable as H
 import System.Environment

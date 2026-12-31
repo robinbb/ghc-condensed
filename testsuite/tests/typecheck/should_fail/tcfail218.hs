@@ -1,13 +1,7 @@
 
 module Tcfail218 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Bool (Bool)
-import Data.Int (Int)
-import Prelude (undefined)
+import Prelude
 
 class C a b where foo :: (a,b)
 

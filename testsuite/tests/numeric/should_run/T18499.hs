@@ -1,11 +1,4 @@
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Prelude (error)
-import Data.Int (Int)
-import Data.Word (Word)
-import Text.Show (Show)
-import System.IO (IO, print, putStrLn)
-import Prelude (Integer)
+import Prelude
 import Data.Bits
 import Numeric.Natural
 import GHC.Exception.Type

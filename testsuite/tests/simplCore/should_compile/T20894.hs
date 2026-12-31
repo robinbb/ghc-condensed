@@ -2,11 +2,7 @@
 
 module T20894 where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Prelude (Int)
+import Prelude
 
 data LitE = IntLit !Int | StringLit
 data Term = LitE LitE | Term :$ Term | S Term | VarE

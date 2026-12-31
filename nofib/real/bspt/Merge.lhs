@@ -6,12 +6,11 @@
 
 > where
 
-> import Data.Eq (Eq((==)))
+> import Prelude
 > import BSPT (BSPT(..),Status(..),bsp',bsp'',mkCell,partFaces,foldBSPT)
 > import EuclidGMS (Face(..),Location(..),Partition,
 >                   newRegion,getPart,bisect,location,flip_YORK)
 > import Stdlib (mappair)
-> import Prelude (error)
 
 > -- -------- Type decls ------------------------
 

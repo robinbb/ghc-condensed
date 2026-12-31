@@ -8,15 +8,7 @@
 -- time.
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Bool (otherwise, (||))
-import Data.Function (($), (.))
-import Data.Ord (Ord((<), (>=)))
-import Text.Show (Show(show))
-import System.IO (IO, print)
-import Prelude (Num((+)), error)
+import Prelude hiding (all)
 
 import GHC.Exts
 import GHC.ST

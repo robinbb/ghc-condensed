@@ -42,7 +42,7 @@
   (Nothing)
   [(L
     (EpAnn
-     (EpaSpan { DumpParsedAst.hs:5:1-27 })
+     (EpaSpan { DumpParsedAst.hs:5:1-14 })
      []
      (EpaComments
       []))
@@ -59,52 +59,24 @@
        ((,,,)
         (EpTok
          (EpaSpan { <no location info> }))
-        (EpTok (EpaSpan { DumpParsedAst.hs:5:18 }))
-        (EpTok (EpaSpan { DumpParsedAst.hs:5:27 }))
+        (EpTok (EpaSpan { <no location info> }))
+        (EpTok (EpaSpan { <no location info> }))
         []))
       (NoSourceText)
       (UserWrittenImport))
      (L
       (EpAnn
-       (EpaSpan { DumpParsedAst.hs:5:8-16 })
+       (EpaSpan { DumpParsedAst.hs:5:8-14 })
        []
        (EpaComments
         []))
-      {HsModuleName: System.IO})
+      {HsModuleName: Prelude})
      (NoRawPkgQual)
      (NotBoot)
      (False)
      (NotQualified)
      (Nothing)
-     (Just
-      ((,)
-       (Exactly)
-       [(L
-         (EpAnn
-          (EpaSpan { DumpParsedAst.hs:5:19-26 })
-          []
-          (EpaComments
-           []))
-         (IEVar
-          (Nothing)
-          (L
-           (EpAnn
-            (EpaSpan { DumpParsedAst.hs:5:19-26 })
-            []
-            (EpaComments
-             []))
-           (IEName
-            (NoExtField)
-            (L
-             (EpAnn
-              (EpaSpan { DumpParsedAst.hs:5:19-26 })
-              (NameAnnTrailing
-               [])
-              (EpaComments
-               []))
-             (Unqual
-              {OccName: putStrLn}))))
-          (Nothing)))]))))
+     (Nothing)))
   ,(L
     (EpAnn
      (EpaSpan { DumpParsedAst.hs:6:1-16 })

@@ -2,8 +2,7 @@
 
 module T6038 where
 
-import Data.Int (Int)
-import Prelude (Num(negate, (+)))
+import Prelude
 
 data T = MkT { x,y :: Int }
 

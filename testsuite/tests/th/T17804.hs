@@ -2,9 +2,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T17804 where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 import Language.Haskell.TH.Syntax
 

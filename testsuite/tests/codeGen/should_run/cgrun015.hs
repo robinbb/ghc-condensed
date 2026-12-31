@@ -1,8 +1,7 @@
 {-# LANGUAGE MagicHash #-}
 module Main ( main ) where
 
-import Control.Monad (Monad(return, (>>)))
-import System.IO (IO)
+import Prelude
 
 import Foreign.C
 import GHC.Exts

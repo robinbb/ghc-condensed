@@ -1,11 +1,7 @@
 {-# LANGUAGE TypeOperators #-}
 module T10704a where
 
-import Data.Either (Either)
-import Data.Function ((.))
-import Control.Monad (Monad((>>=)))
-import Data.Int (Int)
-import Text.Show (Show(show))
+import Prelude
 
 import Language.Haskell.TH
 

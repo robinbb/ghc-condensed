@@ -2,8 +2,7 @@
 
 module T15625 where
 
-import Data.Bool (Bool(False))
-import Prelude (type (~))
+import Prelude
 
 import Data.Coerce
 

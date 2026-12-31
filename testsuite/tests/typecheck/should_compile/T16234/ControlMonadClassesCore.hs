@@ -1,7 +1,7 @@
 {-# LANGUAGE UndecidableInstances #-}
 module ControlMonadClassesCore where
 
-import Data.Bool (Bool(False, True))
+import Prelude
 
 import Data.Kind (Type)
 import DataPeano

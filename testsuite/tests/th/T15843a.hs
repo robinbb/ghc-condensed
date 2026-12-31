@@ -3,9 +3,7 @@
 {-# LANGUAGE UnboxedTuples #-}
 module T15843a where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False))
+import Prelude
 
 first_of_2 = [| (909,) |]
 

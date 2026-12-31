@@ -3,7 +3,7 @@
 module TH_spliceDecl2
 where
 
-import Data.String (String)
+import Prelude
 
 -- splice a simple quoted declaration (x 2)
 $([d| data T1 = C1 |])

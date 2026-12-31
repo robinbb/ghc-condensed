@@ -1,9 +1,7 @@
 
 module T15561 where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 class HasIndex a where
     type Index a

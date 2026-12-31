@@ -1,14 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.Function ((.))
-import Control.Monad (Monad((>>), (>>=)))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import System.IO (print, putStrLn)
-import Prelude (Double, Integer)
+import Prelude
 
 import Data.Monoid (Sum)
 import Language.Haskell.TH

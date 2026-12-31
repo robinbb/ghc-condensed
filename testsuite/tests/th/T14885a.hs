@@ -2,7 +2,7 @@
 
 module T14885a where
 
-import Data.Int (Int)
+import Prelude
 
 class Foo1 a where
   bar1 :: forall b. a -> b -> b

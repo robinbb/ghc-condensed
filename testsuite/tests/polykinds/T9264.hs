@@ -1,6 +1,6 @@
 module T9264 where
 
-import Data.Int (Int)
+import Prelude
 
 class C (a :: k) where
    type F (a :: k)

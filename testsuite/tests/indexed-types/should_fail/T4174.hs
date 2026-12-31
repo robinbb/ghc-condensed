@@ -3,13 +3,7 @@
 
 module T4174 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Control.Monad (Monad)
-import Data.String (String)
-import Prelude (undefined, type (~))
+import Prelude
 
 import Data.Kind (Type)
 

@@ -1,10 +1,5 @@
 module AttrGrammarParser (agParser, action_1, happyThen1) where
-import Data.Eq ((==))
-import Prelude (fromInteger)
-import Data.List ((++))
-import Control.Monad (Monad(return, (>>=)), MonadFail(fail))
-import Data.Int (Int)
-import Prelude (Num((-)), error, seq)
+import Prelude
 import ParseMonad
 import AttrGrammar
 

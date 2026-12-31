@@ -1,7 +1,7 @@
 -- !!! field name (re-)exportation trickery
 module M where
 
-import Prelude (undefined)
+import Prelude
 
 import Mod117_B
 

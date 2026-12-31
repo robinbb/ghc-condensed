@@ -7,17 +7,7 @@ module Codec.Archive.Tar.LongNames
   , DecodeLongNamesError(..)
   ) where
 
-import Data.List (length, lookup)
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right))
-import Data.Bool (otherwise)
-import Data.Function (id, ($), (.))
-import Data.Eq (Eq((/=)))
-import Data.Ord (Ord)
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show(show))
-import System.IO (FilePath)
-import Prelude (Num((-)), fromIntegral)
+import Prelude
 
 import Codec.Archive.Tar.PackAscii
 import Codec.Archive.Tar.Types

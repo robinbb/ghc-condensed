@@ -7,7 +7,7 @@
 module T5329 where
 
 
-import Prelude (type (~))
+import Prelude
 
 import Data.Kind (Type)
 data PZero

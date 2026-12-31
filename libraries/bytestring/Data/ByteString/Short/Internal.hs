@@ -139,8 +139,10 @@ module Data.ByteString.Short.Internal (
     useAsCStringLen,
   ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
+import Prelude hiding (all, any, break, concat, drop, dropWhile, elem,
+                       filter, foldl, foldl', foldl1, foldr, foldr1, length,
+                       map, null, replicate, reverse, span, splitAt, take,
+                       takeWhile)
 
 import Data.ByteString.Internal.Type
   ( ByteString(..)
@@ -165,22 +167,16 @@ import Data.Bits
   )
 import Data.Data
   ( Data(..) )
-import Data.Monoid
-  ( Monoid(..) )
 import Data.Semigroup
   ( Semigroup(..), stimesMonoid )
 import Data.List.NonEmpty
   ( NonEmpty(..) )
 import Data.String
   ( IsString(..) )
-import Control.Applicative
-  ( pure )
 import Control.DeepSeq
   ( NFData )
 import Control.Exception
   ( assert )
-import Control.Monad
-  ( (>>) )
 import Foreign.C.String
   ( CString
   , CStringLen
@@ -228,20 +224,6 @@ import GHC.ST
 import GHC.Stack.Types
   ( HasCallStack )
 import GHC.Word
-import Prelude
-  ( Eq(..), Ord(..), Ordering(..), Read(..), Show(..)
-  , ($), ($!), error, (++), (.), (||)
-  , String, userError
-  , Bool(..), (&&), otherwise
-  , (+), (-), fromIntegral
-  , (*)
-  , (^)
-  , (<$>)
-  , return
-  , Maybe(..)
-  , not
-  , snd
-  )
 
 import qualified Data.ByteString.Internal.Type as BS
 

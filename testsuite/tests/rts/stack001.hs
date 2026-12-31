@@ -1,11 +1,6 @@
 module Main where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.List (foldr)
-import Data.Function (($))
-import Prelude (Num((+)))
+import Prelude
 
 import Control.Concurrent
 import Control.Exception

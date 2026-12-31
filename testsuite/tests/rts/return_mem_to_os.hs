@@ -1,11 +1,5 @@
 
-import Control.Monad ((>>))
-import Prelude (fromInteger, maybe, error)
-import Data.List ((++))
-import Control.Monad (mapM_)
-import Data.Int (Int)
-import Text.Show (Show(show))
-import Prelude (Num((+)))
+import Prelude
 import System.IO
 import System.Mem
 import qualified Data.List.NonEmpty as NE

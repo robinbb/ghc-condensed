@@ -1,10 +1,6 @@
 module Main (main) where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Prelude (Num((*)))
+import Prelude
 
 import Control.Concurrent
 import System.IO

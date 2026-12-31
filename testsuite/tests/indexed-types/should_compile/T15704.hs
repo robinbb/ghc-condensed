@@ -1,8 +1,7 @@
 
 module T15704 where
 
-import Data.Char (Char)
-import Data.Int (Int)
+import Prelude
 
 import Data.Kind
 

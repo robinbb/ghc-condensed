@@ -16,15 +16,7 @@
 
 module Main where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.List ((++))
-import Data.Function (const, flip)
-import Data.Int (Int)
-import Data.String (String)
-import System.IO (print)
+import Prelude
 
 e :: a -> (forall b. b -> b -> b) -> (a, String, forall c. c -> c -> c)
 e = (,"Hello" ++ "World",)

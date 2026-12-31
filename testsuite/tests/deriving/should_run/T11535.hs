@@ -1,16 +1,6 @@
 module Main where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (and, elem)
-import Data.Bool (Bool)
-import Data.Function (($))
-import Data.Eq (Eq)
-import Data.Int (Int)
-import Text.Read (Read(readsPrec))
-import Text.Show (Show(showsPrec))
-import System.IO (print)
+import Prelude
 
 {-
 

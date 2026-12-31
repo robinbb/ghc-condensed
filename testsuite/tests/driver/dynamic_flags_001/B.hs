@@ -3,9 +3,7 @@
 
 module B (b, b_unused_bind, b_missing_sig) where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 b :: Int
 b = 5

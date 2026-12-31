@@ -2,14 +2,7 @@
 
 module Main where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.List (filter, length)
-import Data.Bool (Bool(False))
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import System.IO (IO)
+import Prelude
 
 import Control.Concurrent.STM
 import Control.Exception

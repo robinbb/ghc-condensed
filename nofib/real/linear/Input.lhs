@@ -34,19 +34,7 @@ module Input
               mksparse,a_easy,a_hard,x1, file6, file, readsoln, myreadmtx, myread, splitmtx, lowerband, ldiagband, mdiagband, udiagband, upperband, gvect, gvect0, x0, include_wells, include_well, include_row_well, include_col_well, include_dw, append_row) where
 
 
-import Prelude (fromInteger, maybe)
-
-import Data.List (concat, drop, foldl, length, lines, map,
-                  take, (++), (!!))
-import Data.Bool ((&&), (||))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<), (<=), (>)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (read)
-import Text.Show (Show(show))
-import Prelude (Float, Fractional((/)), Integral(div, mod),
-                Num((*), (+), (-)), error)
+import Prelude
 
 import Data.List (transpose)
 import Matrix

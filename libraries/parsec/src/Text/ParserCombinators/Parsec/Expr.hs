@@ -21,8 +21,7 @@ module Text.ParserCombinators.Parsec.Expr
       buildExpressionParser
     ) where
 
-import Data.List (map)
-import Data.Function ((.))
+import Prelude
 
 import Text.Parsec.Expr(Assoc(..))
 import qualified Text.Parsec.Expr as N

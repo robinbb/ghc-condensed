@@ -1,13 +1,7 @@
 module Constructors where
 
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.List (map, reverse, sum)
-import Data.Function (($), (.))
-import Data.Int (Int)
-import Prelude (Num((*), (+)), undefined)
+import Prelude
 
 data Foo
     = Bar

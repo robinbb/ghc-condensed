@@ -2,7 +2,7 @@
 
 module T12229 where
 
-import Prelude (Float)
+import Prelude hiding (pi)
 
 data T = MkT { x, pi :: Float }
 

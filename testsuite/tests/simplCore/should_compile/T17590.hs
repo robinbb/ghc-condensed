@@ -1,11 +1,7 @@
 {-# LANGUAGE TypeOperators #-}
 module Codec.Picture.Metadata where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function ((.))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Show (Show)
+import Prelude
 
 import Control.DeepSeq( NFData( .. ) )
 import Data.Typeable( (:~:)( Refl ) )

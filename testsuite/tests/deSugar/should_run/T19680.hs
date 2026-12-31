@@ -1,11 +1,6 @@
 module Main where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import System.IO (IO, print)
-import Prelude (Integer)
+import Prelude
 
 main :: IO ()
 main = do

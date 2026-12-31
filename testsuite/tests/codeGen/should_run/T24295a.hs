@@ -1,13 +1,6 @@
 module Main (main) where
 
-import Control.Monad ((>>=))
-
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import Data.Functor (Functor((<$)))
-import Control.Monad (Monad((>>)))
-import Control.Applicative (Applicative(pure))
-import System.IO (IO, putStrLn)
+import Prelude
 
 import Data.IORef (newIORef, readIORef, writeIORef)
 import Control.Exception (evaluate)

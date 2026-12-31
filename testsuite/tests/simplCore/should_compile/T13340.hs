@@ -1,9 +1,6 @@
 module Hi where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 -- These two should be de-duplicated by CSE
 f, g :: Int -> Int

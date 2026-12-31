@@ -1,12 +1,7 @@
 
 module T2203b where
 
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right))
-import Data.Function (id)
-import Data.Int (Int)
-import Prelude (type (~))
+import Prelude
 
 class Foo a where
    type TheFoo a

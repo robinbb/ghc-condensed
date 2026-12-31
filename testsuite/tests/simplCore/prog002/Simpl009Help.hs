@@ -3,10 +3,9 @@
 
 module Simpl009Help where
 
-import Data.String (String)
-import Prelude (error)
+import Prelude hiding (exp)
 
-import Control.Applicative (Applicative(..), Alternative(empty, (<|>)))
+import Control.Applicative (Alternative(empty, (<|>)))
 import Control.Monad
 
 newtype Parser s a

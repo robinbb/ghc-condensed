@@ -2,8 +2,7 @@
              TypeApplications #-}
 
 module DumpRenamedAst where
-import Data.Either (Either)
-import System.IO (putStrLn)
+import Prelude
 import Data.Kind
 
 data Peano = Zero | Succ Peano

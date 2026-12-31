@@ -1,4 +1,4 @@
-T8149.hs:8:36: error: [GHC-38856]
+T8149.hs:7:36: error: [GHC-38856]
     The import of ‘WriterT’
     from module ‘Control.Monad.Trans.Writer’ is redundant
 

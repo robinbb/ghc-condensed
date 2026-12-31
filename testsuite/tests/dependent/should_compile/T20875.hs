@@ -1,8 +1,7 @@
 
 module T20875 where
 
-import Data.Maybe (Maybe)
-import Data.Bool (Bool(True))
+import Prelude
 
 import Data.Kind (Type)
 

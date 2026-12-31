@@ -3,11 +3,7 @@ module Bugs.Bug6
        ( main
        ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=))
-
-import Data.Function (($))
-import Data.String (String)
+import Prelude
 
 import Test.Tasty
 import Test.Tasty.HUnit

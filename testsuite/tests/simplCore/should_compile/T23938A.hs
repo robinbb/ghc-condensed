@@ -5,8 +5,7 @@
 
 module T23938A where
 
-import Control.Monad (Monad(return, (>>), (>>=)))
-import Control.Applicative (Applicative(pure))
+import Prelude
 
 import GHC.Exts
 import GHC.ST

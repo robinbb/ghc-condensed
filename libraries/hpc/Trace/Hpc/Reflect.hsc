@@ -5,18 +5,7 @@ module Trace.Hpc.Reflect
   , updateTix
   ) where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.List (length, map, repeat, take, zip)
-import Data.Bool (Bool(True), otherwise, (||))
-import Data.Function (($))
-import Control.Monad (Monad(return), sequence, sequence_)
-import Data.Eq (Eq((/=), (==)))
-import Data.Int (Int)
-import Data.String (String)
-import System.IO (IO)
-import Prelude (error, fromIntegral)
+import Prelude
 
 import Trace.Hpc.Tix
 

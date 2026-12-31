@@ -8,8 +8,7 @@ module Haddock.Doc
 
 import Data.String (fromString)
 
-import Data.List (elem)
-import Data.String (String)
+import Prelude hiding (id, mod)
 
 import Data.Maybe
 import qualified Data.Text as T

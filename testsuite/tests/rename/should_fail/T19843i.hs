@@ -1,8 +1,6 @@
 module T19843i where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 import Data.Monoid as M (getAll)
 

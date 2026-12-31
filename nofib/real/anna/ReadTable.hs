@@ -4,15 +4,7 @@
 -- ==========================================================--
 
 module ReadTable where
-import Prelude (fromInteger)
-import Data.List (dropWhile, takeWhile, (++))
-import Data.Bool (Bool(True), otherwise)
-import Data.Function (const)
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Num((+)))
+import Prelude
 import BaseDefs
 import MyUtils
 import Parser2

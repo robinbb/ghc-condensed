@@ -1,10 +1,8 @@
 
 module T12425 where
 
-import Data.Maybe (Maybe)
-import Prelude (undefined)
+import Prelude
 
-import Control.Applicative
 import Control.Monad
 import Control.Monad.Trans.State.Lazy (StateT(..))
 

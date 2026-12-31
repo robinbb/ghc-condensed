@@ -2,7 +2,7 @@
 {-# LANGUAGE TypeOperators #-}
 module T14873 where
 
-import Data.Bool (Bool)
+import Prelude
 
 import Data.Kind (Type)
 

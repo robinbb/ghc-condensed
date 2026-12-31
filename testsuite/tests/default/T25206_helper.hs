@@ -1,5 +1,5 @@
 module T25206_helper where
 
-import Data.Ratio (Rational)
+import Prelude
 
 default (Rational)

@@ -1,10 +1,7 @@
 
 module Main where
 
-import Control.Monad ((>>))
-
-import Data.String (String)
-import System.IO (print)
+import Prelude
 
 newtype Test = Test { var :: String }
 

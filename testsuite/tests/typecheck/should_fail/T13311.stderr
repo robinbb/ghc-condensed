@@ -1,4 +1,4 @@
-T13311.hs:16:3: error: [GHC-83865]
+T13311.hs:10:3: error: [GHC-83865]
     • Couldn't match expected type: IO ()
                   with actual type: Maybe a0 -> ()
     • In a stmt of a 'do' block: f
@@ -9,7 +9,7 @@ T13311.hs:16:3: error: [GHC-83865]
           g = do f
                  putChar 'a'
 
-T13311.hs:17:3: error: [GHC-83865]
+T13311.hs:11:3: error: [GHC-83865]
     • Couldn't match expected type: Maybe a0 -> ()
                   with actual type: IO ()
     • Possible cause: ‘putChar’ is applied to too many arguments

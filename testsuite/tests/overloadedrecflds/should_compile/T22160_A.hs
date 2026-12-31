@@ -1,5 +1,5 @@
 module T22160_A where
 
-import Data.Int (Int)
+import Prelude
 
 data A = MkA { x :: Int }

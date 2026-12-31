@@ -3,11 +3,7 @@
 
 module C where
 
-import Control.Monad ((>>))
-
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import System.IO (putStrLn)
+import Prelude
 
 import T22840A
 import T22840B

@@ -1,8 +1,6 @@
 {-# LANGUAGE MagicHash #-}
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import System.IO (IO, print)
+import Prelude
 import GHC.Exts hiding
   ( (+#)
   , (-#)

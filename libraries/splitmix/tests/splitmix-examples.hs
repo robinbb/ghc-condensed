@@ -1,10 +1,6 @@
 module Main (main) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Text.Show (Show(show))
-import System.IO (IO, print)
+import Prelude
 
 import Test.HUnit ((@?=))
 

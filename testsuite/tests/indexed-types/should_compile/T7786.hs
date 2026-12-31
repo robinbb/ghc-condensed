@@ -3,12 +3,7 @@
              UndecidableInstances #-}
 module T7786 where
 
-import Control.Monad (fail, (>>=))
-
-import Data.Maybe (Maybe)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Prelude (undefined, type (~))
+import Prelude
 
 import Data.Kind (Type)
 import GHC.TypeLits(Symbol,Nat)

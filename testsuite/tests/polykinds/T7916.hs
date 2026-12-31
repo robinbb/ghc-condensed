@@ -1,7 +1,6 @@
 module T7916 where
 
-import Data.Function (id)
-import Data.Int (Int)
+import Prelude
 
 import Data.Kind (Type)
 

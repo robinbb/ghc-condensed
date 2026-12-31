@@ -4,17 +4,7 @@
 -- See Note [CPR for recursive data constructors] for similar examples.
 module RecDataConCPR where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.List (replicate)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True))
-import Data.Function (const, ($), (.))
-import Control.Applicative (Applicative(pure))
-import Data.Int (Int)
-import Prelude (Num((+), (-)), undefined)
+import Prelude
 
 import Control.Monad.Trans.State
 import Control.Monad.ST

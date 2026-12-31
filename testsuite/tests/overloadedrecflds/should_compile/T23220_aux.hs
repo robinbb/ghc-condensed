@@ -1,15 +1,6 @@
 module T23220_aux ( makeExtendingDatatype ) where
 
-import Control.Monad (fail, (>>=))
-
-import Data.List (concat, map)
-import Data.Maybe (Maybe(Nothing))
-import Data.Function (flip, ($))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative(pure))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
+import Prelude
 
 import Control.Monad ( forM )
 import Language.Haskell.TH

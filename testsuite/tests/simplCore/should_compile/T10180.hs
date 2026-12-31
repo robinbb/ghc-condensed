@@ -1,9 +1,7 @@
 {-# LANGUAGE TypeOperators, EmptyCase #-}
 module T10180 where
 
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Int (Int)
+import Prelude
 
 newtype Foo = Foo Int
 

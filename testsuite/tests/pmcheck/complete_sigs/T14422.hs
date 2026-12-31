@@ -2,7 +2,7 @@
 {-# LANGUAGE PatternSynonyms #-}
 {-# LANGUAGE ViewPatterns #-}
 module T14422 where
-import Data.Bool (Bool(True))
+import Prelude
 class C f where
   foo :: f a -> Bool
 

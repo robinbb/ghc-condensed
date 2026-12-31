@@ -5,8 +5,7 @@
 
 module T6020a where
 
-import Data.Bool (Bool(True))
-import Prelude (type (~))
+import Prelude
 
 class Id (a :: k) (b :: k) | b -> a
 instance a ~ b => Id a b

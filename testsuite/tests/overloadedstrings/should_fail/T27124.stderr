@@ -1,6 +1,5 @@
-T27124.hs:13:5: warning: [GHC-18872] [-Wdeferred-type-errors (in -Wdefault)]
-    • Couldn't match type ‘[GHC.Internal.Types.Char]’
-                     with ‘GHC.Internal.Types.Char’
+T27124.hs:9:5: warning: [GHC-18872] [-Wdeferred-type-errors (in -Wdefault)]
+    • Couldn't match type ‘[Char]’ with ‘Char’
         arising from the literal ‘"HI"’
     • In the pattern: "HI"
       In an equation for ‘foo’: foo "HI" = True

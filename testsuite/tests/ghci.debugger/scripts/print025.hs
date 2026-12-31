@@ -1,3 +1,3 @@
-import Text.Show (Show)
+import Prelude
 data T a s = T a deriving Show
 f x = x

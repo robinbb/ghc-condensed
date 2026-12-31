@@ -1,6 +1,6 @@
 module T17366_AR where
 
-import Control.Monad ((>>))
+import Prelude
 
 import T17366_ARa
 

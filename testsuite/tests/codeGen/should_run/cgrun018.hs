@@ -1,8 +1,7 @@
 {-# LANGUAGE MagicHash #-}
 -- !!! test of datatype with many unboxed fields
 --
-import System.IO (print)
-import Prelude (Num((+)))
+import Prelude
 import GHC.Float
 
 main = print (selectee1 + selectee2)

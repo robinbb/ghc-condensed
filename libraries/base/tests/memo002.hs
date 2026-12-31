@@ -1,15 +1,6 @@
 module Main where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Function (flip, (.))
-import Control.Monad (mapM_)
-import Text.Read (read)
-import System.IO (IO, print, putStrLn)
-import Prelude (Integer, Num((+), (-)))
+import Prelude
 
 import Memo2              ( memo )
 import Data.List          ( genericLength, genericReplicate )

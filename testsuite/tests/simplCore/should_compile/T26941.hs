@@ -2,8 +2,7 @@
 
 module T26941 where
 
-import Data.Maybe (Maybe(Just))
-import Data.Int (Int)
+import Prelude
 
 import GHC.TypeLits
 

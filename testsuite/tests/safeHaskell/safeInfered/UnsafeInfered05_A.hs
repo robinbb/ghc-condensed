@@ -4,10 +4,7 @@
 -- maybe?
 module UnsafeInfered05_A where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Prelude (undefined)
+import Prelude
 
 {-# RULES "f" f = undefined #-}
 {-# NOINLINE [1] f #-}

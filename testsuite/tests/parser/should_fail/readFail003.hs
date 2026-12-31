@@ -1,8 +1,6 @@
 -- !!! Irrefutable patterns + guards
 module Read003 where
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude hiding (null)
 import GHC.List; import Prelude hiding (null)
 ~(a,b,c) | nullity b    = a
          | nullity c    = a

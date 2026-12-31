@@ -28,14 +28,7 @@ import Data.HashSet (HashSet)
 import qualified Data.HashSet as HashSet
 import System.IO (fixIO)
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Data.String (String)
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show)
-import System.IO (IO)
-import Prelude (($!))
+import Prelude
 import Control.Monad
 
 -- | A 'Warden' is an owner of 'Async's which cancels them on 'shutdown'.

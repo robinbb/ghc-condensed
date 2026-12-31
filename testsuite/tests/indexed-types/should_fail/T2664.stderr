@@ -1,11 +1,11 @@
-T2664.hs:38:33: error: [GHC-05617]
+T2664.hs:33:33: error: [GHC-05617]
     • Could not deduce ‘Dual b ~ Dual a’
       from the context: ((a :*: b) ~ Dual c, c ~ Dual (a :*: b))
         bound by the type signature for:
                    newPChan :: forall c.
                                ((a :*: b) ~ Dual c, c ~ Dual (a :*: b)) =>
                                IO (PChan (a :*: b), PChan c)
-        at T2664.hs:30:5-12
+        at T2664.hs:25:5-12
       Expected: PChan c
         Actual: PChan (Dual b :+: Dual a)
       Note: ‘Dual’ is a non-injective type family.
@@ -19,6 +19,6 @@ T2664.hs:38:33: error: [GHC-05617]
           (O $ takeMVar v, 
            E (pchoose Right v newPChan) (pchoose Left v newPChan))
     • Relevant bindings include
-        v :: MVar (Either (PChan a) (PChan b)) (bound at T2664.hs:31:9)
-        newPChan :: IO (PChan (a :*: b), PChan c) (bound at T2664.hs:30:5)
+        v :: MVar (Either (PChan a) (PChan b)) (bound at T2664.hs:26:9)
+        newPChan :: IO (PChan (a :*: b), PChan c) (bound at T2664.hs:25:5)
 

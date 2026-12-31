@@ -1,8 +1,6 @@
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude hiding (Bounded, Eq)
 import GHC.Exts
-import Prelude (Bool(True,False),Integer,Ordering,undefined)
 import qualified Prelude
 import Data.Kind
 

@@ -1,7 +1,6 @@
 module Main where
 
-import Control.Applicative (Applicative(pure))
-import System.IO (IO, putStrLn)
+import Prelude
 
 fun :: IO ()
 fun = pure ()

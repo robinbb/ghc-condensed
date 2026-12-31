@@ -3,13 +3,8 @@
 module ShouldCompile where
 
 
-import Prelude (fromInteger, maybe, error)
+import Prelude
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True))
-import Data.Char (Char)
-import Data.Function (id, ($))
-import Data.Int (Int)
 import qualified Data.List.NonEmpty as NE
 
 {-------- Examples from the paper ---------}

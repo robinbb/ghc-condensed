@@ -2,12 +2,7 @@ module Test.Clock.TAI (
     testTAI,
 ) where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($))
-import Data.Ord (Ord((<)))
+import Prelude
 
 import Data.Time
 import Data.Time.Clock.TAI

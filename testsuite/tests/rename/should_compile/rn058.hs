@@ -5,9 +5,7 @@
 
 module Foo () where
 
-import Data.Function (id)
-import Control.Monad (Monad(return))
-import System.IO (IO)
+import Prelude
 
 import Control.Monad (liftM)
 

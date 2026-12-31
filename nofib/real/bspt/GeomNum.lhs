@@ -7,15 +7,8 @@
 >       )
 
 > where
-> import Prelude (error)
+> import Prelude
 
-> import Prelude (fromInteger)
-> import Data.Bool (Bool, (&&))
-> import Data.Eq (Eq((==)))
-> import Data.Ord (Ord((<), (<=), (>)))
-> import Data.Int (Int)
-> import Prelude (Fractional((/)), Integral(div), Num(abs, signum, (*), (+)),
->                 fromIntegral)
 > import Params (renderLeft,renderTop,renderHeight,windowWidth)
 > import Rationals (Rationals(..),rndNR)
 

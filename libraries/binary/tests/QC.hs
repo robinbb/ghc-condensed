@@ -1,29 +1,7 @@
 {-# LANGUAGE CPP #-}
 module Main ( main ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.List (and, filter, map, (++))
-import Data.Maybe (Maybe(Nothing))
-import Data.Either (Either(Left))
-import Data.Tuple (uncurry)
-import Data.Bool (Bool(False, True), not, otherwise, (&&))
-import Data.Char (Char)
-import Data.Function (flip, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return), mapM_)
-import Data.Eq (Eq((/=)))
-import Data.Ord (Ord((<), (>), (>=)), Ordering)
-import Data.Bounded (Bounded(maxBound))
-import Data.Enum (Enum)
-import Data.String (String)
-import Text.Show (Show)
-import System.IO (IO)
-import Prelude (Double, Float, Fractional((/)), Integer, Integral,
-                Num(abs, (*), (+), (-)), RealFrac(truncate),
-                error, fromIntegral, undefined)
+import Prelude
 
 #if MIN_VERSION_base(4,8,0)
 #define HAS_NATURAL

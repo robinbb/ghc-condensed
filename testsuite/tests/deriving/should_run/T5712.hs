@@ -1,13 +1,7 @@
 
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True))
-import Data.Char (Char)
-import Data.Int (Int)
-import Text.Show (Show)
-import System.IO (print)
+import Prelude
 
 infix 5 :*: 
 data T a where

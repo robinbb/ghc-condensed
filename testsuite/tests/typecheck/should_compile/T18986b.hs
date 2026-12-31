@@ -3,10 +3,7 @@
 
 module T18986b where
 
-import Data.Maybe (Maybe)
-import Data.Either (Either)
-import Data.Bool (Bool(True))
-import Data.Int (Int)
+import Prelude
 
 import Data.Kind (Type)
 import Data.Type.Equality

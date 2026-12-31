@@ -1,11 +1,7 @@
 
 module T20465 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Int (Int)
+import Prelude
 
 import Data.Kind
 import Data.Proxy

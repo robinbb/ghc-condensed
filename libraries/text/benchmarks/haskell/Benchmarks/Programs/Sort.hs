@@ -17,13 +17,8 @@ module Benchmarks.Programs.Sort
     ( benchmark
     ) where
 
-import Control.Monad ((>>=))
+import Prelude
 import Data.String (fromString)
-
-import Data.List (map)
-import Data.Function (($), (.))
-import Data.Monoid (Monoid(mconcat))
-import System.IO (FilePath)
 
 import Test.Tasty.Bench (Benchmark, bgroup, bench, whnfIO)
 import System.IO (Handle)

@@ -1,7 +1,7 @@
 
 module DRFHoleFits_A where
 
-import Data.Int (Int)
+import Prelude
 
 data S = MkS { foo :: Int }
 data U = MkU { foo :: Int }

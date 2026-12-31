@@ -9,7 +9,7 @@
 
 module ShouldCompile where
 
-import Prelude (error)
+import Prelude
 
 data Z = Z
 data S a = S a

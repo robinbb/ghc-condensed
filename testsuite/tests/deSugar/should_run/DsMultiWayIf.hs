@@ -2,18 +2,7 @@
 
 module Main where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.List (length, lookup, null)
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool, otherwise)
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (>)))
-import System.IO (print)
-import Prelude (undefined)
-
+import Prelude
 
 table  = [(1, "one"), (100, "hundred")]
 

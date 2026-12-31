@@ -1,7 +1,7 @@
 
 module T4138_A where
 
-import Prelude (Float, seq)
+import Prelude
 
 class NFData a where
     rnf :: a -> ()

@@ -1,6 +1,6 @@
 module T4356 where
 
-import Data.Bool (Bool, not)
+import Prelude
 
 import Data.Kind (Type)
 

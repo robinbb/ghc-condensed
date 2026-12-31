@@ -1,6 +1,6 @@
 module RenameFile001 where
-import Data.String (fromString)
 import Prelude ()
+import Data.String (fromString)
 import System.Directory.Internal.Prelude
 import System.Directory.Internal
 import System.Directory.OsPath

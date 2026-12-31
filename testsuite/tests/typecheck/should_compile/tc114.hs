@@ -5,10 +5,7 @@
 
 module ShouldCompile where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just))
-import Prelude (Num)
+import Prelude
 
 class Foo r a | r -> a where
     foo :: a -> r

@@ -27,7 +27,7 @@ module Pragma001 (f) where
 -- isn't picked up
 
 import Data.Bits (bitSize)
-import Prelude (Int)
+import Prelude
 
 f :: Int -> Int
 f = bitSize

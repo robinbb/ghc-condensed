@@ -5,12 +5,7 @@
 
 module Main where
 
-import Prelude (error, fromInteger)
-
-import Data.Bool (Bool(True))
-import Data.Function (($))
-import Data.Int (Int)
-import System.IO (print)
+import Prelude
 
 data T a b c d  = MkT1 { op1 :: a, op2 :: b }
                | MkT2 { op1 :: a, op3 :: c }

@@ -1,13 +1,6 @@
 module Main ( main , m) where
 
-import Prelude (fromInteger)
-
-import Data.List (foldr)
-import Data.Function (($))
-import Data.Foldable (Foldable)
-import Data.Int (Int)
-import System.IO (IO, print)
-import Prelude (Num((+)))
+import Prelude
 
 class Foldable f => C f a where
   m :: f a -> a

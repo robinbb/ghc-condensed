@@ -1,7 +1,6 @@
 module Mod147_A(D) where
 
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
+import Prelude
 
 data D = D Int
 

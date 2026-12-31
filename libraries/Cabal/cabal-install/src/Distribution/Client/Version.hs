@@ -9,10 +9,7 @@ module Distribution.Client.Version
   , cabalInstallGitInfo, cabalInstallCompilerInfo
   ) where
 
-import Data.List (concat,
-                  map)
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 import Data.List (intercalate)
 import qualified Data.Version as DV

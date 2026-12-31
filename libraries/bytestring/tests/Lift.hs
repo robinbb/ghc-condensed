@@ -6,9 +6,7 @@
 module Lift (testSuite) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Function (($))
+import Prelude
 
 import           Test.Tasty (TestTree, testGroup)
 import           Test.Tasty.QuickCheck (testProperty, (===))

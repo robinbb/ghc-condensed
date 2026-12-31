@@ -1,7 +1,7 @@
 {-# LANGUAGE BangPatterns, UnboxedTuples #-}
 module T27005b where
 
-import Data.Bool (Bool)
+import Prelude
 
 -- A function returning an unboxed tuple whose single component is itself a
 -- function. With the TagFun/TagVal split, `f`'s tag signature records that the

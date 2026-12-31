@@ -1,8 +1,7 @@
 {-# LANGUAGE FunctionalDependencies #-}
 module T11141 where
 
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 data F a = F a
 instance Show a => Show (F a) where

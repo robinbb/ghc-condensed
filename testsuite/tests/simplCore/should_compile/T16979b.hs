@@ -6,15 +6,7 @@
 {-# LANGUAGE UndecidableInstances   #-}
 module T16979 (strs, Curried(..)) where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (flip, id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show)
-import Prelude (type (~))
+import Prelude
 
 import Control.Applicative
 import Data.Coerce

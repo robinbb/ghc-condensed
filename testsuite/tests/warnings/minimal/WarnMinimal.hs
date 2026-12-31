@@ -1,17 +1,6 @@
 module WarnMinimal where
 
-import Prelude (fromInteger)
-
-import Data.List (concat, map)
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool(True), not)
-import Data.Char (Char)
-import Data.Function (const, id, (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (Double, Num)
+import Prelude
 
 class Fine a where
 instance Fine Int

@@ -1,9 +1,8 @@
 module T10997 where
 
-import Data.String (String)
+import Prelude
 
 import T10997a
-import Prelude (error)
 
 foo :: Exp a -> String
 foo Tru = "True"

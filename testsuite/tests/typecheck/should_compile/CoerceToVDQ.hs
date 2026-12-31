@@ -1,8 +1,7 @@
 {-# LANGUAGE UndecidableInstances #-}
 module CoerceToVDQ where
 
-import Data.Bool (Bool)
-import Data.Function (id)
+import Prelude
 
 import Data.Kind
 

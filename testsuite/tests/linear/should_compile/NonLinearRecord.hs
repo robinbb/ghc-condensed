@@ -1,10 +1,7 @@
 {-# LANGUAGE LinearTypes #-}
 module NonLinearRecord where
 
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Int (Int)
-import Data.String (String)
+import Prelude
 
 import GHC.Exts (Multiplicity(..))
 

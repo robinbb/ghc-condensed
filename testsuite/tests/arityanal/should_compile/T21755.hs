@@ -1,9 +1,6 @@
 module T21755 where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Prelude (Num((+)), even)
+import Prelude
 
 mySum :: [Int] -> Int
 mySum [] = 0

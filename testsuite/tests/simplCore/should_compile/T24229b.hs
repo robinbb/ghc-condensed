@@ -1,11 +1,6 @@
 module T24229b where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just))
-import Data.Int (Int)
-import Prelude (Num((-)))
+import Prelude
 
 newtype N a = MkN a
 

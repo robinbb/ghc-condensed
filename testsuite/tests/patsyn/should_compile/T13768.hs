@@ -3,10 +3,7 @@
 {-# LANGUAGE ViewPatterns #-}
 module T13768 where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Prelude (error, undefined, type (~))
+import Prelude
 
 import Data.Kind (Type)
 

@@ -1,7 +1,7 @@
 {-# LANGUAGE Strict #-}
 module DsStrictWarn where
 
-import Data.String (String)
+import Prelude
 
 -- the non-exhaustive pattern match is an error
 w :: String -> String

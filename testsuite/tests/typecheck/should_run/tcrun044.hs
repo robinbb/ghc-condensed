@@ -1,12 +1,6 @@
 {-# LANGUAGE ConstraintKinds #-}
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Data.List (concatMap, (++))
-import Data.Function (flip, ($))
-import Data.Ord (Ord)
-import System.IO (print)
-import Prelude (Num((+)))
+import Prelude
 import qualified Data.Set as S
 import GHC.Exts ( Constraint )
 

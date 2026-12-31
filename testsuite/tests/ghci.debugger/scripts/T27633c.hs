@@ -8,11 +8,7 @@
 
 module Main where
 
-import Prelude (fromInteger)
-
-import Control.Monad (Monad(return))
-import System.IO (IO, print)
-import Prelude (Num((+)))
+import Prelude
 
 import GHC.Exts
 import GHC.IO (IO(..))

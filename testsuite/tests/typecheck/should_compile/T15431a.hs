@@ -1,6 +1,6 @@
 module T15431a where
 
-import Data.Int (Int)
+import Prelude
 
 import Data.Coerce
 

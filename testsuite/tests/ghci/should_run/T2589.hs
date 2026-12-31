@@ -1,8 +1,7 @@
 {-# LANGUAGE MagicHash #-}
 module Main where
 
-import Data.Eq (Eq((==)))
-import System.IO (print)
+import Prelude
 
 import GHC.Ptr
 import GHC.Exts

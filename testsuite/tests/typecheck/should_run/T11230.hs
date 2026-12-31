@@ -3,16 +3,7 @@
 
 module Main where
 
-import Control.Monad ((>>), (>>=))
-
-import Data.List ((++))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Function (id)
-import Data.String (String)
-import System.IO (IO, putStrLn)
-import Prelude (error)
+import Prelude
 
 import Control.Exception
 

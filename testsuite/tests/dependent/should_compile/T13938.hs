@@ -4,7 +4,7 @@
 {-# LANGUAGE UndecidableInstances #-}
 module T13938 where
 
-import Prelude (undefined)
+import Prelude
 
 import T13938a
 import Data.Kind

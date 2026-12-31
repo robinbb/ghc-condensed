@@ -1,8 +1,4 @@
-import Control.Monad ((>>))
-import Data.Maybe (Maybe(Nothing))
-import Data.Bool (Bool(False))
-import Control.Monad (Monad((>>=)))
-import Data.Eq (Eq((==)))
+import Prelude
 import System.IO
 import GHC.IO.Handle
 import GHC.IO.FD as FD

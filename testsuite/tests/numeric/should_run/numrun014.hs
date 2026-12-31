@@ -4,11 +4,7 @@
 
 module Main (main) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import System.IO (IO, print, putStrLn)
-import Prelude (Double, Float, Fractional((/)), Num((*), (+), (-)))
+import Prelude
 
 zero :: Double
 zero = 0

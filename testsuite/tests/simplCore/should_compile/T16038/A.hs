@@ -1,7 +1,7 @@
 {-# LANGUAGE Haskell2010 #-}
 module A where
 
-import Data.Eq (Eq)
+import Prelude
 
 import B
 

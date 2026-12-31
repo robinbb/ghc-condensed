@@ -36,19 +36,8 @@ suite URL: http://www.csg.lcs.mit.edu/impala/
 16 July, 1998, David J. King (d.j.king@open.ac.uk)
 
 > module Main where
-> import Prelude (error, maybe)
+> import Prelude
 
-> import Prelude (fromInteger, fromRational, negate)
-> import Data.List (foldr, map, null, (++))
-> import Data.Tuple (fst, snd)
-> import Data.Bool (Bool(False, True), not, otherwise, (&&))
-> import Data.Function (($), (.))
-> import Data.Ord (Ord((<), (<=)))
-> import Data.Int (Int)
-> import Text.Read (read)
-> import System.IO (IO, print)
-> import Prelude (Double, Floating(pi, sqrt, tan, (**)), Fractional((/)),
->                 Num((*), (+), (-)), RealFrac(round), fromIntegral, (^))
 > import Control.Monad
 > import System.Environment
 > import qualified Data.List.NonEmpty as NE

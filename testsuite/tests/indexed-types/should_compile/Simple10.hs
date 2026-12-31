@@ -1,7 +1,7 @@
 
 module Simple10 where
 
-import Prelude (undefined)
+import Prelude
 
 type family T a
 

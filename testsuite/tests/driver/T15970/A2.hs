@@ -1,14 +1,7 @@
 {-# OPTIONS_GHC -fno-full-laziness #-}
 module A (toTypedData, toTypedDataNoDef) where
 
-import Control.Monad ((>>))
-
-import Data.List (length)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Int (Int)
-import Data.String (String)
-import System.IO (IO, putStrLn)
+import Prelude
 
 toTypedData :: String -> IO Int
 toTypedData s = wrapPrint "yoyo" $ toTypedDataNoDef s

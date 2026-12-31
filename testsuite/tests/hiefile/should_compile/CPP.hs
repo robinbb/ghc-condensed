@@ -1,7 +1,7 @@
 {-# LANGUAGE CPP #-}
 module CPP where
 
-import Data.String (String)
+import Prelude
 
 #define SOMETHING1
 

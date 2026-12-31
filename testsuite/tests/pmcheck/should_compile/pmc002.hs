@@ -1,7 +1,7 @@
 
 module PMC002 where
 
-import Data.Bool (Bool(False, True))
+import Prelude
 
 f :: [a] -> Bool
 f []              = True

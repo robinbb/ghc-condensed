@@ -4,20 +4,7 @@
 -- ==========================================================--
 
 module StrictAn6 where
-import Prelude (fromInteger, maybe)
-import Prelude (error)
-import Data.List (concat, elem, filter, length, map,
-                  notElem, null, (++))
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool(False, True), not, (&&))
-import Data.Char (Char)
-import Data.Function (id, (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Num((+), (-)))
+import Prelude hiding (sequence)
 import BaseDefs
 import Utils
 import MyUtils

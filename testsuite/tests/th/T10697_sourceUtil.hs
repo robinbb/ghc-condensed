@@ -1,12 +1,7 @@
 {-# LANGUAGE StrictData, TemplateHaskell #-}
 module T10697_sourceUtil where
 
-import Control.Monad (fail, (>>=))
-
-import Data.Maybe (Maybe(Nothing))
-import Data.Bool (Bool(False, True), (&&))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
+import Prelude
 
 import Language.Haskell.TH
 

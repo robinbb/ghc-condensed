@@ -4,11 +4,7 @@
 module Main where
 
 
-import Prelude (fromInteger)
-
-import Data.Eq (Eq((==)))
-import System.IO (print)
-import Prelude (Num((+), (-)))
+import Prelude
 
 a1 :: (Num a, Eq a) => a -> a
 

@@ -1,9 +1,6 @@
 module OpaqueNoStrictArgWW where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 f :: Int -> Int
 f x = x + 1

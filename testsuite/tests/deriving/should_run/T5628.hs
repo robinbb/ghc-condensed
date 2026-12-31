@@ -1,8 +1,7 @@
 {-# LANGUAGE EmptyDataDecls, StandaloneDeriving #-}
 module Main where
 
-import Data.Eq (Eq((==)))
-import System.IO (IO, print)
+import Prelude
 
 data Z
 deriving instance Eq Z

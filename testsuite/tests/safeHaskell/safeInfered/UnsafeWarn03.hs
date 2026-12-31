@@ -6,7 +6,7 @@
 -- | Trivial Unsafe Module
 module UnsafeWarn03 where
 
-import System.IO (IO)
+import Prelude
 
 import System.IO.Unsafe
 

@@ -26,14 +26,7 @@ module Control.Concurrent.STM.TArray (
     TArray
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Bool ((&&))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<=)))
-import System.IO (IO)
+import Prelude
 
 import Control.Monad.STM (STM, atomically)
 #if defined(HAS_UNLIFTED_ARRAY)

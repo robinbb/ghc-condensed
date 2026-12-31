@@ -73,9 +73,7 @@ module Control.Monad.Trans.State.Lazy (
     -- $labelling
   ) where
 
-import Data.Tuple (fst, snd)
-import Data.Function (($), (.))
-import Prelude (($!))
+import Prelude
 
 import Control.Monad.IO.Class
 import Control.Monad.Signatures

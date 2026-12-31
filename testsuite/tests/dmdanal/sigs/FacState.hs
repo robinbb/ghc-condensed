@@ -1,12 +1,7 @@
 module FacState where
 
 
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Data.Ord (Ord((<)))
-import Data.Int (Int)
-import Prelude (Num((*), (-)), seq)
+import Prelude
 
 fac :: Int -> a ->  (a, Int)
 fac n s | n < 2     = (s,1)

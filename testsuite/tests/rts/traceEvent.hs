@@ -1,12 +1,4 @@
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Data.List (length, replicate)
-import Data.Function (($), (.))
-import Data.Bounded (Bounded(maxBound))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (putStrLn)
-import Prelude (Num((+)), fromIntegral)
+import Prelude
 import Data.Word
 import Debug.Trace
 

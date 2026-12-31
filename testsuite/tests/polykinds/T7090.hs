@@ -4,9 +4,7 @@
 
 module T7090 where
 
-import Prelude (undefined)
-
-import GHC.Exts
+import Prelude
 
 data Dict c where
   Dict :: c => Dict c

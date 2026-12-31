@@ -9,10 +9,7 @@
 
 module ShouldCompile where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Prelude (undefined)
+import Prelude
 
 data T1 = T1a Int | T1b T1
 

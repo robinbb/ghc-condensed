@@ -2,10 +2,7 @@
 
 module T17551 where
 
-import Control.Monad (fail, (>>=))
-
-import Control.Applicative (Applicative(pure))
-import Data.Int (Int)
+import Prelude
 
 import Language.Haskell.TH
 

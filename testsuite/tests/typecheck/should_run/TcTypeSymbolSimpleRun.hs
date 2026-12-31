@@ -1,7 +1,6 @@
 {-# LANGUAGE TypeOperators #-}
 module Main(main) where
-import Data.Eq (Eq((==)))
-import System.IO (IO, print)
+import Prelude
 import GHC.TypeLits
 import Data.Proxy
 

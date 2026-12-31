@@ -1,7 +1,5 @@
 module T5252Take2 where
-import Data.Bool (Bool(True))
-import Control.Monad (Monad(return))
-import System.IO (IO)
+import Prelude
 import qualified T5252Take2a as M
 
 write_message :: M.WriteMessage -> IO Bool

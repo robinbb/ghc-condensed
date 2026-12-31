@@ -1,8 +1,6 @@
 module T20185a where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 data X = X { foo :: Y   }
 data Y = Y { bar :: Int }

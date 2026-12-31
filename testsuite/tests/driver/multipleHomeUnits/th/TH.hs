@@ -1,9 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module TH where
 
-import Data.Function ((.))
-import Control.Monad (Monad((>>), (>>=)))
-import System.IO (readFile)
+import Prelude
 
 import Language.Haskell.TH.Syntax
 

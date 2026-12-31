@@ -1,7 +1,4 @@
-import Prelude (fromInteger)
-import Data.Function (($))
-import Data.Int (Int)
-import Text.Read (read)
+import Prelude
 import Control.Concurrent
 import Control.Exception
 import Control.Monad

@@ -1,8 +1,7 @@
 {-# LANGUAGE PatternSynonyms #-}
 module Foo (A(P,Q)) where
 
-import Text.Show (Show)
-import Prelude (type (~))
+import Prelude
 
 data A a = A a
 

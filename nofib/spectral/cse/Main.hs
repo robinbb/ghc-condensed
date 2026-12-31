@@ -15,23 +15,7 @@
 
 module Main (main, copy, space, drawTree, draw, showGraph, unGraph, unGraph', visited) where
 
-import Control.Monad (fail, (>>=))
-import Prelude (fromInteger, maybe)
-import Prelude (error)
-
-import Data.List (concat, dropWhile, elem, foldr, foldr1, map, null,
-                  repeat, scanl, scanr, take, unlines, zipWith, (++))
-import Data.Tuple (snd)
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Char (Char)
-import Data.Function (id, ($), (.))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((/=), (==)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (read)
-import Text.Show (Show(show, showsPrec), showChar, shows)
-import Prelude (Integral(mod), Num((+)), seq)
+import Prelude hiding (fst)
 
 import StateMonad
 import Control.Monad (forM_)

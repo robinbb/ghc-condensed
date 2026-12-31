@@ -1,47 +1,44 @@
 TYPE SIGNATURES
   bar :: forall {t} {w}. t -> (t -> w) -> w
-  foo ::
-    forall {w}. (Show w, Enum w) => w -> GHC.Internal.Base.String
+  foo :: forall {w}. (Show w, Enum w) => w -> String
 Dependent modules: []
 Dependent packages: [base-4.23.0.0]
-WarningWildcardInstantiations.hs:8:14: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
+WarningWildcardInstantiations.hs:7:14: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
     • Found type wildcard ‘_a’ standing for ‘w’
       Where: ‘w’ is a rigid type variable bound by
-               the inferred type of
-                 foo :: (Show w, Enum w) => w -> GHC.Internal.Base.String
-               at WarningWildcardInstantiations.hs:9:1-21
+               the inferred type of foo :: (Show w, Enum w) => w -> String
+               at WarningWildcardInstantiations.hs:8:1-21
     • In the type signature: foo :: (Show _a, _) => _a -> _
 
-WarningWildcardInstantiations.hs:8:18: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
+WarningWildcardInstantiations.hs:7:18: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
     • Found extra-constraints wildcard standing for ‘Enum w’
       Where: ‘w’ is a rigid type variable bound by
-               the inferred type of
-                 foo :: (Show w, Enum w) => w -> GHC.Internal.Base.String
-               at WarningWildcardInstantiations.hs:9:1-21
+               the inferred type of foo :: (Show w, Enum w) => w -> String
+               at WarningWildcardInstantiations.hs:8:1-21
     • In the type signature: foo :: (Show _a, _) => _a -> _
 
-WarningWildcardInstantiations.hs:8:30: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
-    • Found type wildcard ‘_’ standing for ‘GHC.Internal.Base.String’
+WarningWildcardInstantiations.hs:7:30: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
+    • Found type wildcard ‘_’ standing for ‘String’
     • In the type signature: foo :: (Show _a, _) => _a -> _
 
-WarningWildcardInstantiations.hs:11:8: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
+WarningWildcardInstantiations.hs:10:8: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
     • Found type wildcard ‘_’ standing for ‘t’
       Where: ‘t’ is a rigid type variable bound by
                the inferred type of bar :: t -> (t -> w) -> w
-               at WarningWildcardInstantiations.hs:12:1-13
+               at WarningWildcardInstantiations.hs:11:1-13
     • In the type signature: bar :: _ -> _ -> _
 
-WarningWildcardInstantiations.hs:11:13: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
+WarningWildcardInstantiations.hs:10:13: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
     • Found type wildcard ‘_’ standing for ‘t -> w’
       Where: ‘t’, ‘w’ are rigid type variables bound by
                the inferred type of bar :: t -> (t -> w) -> w
-               at WarningWildcardInstantiations.hs:12:1-13
+               at WarningWildcardInstantiations.hs:11:1-13
     • In the type signature: bar :: _ -> _ -> _
 
-WarningWildcardInstantiations.hs:11:18: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
+WarningWildcardInstantiations.hs:10:18: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
     • Found type wildcard ‘_’ standing for ‘w’
       Where: ‘w’ is a rigid type variable bound by
                the inferred type of bar :: t -> (t -> w) -> w
-               at WarningWildcardInstantiations.hs:12:1-13
+               at WarningWildcardInstantiations.hs:11:1-13
     • In the type signature: bar :: _ -> _ -> _
 

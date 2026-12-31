@@ -2,9 +2,7 @@
 -- with annotated binders but no standalone kind signatures: warnings
 module T19564c where
 
-import Data.Bool (Bool)
-import Data.Functor (Functor)
-import Data.Int (Int)
+import Prelude
 
 import Data.Kind (Type)
 

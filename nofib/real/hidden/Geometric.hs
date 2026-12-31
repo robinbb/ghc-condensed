@@ -1,10 +1,5 @@
 module Geometric (Geom(..)) where
-import Prelude (fromInteger)
-import Data.List (map)
-import Data.Bool (Bool)
-import Data.Eq (Eq((==)))
-import Prelude (Num((*), (-)))
-import Prelude (error)
+import Prelude
 import Numbers
 import Vectors
 import EdgePlate

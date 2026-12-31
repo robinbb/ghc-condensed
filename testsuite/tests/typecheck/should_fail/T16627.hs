@@ -1,7 +1,5 @@
 module Silly where
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 import Type.Reflection (Typeable, typeRep, TypeRep)
 import Type.Reflection.Unsafe (mkTrApp)
 import GHC.Exts (TYPE, RuntimeRep (..))

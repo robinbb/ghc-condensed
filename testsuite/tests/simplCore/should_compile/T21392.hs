@@ -1,16 +1,8 @@
 module T21392 (f, UMap(..)) where
 
-import Prelude (fromInteger)
+import Prelude
 
-import Data.List (length, reverse)
-import Data.Tuple (fst)
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Prelude (Num((+)), seq)
-
-import Data.List (foldl', insertBy)
+import Data.List (insertBy)
 import Data.Ord
 
 newtype Unique = U { unU :: Int }

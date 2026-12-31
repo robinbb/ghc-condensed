@@ -1,7 +1,7 @@
 {-# OPTIONS_GHC -O1 #-}
 module T22802 where
 
-import Data.Function (const, (.))
+import Prelude
 
 class C a where
   f :: a -> a -> a

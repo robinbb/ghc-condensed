@@ -3,18 +3,7 @@
 
 module T2693 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.List (map)
-import Data.Maybe (Maybe(Just))
-import Data.Tuple (fst, snd)
-import Control.Monad (Monad(return), mapM)
-import Data.Eq (Eq)
-import Data.Ord (Ord(min))
-import Data.Int (Int)
-import Prelude (Num((+)), undefined)
+import Prelude
 
 import Data.Kind (Type)
 

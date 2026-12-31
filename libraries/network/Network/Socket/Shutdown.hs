@@ -9,13 +9,7 @@ module Network.Socket.Shutdown (
   , unsafeGracefulClose
   ) where
 
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right))
-import Data.Bool (not, otherwise)
-import Data.Function (($))
-import System.IO (IO)
-import Prelude (Num((*), (+)))
+import Prelude
 
 import Control.Concurrent (rtsSupportsBoundThreads, yield)
 import Control.Concurrent.STM

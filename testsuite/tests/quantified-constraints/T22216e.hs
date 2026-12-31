@@ -2,9 +2,7 @@
 
 module T22216e where
 
-import Data.Eq (Eq)
-import Data.Int (Int)
-import Prelude (Num)
+import Prelude
 
 import Data.Kind
 

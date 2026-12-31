@@ -1,6 +1,5 @@
 module T24327 where
-import Prelude (fromInteger)
-import Data.Int (Int)
+import Prelude
 import T24327A
 
 bar :: Int

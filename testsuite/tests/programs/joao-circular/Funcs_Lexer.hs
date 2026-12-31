@@ -7,18 +7,7 @@
 
 
 module Funcs_Lexer where
-import Control.Monad ((>>), (>>=))
-import Data.List (span)
-import Data.Bool ((||))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (read)
-import Text.Show (Show(show))
-import System.IO (putStr, readFile)
-import Prelude (Float)
-import Prelude (error)
+import Prelude
 import Data.Char
 
 --

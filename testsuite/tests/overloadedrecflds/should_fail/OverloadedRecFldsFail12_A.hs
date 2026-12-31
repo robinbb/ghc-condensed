@@ -1,6 +1,6 @@
 module OverloadedRecFldsFail12_A where
 
-import Data.Int (Int)
+import Prelude
 
 {-# WARNING foo "Deprecated foo" #-}
 {-# WARNING bar "Deprecated bar" #-}

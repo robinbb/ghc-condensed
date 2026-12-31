@@ -1,10 +1,7 @@
 {-# LANGUAGE MagicHash #-}
 module Main where
 
-import Prelude (error)
-import Data.Function (($))
-import Text.Read (read)
-import System.IO (IO)
+import Prelude hiding (exp)
 
 import Control.Concurrent
 import Control.Exception

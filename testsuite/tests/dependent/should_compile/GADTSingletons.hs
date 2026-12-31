@@ -12,11 +12,7 @@
 
 module GADTSingletons where
 
-import Data.Either (Either)
-import Data.Bool (Bool(False, True))
-import Data.Function (($), (.))
-import Data.Ord (Ordering(EQ, GT, LT))
-import Prelude (error)
+import Prelude
 
 import Data.Kind
 import Data.Type.Equality

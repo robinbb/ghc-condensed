@@ -2,7 +2,7 @@
 {-# LANGUAGE DeriveAnyClass #-}
 module T12144_2 where
 
-import Data.String (String)
+import Prelude
 
 class C1 a
 

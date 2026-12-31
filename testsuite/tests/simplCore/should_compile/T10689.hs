@@ -1,8 +1,6 @@
 module T10694 where
 
-import Data.Bool (Bool(True))
-import Data.Char (Char)
-import Data.Eq (Eq((==)))
+import Prelude
 
 f :: Eq a => a -> Bool
 {-# NOINLINE f #-}

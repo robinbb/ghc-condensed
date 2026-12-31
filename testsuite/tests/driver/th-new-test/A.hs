@@ -1,7 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module A where
 
-import System.IO (print)
+import Prelude
 
 import B
 

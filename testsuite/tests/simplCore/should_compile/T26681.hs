@@ -4,7 +4,7 @@
 
 module T26681 where
 
-import Data.Maybe (Maybe(Just))
+import Prelude
 
 import Data.Kind (Type)
 import Data.Type.Equality

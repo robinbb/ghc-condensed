@@ -1,9 +1,6 @@
 module A where
 
-import Prelude (fromInteger)
-
-import Data.List (map)
-import Text.Show (Show(show))
+import Prelude
 
 import PluginFilteredExport
 

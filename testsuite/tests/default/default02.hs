@@ -1,7 +1,6 @@
 {-# LANGUAGE NamedDefaults #-}
 
-import Text.Show (Show)
-import System.IO (print)
+import Prelude
 default Show (())
 
 main = print []

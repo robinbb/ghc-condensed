@@ -4,8 +4,7 @@
 
 module ShouldCompile where
 
-import Data.Maybe (Maybe)
-import Data.Int (Int)
+import Prelude
 
 type S = Maybe
 type S2 n = S (S n)

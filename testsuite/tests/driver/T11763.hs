@@ -1,5 +1,5 @@
 {-# LANGUAGE CPP #-}
-import System.IO (putStrLn)
+import Prelude
 main = do
 #if !defined(VERSION_containers)
     putStrLn "OK"

@@ -1,8 +1,6 @@
 {-# LANGUAGE Haskell2010, RoleAnnotations, TemplateHaskell, TypeOperators #-}
 
-import Data.Function ((.))
-import Control.Monad (Monad((>>=)))
-import System.IO (putStrLn)
+import Prelude
 import Language.Haskell.TH (runQ)
 import Language.Haskell.TH.Ppr (pprint)
 

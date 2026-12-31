@@ -2,9 +2,7 @@
 
 module T5771 where
 
-import Data.Function (($), (.))
-import Control.Monad (Monad(return, (>>=)))
-import System.IO (IO)
+import Prelude
 
 class IndexedMonad m where
   unit :: a -> m i i a

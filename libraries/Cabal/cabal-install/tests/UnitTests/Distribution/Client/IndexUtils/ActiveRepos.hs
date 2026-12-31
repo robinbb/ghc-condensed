@@ -10,11 +10,7 @@ import UnitTests.Distribution.Client.ArbitraryInstances ()
 import Test.Tasty
 import Test.Tasty.HUnit
 import Test.Tasty.QuickCheck
-import Data.Either (Either(Left, Right))
-import Data.String (String)
-import Data.Function (id, ($))
-import Data.Maybe (Maybe(Just))
-import Data.List ((++))
+import Prelude
 
 tests :: [TestTree]
 tests =

@@ -1,6 +1,4 @@
-import Prelude (fromInteger)
-import Data.Int (Int)
-import System.IO (print)
+import Prelude
 笑 :: Int
 笑 = 3
 

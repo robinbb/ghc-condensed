@@ -1,7 +1,4 @@
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Data.Function (($))
-import System.IO (getLine, putStrLn)
+import Prelude
 import Foreign.Ptr (Ptr)
 import Foreign.Marshal.Alloc (mallocBytes, free)
 import System.IO (hPutBuf, withBinaryFile, IOMode (WriteMode))

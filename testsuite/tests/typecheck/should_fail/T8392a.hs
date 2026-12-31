@@ -1,9 +1,7 @@
 {-# LANGUAGE AllowAmbiguousTypes #-}
 module T8392a where
 
-import Data.Bool (Bool)
-import Data.Int (Int)
-import Prelude (type (~))
+import Prelude
 
 -- Should complain even with AllowAmbiguousTypes
 --

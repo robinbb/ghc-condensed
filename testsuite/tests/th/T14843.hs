@@ -1,9 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T14843 where
 
-import Prelude (fromInteger)
-
-import Control.Monad (Monad(return))
+import Prelude
 
 import Language.Haskell.TH.Syntax
 

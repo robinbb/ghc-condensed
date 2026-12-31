@@ -8,14 +8,7 @@ module Network.Socket.Posix.CmsgHdr (
   , parseCmsgs
   ) where
 
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Data.Function (id, ($), (.))
-import Data.Eq (Eq((==)))
-import Text.Show (Show)
-import System.IO (IO)
-import Prelude (Num((-)), fromIntegral)
+import Prelude
 
 #include <sys/types.h>
 #include <sys/socket.h>

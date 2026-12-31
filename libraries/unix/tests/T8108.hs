@@ -1,9 +1,6 @@
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import System.IO (IO)
+import Prelude
 
 import Control.Concurrent
 import Control.Monad

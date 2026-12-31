@@ -1,7 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T21038 where
 
-import Data.Function (($))
+import Prelude
 
 data Foo = MkFoo (forall a. a -> a)
 

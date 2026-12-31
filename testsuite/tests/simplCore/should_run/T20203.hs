@@ -1,6 +1,6 @@
 module T20203 where
 
-import Prelude (fromInteger)
+import Prelude
 
 import Data.Bits
 import Data.Int

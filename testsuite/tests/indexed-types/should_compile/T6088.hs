@@ -3,8 +3,7 @@
 
 module T6088 where
 
-import Data.Int (Int)
-import Prelude (type (~))
+import Prelude
 
 class C a
 

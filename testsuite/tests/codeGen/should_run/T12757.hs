@@ -2,14 +2,8 @@
 
 module Main (main) where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger, maybe, error)
-
-import Data.List (length, map)
-import Data.Eq (Eq((/=)))
-import System.IO (IO, print)
-import Prelude (seq)
 
 import           Data.ByteString        (ByteString)
 import qualified Data.ByteString        as B

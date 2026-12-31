@@ -15,10 +15,7 @@ module Defs (
         large_scalor, small, large
         ) where
 
-import Prelude (fromInteger, fromRational)
-
-import Data.Int (Int)
-import Prelude (Float)
+import Prelude
 
 import S_Array
 

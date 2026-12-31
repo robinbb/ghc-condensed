@@ -1,7 +1,5 @@
 module T7869 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 f = (\x -> f x) :: [a] -> b

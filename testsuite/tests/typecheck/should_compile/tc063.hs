@@ -1,6 +1,6 @@
 module ShouldSucceed where
 
-import Data.Bool (Bool(False, True))
+import Prelude
 
 data X a = Tag a 
 

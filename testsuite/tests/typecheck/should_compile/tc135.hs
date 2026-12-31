@@ -3,7 +3,7 @@
 -- this test failed in GHC 5.00
 
 module ShouldCompile where
-import Prelude (error)
+import Prelude
 
 data T = forall a. MkT [a]
 

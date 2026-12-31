@@ -1,8 +1,6 @@
 module T13662 (run, Value(..)) where
 
-import Data.Function (id)
-import Data.Int (Int)
-import Prelude (Float, Num((*)), undefined, type (~))
+import Prelude
 
 import Data.Kind (Type)
 

@@ -2,11 +2,7 @@
 {-# LANGUAGE UndecidableInstances #-}
 module T11766 where
 
-import Data.Maybe (Maybe(Nothing))
-import Data.Bool (Bool)
-import Data.Function (id, ($), (.))
-import Text.Show (Show)
-import Prelude (type (~), ($!))
+import Prelude
 
 import Data.Maybe (isJust)
 

@@ -1,10 +1,4 @@
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Data.Tuple (fst)
-import Data.Char (Char)
-import Data.Function (id)
-import Data.Int (Int)
-import System.IO (IO)
+import Prelude
 import ClosureSizeUtils
 
 pap :: Int -> Char -> Int

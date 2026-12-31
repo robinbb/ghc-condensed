@@ -1,5 +1,4 @@
-import Control.Monad (Monad((>>=)))
-import System.IO (IO, print)
+import Prelude
 import Data.Int
 import Foreign.Ptr
 import Foreign.Storable

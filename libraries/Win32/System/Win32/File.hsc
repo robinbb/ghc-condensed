@@ -241,9 +241,7 @@ module System.Win32.File
     , unlockFile
     ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 import System.Win32.File.Internal
 import System.Win32.Types

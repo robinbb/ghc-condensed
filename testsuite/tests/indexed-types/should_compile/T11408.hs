@@ -1,7 +1,6 @@
 module T11408 where
 
-import Data.Int (Int)
-import Prelude (undefined)
+import Prelude
 
 type family UL a
 type family UR a

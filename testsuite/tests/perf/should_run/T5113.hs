@@ -1,17 +1,7 @@
 {-# LANGUAGE BangPatterns #-}
 module Main where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import System.IO (print)
-import Prelude (Floating(sqrt), Num((*), (+)), RealFrac(floor),
-                fromIntegral)
+import Prelude
 
 import Data.Array.Base (unsafeRead, unsafeWrite)
 import Data.Array.ST

@@ -1,6 +1,5 @@
 module T2950S where
-import Data.Bool (otherwise)
-import Data.Ord (Ord((<)))
+import Prelude
 sort :: Ord a => [a] -> [a]
 sort [] = []
 sort (x:xs) = insert x (sort xs)

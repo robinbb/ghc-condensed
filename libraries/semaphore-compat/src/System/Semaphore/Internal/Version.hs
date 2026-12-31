@@ -15,23 +15,7 @@ module System.Semaphore.Internal.Version
   , iToBase62
   ) where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(True), otherwise)
-import Data.Char (Char)
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (<=)))
-import Data.Bounded (Bounded(maxBound, minBound))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (reads)
-import Text.Show (Show(show))
-import System.IO (FilePath, IO)
-import Prelude (Integral(quotRem), Num(abs))
+import Prelude
 
 -- base
 import Control.Exception ( Exception, IOException )

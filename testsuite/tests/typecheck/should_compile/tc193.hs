@@ -4,7 +4,7 @@
 module ShouldCompile where
 
 
-import Data.Bool (Bool)
+import Prelude
 
 newtype Signal a = Signal Symbol
 

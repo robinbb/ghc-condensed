@@ -1,12 +1,7 @@
 
 module TH_tf1 where
 
-import Prelude (fromInteger)
-
-import Data.List (sum)
-import Data.Maybe (Maybe)
-import Data.Bool (Bool, (&&))
-import Data.Int (Int)
+import Prelude
 
 import Data.Kind (Type)
 

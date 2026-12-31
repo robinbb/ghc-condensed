@@ -1,8 +1,4 @@
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-import Control.Monad (Monad(return))
-import System.IO (IO)
-import Prelude (Num((*)))
+import Prelude
 import Foreign
 
 type IOF = Int -> IO Int

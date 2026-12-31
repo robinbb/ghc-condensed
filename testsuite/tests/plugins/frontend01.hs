@@ -1,3 +1,3 @@
 {-# LANGUAGE Haskell2010 #-}
-import System.IO (putStrLn)
+import Prelude
 main = putStrLn "hello world"

@@ -1,10 +1,6 @@
 module InstanceWarnings_aux where
 
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Eq (Eq)
-import Data.Int (Int)
-import Text.Show (Show(show))
+import Prelude
 
 data T a = T1 a | T2
 

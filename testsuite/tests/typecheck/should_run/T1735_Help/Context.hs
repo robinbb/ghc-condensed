@@ -13,7 +13,7 @@ module T1735_Help.Context
 
 where
 
-import Prelude (undefined)
+import Prelude
 
 ------------------------------------------------------------------------------
 

@@ -1,10 +1,9 @@
-T7848.hs:16:24: error: [GHC-25897]
-    • Couldn't match expected type ‘a1’
-                  with actual type ‘GHC.Internal.Types.Char’
+T7848.hs:12:24: error: [GHC-25897]
+    • Couldn't match expected type ‘a1’ with actual type ‘Char’
       ‘a1’ is a rigid type variable bound by
         an expression type signature:
           forall a1. a1
-        at T7848.hs:16:31
+        at T7848.hs:12:31
     • In the expression: (&) :: a
       In an equation for ‘x’:
           x (+) ((%)@_z) ((:&&) _a _b) (_c :&& _d) (_e `A` _f) (A _g _h)

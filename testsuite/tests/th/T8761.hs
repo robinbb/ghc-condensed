@@ -2,20 +2,10 @@
 
 module T8761 where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.List (map, (++))
-import Data.Bool (Bool(True))
-import Data.Function (($), (.))
-import Data.Eq (Eq)
-import Text.Show (Show(show))
-import Prelude (Num)
+import Prelude
 
 {- Testsuite for pattern synonyms as implemented by ticket #8761 -}
 
-import Control.Monad
 import Language.Haskell.TH
 import System.IO
 

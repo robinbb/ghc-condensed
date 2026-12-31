@@ -2,10 +2,7 @@
 {-# LANGUAGE UnboxedTuples #-}
 module Main where
 
-import Data.Function ((.))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Int (Int)
-import System.IO (IO, putStrLn)
+import Prelude
 
 import Language.Haskell.TH
 

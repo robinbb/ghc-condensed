@@ -1,6 +1,4 @@
-import Data.Function (($), (.))
-import Text.Show (Show(show))
-import System.IO (IO, print)
+import Prelude
 import Data.Bits (shiftR)
 import Data.Word (Word8, Word16)
 

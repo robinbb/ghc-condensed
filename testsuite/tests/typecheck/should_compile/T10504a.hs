@@ -1,6 +1,6 @@
 module T10504a where
 
-import Prelude (undefined)
+import Prelude
 
 {-# INLINABLE myfun #-}
 

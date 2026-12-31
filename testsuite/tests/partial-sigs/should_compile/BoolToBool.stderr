@@ -1,4 +1,4 @@
 TYPE SIGNATURES
-  bar :: GHC.Internal.Types.Bool -> GHC.Internal.Types.Bool
+  bar :: Bool -> Bool
 Dependent modules: []
 Dependent packages: [base-4.23.0.0]

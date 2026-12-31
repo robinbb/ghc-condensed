@@ -1,7 +1,7 @@
 
 module T15549b where
 
-import Prelude (seq)
+import Prelude
 
 import Data.Kind (Type)
 

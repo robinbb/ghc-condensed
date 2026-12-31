@@ -1,9 +1,7 @@
 
 module T20668 where
 
-import Prelude (fromInteger)
-
-import Prelude (undefined)
+import Prelude
 
 type family F a
 

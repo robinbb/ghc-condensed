@@ -1,8 +1,6 @@
 module T8651 where
 
-import Data.String (String)
-
-import Data.Monoid
+import Prelude
 
 type family Id a
 

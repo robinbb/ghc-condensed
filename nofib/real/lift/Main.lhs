@@ -3,12 +3,7 @@ Main program for lambda lifter
 > module Main where
 
 
-> import Data.List ((++))
-> import Data.Bool (otherwise)
-> import Data.Function (($))
-> import Data.Eq (Eq((==)))
-> import Text.Read (read)
-> import System.IO (print)
+> import Prelude
 > import LambdaLift
 > import Print
 > import Test
@@ -16,7 +11,6 @@ Main program for lambda lifter
 > import Control.Monad
 > import System.Environment
 > import NofibUtils
-> import Prelude (error)
 
 > main = do
 >   (n:_) <- getArgs

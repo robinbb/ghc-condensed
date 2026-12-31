@@ -1,7 +1,7 @@
 
 module T10340 where
 
-import Data.Function (($))
+import Prelude
 
 import GHC.Exts (Any)
 

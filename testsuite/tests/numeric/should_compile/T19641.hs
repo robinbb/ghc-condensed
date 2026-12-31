@@ -1,11 +1,8 @@
 module Test where
 
-import Data.Maybe (Maybe)
-import Data.Int (Int)
-import Data.Word (Word)
+import Prelude
 
 import Data.Bits
-import GHC.Num.Integer
 import GHC.Num.Natural
 
 integer_to_int :: Integer -> Maybe Int

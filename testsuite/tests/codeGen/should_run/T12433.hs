@@ -1,8 +1,4 @@
-import Data.Eq ((==))
-import Prelude (fromInteger)
-import Control.Monad (Monad(return))
-import Data.Int (Int)
-import System.IO (IO, print)
+import Prelude
 f :: Int -> IO ()
 f p = case p of
   0 -> return ()

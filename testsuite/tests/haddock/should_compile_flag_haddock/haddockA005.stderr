@@ -1,6 +1,6 @@
 
 ==================== Parser ====================
-import Prelude ( undefined )
+import Prelude
 _hej = undefined
 <document comment>
 main = undefined

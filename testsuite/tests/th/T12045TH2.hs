@@ -3,13 +3,7 @@
 
 module T12045TH2 where
 
-import Control.Monad (fail, (>>=), (>>))
-
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Function (($))
-import Control.Monad (Monad(return))
+import Prelude
 
 import Data.Kind
 import Language.Haskell.TH hiding (Type)

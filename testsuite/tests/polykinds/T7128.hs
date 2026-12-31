@@ -3,7 +3,7 @@
 
 module T7128 where
 
-import Data.Bool (Bool(False))
+import Prelude
 
 class Foo a (b :: k) | a -> k
 instance Foo Bool False

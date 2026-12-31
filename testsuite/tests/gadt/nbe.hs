@@ -1,14 +1,8 @@
 
 module Main where
 
-import Data.Bool (Bool(False, True), (&&))
-import Data.Function (const, (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>=)))
-import System.IO (print)
-import Prelude (error)
+import Prelude
 
-import Control.Applicative (Applicative(..))
 import Control.Monad (liftM, ap)
 
 -- abstract syntax -------------------------------------------------------------

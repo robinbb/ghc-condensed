@@ -1,13 +1,6 @@
 
 module T26358 where
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Int (Int)
-import Data.Word (Word)
-import Prelude (Float)
+import Prelude
 import Data.Kind
 import Data.Proxy
 

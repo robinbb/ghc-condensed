@@ -2,14 +2,7 @@
 -- This led to unnecessary boxing when partially applying to unpacked fields.
 
 module Main where
-import Prelude (fromInteger)
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure))
-import Data.Ord (Ord((<=)))
-import Data.Int (Int)
-import Prelude (Num((+), (-)))
+import Prelude
 import Control.DeepSeq
 import Data.Functor.Identity
 import Control.Exception (evaluate)

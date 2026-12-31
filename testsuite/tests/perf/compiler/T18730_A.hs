@@ -1,13 +1,6 @@
 module T18730_A where
 
-import Prelude (fromInteger)
-
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>), (>>=)))
-import Control.Applicative (Applicative(pure, (*>), (<*>)))
-import Data.Ord (Ord((>=)))
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 import Control.Monad (ap)
 import Data.Word

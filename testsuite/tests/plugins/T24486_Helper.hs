@@ -1,8 +1,6 @@
 module T24486_Helper where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 helper :: Int
 helper = 42

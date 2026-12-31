@@ -5,12 +5,7 @@
 -- ==========================================================--
 
 module Constructors where
-import Prelude (fromInteger, maybe)
-import Prelude (error)
-import Data.List (foldr, length, map, (++))
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Eq (Eq((==)))
-import Prelude (Num((-)))
+import Prelude
 import BaseDefs
 import Utils
 import MyUtils

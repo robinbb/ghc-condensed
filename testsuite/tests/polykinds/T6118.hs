@@ -2,8 +2,7 @@
 
 module T6118 where
 
-import Data.Maybe (Maybe)
-import Data.Bool (Bool)
+import Prelude
 
 import GHC.Exts (Any)
 import Data.Kind (Type)

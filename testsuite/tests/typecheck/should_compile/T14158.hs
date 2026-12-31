@@ -2,7 +2,7 @@
 
 module T14158 where
 
-import Control.Monad (Monad((>>=)))
+import Prelude
 
 import qualified Control.Category as Cat
 

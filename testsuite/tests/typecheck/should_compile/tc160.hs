@@ -3,8 +3,7 @@
 
 module ShouldCompile where
 
-import Data.Bool (Bool(True))
-import Prelude (undefined)
+import Prelude
 
 type Foo x = forall a. a -> x
 

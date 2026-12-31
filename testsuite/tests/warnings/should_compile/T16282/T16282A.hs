@@ -6,15 +6,7 @@
 
 module T16282A where
 
-import Prelude (fromInteger)
-
-import Data.Function (($), (.))
-import Control.Monad (Monad(return, (>>)))
-import Data.Foldable (Foldable)
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import Text.Show (Show(showsPrec), showParen, showString, shows)
-import qualified Prelude (Foldable(foldr))
+import Prelude
 
 import Data.Map as M (Map, toList)
 

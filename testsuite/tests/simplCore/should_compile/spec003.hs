@@ -5,10 +5,7 @@
 
 module ShouldCompile where
 
-import Prelude (fromInteger)
-
-import Data.Eq (Eq)
-import Data.Int (Int)
+import Prelude
 
 newtype Gen a = MkGen{ unGen :: Int -> a }
 

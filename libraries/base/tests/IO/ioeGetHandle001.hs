@@ -1,10 +1,6 @@
 -- !!! test ioeGetHandle
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-import Data.Bool ((&&))
-import Control.Monad (Monad(return, (>>)))
-import Data.Eq (Eq((==)))
+import Prelude
 import System.IO
 import System.IO.Error
 import Data.Maybe

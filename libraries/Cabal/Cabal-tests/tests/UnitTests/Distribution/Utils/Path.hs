@@ -3,7 +3,7 @@ module UnitTests.Distribution.Utils.Path
   ( tests
   ) where
 
-import Prelude (Maybe (Just, Nothing), ($))
+import Prelude
 
 import Distribution.Utils.Path
   ( (</>)

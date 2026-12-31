@@ -1,9 +1,6 @@
 module NoBlockArguments where
 
-import Prelude (fromInteger)
-
-import Data.Function (id)
-import Data.Int (Int)
+import Prelude
 
 -- Make sure things parse normally
 f  :: a -> a

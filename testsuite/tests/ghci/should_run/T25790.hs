@@ -2,8 +2,7 @@ module T25790
     ( nest
     , RunS(..)) where
 
-import Data.Int (Int)
-import System.IO (IO)
+import Prelude
 
 import Control.Monad.Reader
 

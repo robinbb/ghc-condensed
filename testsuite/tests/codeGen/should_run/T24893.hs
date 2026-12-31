@@ -1,7 +1,4 @@
-import Prelude (fromInteger)
-import Data.Function (($))
-import System.IO (IO, print)
-import Prelude (Num((+)))
+import Prelude
 import Data.Word
 
 main :: IO ()

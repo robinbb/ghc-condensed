@@ -2,12 +2,7 @@
 {-# OPTIONS_GHC -Wno-redundant-constraints #-}
 module T10753 where
 
-import Prelude (error)
-import Control.Monad ((>>=))
-
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative(pure, (<*>)))
+import Prelude
 
 import Data.Kind (Type)
 

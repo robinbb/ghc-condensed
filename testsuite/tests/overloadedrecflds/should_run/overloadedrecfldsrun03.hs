@@ -3,10 +3,7 @@
 
  module Main where
 
-import Control.Monad ((>>))
-import Data.Bool (Bool(False, True))
-import Data.Int (Int)
-import System.IO (print)
+import Prelude
 data family F a
 
 data instance F Int  = MkFInt  { foo :: Int }

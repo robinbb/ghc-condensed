@@ -4,16 +4,7 @@
 
 module T18851e where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.List ((++))
-import Data.Bool (Bool)
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Num, undefined, type (~))
+import Prelude
 
 default (Int)
 

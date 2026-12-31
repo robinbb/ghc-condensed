@@ -16,10 +16,7 @@ module Language.Haskell.TH.Lift
   , liftIntCompat
   ) where
 
-import Data.Function (($))
-import Control.Applicative (Applicative(pure))
-import Data.Word (Word)
-import Prelude (Integer)
+import Prelude
 
 import GHC.Exts (Int(..))
 import Data.Word (Word8)

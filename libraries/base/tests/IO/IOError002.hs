@@ -1,7 +1,5 @@
 -- !!! IOErrors should have Eq defined
 
-import Data.Eq (Eq((==)))
-import Prelude (userError)
-import System.IO
+import Prelude
 
 main = print (userError "urk" == userError "urk")

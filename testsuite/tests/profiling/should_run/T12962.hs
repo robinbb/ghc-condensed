@@ -4,12 +4,7 @@
 -- automatically even though it is INLINABLE. INLINE functions
 -- do not get cost centers automatically.
 
-import Prelude (fromInteger)
-import Data.List (replicate, sum)
-import Data.Function (($))
-import Data.Int (Int)
-import Prelude (Num((*), (+)))
-import Data.List (zipWith3)
+import Prelude
 import Control.Exception (evaluate)
 
 {-# INLINABLE foo #-}

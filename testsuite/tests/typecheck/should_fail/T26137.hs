@@ -1,9 +1,7 @@
 {-# LANGUAGE DerivingVia #-}
 module T26137 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 import Control.Monad.Trans.Reader(Reader)
 import GHC.Generics (Generically(Generically))

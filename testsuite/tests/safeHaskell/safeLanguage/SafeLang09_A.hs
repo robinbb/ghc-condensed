@@ -2,7 +2,7 @@
 -- | Trusted library that unsafe plugins can use
 module SafeLang09_A where
 
-import Data.Bool (Bool(True))
+import Prelude
 
 class Pos a where
     res :: a -> Bool

@@ -2,12 +2,7 @@
 
 module Data.Time.Calendar.Types where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import Prelude (Integer, Num((-)))
+import Prelude
 
 -- | Year of Common Era (when positive).
 type Year = Integer

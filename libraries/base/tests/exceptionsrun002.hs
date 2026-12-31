@@ -1,14 +1,6 @@
 module Main where
 
-import Control.Monad ((>>=))
-
-import Data.List ((++))
-import Data.Bool (Bool(False, True))
-import Data.Function (const)
-import Control.Monad (Monad(return, (>>)), MonadFail(fail))
-import Data.String (String)
-import System.IO (IO, putStrLn)
-import Prelude (error, undefined)
+import Prelude
 
 import qualified Control.Exception as Exception
 import System.IO.Error (mkIOError, catchIOError)

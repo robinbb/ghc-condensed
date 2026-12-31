@@ -1,9 +1,7 @@
 module Bug where
 
-import Prelude (fromInteger)
+import Prelude
 
-import Data.Int (Int)
-import Data.String (String)
 import GHC.Stack (HasCallStack)
 
 t :: forall a. (HasCallStack => a) -> String

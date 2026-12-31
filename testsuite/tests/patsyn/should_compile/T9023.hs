@@ -2,9 +2,7 @@
 
 module T9023 where
 
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool(True))
-import Prelude (error)
+import Prelude
 
 pattern P a b = Just (a, b)
 foo P{} = True

@@ -2,8 +2,7 @@
 
 module ShouldCompile where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Int (Int)
+import Prelude
 
 import Data.Functor.Identity
 

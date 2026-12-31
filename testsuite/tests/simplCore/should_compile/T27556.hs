@@ -1,5 +1,4 @@
-import Data.Function (($))
-import Control.Applicative (Applicative(pure))
+import Prelude
 import Control.Exception
 
 main = mask $ \restore -> restore (pure ())

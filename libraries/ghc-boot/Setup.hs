@@ -3,9 +3,7 @@
 {-# LANGUAGE LambdaCase #-}
 module Main where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 import Distribution.Simple
 import Distribution.Simple.BuildPaths

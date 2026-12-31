@@ -1,6 +1,4 @@
-import Data.Function (const)
-import Control.Monad (Monad(return))
-import System.IO (IO)
+import Prelude
 import Foreign
 
 -- !!! GHC 5.04.2 was missing rts_mkFunPtr, which meant that this example

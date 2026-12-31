@@ -1,6 +1,6 @@
 module T11272a where
 
-import Data.Ord (Ord((<=)))
+import Prelude
 
 import Control.Monad.Trans.State
 import Control.Monad

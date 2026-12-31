@@ -4,19 +4,7 @@
 -- |This is the module header
 module DocInHiFilesTH where
 
-import Control.Monad (fail, (>>=))
-import Prelude (fromInteger)
-
-import Data.List (map)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool)
-import Data.Function (($), (.))
-import Control.Monad (Monad((>>)), (=<<))
-import Control.Applicative (Applicative(pure))
-import Data.Traversable (Traversable(sequenceA))
-import Data.Int (Int)
-import Data.String (String)
-import Prelude (Double)
+import Prelude
 
 import Language.Haskell.TH
 import DocsInHiFileTHExternal

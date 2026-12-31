@@ -3,8 +3,7 @@
 
 module Foo where
 
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool(False, True))
+import Prelude
 
 -- Should warn because of missing signature
 pattern T = True

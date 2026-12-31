@@ -1,9 +1,6 @@
 module Main where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import System.IO (IO)
+import Prelude
 
 import System.Posix
 import Test.Tasty.HUnit

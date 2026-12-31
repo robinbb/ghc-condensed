@@ -2,12 +2,7 @@
 {-# LANGUAGE UndecidableInstances #-}
 module T23024a where
 
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Prelude (Double, undefined)
-import Prelude (error)
+import Prelude
 
 import System.IO.Unsafe
 import Control.Monad.ST ( ST, runST )

@@ -2,7 +2,7 @@
 {-# LANGUAGE ExtendedLiterals #-}
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnboxedTuples #-}
-import System.IO (IO, print)
+import Prelude
 import GHC.Exts
 import GHC.Int
 

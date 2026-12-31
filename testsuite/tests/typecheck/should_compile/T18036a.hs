@@ -2,7 +2,7 @@
 
 module T18036 where
 
-import Data.Monoid (Monoid)
+import Prelude
 
 class Fold f where
     fold :: Monoid m => f m -> m

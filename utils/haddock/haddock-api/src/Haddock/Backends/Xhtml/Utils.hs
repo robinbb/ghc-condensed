@@ -56,16 +56,7 @@ module Haddock.Backends.Xhtml.Utils
 
 import Data.String (fromString)
 
-import Data.List (foldr1, map, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool, otherwise, (||))
-import Data.Char (Char)
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show(show))
+import Prelude
 
 import GHC (Name, SrcSpan (..), GeneratedSrcSpanDetails (..), srcSpanStartLine)
 import GHC.Data.FastString (FastString, bytesFS)

@@ -2,12 +2,7 @@
 
 module T9064 where
 
-import Control.Monad ((>>), (>>=))
-
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 import Language.Haskell.TH
 import System.IO

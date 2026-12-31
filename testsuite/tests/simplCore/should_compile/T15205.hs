@@ -1,7 +1,7 @@
 {-# LANGUAGE TypeOperators #-}
 module Foo where
 
-import Prelude (type (~))
+import Prelude
 
 class (a ~ b) => C a b where
   op :: a -> a -> b

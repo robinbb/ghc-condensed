@@ -1,4 +1,4 @@
-T13530.hs:17:7: error: [GHC-83865]
+T13530.hs:13:7: error: [GHC-83865]
     • Expected a lifted type, but ‘Int#’ is an IntRep type
     • In the expression: g x
       In an equation for ‘f’: f x = g x

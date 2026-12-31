@@ -2,8 +2,7 @@
 
 module T21037 where
 
-import Data.Functor (Functor)
-import Control.Monad (Monad)
+import Prelude
 
 type f ~> g = forall x. f x -> g x
 

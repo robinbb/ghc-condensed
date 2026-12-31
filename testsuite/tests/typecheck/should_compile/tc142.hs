@@ -3,7 +3,7 @@
 --
 module ShouldFail where
 
-import Data.Bool (Bool(True))
+import Prelude
 
 data NUM = ONE | TWO
 class EQ a where

@@ -11,12 +11,7 @@ module Data.Hashable.LowLevel (
     hashByteArrayWithSalt,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Functor (Functor(fmap))
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (fromIntegral)
+import Prelude
 
 #include "MachDeps.h"
 

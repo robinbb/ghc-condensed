@@ -8,10 +8,7 @@ module Documentation.Haddock.Markup
 
 import Data.String (fromString)
 
-import Data.List (map)
-import Data.Function (const, id)
-import Data.Functor (Functor(fmap))
-import Data.Semigroup (Semigroup((<>)))
+import Prelude hiding (mod)
 
 import Data.Maybe (fromMaybe)
 import Data.Text (Text)

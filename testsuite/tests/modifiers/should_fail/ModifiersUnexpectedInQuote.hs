@@ -2,7 +2,7 @@
 
 module ModifiersUnexpectedInQuote where
 
-import Prelude (undefined)
+import Prelude
 
 import Language.Haskell.TH
 

@@ -5,7 +5,7 @@
 
 module T20363b where
 
-import Prelude (fromInteger)
+import Prelude
 
 import GHC.Exts
 

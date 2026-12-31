@@ -4,18 +4,7 @@
 -- License            : BSD-3-Clause
 module Trace.Hpc.Lexer (Token (..), initLexer) where
 
-import Prelude (fromInteger)
-
-import Data.List (elem, length, (++))
-import Data.Bool (otherwise)
-import Data.Char (Char)
-import Data.Eq (Eq((==)))
-import Data.Enum (Enum(succ))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (lex, read)
-import Text.Show (Show(show))
-import Prelude (Num((+)), error)
+import Prelude
 
 import Data.Char (isAlpha, isDigit, isSpace)
 

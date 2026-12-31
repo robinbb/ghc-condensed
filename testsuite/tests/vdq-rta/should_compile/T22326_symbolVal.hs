@@ -4,11 +4,7 @@
 
 module T22326_symbolVal where
 
-import Data.List (length, (++))
-import Data.Function (($))
-import Data.Int (Int)
-import Data.String (String)
-import Prelude (type (~))
+import Prelude
 
 import Data.Kind
 import Data.Proxy

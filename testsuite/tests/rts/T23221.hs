@@ -2,15 +2,7 @@
 
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.List (length, reverse, take, (++))
-import Data.Function (($))
-import Data.Ord (Ord((<), (>=)))
-import Text.Read (read)
-import Text.Show (Show(show))
-import Prelude (Integral(div), Num((*), (+)), RealFrac(truncate), error,
-                fromIntegral)
+import Prelude
 
 import GHC.Exts
 import GHC.IO

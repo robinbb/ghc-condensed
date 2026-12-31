@@ -5,14 +5,7 @@
 -- {-# LANGUAGE MagicHash, UnboxedTuples #-}
 module T19644 where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Bool (Bool(True))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (putStrLn)
+import Prelude
 
 class C a where
   m :: Show b => a -> b -> String

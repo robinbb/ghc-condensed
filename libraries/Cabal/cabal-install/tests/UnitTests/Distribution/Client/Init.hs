@@ -2,13 +2,7 @@ module UnitTests.Distribution.Client.Init
   ( tests
   ) where
 
-import Control.Monad ((>>=))
-
-import Data.Maybe (Maybe(Nothing))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Monoid (Monoid(mappend, mempty))
-import System.IO (IO)
+import Prelude
 
 import Test.Tasty
 

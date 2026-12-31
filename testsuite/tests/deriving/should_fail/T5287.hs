@@ -1,12 +1,7 @@
 {-# LANGUAGE Haskell2010 #-}
 {-# LANGUAGE UndecidableInstances #-}
 module Bug where
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-import Data.Bool (Bool)
-import Data.Int (Int)
-import Text.Read (Read)
+import Prelude
 class A a oops
 data D d = D d
 

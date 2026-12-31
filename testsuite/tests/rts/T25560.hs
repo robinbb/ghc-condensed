@@ -1,5 +1,4 @@
-import Prelude (fromInteger)
-import System.IO (IO)
+import Prelude
 import GHC.Conc
 
 main :: IO ()

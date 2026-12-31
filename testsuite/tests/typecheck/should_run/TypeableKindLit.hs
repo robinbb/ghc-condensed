@@ -3,7 +3,7 @@
 -- it out and reads it back: the kind must show the literal both times.
 module Main (main) where
 
-import Prelude (IO, print, (>>))
+import Prelude
 import Data.Binary (decode, encode)
 import Data.Proxy (Proxy(..))
 import Type.Reflection (SomeTypeRep(..), someTypeRep, typeRepKind)

@@ -1,15 +1,4 @@
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-import Data.List (any, elem, filter, lines, map, unlines, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (fst)
-import Data.Bool (not, (||))
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>=)), MonadFail(fail), mapM_)
-import Data.String (String)
-import System.IO (IO, getContents, putStrLn, readFile)
+import Prelude
 import Data.List (isPrefixOf)
 import qualified Data.Set as S
 import System.Process

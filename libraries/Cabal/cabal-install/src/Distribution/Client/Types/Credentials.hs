@@ -5,7 +5,7 @@ module Distribution.Client.Types.Credentials
   , Password (..)
   ) where
 
-import Prelude (Either, String)
+import Prelude
 
 -- | Either (username, password) or authentacation token
 type Auth = Either (String, String) String

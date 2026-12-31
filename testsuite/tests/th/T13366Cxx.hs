@@ -2,13 +2,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 {-# OPTIONS_GHC -optc-DA_MACRO=1 -optcxx-DA_MACRO=1 #-}
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Data.List (unlines)
-import Data.Function (($))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Int (Int)
-import System.IO (IO, print)
+import Prelude
 import Language.Haskell.TH.Syntax
 import System.IO (hFlush, stdout)
 

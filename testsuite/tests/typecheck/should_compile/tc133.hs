@@ -9,8 +9,7 @@
 
 module Test where
 
-import Data.Int (Int)
-import Prelude (undefined)
+import Prelude
 
 data T = forall a. T a (a->Int)
 

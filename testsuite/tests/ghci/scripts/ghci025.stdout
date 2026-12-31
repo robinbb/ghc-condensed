@@ -1,7 +1,7 @@
 -- test :browse! functionality
 :browse! *T
 -- defined locally
-length :: Integer
+T.length :: Integer
 type N :: forall {k}. k -> Constraint
 class N a
 type S :: forall {k}. k -> Constraint
@@ -13,14 +13,331 @@ c1 :: (C a b, N b) => a -> b
 c2 :: (C a b, N b, S b) => a -> b
 c3 :: C a b => a' -> b
 c4 :: C a b => a1 -> b
+-- imported via Prelude
+Prelude.length :: Foldable t => t a -> Int
 -- imported via Prelude, Prelude
+(!!) :: GHC.Internal.Stack.Types.HasCallStack => [a] -> Int -> a
+($) :: (a -> b) -> a -> b
+($!) :: (a -> b) -> a -> b
+(&&) :: Bool -> Bool -> Bool
+(*) :: Num a => a -> a -> a
+(**) :: Floating a => a -> a -> a
+(*>) :: Applicative f => f a -> f b -> f b
+(+) :: Num a => a -> a -> a
+(++) :: [a] -> [a] -> [a]
+(-) :: Num a => a -> a -> a
+(.) :: (b -> c) -> (a -> b) -> a -> c
+(/) :: Fractional a => a -> a -> a
+(/=) :: Eq a => a -> a -> Bool
+(<) :: Ord a => a -> a -> Bool
+(<$) :: Functor f => a -> f b -> f a
+(<$>) :: Functor f => (a -> b) -> f a -> f b
+(<*) :: Applicative f => f a -> f b -> f a
+(<*>) :: Applicative f => f (a -> b) -> f a -> f b
+(<=) :: Ord a => a -> a -> Bool
+(<>) :: Semigroup a => a -> a -> a
+(=<<) :: Monad m => (a -> m b) -> m a -> m b
+(==) :: Eq a => a -> a -> Bool
+(>) :: Ord a => a -> a -> Bool
+(>=) :: Ord a => a -> a -> Bool
+(>>) :: Monad m => m a -> m b -> m b
+(>>=) :: Monad m => m a -> (a -> m b) -> m b
+type Applicative :: (Type -> Type) -> Constraint
+class Functor f => Applicative f
+  ...
+type Bool :: Type
+data Bool = ...
+type Bounded :: Type -> Constraint
+class Bounded a
+  ...
+type Char :: Type
+data Char = ...
+type Double :: Type
+data Double = ...
+EQ :: Ordering
+type Either :: Type -> Type -> Type
+data Either a b = ...
+type Enum :: Type -> Constraint
+class Enum a
+  ...
+type Eq :: Type -> Constraint
+class Eq a
+  ...
+False :: Bool
+type FilePath :: Type
+type FilePath = String
+type Float :: Type
+data Float = ...
+type Floating :: Type -> Constraint
+class Fractional a => Floating a
+  ...
+type Foldable :: (Type -> Type) -> Constraint
+class Foldable t
+  ...
+type Fractional :: Type -> Constraint
+class Num a => Fractional a
+  ...
+type Functor :: (Type -> Type) -> Constraint
+class Functor f
+  ...
+GT :: Ordering
+type IO :: Type -> Type
+newtype IO a = ...
+type IOError :: Type
+type IOError = GHC.Internal.IO.Exception.IOException
+type Int :: Type
+data Int = ...
+type Integral :: Type -> Constraint
+class (Real a, Enum a) => Integral a
+  ...
+Just :: a -> Maybe a
+LT :: Ordering
+Left :: a -> Either a b
+type Maybe :: Type -> Type
+data Maybe a = ...
+type Monad :: (Type -> Type) -> Constraint
+class Applicative m => Monad m
+  ...
+type MonadFail :: (Type -> Type) -> Constraint
+class Monad m => MonadFail m
+  ...
+type Monoid :: Type -> Constraint
+class Semigroup a => Monoid a
+  ...
+Nothing :: Maybe a
+type Num :: Type -> Constraint
+class Num a
+  ...
+type Ord :: Type -> Constraint
+class Eq a => Ord a
+  ...
+type Ordering :: Type
+data Ordering = ...
+type Rational :: Type
+type Rational = GHC.Internal.Real.Ratio Integer
+type Read :: Type -> Constraint
+class Read a
+  ...
+type ReadS :: Type -> Type
+type ReadS a = String -> [(a, String)]
+type Real :: Type -> Constraint
+class (Num a, Ord a) => Real a
+  ...
+type RealFloat :: Type -> Constraint
+class (RealFrac a, Floating a) => RealFloat a
+  ...
+type RealFrac :: Type -> Constraint
+class (Real a, Fractional a) => RealFrac a
+  ...
+Right :: b -> Either a b
+type Semigroup :: Type -> Constraint
+class Semigroup a
+  ...
+type Show :: Type -> Constraint
+class Show a
+  ...
+type ShowS :: Type
+type ShowS = String -> String
+type String :: Type
+type String = [Char]
+type Traversable :: (Type -> Type) -> Constraint
+class (Functor t, Foldable t) => Traversable t
+  ...
+True :: Bool
+type Word :: Type
+data Word = ...
+(^) :: (Num a, Integral b) => a -> b -> a
+(^^) :: (Fractional a, Integral b) => a -> b -> a
+abs :: Num a => a -> a
+acos :: Floating a => a -> a
+acosh :: Floating a => a -> a
+all :: Foldable t => (a -> Bool) -> t a -> Bool
+and :: Foldable t => t Bool -> Bool
+any :: Foldable t => (a -> Bool) -> t a -> Bool
+appendFile :: FilePath -> String -> IO ()
+asTypeOf :: a -> a -> a
+asin :: Floating a => a -> a
+asinh :: Floating a => a -> a
+atan :: Floating a => a -> a
+atan2 :: RealFloat a => a -> a -> a
+atanh :: Floating a => a -> a
+break :: (a -> Bool) -> [a] -> ([a], [a])
+ceiling :: (RealFrac a, Integral b) => a -> b
+compare :: Ord a => a -> a -> Ordering
+concat :: Foldable t => t [a] -> [a]
+concatMap :: Foldable t => (a -> [b]) -> t a -> [b]
+const :: a -> b -> a
+cos :: Floating a => a -> a
+cosh :: Floating a => a -> a
+curry :: ((a, b) -> c) -> a -> b -> c
+cycle :: GHC.Internal.Stack.Types.HasCallStack => [a] -> [a]
+decodeFloat :: RealFloat a => a -> (Integer, Int)
+div :: Integral a => a -> a -> a
+divMod :: Integral a => a -> a -> (a, a)
+drop :: Int -> [a] -> [a]
+dropWhile :: (a -> Bool) -> [a] -> [a]
+either :: (a -> c) -> (b -> c) -> Either a b -> c
+elem :: (Foldable t, Eq a) => a -> t a -> Bool
+encodeFloat :: RealFloat a => Integer -> Int -> a
+enumFrom :: Enum a => a -> [a]
+enumFromThen :: Enum a => a -> a -> [a]
+enumFromThenTo :: Enum a => a -> a -> a -> [a]
+enumFromTo :: Enum a => a -> a -> [a]
+error :: GHC.Internal.Stack.Types.HasCallStack => [Char] -> a
+errorWithoutStackTrace :: [Char] -> a
+even :: Integral a => a -> Bool
+exp :: Floating a => a -> a
+exponent :: RealFloat a => a -> Int
+fail ::
+  (MonadFail m, GHC.Internal.Stack.Types.HasCallStack) =>
+  String -> m a
+filter :: (a -> Bool) -> [a] -> [a]
+flip :: (a -> b -> c) -> b -> a -> c
+floatDigits :: RealFloat a => a -> Int
+floatRadix :: RealFloat a => a -> Integer
+floatRange :: RealFloat a => a -> (Int, Int)
+floor :: (RealFrac a, Integral b) => a -> b
+fmap :: Functor f => (a -> b) -> f a -> f b
+foldMap :: (Foldable t, Monoid m) => (a -> m) -> t a -> m
+foldl :: Foldable t => (b -> a -> b) -> b -> t a -> b
+foldl' :: Foldable t => (b -> a -> b) -> b -> t a -> b
+foldl1 :: Foldable t => (a -> a -> a) -> t a -> a
+foldr :: Foldable t => (a -> b -> b) -> b -> t a -> b
+foldr1 :: Foldable t => (a -> a -> a) -> t a -> a
+fromEnum :: Enum a => a -> Int
 fromInteger :: Num a => Integer -> a
--- imported via Prelude, T
+fromIntegral :: (Integral a, Num b) => a -> b
+fromRational :: Fractional a => Rational -> a
+fst :: (a, b) -> a
+gcd :: Integral a => a -> a -> a
+getChar :: IO Char
+getContents :: IO String
+getLine :: IO String
+id :: a -> a
+ifThenElse :: Bool -> a -> a -> a
+interact :: (String -> String) -> IO ()
+ioError :: GHC.Internal.Stack.Types.HasCallStack => IOError -> IO a
+isDenormalized :: RealFloat a => a -> Bool
+isIEEE :: RealFloat a => a -> Bool
+isInfinite :: RealFloat a => a -> Bool
+isNaN :: RealFloat a => a -> Bool
+isNegativeZero :: RealFloat a => a -> Bool
+iterate :: (a -> a) -> a -> [a]
+lcm :: Integral a => a -> a -> a
+lex :: ReadS String
+liftA2 :: Applicative f => (a -> b -> c) -> f a -> f b -> f c
+lines :: String -> [String]
+log :: Floating a => a -> a
+logBase :: Floating a => a -> a -> a
+lookup :: Eq a => a -> [(a, b)] -> Maybe b
+map :: (a -> b) -> [a] -> [b]
+mapM :: (Traversable t, Monad m) => (a -> m b) -> t a -> m (t b)
+mapM_ :: (Foldable t, Monad m) => (a -> m b) -> t a -> m ()
+mappend :: Monoid a => a -> a -> a
+max :: Ord a => a -> a -> a
+maxBound :: Bounded a => a
+maximum :: (Foldable t, Ord a) => t a -> a
+maybe :: b -> (a -> b) -> Maybe a -> b
+mconcat :: Monoid a => [a] -> a
+mempty :: Monoid a => a
+min :: Ord a => a -> a -> a
+minBound :: Bounded a => a
+minimum :: (Foldable t, Ord a) => t a -> a
+mod :: Integral a => a -> a -> a
+negate :: Num a => a -> a
+not :: Bool -> Bool
+notElem :: (Foldable t, Eq a) => a -> t a -> Bool
+null :: Foldable t => t a -> Bool
+odd :: Integral a => a -> Bool
+or :: Foldable t => t Bool -> Bool
+otherwise :: Bool
+pi :: Floating a => a
+pred :: Enum a => a -> a
+print :: Show a => a -> IO ()
+product :: (Foldable t, Num a) => t a -> a
+properFraction :: (RealFrac a, Integral b) => a -> (b, a)
+pure :: Applicative f => a -> f a
+putChar :: Char -> IO ()
+putStr :: String -> IO ()
+putStrLn :: String -> IO ()
+quot :: Integral a => a -> a -> a
+quotRem :: Integral a => a -> a -> (a, a)
+read :: Read a => String -> a
+readFile :: FilePath -> IO String
+readIO :: Read a => String -> IO a
+readList :: Read a => ReadS [a]
+readLn :: Read a => IO a
+readParen :: Bool -> ReadS a -> ReadS a
+reads :: Read a => ReadS a
+readsPrec :: Read a => Int -> ReadS a
+realToFrac :: (Real a, Fractional b) => a -> b
+recip :: Fractional a => a -> a
+rem :: Integral a => a -> a -> a
+repeat :: a -> [a]
+replicate :: Int -> a -> [a]
+return :: Monad m => a -> m a
+reverse :: [a] -> [a]
+round :: (RealFrac a, Integral b) => a -> b
+scaleFloat :: RealFloat a => Int -> a -> a
+scanl :: (b -> a -> b) -> b -> [a] -> [b]
+scanl1 :: (a -> a -> a) -> [a] -> [a]
+scanr :: (a -> b -> b) -> b -> [a] -> [b]
+scanr1 :: (a -> a -> a) -> [a] -> [a]
+seq :: a -> b -> b
+sequence :: (Traversable t, Monad m) => t (m a) -> m (t a)
+sequenceA :: (Traversable t, Applicative f) => t (f a) -> f (t a)
+sequence_ :: (Foldable t, Monad m) => t (m a) -> m ()
+show :: Show a => a -> String
+showChar :: Char -> ShowS
+showList :: Show a => [a] -> ShowS
+showParen :: Bool -> ShowS -> ShowS
+showString :: String -> ShowS
+shows :: Show a => a -> ShowS
+showsPrec :: Show a => Int -> a -> ShowS
+significand :: RealFloat a => a -> a
+signum :: Num a => a -> a
+sin :: Floating a => a -> a
+sinh :: Floating a => a -> a
+snd :: (a, b) -> b
+span :: (a -> Bool) -> [a] -> ([a], [a])
+splitAt :: Int -> [a] -> ([a], [a])
+sqrt :: Floating a => a -> a
+subtract :: Num a => a -> a -> a
+succ :: Enum a => a -> a
+sum :: (Foldable t, Num a) => t a -> a
+take :: Int -> [a] -> [a]
+takeWhile :: (a -> Bool) -> [a] -> [a]
+tan :: Floating a => a -> a
+tanh :: Floating a => a -> a
+toEnum :: Enum a => Int -> a
+toInteger :: Integral a => a -> Integer
+toRational :: Real a => a -> Rational
+traverse ::
+  (Traversable t, Applicative f) => (a -> f b) -> t a -> f (t b)
+truncate :: (RealFrac a, Integral b) => a -> b
+uncurry :: (a -> b -> c) -> (a, b) -> c
+undefined :: GHC.Internal.Stack.Types.HasCallStack => a
+unlines :: [String] -> String
+until :: (a -> Bool) -> (a -> a) -> a -> a
+unwords :: [String] -> String
+unzip :: [(a, b)] -> ([a], [b])
+unzip3 :: [(a, b, c)] -> ([a], [b], [c])
+userError :: String -> IOError
+words :: String -> [String]
+writeFile :: FilePath -> String -> IO ()
+zip :: [a] -> [b] -> [(a, b)]
+zip3 :: [a] -> [b] -> [c] -> [(a, b, c)]
+zipWith :: (a -> b -> c) -> [a] -> [b] -> [c]
+zipWith3 :: (a -> b -> c -> d) -> [a] -> [b] -> [c] -> [d]
+(||) :: Bool -> Bool -> Bool
+type (~) :: forall k. k -> k -> Constraint
+class (a ~ b) => (~) a b
+-- imported via Prelude, T, Prelude
 type Integer :: Type
 data Integer = ...
 :browse! T
 -- defined locally
-length :: Integer
+T.length :: Integer
 type N :: forall {k}. k -> Constraint
 class N a
 type S :: forall {k}. k -> Constraint
@@ -34,7 +351,7 @@ c3 :: C a b => a' -> b
 c4 :: C a b => a1 -> b
 :browse! T -- with -fprint-explicit-foralls
 -- defined locally
-length :: Integer
+T.length :: Integer
 type N :: forall {k}. k -> Constraint
 class N a
 type S :: forall {k}. k -> Constraint

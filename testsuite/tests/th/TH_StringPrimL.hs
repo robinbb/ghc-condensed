@@ -1,13 +1,7 @@
 {-# LANGUAGE MagicHash #-}
 module Main where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.List (length)
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import System.IO (IO, print, putStrLn)
+import Prelude
 
 import Language.Haskell.TH
 import GHC.Exts(Addr#)

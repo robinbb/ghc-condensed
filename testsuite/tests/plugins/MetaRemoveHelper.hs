@@ -1,6 +1,6 @@
 module MetaRemoveHelper where
 
-import Control.Monad (Monad(return))
+import Prelude
 
 import Language.Haskell.TH
 

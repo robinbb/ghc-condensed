@@ -1,8 +1,6 @@
 module T11525_Plugin(plugin) where
 
-import Data.Maybe (Maybe(Just))
-import Data.Function (($), (.))
-import Control.Monad (Monad(return))
+import Prelude
 
 import GHC.Tc.Utils.Monad ( TcPlugin(..), TcPluginSolveResult(..) )
 import GHC.Driver.Plugins ( defaultPlugin, Plugin(..), CommandLineOption )

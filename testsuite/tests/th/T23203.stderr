@@ -1,4 +1,4 @@
-T23203.hs:(17,2)-(38,27): Splicing declarations
+T23203.hs:(11,2)-(32,27): Splicing declarations
     do let genPat1 :: Q [Dec]
            genPat1
              = sequence

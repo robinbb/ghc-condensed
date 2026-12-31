@@ -3,16 +3,7 @@
 
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import Data.Eq (Eq((/=)))
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (error)
+import Prelude
 
 import Control.Monad
 import System.Exit

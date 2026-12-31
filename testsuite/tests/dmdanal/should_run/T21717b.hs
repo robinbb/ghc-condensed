@@ -1,13 +1,4 @@
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-import Data.List (length)
-import Data.Tuple (fst, snd)
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Text.Show (Show(show))
-import System.IO (print)
-import Prelude (Num((+)), error, even, ($!))
+import Prelude
 import System.Environment
 import GHC.Exts
 

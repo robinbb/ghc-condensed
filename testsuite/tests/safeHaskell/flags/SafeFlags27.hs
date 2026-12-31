@@ -4,9 +4,7 @@
 -- We don't actually check that here though, see test '' for that.
 module SafeFlags27 where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 f :: Int
 f = 1

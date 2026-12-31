@@ -2,8 +2,7 @@
 
 module ShouldCompile where
 
-import Data.Bool (Bool(False, True))
-import Data.Eq (Eq((/=), (==)))
+import Prelude
 
 f x y z | x == y     = []
         | x /= z     = []

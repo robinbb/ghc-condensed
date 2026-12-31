@@ -4,12 +4,7 @@
 {-# LANGUAGE TupleSections #-}
 
 -- base
-import Control.Monad (fail, (>>))
-import Data.Maybe (Maybe(Just))
-import Data.Function (flip, ($), (.))
-import Control.Monad (Monad((>>=)))
-import Data.String (String)
-import System.IO (IO)
+import Prelude
 import Control.Monad
   ( forM_ )
 import Control.Monad.IO.Class

@@ -1,12 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module TH_finalizer2M( f, g) where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Control.Monad (Monad(return))
-import Data.Int (Int)
-import System.IO (IO)
+import Prelude
 
 import Language.Haskell.TH.Syntax
 

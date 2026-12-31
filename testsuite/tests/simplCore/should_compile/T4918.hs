@@ -1,6 +1,6 @@
 module T4918 where
 
-import Data.List (map)
+import Prelude
 
 import T4918a
 

@@ -1,10 +1,7 @@
 {-# LANGUAGE MagicHash #-}
 module T18291 where
 
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Data.Int (Int)
+import Prelude
 
 import GHC.Magic
 

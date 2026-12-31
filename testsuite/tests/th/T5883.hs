@@ -1,7 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T5883 where
 
-import Text.Show (Show(show))
+import Prelude
 
 $( [d|
         data Unit = Unit

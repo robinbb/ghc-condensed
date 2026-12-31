@@ -25,12 +25,11 @@ module Data.Foldable1 (
     minimumBy,
     ) where
 
-import GHC.Internal.Data.Foldable      (Foldable, foldlM, foldr)
-import GHC.Internal.Data.List          (foldl, foldl')
+import GHC.Internal.Data.Foldable      (foldlM)
 import Data.List.NonEmpty (NonEmpty (..))
 import Data.Semigroup
        (Dual (..), First (..), Last (..), Max (..), Min (..), Product (..),
-       Semigroup (..), Sum (..))
+       Sum (..))
 import GHC.Tuple (Solo (..))
 import qualified Data.List.NonEmpty as NE
 
@@ -52,9 +51,7 @@ import qualified Data.Functor.Sum     as Functor
 -- coerce
 import GHC.Internal.Data.Coerce (Coercible, coerce)
 
-import Prelude
-       (Maybe (..), Monad (..), Ord, Ordering (..), id, seq, ($!), ($), (.),
-       (=<<), flip, const, error)
+import Prelude hiding (foldl1, foldr1, maximum, minimum)
 
 import qualified GHC.Essentials as Rebindable
 

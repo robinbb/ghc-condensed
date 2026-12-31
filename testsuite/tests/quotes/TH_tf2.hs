@@ -2,10 +2,7 @@
 
 module TH_tf2 where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool)
-import Data.Int (Int)
+import Prelude
 
 {-
 $( [d| class C a where

@@ -7,7 +7,7 @@
 -- stay distinct, so `distinct` has no error.
 module TransparentPatSyn07 where
 
-import Prelude (Char, Double, Int, Integer, fromInteger, (==))
+import Prelude
 import Data.Word (Word8)
 
 pattern Zero, One :: Int

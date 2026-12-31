@@ -2,7 +2,6 @@
 module Foo where
 
 
-import Data.Maybe (Maybe(Just))
-import Prelude (seq)
+import Prelude
 
 f x = x `seq` [Just x, Just x]

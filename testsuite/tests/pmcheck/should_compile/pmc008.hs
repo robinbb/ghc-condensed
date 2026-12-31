@@ -1,10 +1,7 @@
 
 module PMC008 where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Int (Int)
+import Prelude
 
 -- complete match, but because of the guard, the information that `x` is not
 -- `Just` has to flow through the term oracle.

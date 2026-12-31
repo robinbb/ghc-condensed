@@ -2,16 +2,10 @@
 
 module Main (main) where
 
-import Prelude (fromInteger)
-
-import System.IO (print)
-import Prelude (Num((*)))
+import Prelude
 
 import Data.Maybe
-import Control.Monad
 
-import GHC.Base
-import GHC.Num.Integer
 import GHC.Num.Natural
 import qualified GHC.Num.Integer as I
 

@@ -1,12 +1,6 @@
 -- !!! Test that a negative literal is one literal, built without 'negate'
 
-import Data.Eq ((==))
-import Data.Bool (Bool(False, True))
-import Data.Eq (Eq)
-import Text.Show (Show)
-import System.IO (print)
-import Prelude (Integer, Num(fromInteger, negate, (+), (*), abs, signum))
-import Prelude (error)
+import Prelude
 main = print (minusTwo,trueOrFalse)
 
 minusTwo = -2::N

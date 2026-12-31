@@ -68,11 +68,7 @@ module System.Posix.Terminal (
   getSlaveTerminalName
   ) where
 
-import Control.Monad ((>>=), (>>))
-
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import System.IO (FilePath, IO)
+import Prelude
 
 #include "HsUnix.h"
 

@@ -11,7 +11,7 @@ import Data.Kind
   ( Constraint )
 import GHC.Exts
   ( TYPE )
-import Prelude (error)
+import Prelude
 
 type HasP :: forall r. TYPE r -> Constraint
 class HasP a where

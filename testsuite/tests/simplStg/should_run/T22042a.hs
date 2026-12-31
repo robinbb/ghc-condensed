@@ -1,8 +1,6 @@
 module T22042a where
 
-import Data.List ((++))
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 data A = A | AA deriving Show
 data B = B | AB deriving Show

@@ -1,9 +1,6 @@
 module T18834a where
 
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Prelude (even)
+import Prelude
 
 (%) = ($)
 ($$) = ($)

@@ -1,6 +1,6 @@
 module T10930a where
 
-import Prelude (fromInteger)
+import Prelude
 
 import Numeric.Natural
 

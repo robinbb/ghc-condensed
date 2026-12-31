@@ -1,7 +1,6 @@
 module Test.Calendar.AddDaysRef where
 
-import Data.List (unlines)
-import Data.String (String)
+import Prelude
 
 addDaysRef :: String
 addDaysRef =

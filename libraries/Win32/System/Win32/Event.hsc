@@ -44,9 +44,7 @@ module System.Win32.Event
     , waitForMultipleObjectsEx
     ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 import Foreign.Marshal.Alloc     ( alloca )
 import Foreign.Marshal.Array     ( withArrayLen )

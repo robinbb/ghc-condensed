@@ -2,10 +2,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T14869 where
 
-import Data.Function ((.))
-import Control.Monad (Monad((>>=)))
-import Control.Applicative (Applicative(pure))
-import Data.String (String)
+import Prelude
 
 import Data.Kind
 import GHC.Exts

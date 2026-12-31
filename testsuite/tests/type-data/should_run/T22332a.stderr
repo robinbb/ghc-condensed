@@ -3,5 +3,5 @@ T22332a: Uncaught exception ghc-internal:GHC.Internal.Exception.ErrorCall:
 eq: unexpected value
 
 HasCallStack backtrace:
-  error, called at T22332a.hs:24:62 in main:Main
+  error, called at T22332a.hs:20:62 in main:Main
 

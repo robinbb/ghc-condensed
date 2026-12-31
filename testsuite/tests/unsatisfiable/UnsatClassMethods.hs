@@ -1,11 +1,7 @@
 
 module UnsatClassMethods where
 
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Function ((.))
-import Data.Int (Int)
-import Prelude (error)
+import Prelude
 
 import GHC.TypeError
 

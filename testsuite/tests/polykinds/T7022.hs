@@ -2,8 +2,7 @@
 
 module T7022 where
 
-import Data.Bool (Bool)
-import Prelude (undefined)
+import Prelude
 
 import T7022b
 

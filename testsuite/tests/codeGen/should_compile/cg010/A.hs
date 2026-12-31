@@ -1,9 +1,6 @@
 module A where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just))
-import Data.Int (Int)
+import Prelude
 
 {-# NOINLINE val #-}
 val :: Maybe Int

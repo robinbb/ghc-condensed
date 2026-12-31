@@ -1,6 +1,6 @@
 module Base where
 
-import Control.Monad (Monad)
+import Prelude
 
 data QName = QName
 data Definition = D

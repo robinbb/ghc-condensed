@@ -1,11 +1,5 @@
 module Hang where
-import Data.List (all)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (($), (.))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.String (String)
-import Prelude (undefined)
+import Prelude
 import Control.Monad
 import Data.Char
 

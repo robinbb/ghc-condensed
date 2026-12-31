@@ -1,8 +1,6 @@
 {-# LANGUAGE NamedDefaults #-}
 
-import Data.Monoid (Monoid(mempty))
-import System.IO (print)
-import Prelude (Integer)
+import Prelude
 import Data.Monoid (Sum)
 
 default Monoid (Sum Integer)

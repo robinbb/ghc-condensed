@@ -1,9 +1,7 @@
 module RecompExports1_N where
 import RecompExports1_M(foo, T(Foo), S(..))
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 quux :: Int
 quux = 7

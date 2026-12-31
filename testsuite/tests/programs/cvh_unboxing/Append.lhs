@@ -5,7 +5,7 @@
 
 module Append where
 
-import Data.String (String)
+import Prelude
 
 import GHC.Exts
 import Types

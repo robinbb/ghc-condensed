@@ -2,7 +2,7 @@
 {-# LANGUAGE ViewPatterns #-}
 module TransparentPatSyn03A (Wrap, data W, data V, T, data P, data Q, wrap) where
 
-import Prelude (Int)
+import Prelude
 
 -- The constructors are not exported: only the synonyms' definitions,
 -- carried by the interface file, tell the checker what they match.

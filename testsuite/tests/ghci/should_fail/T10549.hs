@@ -3,8 +3,7 @@
 -- Verify that -O2 is rejected when this module is loaded by GHCi
 module T10549 where
 
-import Data.Char (Char)
-import Data.Function (($))
+import Prelude
 
 import qualified Data.ByteString.Internal as Internal
 import System.IO.Unsafe (unsafePerformIO)

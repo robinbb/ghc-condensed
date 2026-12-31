@@ -4,10 +4,7 @@
 
 module Main where
 
-import Control.Monad ((>>))
-
-import Data.Function (flip, ($), (.))
-import System.IO (putStrLn)
+import Prelude
 
 -- Test memory primops interpreted in interpreter, extend if you add more.
 import GHC.Word

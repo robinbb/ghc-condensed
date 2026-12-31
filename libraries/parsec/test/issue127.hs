@@ -1,13 +1,7 @@
 -- this should run in constant memory
 module Main (main) where
   
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Text.Read (read)
-import System.IO (IO, print)
+import Prelude
 
 import Text.Parsec
 import System.Environment (getArgs)

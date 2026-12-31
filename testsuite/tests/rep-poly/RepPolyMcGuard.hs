@@ -3,14 +3,11 @@
 
 module RepPolyMcGuard where
 
-import Data.Eq ((==))
-import Control.Monad (fail, fmap, (>>=))
+import Prelude hiding (return, (>>))
 import Control.Monad.Zip (mzip)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.Kind ( Type )
 import GHC.Exts
-import Prelude ( Bool(..), undefined )
 
 (>>)
   :: forall

@@ -1,12 +1,7 @@
 {-# LANGUAGE OverloadedLabels      #-}
 {-# LANGUAGE MagicHash             #-} module Main where
 
-import Prelude (fromInteger)
-import Data.List ((++))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
+import Prelude
 import Data.Foldable (traverse_)
 import Data.Proxy (Proxy(..))
 import GHC.OverloadedLabels (IsLabel(..))

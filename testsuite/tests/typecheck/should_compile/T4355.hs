@@ -5,17 +5,10 @@
 module T4355 where
 
 
-import Data.Function (id, ($), (.))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Text.Show (Show(showsPrec))
-import System.IO (IO)
+import Prelude
 
 import Data.Kind (Type)
 import Data.Typeable
-import Data.Maybe
-import Prelude (error)
 
 class (Eq t, Typeable t) => Transformer (t :: Type) (a :: Type) | t -> a where
     transform :: (LayoutClass l a) => t -> l a ->

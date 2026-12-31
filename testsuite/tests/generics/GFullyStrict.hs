@@ -4,13 +4,7 @@
 {-# LANGUAGE TypeOperators #-}
 module Main where
 
-import Control.Monad ((>>))
-
-import Data.Maybe (Maybe)
-import Data.Bool (Bool(True), (&&))
-import Data.Eq (Eq((/=)))
-import System.IO (IO, print)
-import Prelude (undefined)
+import Prelude
 
 import Data.Proxy (Proxy(..))
 import GHC.Generics

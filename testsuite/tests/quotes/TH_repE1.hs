@@ -3,8 +3,7 @@
 module TH_repE1
 where
 
-import Data.Int (Int)
-import Prelude (Double, Float, Integer)
+import Prelude
 
 import Language.Haskell.TH
 

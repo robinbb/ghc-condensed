@@ -1,6 +1,6 @@
 module T7007 where
 
-import Data.Monoid( Monoid(..) )
+import Prelude
 
 infixr 5 ++   -- This unambiguously refers to the local definition
 

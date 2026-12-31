@@ -1,7 +1,7 @@
 {-# OPTIONS_GHC -fno-specialise-incoherents #-}
 module T25160 where
 
-import Data.String (String)
+import Prelude
 
 class C a where
   op :: a -> String

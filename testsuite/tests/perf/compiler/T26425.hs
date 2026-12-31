@@ -2,12 +2,8 @@
 
 module Reproducer (strToInt) where
 
-import Data.Eq ((==))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Int (Int)
 
 import qualified Data.Text as T
 

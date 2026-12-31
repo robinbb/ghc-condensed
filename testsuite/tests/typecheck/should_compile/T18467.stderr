@@ -1,4 +1,4 @@
-T18467.hs:20:29: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
+T18467.hs:15:29: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
     • Couldn't match expected type ‘[Bool]’ with actual type ‘Bool’
     • In the second argument of ‘(:)’, namely ‘y’
       In the expression: y : y

@@ -1,6 +1,6 @@
 module T26349 where
 
-import System.IO (IO)
+import Prelude
 
 {-# SPECIALIZE INLINE mapTCMT :: (forall b. IO b -> IO b) -> IO a -> IO a #-}
 mapTCMT :: (forall b. m b -> n b) -> m a -> n a

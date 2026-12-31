@@ -1,16 +1,6 @@
 module GRIP where
 
-import Prelude (fromInteger, maybe)
-import Prelude (error)
-
-import Data.List (dropWhile, elem, span)
-import Data.Bool (Bool(True), otherwise)
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(max, (<=)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show)
-import Prelude (Integral(div), Num((*), (+)))
+import Prelude hiding (lines, read)
 
 import StdLib
 import Parse

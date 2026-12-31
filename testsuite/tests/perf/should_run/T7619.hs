@@ -1,10 +1,5 @@
 module Main where
-import Data.Eq ((==))
-import Prelude (fromInteger)
-import Control.Monad (Monad(return))
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (Num((-)), seq)
+import Prelude
 data family Foo a
 
 data instance Foo Int = FooInt Int Int

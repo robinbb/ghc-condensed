@@ -1,7 +1,7 @@
 
 module T11348 where
 
-import Data.Bool (Bool)
+import Prelude
 
 import Data.Kind
 import Data.Proxy

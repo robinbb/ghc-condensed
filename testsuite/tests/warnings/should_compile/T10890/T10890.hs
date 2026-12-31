@@ -1,7 +1,6 @@
 module Main where
 
-import Control.Monad (Monad(return))
-import System.IO (IO)
+import Prelude
 
 -- Previously GHC was printing this warning:
 --

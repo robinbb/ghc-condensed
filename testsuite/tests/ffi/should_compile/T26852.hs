@@ -1,7 +1,7 @@
 {-# LANGUAGE CApiFFI #-}
 module T26852 where
 
-import System.IO (IO)
+import Prelude
 
 import Foreign.Ptr
 import Foreign.C.Types

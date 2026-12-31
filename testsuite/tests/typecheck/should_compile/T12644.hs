@@ -1,11 +1,7 @@
 
 module T12644 where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 data T a = T1 Int
 

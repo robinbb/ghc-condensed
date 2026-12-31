@@ -4,7 +4,7 @@ module SH_Overlap10_B (
     C(..)
   ) where
 
-import Data.String (String)
+import Prelude
 
 class C a where
   f :: a -> String

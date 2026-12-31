@@ -1,5 +1,5 @@
 module Noinline01 where
-import Data.Bool (Bool(False, True))
+import Prelude
 import GHC.Magic
 
 {-# INLINE f #-}

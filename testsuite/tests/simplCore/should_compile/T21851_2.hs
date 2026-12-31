@@ -2,13 +2,7 @@
 
 module T21851_2 where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True), otherwise)
-import Data.Ord (Ord((<)))
-import Data.Int (Int)
-import Data.String (String)
-import Prelude (Num((-)))
+import Prelude
 
 import T21851_2a
 

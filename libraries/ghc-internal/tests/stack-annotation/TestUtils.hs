@@ -9,14 +9,7 @@ module TestUtils (
 )
 where
 
-import GHC.Internal.Base ((>>=), (>>))
-
-import Data.List ((++))
-import Data.Function (($), (.))
-import Control.Monad (mapM_)
-import Control.Applicative (Applicative(pure))
-import Data.String (String)
-import System.IO (IO, putStrLn)
+import Prelude
 
 import Control.Exception
 import GHC.Exts.Heap.Closures as Closures

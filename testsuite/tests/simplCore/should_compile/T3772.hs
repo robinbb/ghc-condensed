@@ -1,9 +1,7 @@
 {-# OPTIONS_GHC -ddump-simpl #-}
 module T3772 where
 
-import Data.Function (id)
-import Data.Int (Int)
-import Prelude (Double)
+import Prelude
 
 import T3772_A
 

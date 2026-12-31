@@ -3,8 +3,7 @@
 
 module ShouldCompile where
 
-import Text.Show (Show)
-import Prelude (error)
+import Prelude
 
 pattern Single :: Show a => a -> [a]
 pattern Single x = [x]

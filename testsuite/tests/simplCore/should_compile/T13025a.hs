@@ -2,8 +2,7 @@
              TypeOperators #-}
 module T13025a where
 
-import Data.Function ((.))
-import Prelude (type (~))
+import Prelude
 
 import Data.Kind (Type)
 

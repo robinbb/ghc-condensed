@@ -1,10 +1,7 @@
 
 module T10390 where
 
-import Data.Maybe (Maybe(Just))
-import Data.Function (($))
-import Prelude (Num)
-import Prelude (error)
+import Prelude
 
 class ApPair r where
   apPair :: (forall a . (ApPair a, Num a) => Maybe a) -> Maybe r

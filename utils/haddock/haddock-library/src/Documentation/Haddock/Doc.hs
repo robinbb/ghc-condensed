@@ -9,10 +9,7 @@ module Documentation.Haddock.Doc
   , metaConcat
   ) where
 
-import Data.List (foldr, (++))
-import Data.Maybe (Maybe(Nothing))
-import Data.Bool ((&&), (||))
-import Data.Eq (Eq((==)))
+import Prelude hiding (id, mod)
 
 import Control.Applicative ((<|>))
 import Data.Char (isSpace)

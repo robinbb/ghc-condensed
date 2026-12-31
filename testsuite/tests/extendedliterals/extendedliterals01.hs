@@ -3,9 +3,7 @@
 
 module Ex where
 
-import Prelude (fromInteger)
-
-import Text.Show (Show)
+import Prelude
 
 import GHC.Exts
 import GHC.Int

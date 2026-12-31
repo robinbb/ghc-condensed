@@ -1,8 +1,6 @@
 module Main where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($))
-import System.IO (IO, putStrLn)
+import Prelude
 
 import Control.Concurrent
 import Control.Monad

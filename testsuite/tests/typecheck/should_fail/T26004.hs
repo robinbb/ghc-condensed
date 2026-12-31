@@ -1,11 +1,7 @@
 
 module T26004 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Bool (Bool(False, True), not)
+import Prelude
 
 data T a where
   T1 :: T Bool

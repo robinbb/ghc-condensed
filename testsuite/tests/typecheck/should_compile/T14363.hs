@@ -1,6 +1,6 @@
 module T14363 where
 
-import Data.Functor (Functor(fmap))
+import Prelude
 
 import Data.Coerce
 

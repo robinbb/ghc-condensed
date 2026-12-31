@@ -2,7 +2,7 @@
 
 module T12944 ((^-^)) where
 
-import Prelude (Num(negate, (*), (+)), type (~))
+import Prelude
 
 import Data.Kind (Type)
 

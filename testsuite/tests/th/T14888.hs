@@ -1,10 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T14888 where
 
-import Data.Bool (Bool)
-import Data.Function ((.))
-import Control.Monad (Monad(return, (>>=)))
-import Data.String (String)
+import Prelude
 
 import Language.Haskell.TH
 

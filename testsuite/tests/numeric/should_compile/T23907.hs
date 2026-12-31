@@ -1,11 +1,6 @@
 module T23907 (loop) where
 
-import Data.Eq ((==))
-import Prelude (fromInteger, fromRational)
-
-import Data.Int (Int)
-import Prelude (Double, Fractional((/)), Num((*), (+), (-)),
-                fromIntegral)
+import Prelude
 
 import Data.Word
 import Data.Bits

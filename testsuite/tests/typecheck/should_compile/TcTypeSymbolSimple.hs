@@ -1,6 +1,6 @@
 {-# LANGUAGE TypeOperators #-}
 module TcTypeNatSimple where
-import Data.Function (id)
+import Prelude
 import GHC.TypeLits
 import Data.Proxy
 

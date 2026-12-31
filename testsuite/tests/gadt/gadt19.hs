@@ -3,10 +3,7 @@
 
 module Foo2 where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 data T t a where
   T :: a -> T () a

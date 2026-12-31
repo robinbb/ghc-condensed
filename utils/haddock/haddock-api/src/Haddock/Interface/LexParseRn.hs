@@ -23,16 +23,7 @@ module Haddock.Interface.LexParseRn
   ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (concatMap, length, map)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True), otherwise, (&&))
-import Data.Function (($), (.))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Traversable (Traversable(traverse))
-import Data.Eq (Eq((==)))
-import Data.Semigroup (Semigroup((<>)))
+import Prelude hiding (id, mod)
 
 import Control.Arrow
 import Control.Monad

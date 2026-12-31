@@ -1,10 +1,6 @@
 module Foo where
 
-import Prelude (fromInteger)
-
-import Data.List (map)
-import Data.Bool (Bool(True))
-import Data.Int (Int)
+import Prelude
 
 wimwam :: [a] -> Int -> Int
 wimwam []     x = x

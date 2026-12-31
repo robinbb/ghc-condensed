@@ -2,14 +2,7 @@
 module T11397 where
 
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing), maybe)
-import Data.Either (Either(Left, Right))
-import Data.Tuple (curry, uncurry)
-import Data.Function (id, ($))
-import Data.Ord (Ord((<)))
-import Prelude (Num((+), (-)), undefined)
+import Prelude
 
 f :: a -> [Maybe a]
 f x =

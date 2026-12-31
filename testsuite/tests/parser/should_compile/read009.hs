@@ -1,9 +1,7 @@
 -- !!! combining undeclared infix operators
 module ShouldCompile where
 
-import Prelude (fromInteger)
-
-import Prelude (Num((+)))
+import Prelude
 
 -- should default to 'infixl 9'
 

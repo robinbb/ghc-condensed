@@ -13,13 +13,7 @@
 
 module Pre_assemble( diagadr , diagadrrlt) where
 
-import Prelude (fromInteger, maybe, error)
-
-import Data.List (concat, filter, map, (++))
-import Data.Char (Char)
-import Data.Eq (Eq((/=), (==)))
-import Data.Int (Int)
-import Prelude (Float, Num((+), (-)))
+import Prelude
 
 import Basics
 import Vector

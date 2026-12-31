@@ -1,6 +1,6 @@
 module Main (main) where
 
-import System.IO (IO)
+import Prelude
 
 import qualified OsPathSpec
 import Test.Tasty

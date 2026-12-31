@@ -1,9 +1,6 @@
 module Main where
 
-import Control.Monad (Monad(return))
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (type (~))
+import Prelude
 
 data A a
 

@@ -1,7 +1,6 @@
 module T10069 where
 
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 data C = C !Int !Int
 

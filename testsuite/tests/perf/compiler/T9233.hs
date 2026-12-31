@@ -1,9 +1,6 @@
 module T9233 where
 
-import Data.List ((++))
-import Control.Monad (Monad(return))
-import Data.String (String)
-import Prelude (seq, undefined)
+import Prelude
 
 import T9233a
 import Data.Functor.Identity

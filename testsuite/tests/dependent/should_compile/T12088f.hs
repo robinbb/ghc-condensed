@@ -2,9 +2,7 @@
 
 module T12088f where
 
-import Data.Bool (Bool(False))
-import Data.Char (Char)
-import Data.Int (Int)
+import Prelude
 
 import Data.Kind
 import Data.Proxy

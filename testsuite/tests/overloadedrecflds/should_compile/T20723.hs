@@ -3,8 +3,7 @@ module T20723 where
 
 import GHC.Records (getField)
 
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 data Rec = Rec { as :: Int, dependency :: Int, signature :: Int, javascript :: Int }
 

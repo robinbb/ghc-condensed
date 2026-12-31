@@ -2,11 +2,7 @@
 
 module T9692 where
 
-import Control.Monad ((>>), (>>=))
-
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Int (Int)
+import Prelude
 
 import Data.Kind (Type)
 import Language.Haskell.TH hiding (Type)

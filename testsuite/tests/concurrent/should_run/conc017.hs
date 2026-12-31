@@ -1,11 +1,4 @@
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-import Data.List (sum, (++))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Text.Show (Show(show))
-import System.IO (putStrLn)
-import Prelude (seq)
+import Prelude
 import Control.Concurrent
 import Control.Exception
 

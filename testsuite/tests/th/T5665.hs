@@ -2,7 +2,7 @@
 
 module T5665 where
 
-import Data.Int (Int)
+import Prelude
 
 import T5665a
 

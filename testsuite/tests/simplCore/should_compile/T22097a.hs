@@ -2,13 +2,7 @@ module T22097a
   ( isEven, isOdd )
 where
 
-import Prelude (fromInteger, negate)
-
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(True), otherwise)
-import Data.Ord (Ord((<), (>)))
-import Data.Int (Int)
-import Prelude (Integral, Num((-)))
+import Prelude
 
 {-# SPECIALIZE isEven :: Int -> Bool #-}
 isEven :: Integral a => a -> Bool

@@ -1,9 +1,6 @@
 module T26615 where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool)
-import Data.String (String)
+import Prelude
 
 import T26615a
 

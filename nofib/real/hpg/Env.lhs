@@ -34,22 +34,9 @@ The interface is as follows:
 >     push_lambda, pop_lambda, extend_type_env, extend_val_env, set_output
 >     ) where
 
-> import Prelude (fromInteger, maybe)
-> import Prelude (error)
-> import Data.List (drop, iterate, length, map, sum, take, (++), (!!))
-> import Data.Tuple (fst, snd)
-> import Data.Bool (Bool(True))
-> import Data.Function (($), (.))
-> import Data.Eq (Eq((==)))
-> import Data.Ord (Ord((<)))
-> import Data.Int (Int)
-> import Data.String (String)
-> import Text.Show (Show(show))
-> import Prelude (Float, Fractional((/)), Integral(mod), Num((*), (+), (-)),
->                 RealFrac(properFraction), fromIntegral, seq)
+> import Prelude hiding (id)
 > import Config
 > import Types
-> import System.IO
 > import qualified Data.List.NonEmpty as NE
 
 \end{haskell}

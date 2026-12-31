@@ -1,11 +1,4 @@
-import Prelude (fromInteger)
-import Data.List (sum)
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Text.Show (Show)
-import System.IO (IO)
-import Prelude (Num((+), (-)), error, seq)
+import Prelude
 import Control.Exception
 import Control.Monad
 

@@ -1,6 +1,4 @@
-import Control.Monad ((>>=), (>>))
-import Data.Either (Either)
-import Data.Function (($))
+import Prelude
 import System.IO
 import Control.Exception
 

@@ -1,10 +1,4 @@
-import Prelude (fromInteger)
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import System.IO (print)
-import Prelude (Integer, Integral(div, toInteger), Num((*), (+), (-)))
+import Prelude
 main = print $ pqr' 0 1
 
 pqr' :: Int -> Int -> Integer

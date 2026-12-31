@@ -4,11 +4,7 @@
 {-# LANGUAGE UndecidableInstances #-}
 module T25833 (y) where
 
-import Prelude (fromInteger)
-
-import Data.Function (id)
-import Data.Int (Int)
-import Prelude (Num((*)))
+import Prelude
 
 class C a where
   m :: a -> a

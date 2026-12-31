@@ -1,13 +1,6 @@
 
 
-import GHC.Internal.Base ((>>))
-import GHC.Internal.Num (fromInteger)
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Data.Ord (Ord((<=)))
-import Data.Int (Int)
-import System.IO (IO, print, putStrLn)
-import Prelude (Num((+), (-)))
+import Prelude
 import TestUtils
 
 main :: IO ()

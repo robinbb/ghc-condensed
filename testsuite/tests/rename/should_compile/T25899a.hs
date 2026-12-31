@@ -7,10 +7,7 @@ module T25899a
     , data v       -- exports term v
     , m) where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Data.Eq (Eq((==)))
+import Prelude
 
 class C a where
   data D a

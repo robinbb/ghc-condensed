@@ -1,13 +1,6 @@
 module UnitLargeDoc where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.List (replicate)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.String (String)
-import System.IO (IO, putStrLn)
+import Prelude
 
 import Text.PrettyPrint.HughesPJ
 

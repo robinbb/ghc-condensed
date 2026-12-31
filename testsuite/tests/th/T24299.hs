@@ -1,8 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 
 module T24299 where
-import Control.Monad (Monad((>>)))
-import Data.Int (Int)
+import Prelude
 import Language.Haskell.TH.Syntax (addModFinalizer, runIO)
 import GHC.Types (Type)
 import System.IO

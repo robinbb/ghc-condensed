@@ -9,12 +9,8 @@
 
 module ShouldCompile where
 
-import Control.Monad (return, (>>=))
+import Prelude
 import Control.Monad.Zip (mzip)
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Prelude (Num((*)))
 
 t :: [Int]
 t = [ q | _y <- [1..10] 

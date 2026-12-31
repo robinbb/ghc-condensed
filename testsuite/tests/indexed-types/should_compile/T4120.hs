@@ -4,8 +4,7 @@
 
 module Data.Vector.Unboxed where
 
-import Data.Int (Int)
-import Prelude (error)
+import Prelude
 
 import Data.Kind (Type)
 

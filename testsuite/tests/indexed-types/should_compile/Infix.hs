@@ -4,7 +4,7 @@
 
 module Infix where
 
-import Data.Int (Int)
+import Prelude
 
 type family x :+: y
 type instance Int :+: Int = Int

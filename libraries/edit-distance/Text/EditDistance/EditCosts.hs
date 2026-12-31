@@ -6,12 +6,7 @@ module Text.EditDistance.EditCosts (
     defaultEditCosts, isDefaultEditCosts
   ) where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True))
-import Data.Char (Char)
-import Data.Int (Int)
+import Prelude
 
 data Costs a = ConstantCost !Int
              | VariableCost (a -> Int)

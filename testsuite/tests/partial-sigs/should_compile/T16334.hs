@@ -2,9 +2,7 @@
 
 module T16334 where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 k :: (Int :: _t)
 k = 42

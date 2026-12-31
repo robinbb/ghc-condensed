@@ -1,8 +1,6 @@
 module T7082 where
 
-import Data.Maybe (Maybe(Nothing))
-import Data.Int (Int)
-import Prelude (undefined)
+import Prelude
 
 import Data.Kind (Type)
 

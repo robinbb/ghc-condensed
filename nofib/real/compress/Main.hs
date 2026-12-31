@@ -13,13 +13,7 @@
 
 module Main (main) where
 
-import Prelude (fromInteger)
-
-import Data.List (length, map, take)
-import Data.Bool (Bool(True))
-import Data.Function (($), (.))
-import Data.Enum (Enum(toEnum))
-import Prelude (Integral(mod), Num((-)))
+import Prelude
 
 import BinConv          -- binary conversion routines
 import Encode     -- coding routine

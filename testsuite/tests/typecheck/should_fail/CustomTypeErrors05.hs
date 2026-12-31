@@ -4,11 +4,7 @@
 -- The "tricky case" in #11391
 module CustomTypeErrors05 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Int (Int)
+import Prelude
 
 import Data.Kind
 import GHC.TypeLits (TypeError, ErrorMessage(..))

@@ -1,7 +1,7 @@
 
 module T6044 where
 
-import Data.Maybe (Maybe(Just))
+import Prelude
 
 type family Foo (a :: k) :: Maybe k
 type instance Foo a = Just a

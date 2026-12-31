@@ -2,11 +2,7 @@
 
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import System.IO (IO, putStrLn)
-import Prelude (error)
+import Prelude
 
 import Control.Monad
 import System.Posix.Signals

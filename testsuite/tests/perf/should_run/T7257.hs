@@ -2,15 +2,7 @@
 {-# LANGUAGE BangPatterns #-}
 module Main where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.List (cycle, length, take)
-import Data.Function (($))
-import Data.Eq (Eq((/=)))
-import Data.Int (Int)
-import System.IO (IO, print)
-import Prelude (Integral(rem), fromIntegral, seq)
+import Prelude
 
 import qualified Data.ByteString as S
 import Data.IORef

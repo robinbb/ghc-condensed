@@ -1,8 +1,7 @@
 -- !!! Testing layout rule
 module ShouldCompile where
 
-import Control.Monad (Monad(return))
-import System.IO (IO)
+import Prelude
 
 l1 :: IO ()
 l1 = do

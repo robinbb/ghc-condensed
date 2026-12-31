@@ -23,9 +23,7 @@ module Types (
  )
 where
 
-import Data.Bool (Bool)
-import Text.Show (Show)
-import Prelude (Double)
+import Prelude
 
 import Interval
 

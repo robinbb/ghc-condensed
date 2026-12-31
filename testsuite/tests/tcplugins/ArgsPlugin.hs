@@ -2,17 +2,7 @@
 
 module ArgsPlugin where
 
-import Control.Monad ((>>=))
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure))
-import Data.Traversable (Traversable(traverse))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Read (read)
-import Prelude (Integer, error)
+import Prelude hiding (succ)
 
 -- base
 import Data.Maybe

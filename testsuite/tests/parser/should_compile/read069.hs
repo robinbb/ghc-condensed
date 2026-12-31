@@ -2,9 +2,7 @@
 
 module ShouldFail where
 
-import Data.Bool (Bool(False))
-import Control.Monad (Monad(return))
-import Prelude (error)
+import Prelude
 
 f x = case x of
          False -> do

@@ -8,12 +8,7 @@
 module Parse(Parser, faiL, okay, tok, sat, orelse, seQ, doo,
              sptok, just, listOf, many, sp, many1) where
 
-import Data.List (drop, dropWhile, length, map, take, (++))
-import Data.Tuple (snd)
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Function ((.))
-import Data.Eq (Eq((==)))
+import Prelude
 
 infixr 6 `seQ`
 infixl 5 `doo`

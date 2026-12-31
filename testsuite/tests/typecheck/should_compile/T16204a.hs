@@ -1,8 +1,7 @@
 {-# LANGUAGE TypeApplications #-}
 module T16204 where
 
-import Data.Function (($), (.))
-import Prelude (type (~))
+import Prelude
 
 import Data.Kind
 

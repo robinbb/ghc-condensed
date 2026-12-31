@@ -1,12 +1,6 @@
 module Main(main, edi) where
 
-import Prelude (fromInteger)
-
-import Data.List (take)
-import Data.Bool (otherwise)
-import Data.Eq (Eq((==)))
-import System.IO (print)
-import Prelude (Integer, Integral(mod), Num((+)))
+import Prelude
 
 main = print (take 2 (edi2 0))
 

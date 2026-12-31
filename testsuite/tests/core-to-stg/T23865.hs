@@ -1,6 +1,6 @@
 module T23865 where
 
-import Data.Function (id)
+import Prelude
 
 import Data.Kind
 

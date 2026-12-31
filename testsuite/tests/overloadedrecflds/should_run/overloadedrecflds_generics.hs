@@ -8,13 +8,7 @@
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE TypeOperators #-}
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Data.Bool (Bool(True))
-import Data.Function ((.))
-import Data.Int (Int)
-import Data.String (String)
-import System.IO (print)
+import Prelude
 import GHC.Generics
 import Data.Data
 import Data.Kind

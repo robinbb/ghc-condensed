@@ -1,11 +1,6 @@
 module Foo( wombat ) where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just))
-import Data.Int (Int)
-import Data.String (String)
-import Prelude (Num((+)), error)
+import Prelude
 
 -- We expect to eta-expand f to arity 2, but not to arity 3
 -- See Note [Bottoming bindings] in GHC.Core.Opt.Simplify

@@ -16,14 +16,7 @@ module Text.EditDistance (
         levenshteinDistance, restrictedDamerauLevenshteinDistance
     ) where
 
-import Prelude (fromInteger)
-
-import Data.List (length)
-import Data.Bool (otherwise)
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<=)))
-import Data.Int (Int)
-import Data.String (String)
+import Prelude
 
 import Text.EditDistance.EditCosts
 import qualified Text.EditDistance.Bits as Bits

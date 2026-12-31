@@ -3,6 +3,6 @@
 -- Are plugins loaded in the correct order?
 module Main where
 
-import Control.Applicative (Applicative(pure))
+import Prelude
 
 main = pure ()

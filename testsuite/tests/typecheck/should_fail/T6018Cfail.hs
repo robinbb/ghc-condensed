@@ -1,9 +1,7 @@
 
 module T6018Cfail where
 
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Int (Int)
+import Prelude
 
 import T6018Bfail
 

@@ -1,16 +1,7 @@
 {-# LANGUAGE DeriveFoldable #-}
 
 module Main where
-import Data.Eq ((==))
-import Prelude (fromInteger)
-import Data.List (null)
-import Data.Bool (Bool)
-import Data.Function (($))
-import Data.Foldable (Foldable)
-import Data.Int (Int)
-import System.IO (IO, print)
-import Prelude (Num((-)), (^))
-import Data.Semigroup
+import Prelude
 
 -- Just a list without any special fusion rules.
 data List a = Nil | Cons a (List a) deriving Foldable

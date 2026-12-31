@@ -14,23 +14,7 @@ module System.Random.GFinite
   , GFinite(..)
   ) where
 
-import Data.Eq ((==))
-
-import Data.List (map)
-import Data.Maybe (Maybe)
-import Data.Either (Either)
-import Data.Bool (Bool, otherwise)
-import Data.Char (Char)
-import Data.Function (const, ($), (.))
-import Data.Eq (Eq)
-import Data.Ord (Ord((<)), Ordering)
-import Data.Bounded (Bounded(maxBound))
-import Data.Enum (Enum(enumFrom, enumFromThen, enumFromThenTo, enumFromTo,
-                    fromEnum, pred, succ, toEnum))
-import Text.Show (Show)
-import Prelude (Integer, Integral(quotRem, toInteger),
-                Num(abs, fromInteger, negate, signum, (*), (+), (-)),
-                Real(toRational), error, fromIntegral, subtract)
+import Prelude
 
 import Data.Bits
 import Data.Int

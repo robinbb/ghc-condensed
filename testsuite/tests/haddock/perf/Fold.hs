@@ -145,8 +145,8 @@ import Data.Functor
 import Control.Monad.State
 import Data.Int (Int64)
 import Data.List (intercalate)
-import Data.Maybe (fromMaybe, Maybe(..))
-import Data.Monoid (First (..), All (..), Any (..), Endo (..), Dual(..), Monoid(..))
+import Data.Maybe (fromMaybe)
+import Data.Monoid (First (..), All (..), Any (..), Endo (..), Dual(..))
 import qualified Data.Monoid as Monoid
 import Data.Ord (Down(..))
 import Data.Functor.Compose

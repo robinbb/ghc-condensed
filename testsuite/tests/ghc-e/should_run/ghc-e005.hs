@@ -1,7 +1,5 @@
 
-import Control.Monad ((>>))
-import Control.Monad (Monad((>>=)))
-import Prelude (error)
+import Prelude
 import System.Environment
 import System.IO
 

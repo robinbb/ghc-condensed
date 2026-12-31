@@ -1,9 +1,7 @@
 {-# LANGUAGE PatternSynonyms #-}
 module ShouldCompile where
 
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (error)
+import Prelude
 
 pattern SinglePair :: (a, a) -> [(a, a)]
 pattern SinglePair x = [x]

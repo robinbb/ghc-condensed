@@ -2,9 +2,7 @@
 -- !!! with labelled fields.
 module ShouldCompile where
 
-import Data.Bool (Bool(False, True))
-import Prelude (undefined)
-import Prelude (error)
+import Prelude
 
 data E = B { a,b,c,d,e,f :: Bool }
 

@@ -2,8 +2,7 @@
 
 module T18311 where
 
-import Data.Bool (Bool(False, True))
-import Data.Int (Int)
+import Prelude
 
 type family F a
 

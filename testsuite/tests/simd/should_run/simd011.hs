@@ -2,8 +2,7 @@
 {-# LANGUAGE UnboxedTuples #-}
 -- tests for vector FMA instructions
 
-import Control.Monad ((>>))
-import System.IO (IO, print)
+import Prelude
 import GHC.Exts
 import GHC.Prim
 

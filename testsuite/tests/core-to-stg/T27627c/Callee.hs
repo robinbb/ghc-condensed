@@ -3,10 +3,7 @@
 {-# OPTIONS_GHC -fno-worker-wrapper #-}
 module Callee where
 
-import Prelude (fromInteger)
-
-import Data.Eq (Eq)
-import Data.Int (Int)
+import Prelude
 
 import Data.Kind (Constraint)
 

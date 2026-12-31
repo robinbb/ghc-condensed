@@ -2,29 +2,29 @@
 ==== Caught exception:
 my throw error
 ==== Exception Backtraces:
-- throw, called at T15395.hs:34:26 in main:Main
+- throw, called at T15395.hs:21:26 in main:Main
 
 === Validate stack size of 'throwIO' has length 1
 ==== Caught exception:
 my throwIO error
 ==== Exception Backtraces:
-- throwIO, called at T15395.hs:37:17 in main:Main
+- throwIO, called at T15395.hs:24:17 in main:Main
 
 === Validate stack size of 'error' has length 1
 ==== Caught exception:
 plain error
 ==== Exception Backtraces:
-- error, called at T15395.hs:40:15 in main:Main
+- error, called at T15395.hs:27:15 in main:Main
 
 === Validate stack size of 'throwSTM' has length 1
 ==== Caught exception:
 my throwSTM error
 ==== Exception Backtraces:
-- throwSTM, called at T15395.hs:43:31 in main:Main
+- throwSTM, called at T15395.hs:30:31 in main:Main
 
 === Validate stack size of 'undefined' has length 1
 ==== Caught exception:
 Prelude.undefined
 ==== Exception Backtraces:
-- undefined, called at T15395.hs:46:28 in main:Main
+- undefined, called at T15395.hs:33:28 in main:Main
 

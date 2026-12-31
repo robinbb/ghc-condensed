@@ -2,12 +2,8 @@
 
 module Main where
 
-import Control.Monad ((>>))
+import Prelude
 import GHC.Records (getField)
-import Prelude (fromInteger)
-
-import Data.Function (id, ($))
-import System.IO (print)
 
 import qualified RecordDotSyntaxA as A
 

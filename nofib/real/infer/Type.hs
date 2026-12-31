@@ -5,17 +5,7 @@ module Type
         freeTVarMono, freeTVarPoly)
        where
 
-import Prelude (fromInteger)
-
-import Data.List (concat, map, unwords)
-import Data.Bool (Bool(False), (&&))
-import Data.Function ((.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<=), (>)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (Read(readsPrec), reads)
-import Text.Show (Show(showsPrec))
+import Prelude
 
 import Parse
 import Shows

@@ -8,7 +8,7 @@
 
 module Problem where
 
-import Prelude (undefined)
+import Prelude
 
 data Z
 data S a

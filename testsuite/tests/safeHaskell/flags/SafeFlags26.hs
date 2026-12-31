@@ -5,9 +5,7 @@
 -- In this test the warning _should_ fire and cause a compile fail
 module SafeFlags26 where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 f :: Int
 f = 1

@@ -1,5 +1,5 @@
 module Rn044_A where
 
-import Data.Bool (Bool(True))
+import Prelude
 
 x = True

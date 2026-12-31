@@ -1,9 +1,5 @@
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Data.List (length)
-import Control.Monad (Monad((>>=)))
-import System.IO (print)
+import Prelude
 import GHC.Conc
 
 main = do

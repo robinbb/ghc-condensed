@@ -1,5 +1,5 @@
 module T10897 where
-import Data.Bool (Bool(True))
+import Prelude
 import T10897a
 
 y = case True of { Single y' -> y' }

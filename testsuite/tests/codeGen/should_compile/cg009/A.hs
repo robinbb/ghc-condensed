@@ -1,8 +1,6 @@
 module A where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 newtype A = A Int
 

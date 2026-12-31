@@ -30,12 +30,7 @@ module System.Console.Terminfo.Effects(
                     protectedOn
                     ) where
 
-import Prelude (fromInteger)
-
-import Data.List (map)
-import Data.Bool (Bool(False))
-import Data.Function (const, ($))
-import Data.Int (Int)
+import Prelude
 
 import System.Console.Terminfo.Base
 import Control.Monad

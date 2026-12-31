@@ -2,9 +2,7 @@
 
 module T14237 where
 
-import Prelude (fromInteger)
-
-import Prelude (Integer, Num((+)), type (~))
+import Prelude
 
 f :: (Integer ~ a) => a -> Integer
 f = (+ 1)

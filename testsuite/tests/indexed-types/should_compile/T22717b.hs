@@ -1,8 +1,6 @@
 module T22717b where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 import T22717c ()
 import T22717d

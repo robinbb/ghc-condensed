@@ -3,7 +3,7 @@ module LinearEtaExpansions where
 -- Keep the imports to a bare minimum in order to make it easier
 -- to run this test on the stage 1 compiler.
 
-import Prelude ( Maybe(..), ($), map )
+import Prelude
 
 -------------------------------------------------------------------------------
 -- Test case 1

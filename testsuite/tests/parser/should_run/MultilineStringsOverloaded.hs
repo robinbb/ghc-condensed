@@ -1,9 +1,6 @@
 {-# LANGUAGE OverloadedStrings #-}
 
-import Data.List (lines, map)
-import Data.Function ((.))
-import Text.Show (Show)
-import System.IO (IO, print)
+import Prelude
 import Data.String (IsString (..))
 import Data.Text (Text)
 

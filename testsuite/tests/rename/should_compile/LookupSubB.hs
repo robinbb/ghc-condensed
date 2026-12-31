@@ -1,5 +1,5 @@
 module LookupSubB where
 
-import Prelude (undefined)
+import Prelude
 
 getEcho = undefined

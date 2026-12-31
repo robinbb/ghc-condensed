@@ -5,12 +5,7 @@
 --
 module Distance (distSurf) where
 
-import Prelude (fromInteger, negate)
-
-import Data.Bool (otherwise, (&&))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<), (>), (>=)))
-import Prelude (Floating(sqrt), Fractional((/)), Num((*), (+), (-)))
+import Prelude
 
 import GamtebType
 import Consts

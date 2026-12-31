@@ -2,10 +2,7 @@
 
 module T8759 where
 
-import Control.Monad ((>>), (>>=))
-
-import Control.Monad (Monad(return))
-import Text.Show (Show(show))
+import Prelude
 
 import Language.Haskell.TH
 

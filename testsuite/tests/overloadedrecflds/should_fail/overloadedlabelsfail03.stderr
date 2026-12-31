@@ -1,4 +1,4 @@
-overloadedlabelsfail03.hs:6:8: error: [GHC-95781]
+overloadedlabelsfail03.hs:4:8: error: [GHC-95781]
     • Cannot apply expression of type ‘()’
       to a visible type argument ‘"foo"’
     • In the expression: #foo

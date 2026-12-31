@@ -1,7 +1,7 @@
 
 module T2102 where
 
-import Prelude (type (~))
+import Prelude
 
 type family Cat ts0 ts
 type instance Cat ()      ts' = ts'

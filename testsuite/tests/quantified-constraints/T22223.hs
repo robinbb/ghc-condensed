@@ -2,8 +2,7 @@
 
 module T22223 where
 
-import Data.Eq (Eq)
-import Data.Ord (Ord)
+import Prelude
 
 import Data.Kind
 

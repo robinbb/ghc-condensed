@@ -1,12 +1,6 @@
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.Function ((.))
-import Control.Monad (Monad((>>=)))
-import Data.Int (Int)
-import System.IO (IO, print, readLn)
-import Prelude (Num((*), (+)))
+import Prelude
 
 f1 :: Int -> Int
 f1 = (+ 1)

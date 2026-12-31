@@ -8,8 +8,7 @@
 
 module ShouldCompile where
 
-import Data.Char (Char)
-import Prelude (error)
+import Prelude
 
 data PHI = PHI
 data EMPT = EMPT

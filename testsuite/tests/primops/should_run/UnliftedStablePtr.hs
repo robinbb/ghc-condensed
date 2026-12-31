@@ -6,9 +6,7 @@
 
 module Main where
 
-import Control.Monad ((>>=))
-
-import System.IO (print)
+import Prelude
 
 import System.Mem (performGC)
 import GHC.Exts

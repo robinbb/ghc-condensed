@@ -1,9 +1,7 @@
 -- !!! class method (re-)exportation trickery
 module M where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 import Mod115_B
 

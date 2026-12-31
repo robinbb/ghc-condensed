@@ -24,19 +24,7 @@
 
 module Main where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (splitAt)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function ((.))
-import Data.Bounded (Bounded(maxBound, minBound))
-import Data.Enum (Enum(fromEnum))
-import Data.String (String)
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show(show), shows)
-import System.IO (IO, putStrLn)
-import Prelude (Num((*)), fromIntegral)
+import Prelude
 
 import Data.Bits
 import Data.Char

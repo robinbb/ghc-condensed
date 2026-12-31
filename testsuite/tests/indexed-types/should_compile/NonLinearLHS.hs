@@ -4,11 +4,7 @@
 
 module NonLinearLHS where
 
-import Data.List (concat, map, sum)
-import Data.Bool (Bool)
-import Data.Function (($), (.))
-import Data.Int (Int)
-import Prelude (odd, undefined, type (~))
+import Prelude
 
 type family E a b
 type instance E a a = [a]

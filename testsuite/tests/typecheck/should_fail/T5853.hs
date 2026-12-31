@@ -1,10 +1,7 @@
 
 module T5853 where
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude hiding ((<$>))
 import Data.Kind (Type)
-import Prelude (undefined,Bool(..),Show(..),(.))
 
 type family Elem f :: Type
 type family Subst f b :: Type

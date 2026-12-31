@@ -1,8 +1,6 @@
 T515.lhs:7:3: warning: [GHC-38417] [-Wmissing-signatures (in -Wall)]
-    Top-level binding with no type signature:
-      a :: GHC.Internal.Num.Num a => a
+    Top-level binding with no type signature: a :: Num a => a
 
 T515.lhs:8:3: warning: [GHC-38417] [-Wmissing-signatures (in -Wall)]
-    Top-level binding with no type signature:
-      b :: GHC.Internal.Num.Num a => a
+    Top-level binding with no type signature: b :: Num a => a
 

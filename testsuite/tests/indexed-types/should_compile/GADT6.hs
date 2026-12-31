@@ -1,7 +1,7 @@
 
 module GADT6 where
 
-import Prelude (undefined, type (~))
+import Prelude
 
 data Pair p  where
   Pair :: p~(a,b) => a -> b -> Pair p

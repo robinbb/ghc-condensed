@@ -3,9 +3,7 @@
 {-# LIE 42 "Foo.vhs" #-}
 module T21589 where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 x :: Int
 x = 42

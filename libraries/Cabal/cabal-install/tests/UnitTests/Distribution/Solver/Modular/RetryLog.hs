@@ -5,16 +5,7 @@ module UnitTests.Distribution.Solver.Modular.RetryLog
   ( tests
   ) where
 
-import Control.Monad ((>>=))
-
-import Data.List (foldr)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq)
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show)
+import Prelude
 
 import Distribution.Solver.Modular.Message
 import Distribution.Solver.Modular.RetryLog

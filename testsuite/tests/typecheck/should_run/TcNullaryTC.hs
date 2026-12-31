@@ -1,12 +1,7 @@
 
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.Function (id)
-import Data.Int (Int)
-import System.IO (print)
-import Prelude (Num((+)))
+import Prelude
 
 class R where
   f :: Int -> Int

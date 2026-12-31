@@ -1,18 +1,11 @@
 {-# OPTIONS_GHC -O0 #-}
 {-# LANGUAGE MagicHash #-}
 
-import Prelude (fromInteger)
-import Prelude (error)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (otherwise)
-import System.IO (IO, print)
-import Prelude (Integer)
-import Control.Monad
+import Prelude
 import GHC.Exts.Heap
 import System.Mem
 import GHC.Exts
 import GHC.Weak
-import Data.Foldable
 
 main :: IO ()
 main = do

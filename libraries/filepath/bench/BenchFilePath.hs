@@ -4,13 +4,7 @@
 
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.List (map)
-import Data.Maybe (Maybe)
-import Data.Tuple (uncurry)
-import Data.Function (($), (.))
-import System.IO (FilePath, IO)
+import Prelude
 
 import System.OsPath.Types
 import System.OsPath.Encoding ( ucs2le )

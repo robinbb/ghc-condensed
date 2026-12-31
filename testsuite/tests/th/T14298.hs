@@ -1,13 +1,7 @@
 {-# LANGUAGE ForeignFunctionInterface #-}
 {-# LANGUAGE TemplateHaskell #-}
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Data.List (unlines)
-import Data.Function (($))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Int (Int)
-import System.IO (IO, print, writeFile)
+import Prelude
 import Language.Haskell.TH.Syntax
 import System.IO (hFlush, stdout)
 

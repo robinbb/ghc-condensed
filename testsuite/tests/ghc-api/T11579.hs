@@ -1,12 +1,4 @@
-import Control.Monad (fail, (>>=))
-import Prelude (fromInteger)
-import Data.List (map)
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool(False))
-import Data.Function (($))
-import Control.Monad (Monad(return), mapM_)
-import System.IO (IO, print)
-import Prelude (error)
+import Prelude
 import System.Environment
 import GHC.Driver.Session
 import GHC.Driver.Config.Parser (initParserOpts)

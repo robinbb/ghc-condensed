@@ -1,5 +1,5 @@
 
-import Prelude (undefined)
+import Prelude
 main=undefined
 
 -- | vkfja

@@ -1,10 +1,6 @@
 module T6048 where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.String (String)
-
-import Control.Applicative
-import Prelude (error)
+import Prelude
 
 data X = X
   (Maybe String)

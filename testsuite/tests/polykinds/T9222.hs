@@ -1,7 +1,7 @@
 {-# LANGUAGE TypeOperators #-}
 module T9222 where
 
-import Prelude (type (~))
+import Prelude
 
 import Data.Kind
 import Data.Proxy

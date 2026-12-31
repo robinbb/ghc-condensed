@@ -5,9 +5,7 @@
 
 module ShouldCompile where
 
-import Data.Eq (Eq)
-import Data.Int (Int)
-import Prelude (error)
+import Prelude
 
 class C a where
   foo :: Eq b => b -> a -> Int

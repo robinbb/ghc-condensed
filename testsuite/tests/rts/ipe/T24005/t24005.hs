@@ -2,13 +2,7 @@
 
 module Main where
 
-import Control.Monad ((>>))
-
-import Data.Function (($))
-import Control.Monad ((=<<))
-import Text.Show (Show(show))
-import System.IO (IO, print)
-import Prelude (undefined)
+import Prelude
 
 import GHC.InfoProv
 import Unsafe.Coerce

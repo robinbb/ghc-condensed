@@ -1,7 +1,7 @@
 
 module T23557 (main) where
 
-import System.IO (IO, print)
+import Prelude
 
 import T23557_aux (foo)
 

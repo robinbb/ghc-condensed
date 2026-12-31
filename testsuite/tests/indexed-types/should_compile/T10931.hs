@@ -3,7 +3,7 @@
 
 module T10931 ( BugC(..) ) where
 
-import Prelude (type (~))
+import Prelude
 
 import Data.Kind (Type)
 

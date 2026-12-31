@@ -1,7 +1,7 @@
 {-# OPTIONS_GHC -Wno-redundant-constraints #-}
 module Foo where
 
-import Data.Functor (Functor(fmap))
+import Prelude
 
 data T a = T a
 

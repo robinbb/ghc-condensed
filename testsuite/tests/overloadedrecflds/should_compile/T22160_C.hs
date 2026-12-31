@@ -1,5 +1,5 @@
 module T22160_C where
 
-import Data.Int (Int)
+import Prelude
 
 data C = MkC { x, y :: Int }

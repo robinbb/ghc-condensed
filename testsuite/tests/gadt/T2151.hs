@@ -1,6 +1,6 @@
 
 module T2151 where
-import Prelude (error)
+import Prelude
 
 data Type a where
     Func :: Type a -> Type b -> Type (a -> b)

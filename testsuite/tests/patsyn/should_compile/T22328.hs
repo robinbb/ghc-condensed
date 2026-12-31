@@ -2,9 +2,7 @@
 
 module T22328 where
 
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool(False))
-import Prelude (type (~))
+import Prelude
 
 import Data.Typeable
 

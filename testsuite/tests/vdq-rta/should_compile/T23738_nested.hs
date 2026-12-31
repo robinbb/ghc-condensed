@@ -2,10 +2,7 @@
 
 module T23738_nested where
 
-import Data.Either (Either)
-import Data.Bool (Bool)
-import Data.Int (Int)
-import Prelude (type (~))
+import Prelude
 
 checkEq :: forall a b -> (a ~ b) => ()
 checkEq (type _) (type _) = ()

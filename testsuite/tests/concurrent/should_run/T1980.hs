@@ -1,9 +1,4 @@
-import Data.Eq ((==))
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Prelude (Num((+), (-)))
+import Prelude
 import Control.Exception
 import Control.Concurrent
 

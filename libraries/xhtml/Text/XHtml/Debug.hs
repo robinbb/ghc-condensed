@@ -7,18 +7,7 @@
 module Text.XHtml.Debug ( HtmlTree(..), treeHtml, treeColors, debugHtml ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (filter, lines, map, null, scanr, unwords, zipWith, (++))
-import Data.Maybe (maybe)
-import Data.Tuple (fst)
-import Data.Bool (Bool(True), otherwise, (&&))
-import Data.Function ((.))
-import Data.Eq (Eq((/=)))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show(show))
-import Prelude (error)
+import Prelude
 
 import Text.XHtml.Internals
 import Text.XHtml.Extras

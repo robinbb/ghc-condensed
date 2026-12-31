@@ -7,11 +7,8 @@
 
 module T18323 where
 
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(True))
-import Data.Function (id, (.))
+import Prelude
 import qualified Data.List.NonEmpty as NE
-import Prelude (maybe, error)
 
 ids :: [forall a. a -> a]
 ids = [id]

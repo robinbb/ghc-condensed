@@ -34,13 +34,7 @@ module Network.Socket.Wait (
     isPortUnreachableError,
 ) where
 
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right), either)
-import Data.Bool (Bool(False, True), (&&), (||))
-import Data.Function (const, ($), (.))
-import Data.Eq (Eq((/=), (==)))
-import System.IO (IO)
+import Prelude
 
 import Control.Concurrent.STM
 import qualified Control.Exception as E

@@ -1,8 +1,7 @@
 {-# LANGUAGE TemplateHaskell, RequiredTypeArguments #-}
 module T24572d where
 
-import Data.Bool (Bool)
-import Prelude (type (~))
+import Prelude
 
 idVis :: forall a -> a -> a
 idVis _ a = a

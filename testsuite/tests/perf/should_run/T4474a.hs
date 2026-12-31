@@ -2,15 +2,7 @@
 
 module Main where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Function (($), (.))
-import Data.Int (Int)
-import Text.Show (Show)
-import System.IO (print)
-import Prelude (Num((+), (-)))
+import Prelude
 
 data Tree = Leaf !Int | Fork !Tree !Tree deriving Show
 

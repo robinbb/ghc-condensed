@@ -1,9 +1,7 @@
 {-# LANGUAGE StandaloneDeriving #-} 
 module Main where 
  
-import Text.Read (Read, read)
-import Text.Show (Show)
-import System.IO (print)
+import Prelude
 
 data A 
 deriving instance Read A 

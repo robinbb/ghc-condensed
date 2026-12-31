@@ -1,8 +1,6 @@
 module T15155 (a, B(..), b) where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 import Debug.Trace
 

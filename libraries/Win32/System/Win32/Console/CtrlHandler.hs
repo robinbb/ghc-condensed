@@ -18,9 +18,7 @@ module System.Win32.Console.CtrlHandler
   , cTRL_C_EVENT, cTRL_BREAK_EVENT
   ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 import Control.Exception    ( bracket )
 import Control.Monad        ( void )

@@ -3,7 +3,7 @@
 module InlinePatSyn_ExplicitBidiMatcher where
 
 -- Explicit bidirectional pattern
-import Prelude (fromInteger)
+import Prelude
 
 pattern ExplicitPattern x <- x:_ where
   ExplicitPattern x = [x]

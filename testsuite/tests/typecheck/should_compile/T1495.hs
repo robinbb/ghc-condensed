@@ -2,7 +2,7 @@
 
 module CompilerBug where
 
-import Prelude (undefined)
+import Prelude
 
 newtype Fix a = Fix (a (Fix a))
 data ID a = ID a

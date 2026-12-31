@@ -2,12 +2,7 @@
 
 module Main where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import System.IO (print)
-import Prelude (Num((*)))
+import Prelude
 
 import Control.Concurrent
 import System.IO.Unsafe (unsafeInterleaveIO)

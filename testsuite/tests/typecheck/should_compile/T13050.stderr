@@ -10,6 +10,78 @@ T13050.hs:6:9: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
         g :: Int -> Int -> Int (bound at T13050.hs:7:1)
         q :: Int -> Int -> Int (bound at T13050.hs:8:1)
         f :: Int -> Int -> Int (bound at T13050.hs:6:1)
+        asTypeOf :: forall a. a -> a -> a
+          with asTypeOf @Int
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Base’))
+        const :: forall a b. a -> b -> a
+          with const @Int @Int
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Base’))
+        max :: forall a. Ord a => a -> a -> a
+          with max @Int
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Classes’))
+        min :: forall a. Ord a => a -> a -> a
+          with min @Int
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Classes’))
+        (*) :: forall a. Num a => a -> a -> a
+          with (*) @Int
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Num’))
+        (+) :: forall a. Num a => a -> a -> a
+          with (+) @Int
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Num’))
+        (-) :: forall a. Num a => a -> a -> a
+          with (-) @Int
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Num’))
+        subtract :: forall a. Num a => a -> a -> a
+          with subtract @Int
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Num’))
+        (^) :: forall a b. (Num a, Integral b) => a -> b -> a
+          with (^) @Int @Int
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Real’))
+        div :: forall a. Integral a => a -> a -> a
+          with div @Int
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Real’))
+        gcd :: forall a. Integral a => a -> a -> a
+          with gcd @Int
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Real’))
+        lcm :: forall a. Integral a => a -> a -> a
+          with lcm @Int
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Real’))
+        mod :: forall a. Integral a => a -> a -> a
+          with mod @Int
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Real’))
+        quot :: forall a. Integral a => a -> a -> a
+          with quot @Int
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Real’))
+        rem :: forall a. Integral a => a -> a -> a
+          with rem @Int
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Real’))
+        seq :: forall a b. a -> b -> b
+          with seq @Int @Int
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Prim’))
+        pure :: forall (f :: Type -> Type) a. Applicative f => a -> f a
+          with pure @((->) Int)
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Base’))
+        return :: forall (m :: Type -> Type) a. Monad m => a -> m a
+          with return @((->) Int)
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Base’))
 
 T13050.hs:7:11: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
     • Found hole: _ :: Int -> Int -> Int
@@ -23,6 +95,78 @@ T13050.hs:7:11: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
         f :: Int -> Int -> Int (defined at T13050.hs:6:1)
         q :: Int -> Int -> Int (bound at T13050.hs:8:1)
         g :: Int -> Int -> Int (bound at T13050.hs:7:1)
+        asTypeOf :: forall a. a -> a -> a
+          with asTypeOf @Int
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Base’))
+        const :: forall a b. a -> b -> a
+          with const @Int @Int
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Base’))
+        max :: forall a. Ord a => a -> a -> a
+          with max @Int
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Classes’))
+        min :: forall a. Ord a => a -> a -> a
+          with min @Int
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Classes’))
+        (*) :: forall a. Num a => a -> a -> a
+          with (*) @Int
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Num’))
+        (+) :: forall a. Num a => a -> a -> a
+          with (+) @Int
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Num’))
+        (-) :: forall a. Num a => a -> a -> a
+          with (-) @Int
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Num’))
+        subtract :: forall a. Num a => a -> a -> a
+          with subtract @Int
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Num’))
+        (^) :: forall a b. (Num a, Integral b) => a -> b -> a
+          with (^) @Int @Int
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Real’))
+        div :: forall a. Integral a => a -> a -> a
+          with div @Int
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Real’))
+        gcd :: forall a. Integral a => a -> a -> a
+          with gcd @Int
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Real’))
+        lcm :: forall a. Integral a => a -> a -> a
+          with lcm @Int
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Real’))
+        mod :: forall a. Integral a => a -> a -> a
+          with mod @Int
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Real’))
+        quot :: forall a. Integral a => a -> a -> a
+          with quot @Int
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Real’))
+        rem :: forall a. Integral a => a -> a -> a
+          with rem @Int
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Real’))
+        seq :: forall a b. a -> b -> b
+          with seq @Int @Int
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Prim’))
+        pure :: forall (f :: Type -> Type) a. Applicative f => a -> f a
+          with pure @((->) Int)
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Base’))
+        return :: forall (m :: Type -> Type) a. Monad m => a -> m a
+          with return @((->) Int)
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Base’))
 
 T13050.hs:8:11: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
     • Found hole: _a :: Int -> Int -> Int
@@ -37,4 +181,76 @@ T13050.hs:8:11: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
         f :: Int -> Int -> Int (defined at T13050.hs:6:1)
         g :: Int -> Int -> Int (defined at T13050.hs:7:1)
         q :: Int -> Int -> Int (bound at T13050.hs:8:1)
+        asTypeOf :: forall a. a -> a -> a
+          with asTypeOf @Int
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Base’))
+        const :: forall a b. a -> b -> a
+          with const @Int @Int
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Base’))
+        max :: forall a. Ord a => a -> a -> a
+          with max @Int
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Classes’))
+        min :: forall a. Ord a => a -> a -> a
+          with min @Int
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Classes’))
+        (*) :: forall a. Num a => a -> a -> a
+          with (*) @Int
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Num’))
+        (+) :: forall a. Num a => a -> a -> a
+          with (+) @Int
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Num’))
+        (-) :: forall a. Num a => a -> a -> a
+          with (-) @Int
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Num’))
+        subtract :: forall a. Num a => a -> a -> a
+          with subtract @Int
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Num’))
+        (^) :: forall a b. (Num a, Integral b) => a -> b -> a
+          with (^) @Int @Int
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Real’))
+        div :: forall a. Integral a => a -> a -> a
+          with div @Int
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Real’))
+        gcd :: forall a. Integral a => a -> a -> a
+          with gcd @Int
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Real’))
+        lcm :: forall a. Integral a => a -> a -> a
+          with lcm @Int
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Real’))
+        mod :: forall a. Integral a => a -> a -> a
+          with mod @Int
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Real’))
+        quot :: forall a. Integral a => a -> a -> a
+          with quot @Int
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Real’))
+        rem :: forall a. Integral a => a -> a -> a
+          with rem @Int
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Real’))
+        seq :: forall a b. a -> b -> b
+          with seq @Int @Int
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Prim’))
+        pure :: forall (f :: Type -> Type) a. Applicative f => a -> f a
+          with pure @((->) Int)
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Base’))
+        return :: forall (m :: Type -> Type) a. Monad m => a -> m a
+          with return @((->) Int)
+          (imported from ‘Prelude’ at T13050.hs:3:1-14
+           (and originally defined in ‘GHC.Internal.Base’))
 

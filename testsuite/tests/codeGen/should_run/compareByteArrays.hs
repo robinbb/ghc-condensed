@@ -5,17 +5,7 @@
 
 module Main (main) where
 
-import Prelude (fromInteger)
-
-import Data.List (drop, length, map, splitAt, take, (++))
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(compare, min, (<), (>)))
-import Text.Show (Show(show))
-import System.IO (IO, print, putStrLn)
-import Prelude (Integral(mod), Num((+), (-)))
+import Prelude
 
 import           Control.Monad
 import           Control.Monad.ST

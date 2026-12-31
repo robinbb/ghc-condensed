@@ -2,7 +2,7 @@
 {-# LANGUAGE UnboxedSums #-}
 module T12478_5 where
 
-import Prelude (fromInteger)
+import Prelude
 
 import Language.Haskell.TH
 

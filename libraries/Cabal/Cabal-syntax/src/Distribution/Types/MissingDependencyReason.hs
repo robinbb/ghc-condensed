@@ -2,7 +2,7 @@ module Distribution.Types.MissingDependencyReason
   ( MissingDependencyReason (..)
   ) where
 
-import Text.Show (Show)
+import Prelude
 
 import Data.List.NonEmpty (NonEmpty)
 import Distribution.Types.LibraryName (LibraryName)

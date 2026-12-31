@@ -1,8 +1,7 @@
 {-# LANGUAGE LinearTypes, TypeOperators #-}
 module Main (main) where
 
-import Data.Int (Int)
-import System.IO (print)
+import Prelude
 
 import Data.Typeable
 import Data.Maybe

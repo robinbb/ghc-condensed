@@ -1,6 +1,5 @@
 
-import Control.Monad (Monad(return))
-import System.IO (IO)
+import Prelude
 mmmodule Foo where
 
 foo = 'c'

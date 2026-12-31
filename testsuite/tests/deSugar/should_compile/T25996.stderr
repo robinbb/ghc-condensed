@@ -1,10 +1,10 @@
 
-T25996.hs:12:7: error: [GHC-81995]
+T25996.hs:8:7: error: [GHC-81995]
     A do-notation statement discarded a result of type ‘Integer’
     Suggested fix:
       Discard it explicitly by saying ‘_ <- pure (10 :: Integer)’
 
-T25996.hs:17:3: error: [GHC-81995]
+T25996.hs:13:3: error: [GHC-81995]
     A do-notation statement discarded a result of type ‘Integer’
     Suggested fix:
       Discard it explicitly by saying ‘_ <- pure (10 :: Integer)’

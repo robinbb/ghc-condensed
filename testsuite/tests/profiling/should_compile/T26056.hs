@@ -1,9 +1,6 @@
 module M where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool)
-import Prelude (seq)
-import Prelude (error)
+import Prelude
 
 import GHC.Exts      ( Any )
 import Unsafe.Coerce ( unsafeCoerce )

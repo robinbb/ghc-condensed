@@ -1,10 +1,10 @@
-TH_recover_warns.hs:(16,18)-(17,78): Splicing expression
+TH_recover_warns.hs:(12,18)-(13,78): Splicing expression
     recover
       (stringE "splice failed")
       [| let x = "a" in show (bitSize (0 :: Int)) ++ x |]
   ======>
     let x = "a" in (show (bitSize (0 :: Int)) ++ x)
-TH_recover_warns.hs:17:51: warning: [GHC-68441] [-Wdeprecations (in -Wextended-warnings)]
+TH_recover_warns.hs:13:51: warning: [GHC-68441] [-Wdeprecations (in -Wextended-warnings)]
     In the use of ‘bitSize’
     (imported from Data.Bits, but defined in GHC.Internal.Bits):
     Deprecated: "Use 'bitSizeMaybe' or 'finiteBitSize' instead"

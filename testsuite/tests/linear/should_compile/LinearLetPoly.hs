@@ -2,12 +2,7 @@
 
 module LinearLet where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True))
-import Data.Int (Int)
+import Prelude
 
 -- Tests behaviour of linear lets that are generalised: a local binding is
 -- generalised only when its free variables are closed, as the where-bound `f`

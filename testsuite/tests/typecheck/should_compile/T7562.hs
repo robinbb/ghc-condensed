@@ -1,5 +1,5 @@
 module T7562 where
 
-import Data.Int (Int)
+import Prelude
 
 data Pair2 = Pair2 {-# UNPACK #-} Int

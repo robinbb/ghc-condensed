@@ -2,14 +2,9 @@
 
 module Foo where
 
-import Data.Maybe (Maybe)
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function ((.))
-import Data.Eq (Eq((==)))
-import Text.Show (Show(show))
+import Prelude
 
 import Language.Haskell.TH.Syntax
-import System.IO
 import Data.Data
 import Data.Functor
 import Control.Monad

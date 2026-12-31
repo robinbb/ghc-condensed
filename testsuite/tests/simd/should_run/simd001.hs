@@ -3,12 +3,7 @@
 -- !!! test the lifting of unlifted vector types and
 -- defining various typeclass instances for the lifted types
 
-import Control.Monad ((>>))
-import Data.Bool ((&&))
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Text.Show (Show(show))
-import System.IO (IO, print)
+import Prelude
 import GHC.Exts
 
 data FloatX4  = FX4# FloatX4#

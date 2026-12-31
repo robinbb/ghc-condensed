@@ -1,18 +1,7 @@
 
 module Main where
 
-import Data.Eq ((==))
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.Maybe (Maybe(Nothing))
-import Data.Bool (Bool)
-import Control.Monad (Monad(return), MonadFail(fail))
-import Data.Ord (Ord((<=)))
-import Data.Int (Int)
-import System.IO (print)
-import Prelude (Num((+), (-)))
+import Prelude
 
 succeed :: a -> Maybe a
 succeed = return

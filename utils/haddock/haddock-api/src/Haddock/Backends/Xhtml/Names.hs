@@ -31,15 +31,7 @@ module Haddock.Backends.Xhtml.Names
 
 import Data.String (fromString)
 
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (snd)
-import Data.Bool (Bool(True), not, otherwise, (||))
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Data.Eq (Eq((==)))
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show)
+import Prelude
 
 import Data.List (stripPrefix)
 import GHC hiding (LexicalFixity (..))

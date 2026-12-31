@@ -1,6 +1,6 @@
 module C where
 
-import Data.String (String)
+import Prelude
 
 name :: String
 name = "SamanthaC"

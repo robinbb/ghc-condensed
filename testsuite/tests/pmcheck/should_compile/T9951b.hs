@@ -2,11 +2,8 @@
 
 module T9951b where
 
-import Data.Eq ((==))
+import Prelude
 import Data.String (fromString)
-
-import Data.Bool (Bool(True))
-import Data.String (String)
 
 f :: String -> Bool
 f "ab" = True

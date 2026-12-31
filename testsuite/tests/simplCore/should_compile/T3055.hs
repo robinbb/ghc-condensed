@@ -1,10 +1,7 @@
 
 module Foo where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Prelude (Integral(quot, rem), Num(negate, (*), (+), (-)))
+import Prelude
 
 import Data.Bits
 

@@ -19,15 +19,7 @@ the following GHC extensions:
 {-# LANGUAGE StandaloneDeriving #-}
 module Main where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.Function (flip, id, ($), (.))
-import Data.Ord (Ord(max))
-import Data.Int (Int)
-import Text.Show (Show)
-import System.IO (print)
-import Prelude (Num((+)))
+import Prelude
 
 import Data.Kind (Type)
 

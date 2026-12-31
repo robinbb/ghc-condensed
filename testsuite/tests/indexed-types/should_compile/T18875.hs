@@ -1,9 +1,7 @@
 
 module T18875 where
 
-import Data.Maybe (Maybe(Just))
-import Prelude (type (~))
-import Prelude (error)
+import Prelude
 
 -- This exercises Note [Type equality cycles] in GHC.Tc.Solver.Equality
 

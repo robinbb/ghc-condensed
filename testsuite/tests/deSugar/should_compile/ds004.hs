@@ -2,8 +2,7 @@
 --
 module ShouldCompile where
 
-import Data.Bool (Bool(True))
-import Data.Eq (Eq((==)))
+import Prelude
 
 -- SLPJ, p 79
 nodups []                   = []

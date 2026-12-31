@@ -1,7 +1,7 @@
 
 module T13092c_1 where
 
-import Data.Int (Int)
+import Prelude
 
 type family F a
 type instance F Int = ()

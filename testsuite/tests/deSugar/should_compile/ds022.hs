@@ -3,9 +3,7 @@
 
 module ShouldCompile where
 
-import Data.Eq ((==))
-import Prelude (fromInteger, fromRational)
-import Prelude (error)
+import Prelude
 
 f 1 1.1 = []
 f 2 2.2 = []

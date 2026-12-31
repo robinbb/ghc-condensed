@@ -4,24 +4,10 @@
 
 module Main where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(True), otherwise)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Applicative (Applicative(pure))
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show(show))
-import System.IO (IO)
 
 import Data.Maybe
-#if !MIN_VERSION_base(4, 11, 0)
-import Data.Monoid ((<>))
-#endif
 import GHC.IO.Exception
 import System.IO.Error
 import System.OsPath.Posix

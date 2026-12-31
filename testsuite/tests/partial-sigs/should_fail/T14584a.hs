@@ -5,7 +5,7 @@
 
 module T14584a where
 
-import Data.Function (id)
+import Prelude
 import Data.Proxy (Proxy)
 
 f :: forall m. Proxy m -> ()

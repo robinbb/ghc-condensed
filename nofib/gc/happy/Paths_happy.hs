@@ -4,11 +4,7 @@ module Paths_happy (
         getDataFileName
         ) where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Control.Monad (Monad(return))
-import System.IO (FilePath, IO)
+import Prelude
 
 import Data.Version
 

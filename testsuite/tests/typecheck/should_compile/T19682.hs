@@ -3,10 +3,7 @@
 {-# LANGUAGE UndecidableSuperClasses #-}
 module T19682 where
 
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Function (const)
-import Prelude (type (~))
+import Prelude
 
 import Data.Kind
 import Data.Proxy

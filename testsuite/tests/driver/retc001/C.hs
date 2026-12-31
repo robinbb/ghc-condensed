@@ -1,6 +1,6 @@
 module Main (main) where
 
-import System.IO (IO, print)
+import Prelude
 
 import B (foo)
 

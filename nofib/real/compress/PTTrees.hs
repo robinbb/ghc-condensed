@@ -1,7 +1,6 @@
 module PTTrees (insert, PrefixTree(..), PrefixElem(..)) where
 
-import Data.Bool (otherwise)
-import Data.Ord (Ord((<), (>)))
+import Prelude
 
 data PrefixTree a b = PTNil |
                       PT (PrefixElem a b) (PrefixTree a b) (PrefixTree a b)

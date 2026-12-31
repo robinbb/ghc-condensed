@@ -1,3 +1,3 @@
-import System.IO (IO, print)
+import Prelude
 main :: IO ()
 main = print {- ⁧⁦"Hello" ⁩⁦-} "Goodbye"

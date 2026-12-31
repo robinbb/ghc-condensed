@@ -1,7 +1,7 @@
 {-# LANGUAGE PatternSynonyms #-}
 module T13441a where
 
-import Data.Eq (Eq)
+import Prelude
 
 data S where
   MkS :: Eq a => [a] -> S

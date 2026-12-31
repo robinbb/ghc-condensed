@@ -2,7 +2,7 @@
 
 module Main where
 
-import Prelude (fromInteger)
+import Prelude
 
 import T7064a
 

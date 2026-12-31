@@ -1,8 +1,7 @@
 {-# LANGUAGE PatternSynonyms, TypeAbstractions #-}
 module T27440a where
 
-import Data.Bool (Bool(False))
-import Data.String (String)
+import Prelude
 
 import Data.Kind (Type)
 

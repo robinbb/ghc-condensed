@@ -1,7 +1,7 @@
 
 module T10670 where
 
-import Data.Maybe (Maybe(Just, Nothing))
+import Prelude
 
 import Data.Kind (Type)
 

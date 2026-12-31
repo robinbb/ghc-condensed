@@ -3,26 +3,10 @@
 
 module Notes where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
-import Data.List (dropWhile, head, map, take, unlines, (++))
-import Data.Maybe (Maybe(Nothing))
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return), mapM)
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((/=), (==)))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mconcat, mempty))
-import Text.Show (Show(show))
-import System.IO (FilePath, IO)
-import Prelude (Num((+), (-)))
+import Data.List (head)
 
 import Data.Either
 import Data.Foldable

@@ -2,15 +2,7 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just))
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Data.Int (Int)
-import Text.Show (Show)
-import System.IO (IO, print)
-import Prelude (Num((+)))
+import Prelude
 
 newtype MyMaybe a = MyMaybe (Maybe a)
   deriving (Functor, Show)

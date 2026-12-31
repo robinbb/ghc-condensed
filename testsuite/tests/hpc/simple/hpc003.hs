@@ -1,3 +1,2 @@
-import Data.Function (const)
-import System.IO (print)
+import Prelude
 main = print (const "Hello" "World")

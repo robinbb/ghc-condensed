@@ -2,12 +2,7 @@
 
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool)
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import System.IO (print)
+import Prelude
 
 -- Here we abstract over a *constraint*!
 -- T :: Constraint -> *

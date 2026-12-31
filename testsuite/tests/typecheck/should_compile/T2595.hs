@@ -1,9 +1,6 @@
 module Foo where
 
-import Prelude (fromInteger)
-
-import Data.Function (id)
-import Data.Int (Int)
+import Prelude
 
 data Foo = forall a . Foo { foo :: a -> a, bar :: Int }
 

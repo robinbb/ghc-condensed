@@ -12,11 +12,7 @@ module Network.URI.Static
     , staticRelativeReference'
     ) where
 
-import Data.List ((++))
-import Data.Maybe (Maybe(Just))
-import Data.Function (($), (.))
-import Data.String (String)
-import Prelude (error, undefined)
+import Prelude
 
 import Language.Haskell.TH.Lib (ExpQ)
 import Language.Haskell.TH.Quote (QuasiQuoter(..))

@@ -1,9 +1,7 @@
 {-# LANGUAGE MagicHash, GHCForeignImportPrim, UnliftedFFITypes, UnboxedTuples #-}
 
 module Main where
-import Prelude (fromInteger)
-import Data.Function (($))
-import System.IO (print)
+import Prelude
 -- Here we ensure that foreign imports with boxed Any-typed
 -- arguments and results work as expected. To test the
 -- lifted case we pass Int64s; to test the unlifted case

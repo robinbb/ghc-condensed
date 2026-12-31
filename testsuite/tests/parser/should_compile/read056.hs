@@ -3,7 +3,7 @@
 
 module Foo where
 
-import Data.Int (Int)
+import Prelude
 
 class C a
 instance C Int

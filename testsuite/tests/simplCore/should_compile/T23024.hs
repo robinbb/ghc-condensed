@@ -1,7 +1,7 @@
 {-# OPTIONS_GHC -fspecialize-aggressively -fexpose-all-unfoldings  #-}
 module T23024 (testPolyn) where
 
-import Prelude (Double)
+import Prelude
 
 import T23024a
 

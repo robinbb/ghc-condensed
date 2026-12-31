@@ -1,9 +1,7 @@
 
 module T13747 where
 
-import Data.Char (Char)
-import Data.Int (Int)
-import Prelude (Double)
+import Prelude
 
 import Data.Kind (Type)
 

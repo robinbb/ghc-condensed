@@ -7,22 +7,7 @@
 
 module Properties (properties, pProduct2, pProduct3) where
 
-import Prelude (fromInteger)
-
-import Data.List (cycle, length, map)
-import Data.Maybe (Maybe)
-import Data.Either (Either)
-import Data.Bool (Bool(True))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord)
-import Data.Enum (Enum(toEnum))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Double, Floating(sqrt), Integral(mod), Num((+)), Real,
-                RealFrac(round), error)
+import Prelude
 
 import Data.Hashable (Hashable, hash, hashByteArray, hashPtr,
          Hashed, hashed, unhashed, hashWithSalt)

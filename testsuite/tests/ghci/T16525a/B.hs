@@ -1,6 +1,5 @@
 module B where
 
-import Data.Int (Int)
-import Data.String (String)
+import Prelude
 
 data Value = Value String Int

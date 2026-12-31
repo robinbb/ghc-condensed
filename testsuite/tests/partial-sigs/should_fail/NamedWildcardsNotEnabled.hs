@@ -1,11 +1,7 @@
 {-# LANGUAGE Haskell2010 #-}
 module NamedWildcardsNotEnabled where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Bool (not)
+import Prelude
 
 foo :: _a -> _b
 foo x = not x

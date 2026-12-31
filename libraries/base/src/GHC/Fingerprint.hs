@@ -8,32 +8,17 @@ module GHC.Fingerprint (
         fingerprintFingerprints,
         getFileHash
    ) where
-import GHC.Internal.Control.Monad ((>>=), (>>))
 
 
 import qualified GHC.Essentials as Rebindable
 
 
 import GHC.Internal.Fingerprint
-import Data.Function (($))
-import Control.Monad (return, when)
-import Data.Bool (not, (&&))
-import Data.List ((++))
-import Data.Maybe (Maybe (Nothing, Just))
-import Data.Int (Int)
+import Prelude
+import Control.Monad (when)
 import Data.Word (Word8)
-import Data.Eq ((/=))
-import Text.Show (show)
-import System.IO
-       (   IO,
-           FilePath,
-           IOMode (ReadMode),
-           withBinaryFile,
-           hGetBuf,
-           hIsEOF
-       )
+import System.IO (IOMode (ReadMode), withBinaryFile, hGetBuf, hIsEOF)
 import Foreign.Ptr (Ptr)
-import GHC.Err (errorWithoutStackTrace)
 
 -- | Computes the hash of a given file.
 -- This function runs in constant memory.

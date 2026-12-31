@@ -33,9 +33,7 @@ module System.Win32.Semaphore
     , releaseSemaphore
     ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 import System.Win32.File
 import System.Win32.Types

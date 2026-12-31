@@ -1,10 +1,7 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnliftedNewtypes #-}
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import System.IO (print)
-import Prelude (Num((+), (-)), fromIntegral)
+import Prelude
 import GHC.Exts (Int#)
 import GHC.Types
 

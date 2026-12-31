@@ -1,9 +1,4 @@
-import Prelude (fromInteger)
-import Data.List (length, map, sum)
-import Data.Function (($))
-import Data.Int (Int)
-import System.IO (print)
-import Prelude (Num((+)), ($!))
+import Prelude
 import Data.Array.Unboxed
 
 main = do

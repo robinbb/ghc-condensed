@@ -1,7 +1,7 @@
 {-# LANGUAGE DeriveAnyClass #-}
 module T14332 where
 
-import Text.Show (Show)
+import Prelude
 
 import Data.Kind
 

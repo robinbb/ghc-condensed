@@ -4,12 +4,7 @@
 
 module T13822 where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.Maybe (Maybe(Nothing))
-import Data.Bool (Bool(False))
-import Data.Int (Int)
+import Prelude
 
 import Data.Kind
 

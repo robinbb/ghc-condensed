@@ -1,11 +1,7 @@
 
 module UnpackedSums8 where
 
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Data.Int (Int)
-import Data.Word (Word)
+import Prelude
 
 -- Unpack a sum of 100 ints in each constructor
 data Unpackee

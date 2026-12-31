@@ -1,7 +1,7 @@
 
 module T23445 where
 
-import Data.Int (Int)
+import Prelude
 
 data GADT a where
   IsUnit :: GADT ()

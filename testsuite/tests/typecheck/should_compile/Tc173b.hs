@@ -1,7 +1,7 @@
 {-# LANGUAGE UndecidableInstances #-}
 module Tc173b where
 
-import Data.Maybe (Maybe(Just))
+import Prelude
 
 import Tc173a
 

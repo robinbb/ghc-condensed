@@ -5,10 +5,7 @@
 
 module TH_spliceE6 where
 
-import Data.Maybe (Maybe(Just))
-import Data.Either (Either(Left))
-import Data.Bool (Bool(True))
-import Data.Char (Char)
+import Prelude
 
 a = $( (\b' -> [| b' |]) True )
 b = $( (\m -> [| m |]) (Just 'm') )

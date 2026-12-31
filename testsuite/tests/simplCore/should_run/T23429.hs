@@ -1,10 +1,5 @@
 {-# OPTIONS_GHC -fno-specialise-incoherents #-}
-import Control.Monad ((>>))
-import Data.Maybe (Maybe(Just))
-import Data.Function (($))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import System.IO (IO, putStrLn)
+import Prelude
 class C a where
   op :: a -> String
 

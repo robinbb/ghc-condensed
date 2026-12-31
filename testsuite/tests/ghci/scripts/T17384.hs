@@ -1,7 +1,6 @@
 module T17384 where
 
-import Data.Maybe (Maybe)
-import Data.Bool (Bool)
+import Prelude
 
 import Data.Kind
 

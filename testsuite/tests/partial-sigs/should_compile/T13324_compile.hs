@@ -2,7 +2,7 @@
 {-# LANGUAGE StandaloneDeriving #-}
 module T13324_compile where
 
-import Text.Show (Show)
+import Prelude
 
 data Option a = None | Some a
 

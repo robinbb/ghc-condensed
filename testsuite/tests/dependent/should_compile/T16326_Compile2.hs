@@ -1,7 +1,7 @@
 {-# LANGUAGE TypeApplications #-}
 module T16326_Compile2 where
 
-import Data.Bool (Bool)
+import Prelude
 
 import Data.Kind
 

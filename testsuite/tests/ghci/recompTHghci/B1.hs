@@ -1,6 +1,6 @@
 {-# LANGUAGE TemplateHaskell #-}
 module B where
 
-import System.IO (print)
+import Prelude
 
 b = [| print 0 |]

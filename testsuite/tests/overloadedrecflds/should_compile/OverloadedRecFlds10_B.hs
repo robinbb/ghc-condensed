@@ -1,7 +1,6 @@
 module OverloadedRecFlds10_B (F(..)) where
 
-import Data.Bool (Bool)
-import Data.Int (Int)
+import Prelude
 
 import OverloadedRecFlds10_A hiding (foo)
 

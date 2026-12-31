@@ -1,12 +1,6 @@
 module DerivedRules where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.List (concat, foldl, map, (++))
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 import Type_defs ()
 

@@ -7,11 +7,7 @@
 
 module ShouldCompile where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True))
-import Data.Int (Int)
-import Prelude (Num((+)), error)
+import Prelude
 
 bar :: Bool -> Int
 bar x = case (case x of { True -> (# 2,3 #); False -> error "urk" }) of

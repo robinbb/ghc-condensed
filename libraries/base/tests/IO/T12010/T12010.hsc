@@ -1,10 +1,6 @@
 module Main where
-import Prelude (fromInteger)
-import Data.Either (Either(Left, Right))
-import Data.Function (($))
-import System.IO (IO, print)
+import Prelude
 import Control.Exception
-import Control.Monad
 import Foreign.C.Types
 import Foreign.Marshal.Alloc
 import GHC.IO.FD

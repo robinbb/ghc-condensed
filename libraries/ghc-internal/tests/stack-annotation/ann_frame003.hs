@@ -1,10 +1,5 @@
 
-import GHC.Internal.Base ((>>))
-import GHC.Internal.Num (fromInteger)
-import Data.Function (($))
-import Data.Int (Int)
-import System.IO (IO, print)
-import Prelude (Num((*), (+)))
+import Prelude
 import TestUtils
 
 hello :: Int -> Int -> Int

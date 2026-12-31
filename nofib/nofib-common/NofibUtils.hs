@@ -2,16 +2,9 @@
 
 module NofibUtils where
 
-import Prelude (fromInteger)
-
-import Control.Applicative (Applicative(pure))
-import Data.Int (Int)
-import Data.String (String)
-import System.IO (IO)
-import Prelude (Num((*), (+)))
+import Prelude
 
 import Data.Char (ord)
-import Data.List (foldl')
 
 -- | A very simple hash function so that we don't have to store and compare
 -- huge output files.

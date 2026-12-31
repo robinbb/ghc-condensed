@@ -1,10 +1,7 @@
 
 module ShouldCompile where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 import Control.Monad.ST
 import Data.STRef

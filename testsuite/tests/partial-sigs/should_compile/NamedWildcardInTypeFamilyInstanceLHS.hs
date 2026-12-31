@@ -2,7 +2,7 @@
 {-# LANGUAGE NamedWildCards #-}
 module NamedWildcardInTypeFamilyInstanceLHS where
 
-import Data.Int (Int)
+import Prelude
 
 type family F a where
   F _t = Int

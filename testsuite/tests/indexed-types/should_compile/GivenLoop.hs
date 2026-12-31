@@ -1,8 +1,7 @@
 
 module GivenLoop where
 
-import Data.Maybe (Maybe(Nothing))
-import Prelude (type (~))
+import Prelude
 
 type family UnMaybe a where
   UnMaybe (Maybe b) = b

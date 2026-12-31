@@ -1,12 +1,7 @@
 module Postscript(Output, draw)where
-import Data.List ((++))
-import Data.Function ((.))
-import Data.Eq (Eq((/=), (==)))
-import Data.String (String)
-import Text.Show (ShowS, showChar, showString, shows)
+import Prelude
 import Vectors
 import EdgePlate
-import Prelude (error)
 -- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 -- Postscript driver for hiddenline program
 -- Last update 14 Januari 92

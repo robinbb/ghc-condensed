@@ -3,7 +3,7 @@
 
 module T3943 where
 
-import Data.List ((++))
+import Prelude
 
 -- Note that 'r' is used, in the view pattern
 -- The bug was that 'r' was reported unused

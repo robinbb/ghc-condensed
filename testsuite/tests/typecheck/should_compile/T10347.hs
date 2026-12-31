@@ -1,6 +1,6 @@
 module T10347 (N, mkN, mkSum) where
 
-import Data.Int (Int)
+import Prelude
 
 import Data.Coerce
 import Data.Monoid (Sum(Sum))

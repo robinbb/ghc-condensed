@@ -3,10 +3,7 @@
 
 module Main (main) where
 
-import Data.Eq (Eq((==)))
-import System.IO (IO, print)
-
-import GHC.Exts
+import Prelude
 
 
 data D a = MkD

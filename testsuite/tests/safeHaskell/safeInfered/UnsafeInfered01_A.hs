@@ -1,7 +1,7 @@
 -- | Trivial Unsafe Module
 module UnsafeInfered01_A where
 
-import System.IO (IO)
+import Prelude
 
 import System.IO.Unsafe
 

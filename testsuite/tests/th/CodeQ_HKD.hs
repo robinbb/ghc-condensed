@@ -2,7 +2,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 
 module CodeQ_HKD where
-import Prelude (fromInteger)
+import Prelude
 import GHC.Exts
 import Data.Kind
 import Language.Haskell.TH hiding (Type)

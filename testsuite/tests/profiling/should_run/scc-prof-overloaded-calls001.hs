@@ -13,9 +13,7 @@
 
 module Main where
 
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
+import Prelude
 
 {-# NOINLINE invoke #-}
 invoke :: Show a => (Show [a] => [a] -> String) -> a -> String

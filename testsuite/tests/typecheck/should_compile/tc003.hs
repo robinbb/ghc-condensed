@@ -1,8 +1,6 @@
 module ShouldSucceed where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True))
+import Prelude
 
 -- This is a somewhat surprising program.
 -- It shows up the monomorphism restriction, *and* ambiguity resolution!

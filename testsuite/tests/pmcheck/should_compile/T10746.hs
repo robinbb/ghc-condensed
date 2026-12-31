@@ -2,8 +2,7 @@
 
 module Test where
 
-import Data.Bool (Bool)
-import Data.Int (Int)
+import Prelude
 
 -- Non-exhaustive (missing True & False)
 test :: Bool -> Int

@@ -2,14 +2,7 @@
 
 module T10828 where
 
-import Control.Monad (fail, (>>=))
-
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool)
-import Data.Function (($))
-import Control.Monad (Monad(return, (>>)))
-import Data.Int (Int)
-import Prelude (type (~))
+import Prelude
 
 import Language.Haskell.TH hiding (Type)
 import System.IO

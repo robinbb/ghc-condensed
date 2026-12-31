@@ -1,6 +1,5 @@
 -- !!! Correct Class import (explicit member list)
 module M where
-import Data.Eq ((==))
-import Prelude(Eq((/=)))
+import Prelude
 x = 'a' == 'b'
 y = 'a' /= 'b'

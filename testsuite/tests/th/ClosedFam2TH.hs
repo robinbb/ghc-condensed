@@ -2,12 +2,7 @@
 
 module ClosedFam2 where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Nothing))
-import Data.Bool (Bool(False))
-import Control.Monad (Monad(return))
-import Data.Int (Int)
+import Prelude
 
 import Language.Haskell.TH
 

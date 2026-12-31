@@ -1,6 +1,6 @@
 module T18118A where
 
-import Prelude (undefined)
+import Prelude
 
 myfun :: a
 myfun = undefined

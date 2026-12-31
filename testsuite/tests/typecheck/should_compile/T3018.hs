@@ -5,10 +5,9 @@
 
 module T3018 where
 
-import Prelude (undefined)
+import Prelude
 
 import Data.Kind (Type)
-import Control.Monad
 
 -- minimal Data/Rep classes
 data Rep (ctx :: Type -> Type) a

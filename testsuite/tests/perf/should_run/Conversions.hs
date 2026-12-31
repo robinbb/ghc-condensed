@@ -4,15 +4,7 @@
 -- Word, Double, etc) doesn't allocate.
 module Main (main) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger, fromRational)
-
-import Data.Bool (otherwise)
-import Data.Ord (Ord((<)))
-import System.IO (IO, print)
-import Prelude (Double, Float, Floating, Num((+)), fromIntegral)
-
-import Data.Word
+import Prelude
 
 -- Repeatedly convert Words to Doubles
 loop :: Floating a => Word -> a

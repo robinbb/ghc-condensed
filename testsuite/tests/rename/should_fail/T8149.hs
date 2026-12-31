@@ -2,8 +2,7 @@
 
 module T8149 where
 
-import Data.Bool (Bool(True))
-import Prelude (seq)
+import Prelude
 
 import Control.Monad.Trans.Writer (WriterT, runWriterT)
 

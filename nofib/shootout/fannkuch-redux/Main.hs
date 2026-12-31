@@ -9,21 +9,11 @@
 -}
 {-# LANGUAGE BangPatterns #-}
 
-import Prelude (fromInteger, negate, maybe, error)
-import Data.List (product, scanl, (++), (!!))
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(max, min, (<), (<=), (>=)))
-import Data.Monoid (Monoid(mappend, mconcat, mempty))
-import Text.Read (read)
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
-import Prelude (Integral(quot, quotRem), Num((*), (+), (-)), fromIntegral)
+import Prelude
 import Control.Concurrent
 import Control.Monad
 import System.Environment
 import Foreign hiding (rotate)
-import Data.Semigroup
 import qualified Data.List.NonEmpty as NE
 
 type Perm = Ptr Word8

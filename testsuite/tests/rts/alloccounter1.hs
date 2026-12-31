@@ -1,10 +1,6 @@
 module Main where
 
-import Prelude (fromInteger, maybe, error)
-
-import Data.Eq (Eq((==)))
-import System.IO (print)
-import Prelude (Num((-)))
+import Prelude
 
 import Control.Exception
 import Control.Monad

@@ -7,16 +7,7 @@ module System.Posix.Process.Internals (
        pPrPr_disableITimers, c_execvpe,
        decipherWaitStatus, ProcessStatus(..) ) where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Nothing))
-import Data.Bool (Bool)
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord)
-import Text.Show (Show)
-import System.IO (IO)
-import Prelude (fromIntegral)
+import Prelude
 
 import Foreign
 import Foreign.C

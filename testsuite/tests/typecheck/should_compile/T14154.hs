@@ -2,8 +2,7 @@
 
 module T14154 where
 
-import System.IO (print)
-import Prelude (undefined)
+import Prelude
 
 newtype Ran g h a
   = MkRan (forall b. (a -> g b) -> h b)

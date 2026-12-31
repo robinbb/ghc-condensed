@@ -1,7 +1,6 @@
 module T23074 where
 
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 import Data.Semigroup
 

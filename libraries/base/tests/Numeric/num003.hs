@@ -2,14 +2,7 @@
 --
 module Main(main) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Text.Read (ReadS)
-import Text.Show (Show(show))
-import System.IO (print)
-import Prelude (Integer, Integral(div))
+import Prelude
 
 import Numeric
 import Data.Char

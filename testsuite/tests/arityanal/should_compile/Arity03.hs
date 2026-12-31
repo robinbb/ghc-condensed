@@ -1,10 +1,6 @@
 module F3 where
 
-import Prelude (fromInteger)
-
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Prelude (Num((*), (-)))
+import Prelude
 
 fac :: Int -> Int
 fac x = if (x==0) then 1

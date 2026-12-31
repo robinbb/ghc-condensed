@@ -1,4 +1,4 @@
 :l T16700.hs
-:break 9
+:break 4
 :main
 :forward x

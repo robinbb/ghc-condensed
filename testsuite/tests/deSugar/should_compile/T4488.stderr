@@ -1,16 +1,16 @@
-T4488.hs:14:11: error: [GHC-04214]
+T4488.hs:11:11: error: [GHC-04214]
     Call of fromIntegral :: Int -> Int
       converts a type to itself: omit it
 
-T4488.hs:20:11: error: [GHC-04214]
+T4488.hs:17:11: error: [GHC-04214]
     Call of toInteger :: Integer -> Integer
       converts a type to itself: omit it
 
-T4488.hs:26:11: error: [GHC-04214]
+T4488.hs:23:11: error: [GHC-04214]
     Call of toRational :: Rational -> Rational
       converts a type to itself: omit it
 
-T4488.hs:32:11: error: [GHC-04214]
+T4488.hs:29:11: error: [GHC-04214]
     Call of realToFrac :: Float -> Float
       converts a type to itself: omit it
 

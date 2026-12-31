@@ -1,7 +1,7 @@
 
 module Main where
 
-import System.IO (print)
+import Prelude
 
 $( do let h x = x
           foo = [| \x -> $(h [| x |]) |]

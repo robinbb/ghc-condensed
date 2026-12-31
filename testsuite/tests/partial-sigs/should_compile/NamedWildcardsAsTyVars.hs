@@ -8,12 +8,7 @@
 
 module NamedWildcardsAsTyVars where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False))
-import Data.Int (Int)
-import Data.String (String)
-import Prelude (Num((*)))
+import Prelude
 
 type Synonym _a = _a -> _a
 

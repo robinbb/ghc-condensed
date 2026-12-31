@@ -1,10 +1,6 @@
 module Main (main) where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import System.IO (IO, print)
-import Prelude (Num((+)))
+import Prelude
 
 import Data.Array.Unboxed
 

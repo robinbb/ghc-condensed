@@ -3,7 +3,7 @@
 
 module Main where
 
-import System.IO (IO)
+import Prelude
 
 main :: IO ()
 main = foo

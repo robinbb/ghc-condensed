@@ -4,8 +4,7 @@
 module T10507 where
 
 import Data.Type.Equality ( (:~:)(Refl) )
-import Prelude (Maybe(..), undefined)
-import Prelude (error)
+import Prelude
 import GHC.TypeLits ( Nat, type (<=))
 
 data V (n::Nat)

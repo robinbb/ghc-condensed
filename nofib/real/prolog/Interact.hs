@@ -6,17 +6,8 @@
 --
 module Interact(Interactive, skip, end, readln, writeln, readch) where
 
-import Prelude (fromInteger, maybe, error)
+import Prelude
 
-import Data.List (dropWhile, reverse, takeWhile, (++))
-import Data.Bool (Bool, otherwise, (&&), (||))
-import Data.Char (Char)
-import Data.Function ((.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import Data.String (String)
-import Prelude (Num((+), (-)))
 import qualified Data.List.NonEmpty as NE
 
 -- The functions defined in this module provide basic facilities for

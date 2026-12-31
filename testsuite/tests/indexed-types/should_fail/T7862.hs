@@ -5,8 +5,7 @@
 
 module T7862 where
 
-import Prelude (Num((+), (*), abs, signum, fromInteger, negate), undefined)
-import Prelude (error)
+import Prelude
 
 type family Scalar t
 

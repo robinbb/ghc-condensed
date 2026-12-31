@@ -4,8 +4,7 @@
 
 module ShouldCompile where
 
-import Prelude (undefined)
-import Prelude (error)
+import Prelude
 
 infix 2 |-, |+
 

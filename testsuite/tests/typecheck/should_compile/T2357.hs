@@ -1,8 +1,7 @@
 
 module Foo where
 
-import Data.Bool (Bool(True))
-import Text.Read (Read, read)
+import Prelude
 
 f :: Read a => a
 -- f gets a polymorphic type because the pattern binding

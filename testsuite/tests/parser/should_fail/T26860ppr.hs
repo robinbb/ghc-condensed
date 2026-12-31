@@ -2,11 +2,7 @@
 
 module T26860ppr where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Int (Int)
+import Prelude
 
 -- Test that the error message containing the string literal is well-formatted.
 -- See also: parser/should_fail/MultilineStringsError

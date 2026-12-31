@@ -3,8 +3,7 @@
 
 module T17792 where
 
-import Data.Bool (Bool)
-import Data.Word (Word)
+import Prelude
 
 class C a where
   m :: a

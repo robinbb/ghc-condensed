@@ -1,8 +1,7 @@
 
 module T3640 where
 
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 data Record = Record { f1, f2, f3 :: Int }
 

@@ -1,7 +1,7 @@
 {-# LANGUAGE CPP #-}
 module T10869A (writeMsg) where
 
-import System.IO (IO, putStrLn)
+import Prelude
 
 writeMsg :: IO ()
 #if defined(__GLASGOW_HASKELL__)

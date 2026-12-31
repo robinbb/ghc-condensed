@@ -1,10 +1,6 @@
 module T8470 where
 
-import Control.Monad ((>>))
-
-import Control.Monad (Monad(return))
-import System.IO (IO)
-import Prelude (undefined)
+import Prelude
 
 data User
 type family MethodResult ev

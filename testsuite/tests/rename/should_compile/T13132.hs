@@ -1,6 +1,6 @@
 module Bug where
 
-import Data.Function ((.))
+import Prelude
 
 newtype ContT r m a = ContT { runContT :: (a -> m r) -> m r }
 

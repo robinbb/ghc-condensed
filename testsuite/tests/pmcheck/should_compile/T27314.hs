@@ -1,9 +1,6 @@
 module T27314 where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Int (Int)
+import Prelude
 
 data Box = Box { unBox :: Maybe Int }
 

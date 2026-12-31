@@ -1,8 +1,7 @@
 {-# LANGUAGE CPP #-}
 module Main where
 
-import Control.Applicative (Applicative(pure))
-import System.IO (IO)
+import Prelude
 
 main :: IO ()
 main = pure ()

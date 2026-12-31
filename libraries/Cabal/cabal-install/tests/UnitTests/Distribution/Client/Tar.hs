@@ -2,18 +2,7 @@ module UnitTests.Distribution.Client.Tar
   ( tests
   ) where
 
-import Control.Monad ((>>=))
-
-import Data.List ((++))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False))
-import Data.Char (Char)
-import Data.Function (id, ($))
-import Control.Monad (Monad(return, (>>)))
-import Data.Eq (Eq((/=)))
-import Data.String (String)
-import System.IO (FilePath)
-import Prelude (error)
+import Prelude
 
 import Codec.Archive.Tar
   ( foldEntries

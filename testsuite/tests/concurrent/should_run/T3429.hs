@@ -1,5 +1,4 @@
-import Prelude (fromInteger)
-import Data.Function (($))
+import Prelude
 import Control.Monad
 import Control.Concurrent
 import Control.Exception

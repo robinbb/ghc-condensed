@@ -4,7 +4,7 @@
 -- | Trusted library that unsafe plugins can use
 module SafeLang17_A where
 
-import Data.Bool (Bool(True))
+import Prelude
 
 class Pos a where
     res :: a -> Bool

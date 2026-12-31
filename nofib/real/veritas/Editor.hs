@@ -1,9 +1,6 @@
 module Editor where
 
-import Data.List ((++))
-import Data.Bool (otherwise)
-import Data.Eq (Eq((==)))
-import Data.String (String)
+import Prelude hiding (exp)
 
 import Core_datatype ()
 import Kernel ()

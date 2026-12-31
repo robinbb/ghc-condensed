@@ -5,8 +5,7 @@
 {-# LANGUAGE UnliftedNewtypes #-}
 module Types (Foo(..)) where
 
-import Data.Eq (Eq)
-import Text.Show (Show)
+import Prelude
 
 import Language.Haskell.TH.Syntax hiding (newName)
 

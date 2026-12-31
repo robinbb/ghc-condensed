@@ -4,7 +4,7 @@
 
 module T25066 (g) where
 
-import Text.Show (Show)
+import Prelude
 
 import Control.Exception
 

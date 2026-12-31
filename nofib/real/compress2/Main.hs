@@ -5,14 +5,7 @@
 module Main (main)
 where
 
-import Prelude (fromInteger)
-
-import Data.List (length, take, (++))
-import Data.Tuple (fst, snd)
-import Data.Bool (Bool(True))
-import Data.Function (($), (.))
-import Data.Enum (Enum(toEnum))
-import Prelude (Integral(mod), Num((+), (-)))
+import Prelude
 
 import Encode
 import WriteRoutines

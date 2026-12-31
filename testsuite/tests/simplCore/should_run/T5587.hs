@@ -4,13 +4,8 @@
 
 module Main(main) where
 
-import Prelude (fromInteger, maybe)
+import Prelude
 
-import Data.List (map)
-import Data.Bool (Bool)
-import Data.Function (id, ($))
-import System.IO (print)
-import Prelude (error, seq)
 import qualified Data.List.NonEmpty as NE
 
 hiddenError = error "hidden error"

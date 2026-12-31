@@ -2,7 +2,7 @@
 {-# LANGUAGE TypeOperators #-}
 module T13333 where
 
-import Data.Maybe (Maybe(Just, Nothing))
+import Prelude
 
 import Data.Kind (Type, Constraint)
 import Data.Data

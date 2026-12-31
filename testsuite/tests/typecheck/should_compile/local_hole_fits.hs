@@ -1,4 +1,4 @@
-import Prelude (Show, error, IO())
+import Prelude
 
 _head :: [a] -> a
 _head (_x:_xs) = _

@@ -1,6 +1,6 @@
 module Test.Calendar.ClipDatesRef where
 
-import Data.String (String)
+import Prelude
 
 clipDatesYearAndDayRef :: [String]
 clipDatesYearAndDayRef =

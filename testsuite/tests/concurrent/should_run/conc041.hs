@@ -1,9 +1,6 @@
 module Main where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import System.IO (putStr)
+import Prelude
 
 import GHC.Conc
 

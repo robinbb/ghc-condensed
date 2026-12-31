@@ -1,7 +1,5 @@
 
-import Prelude (fromInteger)
-import Text.Show (Show(show))
-import System.IO (putStrLn)
+import Prelude
 (|..) :: a -> a -> a
 _ |.. y = y
 

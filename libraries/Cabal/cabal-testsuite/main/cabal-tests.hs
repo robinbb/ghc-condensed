@@ -1,17 +1,6 @@
 {-# LANGUAGE TypeApplications         #-}
 
-import Prelude (fromInteger, fromRational)
-import Data.Bool (Bool(True), otherwise, (&&))
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>=)))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mempty))
-import Text.Show (Show(show))
-import Prelude (Double, Fractional((/)), Num((+), (-)), error, realToFrac,
-                (^))
+import Prelude
 import Test.Cabal.Workdir
 import Test.Cabal.Script
 import Test.Cabal.Server

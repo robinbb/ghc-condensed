@@ -1,9 +1,4 @@
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import System.IO (print)
-import Prelude (Integer, seq)
+import Prelude
 import System.Mem.StableName
 import System.Mem
 

@@ -6,10 +6,7 @@
 
 module HasKey where
 
-import Prelude (error)
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare))
+import Prelude
 
 class Ord key => HasKey x key | x -> key where
    toKey :: x -> key

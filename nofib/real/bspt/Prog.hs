@@ -1,9 +1,7 @@
 module Prog(prog) where
 
 
-import Data.List (lines, (++))
-import Data.Eq (Eq((==)))
-import Data.String (String)
+import Prelude
 
 -- Program module - defines the program expression
 
@@ -12,7 +10,6 @@ import Init (initialiseMouse,initialiseScreen)
 import Interpret (interpret)
 import Input (operationsBatch)
 import BSPT (buildBSPT)
-import Prelude (error)
 
 
 

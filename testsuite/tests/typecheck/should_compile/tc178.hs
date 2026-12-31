@@ -5,8 +5,7 @@
 
 module ShouldCompile where
 
-import Data.Bool (Bool)
-import Prelude (undefined)
+import Prelude
 
 type TypeRep = ()
 

@@ -1,7 +1,6 @@
 module T21092 where
 
-import Data.Bool (Bool)
-import Data.Int (Int)
+import Prelude
 
 import Data.Kind
 

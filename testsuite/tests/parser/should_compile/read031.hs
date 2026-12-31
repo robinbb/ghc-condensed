@@ -2,8 +2,7 @@
 
 module ShouldCompile where
 
-import Data.Bool (Bool(True), (&&))
-import Prelude (error)
+import Prelude
 
 infix 2 --+, -->
 

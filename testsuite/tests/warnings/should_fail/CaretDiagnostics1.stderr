@@ -1,4 +1,4 @@
-CaretDiagnostics1.hs:(16,3)-(18,16): error: [GHC-83865]
+CaretDiagnostics1.hs:(8,3)-(10,16): error: [GHC-83865]
     • Couldn't match expected type ‘IO a1’ with actual type ‘Int’
     • In a stmt of a 'do' block:
         10000000000000000000000000000000000000 + 2 + (3 :: Int)
@@ -11,66 +11,65 @@ CaretDiagnostics1.hs:(16,3)-(18,16): error: [GHC-83865]
                  pure ("this is not an IO" + ())
             where
                 _ = case id of "γηξ" -> () '0'
-   |
-16 |   10000000000000000000000000000000000000 +
-   |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^...
+  |
+8 |   10000000000000000000000000000000000000 +
+  |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^...
 
-CaretDiagnostics1.hs:19:9-27: error: [GHC-83865]
-    • Couldn't match type ‘[GHC.Internal.Types.Char]’ with ‘()’
+CaretDiagnostics1.hs:11:9-27: error: [GHC-83865]
+    • Couldn't match type ‘[Char]’ with ‘()’
       Expected: ()
-        Actual: GHC.Internal.Base.String
+        Actual: String
     • In the first argument of ‘(+)’, namely ‘"this is not an IO"’
       In the first argument of ‘pure’, namely
         ‘("this is not an IO" + ())’
       In a stmt of a 'do' block: pure ("this is not an IO" + ())
    |
-19 |   pure ("this is not an IO" + (            ))
+11 |   pure ("this is not an IO" + (            ))
    |         ^^^^^^^^^^^^^^^^^^^
 
-CaretDiagnostics1.hs:24:7-11: error: [GHC-83865]
+CaretDiagnostics1.hs:16:7-11: error: [GHC-83865]
     • Couldn't match type: a0 -> a0
-                     with: [GHC.Internal.Types.Char]
+                     with: [Char]
       Expected: a0 -> a0
-        Actual: GHC.Internal.Base.String
+        Actual: String
     • In the pattern: "γηξ"
       In a case alternative: "γηξ" -> () '0'
       In the expression: case id of "γηξ" -> () '0'
    |
-24 |       "γηξ" -> (
+16 |       "γηξ" -> (
    |       ^^^^^
 
-CaretDiagnostics1.hs:(24,16)-(25,13): error: [GHC-83865]
-    • Couldn't match expected type ‘GHC.Internal.Types.Char -> t0’
-                  with actual type ‘()’
+CaretDiagnostics1.hs:(16,16)-(17,13): error: [GHC-83865]
+    • Couldn't match expected type ‘Char -> t0’ with actual type ‘()’
     • The function ‘()’ is applied to one visible argument,
         but its type ‘()’ has none
       In the expression: () '0'
       In a case alternative: "γηξ" -> () '0'
    |
-24 |       "γηξ" -> (
+16 |       "γηξ" -> (
    |                ^...
 
-CaretDiagnostics1.hs:28:7-8: error: [GHC-83865]
+CaretDiagnostics1.hs:20:7-8: error: [GHC-83865]
     • Couldn't match expected type ‘Int’ with actual type ‘()’
     • In the expression: ()
       In an equation for ‘fóo’: fóo = ()
    |
-28 | fóo = ()
+20 | fóo = ()
    |       ^^
 
-CaretDiagnostics1.hs:31:17-18: error: [GHC-83865]
+CaretDiagnostics1.hs:23:17-18: error: [GHC-83865]
     • Couldn't match expected type ‘Int’ with actual type ‘()’
     • In the expression: ()
       In an equation for ‘tabby’: tabby = ()
    |
-31 | tabby =         ()
+23 | tabby =         ()
    |                 ^^
 
-CaretDiagnostics1.hs:34:25-26: error: [GHC-83865]
+CaretDiagnostics1.hs:26:25-26: error: [GHC-83865]
     • Couldn't match expected type ‘Int’ with actual type ‘()’
     • In the expression: ()
       In an equation for ‘tabby2’: tabby2 = ()
    |
-34 | tabby2 =                ()
+26 | tabby2 =                ()
    |                         ^^
 

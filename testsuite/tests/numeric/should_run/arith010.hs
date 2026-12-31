@@ -1,8 +1,6 @@
 --      Tests enumerations
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import System.IO (print)
+import Prelude
 main = do
         print [1..10]
         print [1,3..10]

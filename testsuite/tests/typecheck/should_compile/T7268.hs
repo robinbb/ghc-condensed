@@ -1,7 +1,6 @@
 module T7268 where
 
-import Data.Bool (Bool)
-import Prelude (error)
+import Prelude
 
 data X = X { a :: forall a . a -> Bool }
 

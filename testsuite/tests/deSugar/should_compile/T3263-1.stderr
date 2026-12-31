@@ -1,5 +1,5 @@
 
-T3263-1.hs:33:3: error: [GHC-81995]
+T3263-1.hs:28:3: error: [GHC-81995]
     A do-notation statement discarded a result of type ‘Int’
     Suggested fix: Discard it explicitly by saying ‘_ <- nonNullM’
 

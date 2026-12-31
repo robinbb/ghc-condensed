@@ -1,12 +1,6 @@
 module Features.Feature150 ( main ) where
 
-import Control.Monad ((>>))
-
-import Data.Either (Either(Left, Right))
-import Data.Function (($))
-import Control.Applicative (Applicative((*>)))
-import Data.String (String)
-import Prelude (error)
+import Prelude
 
 import           Control.Monad.Identity
 import           Test.Tasty

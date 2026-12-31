@@ -2,18 +2,7 @@ Compute digits of e
 Due to John Hughes, Aug 2001
 
 > module Main where
-> import Prelude (error, maybe)
-> import Prelude (fromInteger)
-> import Data.List (concat, iterate, map, take, (++))
-> import Data.Bool (otherwise)
-> import Data.Function (($), (.))
-> import Data.Eq (Eq((==)))
-> import Data.Int (Int)
-> import Data.String (String)
-> import Text.Read (read)
-> import Text.Show (Show(show))
-> import System.IO (print)
-> import Prelude (Integral(div, mod), Num((*), (+)))
+> import Prelude
 > import System.Environment
 > import Control.Monad
 > import NofibUtils

@@ -1,8 +1,6 @@
 -- test for escaping Timeout exceptions, see #7719
 
-import Prelude (fromInteger)
-import Data.Function (($))
-import Prelude ((^))
+import Prelude
 import System.Timeout
 import Control.Monad
 import Control.Concurrent

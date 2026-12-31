@@ -1,7 +1,6 @@
 module Main where
 
-import Data.Function (($))
-import System.IO (IO)
+import Prelude
 
 import TestGen (tests)
 import Test.Tasty

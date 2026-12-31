@@ -2,13 +2,7 @@
 
 module T11010 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Int (Int)
-import Data.String (String)
-import Prelude (Num((+)), type (~))
+import Prelude
 
 data Expr a where
   Fun :: String -> (a -> b) -> (Expr a -> Expr b)

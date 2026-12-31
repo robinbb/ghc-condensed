@@ -46,8 +46,7 @@ module Control.Monad.STM (
         catchSTM
   ) where
 
-import Data.Function (($))
-import Control.Monad (Monad(return))
+import Prelude
 
 import GHC.Conc
 import GHC.Exts

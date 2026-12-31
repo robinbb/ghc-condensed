@@ -7,7 +7,7 @@
 
 module ShouldCompile where
 
-import Prelude (undefined)
+import Prelude
 
 -- Notice: T1 is a recursive type.
 -- Notice: the classes are recursive, too.

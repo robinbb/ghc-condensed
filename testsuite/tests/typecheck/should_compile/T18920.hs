@@ -1,7 +1,6 @@
 module T18920 where
 
-import Control.Monad (Monad)
-import Data.Int (Int)
+import Prelude
 
 import Data.Kind
 

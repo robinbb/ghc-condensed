@@ -2,15 +2,7 @@
 
 module Cls where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Control.Monad (Monad((>>)))
-import Control.Applicative (Applicative(pure))
-import Data.Int (Int)
-import Data.Word (Word)
-import Text.Show (Show)
-import System.IO (IO, print)
+import Prelude
 
 class HasConst a where constVal :: a
 

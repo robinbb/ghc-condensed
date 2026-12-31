@@ -2,8 +2,7 @@
 
 module T27386 ( resVar ) where
 
-import Data.Maybe (Maybe(Nothing))
-import Data.Function (id)
+import Prelude
 
 data ResultVar b = forall a. ResultVar (a -> b) (Maybe a)
 

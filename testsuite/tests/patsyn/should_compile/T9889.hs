@@ -1,7 +1,7 @@
 {-# LANGUAGE PatternSynonyms #-}
 module ShouldCompile where
 
-import Data.Bool (Bool(True))
+import Prelude
 
 pattern Id x = x
 

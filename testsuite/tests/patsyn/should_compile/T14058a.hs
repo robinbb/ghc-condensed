@@ -2,7 +2,7 @@
 {-# LANGUAGE TypeOperators #-}
 module T14058a (Sing(.., SCons)) where
 
-import Prelude (type (~))
+import Prelude
 
 data family Sing (a :: k)
 

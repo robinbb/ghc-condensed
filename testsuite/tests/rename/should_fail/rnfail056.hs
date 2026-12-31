@@ -4,8 +4,7 @@
 
 module Foo where
 
-import Data.Eq (Eq)
-import Prelude (fromInteger)
+import Prelude
 
 foo = (1,)
 

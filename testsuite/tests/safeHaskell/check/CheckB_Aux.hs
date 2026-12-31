@@ -3,12 +3,7 @@ module CheckB_Aux (
         trace
     ) where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Function (($))
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 import qualified Debug.Trace as D
 import qualified Data.ByteString.Lazy.Char8 as BS

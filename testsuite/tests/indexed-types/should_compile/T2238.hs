@@ -9,9 +9,7 @@
 
 module Foo where
 
-import Data.Bool (Bool)
-import Data.String (String)
-import Prelude (type (~))
+import Prelude
 
 data A
 data B

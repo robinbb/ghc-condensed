@@ -1,6 +1,6 @@
 -- !!! 500 defns chained together at the top-level
 module Main where
-import Prelude (undefined)
+import Prelude
 main = undefined
 a000 = a001
 a001 = a002

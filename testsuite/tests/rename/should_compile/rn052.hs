@@ -1,7 +1,7 @@
 
 module Rn052 where
 
-import Data.Bool (Bool(True))
+import Prelude
 
 import qualified Rn052Aux
 

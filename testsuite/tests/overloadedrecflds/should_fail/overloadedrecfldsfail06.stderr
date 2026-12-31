@@ -1,11 +1,11 @@
 [1 of 3] Compiling OverloadedRecFldsFail06_A ( OverloadedRecFldsFail06_A.hs, OverloadedRecFldsFail06_A.o )
 [2 of 3] Compiling Main             ( overloadedrecfldsfail06.hs, overloadedrecfldsfail06.o )
-overloadedrecfldsfail06.hs:19:22: error: [GHC-02256]
+overloadedrecfldsfail06.hs:16:22: error: [GHC-02256]
     Ambiguous record update with parent type constructor ‘U’.
     More than one type in scope has the field, and the type of an update does not choose between them.
     Qualify the field by its defining module, update a field only one of the types has, or build the value with a constructor.
 
-overloadedrecfldsfail06.hs:22:28: error: [GHC-02256]
+overloadedrecfldsfail06.hs:19:28: error: [GHC-02256]
     Ambiguous record update with parent type constructor ‘V’.
     More than one type in scope has the field, and the type of an update does not choose between them.
     Qualify the field by its defining module, update a field only one of the types has, or build the value with a constructor.

@@ -2,7 +2,7 @@ module Network.Socket.Cbits where
 
 #include "HsNet.h"
 
-import Prelude (fromInteger)
+import Prelude
 
 import Network.Socket.Imports
 

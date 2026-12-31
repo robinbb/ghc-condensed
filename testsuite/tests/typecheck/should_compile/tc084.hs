@@ -10,9 +10,7 @@
 module ShouldSucceed where
 
 
-import Data.Bool (Bool(True))
-import Data.Int (Int)
-import Prelude (Num((+), (-)))
+import Prelude
 
 g :: Num a => Bool -> a -> b -> a
 g b x _ = if b then x+x else x-x

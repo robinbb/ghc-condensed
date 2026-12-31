@@ -1,9 +1,6 @@
 module ShouldCompile where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Prelude (Float, Num((+)))
+import Prelude
 
 -- Strict field unpacking tests: compile with -O -funbox-strict-fields.
 

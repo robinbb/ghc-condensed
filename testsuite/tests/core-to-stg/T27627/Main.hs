@@ -1,7 +1,5 @@
 module Main where
-import Prelude (fromInteger)
-import Data.Int (Int)
-import System.IO (IO, print)
+import Prelude
 import Caller
 main :: IO ()
 main = print (a (1 :: Int))

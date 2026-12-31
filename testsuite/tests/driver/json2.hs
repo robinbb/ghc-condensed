@@ -1,6 +1,6 @@
 module JSON where
 
-import Data.Function (id)
+import Prelude
 
 foo :: a -> a
 foo = id

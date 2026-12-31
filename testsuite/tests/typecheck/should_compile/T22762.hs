@@ -2,7 +2,7 @@
 {-# LANGUAGE UndecidableInstances #-}
 module Bug where
 
-import Data.Bool (Bool)
+import Prelude
 
 import Data.Kind
 

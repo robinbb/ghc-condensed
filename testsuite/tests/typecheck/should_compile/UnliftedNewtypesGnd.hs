@@ -5,7 +5,7 @@
 
 module UnliftedNewtypesGnd where
 
-import Data.Bool (Bool)
+import Prelude
 
 import GHC.Exts (Int#,TYPE,RuntimeRep(IntRep),isTrue#,(==#))
 

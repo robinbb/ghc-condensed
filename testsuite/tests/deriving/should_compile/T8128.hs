@@ -2,9 +2,7 @@
 
 module T8128 where
 
-import Data.Bool (Bool)
-import Data.Int (Int)
-import Text.Show (Show)
+import Prelude
 
 data T a where
   MkT1 :: T Int

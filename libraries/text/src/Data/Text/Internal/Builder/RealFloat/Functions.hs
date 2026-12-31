@@ -14,14 +14,7 @@ module Data.Text.Internal.Builder.RealFloat.Functions
       roundTo
     ) where
 
-import Prelude (fromInteger)
-
-import Data.List (all, replicate)
-import Data.Bool (Bool(True), otherwise, (&&))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>=)))
-import Data.Int (Int)
-import Prelude (Integral(quot), Num((+), (-)), error, even)
+import Prelude
 
 roundTo :: Int -> [Int] -> (Int,[Int])
 roundTo d is =

@@ -1,7 +1,7 @@
 {-# LANGUAGE EmptyDataDecls #-}
 module T22717c() where
 
-import Data.Int (Int)
+import Prelude
 
 import T22717d
 

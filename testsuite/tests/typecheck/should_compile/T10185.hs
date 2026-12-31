@@ -1,8 +1,6 @@
 module T10185 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 import Data.Coerce
 import Data.Proxy

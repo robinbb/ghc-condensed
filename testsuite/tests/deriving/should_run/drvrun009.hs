@@ -2,13 +2,7 @@
 -- [Not strictly a 'deriving' issue]
 
 module Main( main ) where
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Data.Int (Int)
-import Text.Read (read)
-import Text.Show (Show(show))
-import System.IO (putStrLn)
-import Prelude (Num((+)))
+import Prelude
 import Data.Array
 
 bds :: ((Int,Int),(Int,Int))

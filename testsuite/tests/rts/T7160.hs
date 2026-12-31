@@ -1,7 +1,5 @@
 {-# LANGUAGE ForeignFunctionInterface, MagicHash #-}
-import Control.Monad ((>>), (>>=))
-import Control.Monad (Monad(return))
-import System.IO (IO)
+import Prelude
 import GHC.ForeignPtr
 import GHC.Ptr
 import System.Mem

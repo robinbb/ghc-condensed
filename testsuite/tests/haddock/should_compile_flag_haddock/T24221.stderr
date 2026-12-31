@@ -22,8 +22,8 @@
      []
      (Just
       ((,)
-       { T24221.hs:46:4 }
-       { T24221.hs:46:3 })))
+       { T24221.hs:45:4 }
+       { T24221.hs:45:3 })))
     (EpaCommentsBalanced
      []
      []))
@@ -42,7 +42,7 @@
   (Nothing)
   [(L
     (EpAnn
-     (EpaSpan { T24221.hs:3:1-23 })
+     (EpaSpan { T24221.hs:3:1-14 })
      []
      (EpaComments
       []))
@@ -59,120 +59,27 @@
        ((,,,)
         (EpTok
          (EpaSpan { <no location info> }))
-        (EpTok (EpaSpan { T24221.hs:3:18 }))
-        (EpTok (EpaSpan { T24221.hs:3:23 }))
+        (EpTok (EpaSpan { <no location info> }))
+        (EpTok (EpaSpan { <no location info> }))
         []))
       (NoSourceText)
       (UserWrittenImport))
      (L
       (EpAnn
-       (EpaSpan { T24221.hs:3:8-16 })
+       (EpaSpan { T24221.hs:3:8-14 })
        []
        (EpaComments
         []))
-      {HsModuleName: Data.Bool})
+      {HsModuleName: Prelude})
      (NoRawPkgQual)
      (NotBoot)
      (False)
      (NotQualified)
      (Nothing)
-     (Just
-      ((,)
-       (Exactly)
-       [(L
-         (EpAnn
-          (EpaSpan { T24221.hs:3:19-22 })
-          []
-          (EpaComments
-           []))
-         (IEThingAbs
-          (Nothing)
-          (L
-           (EpAnn
-            (EpaSpan { T24221.hs:3:19-22 })
-            []
-            (EpaComments
-             []))
-           (IEName
-            (NoExtField)
-            (L
-             (EpAnn
-              (EpaSpan { T24221.hs:3:19-22 })
-              (NameAnnTrailing
-               [])
-              (EpaComments
-               []))
-             (Unqual
-              {OccName: Bool}))))
-          (Nothing)))]))))
-  ,(L
-    (EpAnn
-     (EpaSpan { T24221.hs:4:1-21 })
-     []
-     (EpaComments
-      []))
-    (ImportDecl
-     (XImportDeclPass
-      (EpAnnImportDecl
-       (EpTok
-        (EpaSpan { T24221.hs:4:1-6 }))
-       (Nothing)
-       (Nothing)
-       (Nothing)
-       (Nothing)
-       (Nothing)
-       ((,,,)
-        (EpTok
-         (EpaSpan { <no location info> }))
-        (EpTok (EpaSpan { T24221.hs:4:17 }))
-        (EpTok (EpaSpan { T24221.hs:4:21 }))
-        []))
-      (NoSourceText)
-      (UserWrittenImport))
-     (L
-      (EpAnn
-       (EpaSpan { T24221.hs:4:8-15 })
-       []
-       (EpaComments
-        []))
-      {HsModuleName: Data.Int})
-     (NoRawPkgQual)
-     (NotBoot)
-     (False)
-     (NotQualified)
-     (Nothing)
-     (Just
-      ((,)
-       (Exactly)
-       [(L
-         (EpAnn
-          (EpaSpan { T24221.hs:4:18-20 })
-          []
-          (EpaComments
-           []))
-         (IEThingAbs
-          (Nothing)
-          (L
-           (EpAnn
-            (EpaSpan { T24221.hs:4:18-20 })
-            []
-            (EpaComments
-             []))
-           (IEName
-            (NoExtField)
-            (L
-             (EpAnn
-              (EpaSpan { T24221.hs:4:18-20 })
-              (NameAnnTrailing
-               [])
-              (EpaComments
-               []))
-             (Unqual
-              {OccName: Int}))))
-          (Nothing)))]))))]
+     (Nothing)))]
   [(L
     (EpAnn
-     (EpaSpan { T24221.hs:(6,1)-(12,15) })
+     (EpaSpan { T24221.hs:(5,1)-(11,15) })
      []
      (EpaComments
       []))
@@ -183,7 +90,7 @@
       []
       (L
        (EpAnn
-        (EpaSpan { T24221.hs:6:6-9 })
+        (EpaSpan { T24221.hs:5:6-9 })
         (NameAnnTrailing
          [])
         (EpaComments
@@ -203,7 +110,7 @@
         (EpTok
          (EpaSpan { <no location info> }))
         (EpTok
-         (EpaSpan { T24221.hs:6:1-4 }))
+         (EpaSpan { T24221.hs:5:1-4 }))
         (EpTok (EpaSpan { <no location info> }))
         (EpUniTok
          (EpaSpan { <no location info> })
@@ -213,17 +120,17 @@
         (EpTok (EpaSpan { <no location info> }))
         (EpTok (EpaSpan { <no location info> }))
         (EpTok
-         (EpaSpan { T24221.hs:8:3 })))
+         (EpaSpan { T24221.hs:7:3 })))
        (Nothing)
        (Nothing)
        (DataTypeCons
         (False)
         [(L
           (EpAnn
-           (EpaSpan { T24221.hs:8:5-12 })
+           (EpaSpan { T24221.hs:7:5-12 })
            [(AddVbarAnn
              (EpTok
-              (EpaSpan { T24221.hs:10:3 })))]
+              (EpaSpan { T24221.hs:9:3 })))]
            (EpaComments
             []))
           (ConDeclH98
@@ -237,7 +144,7 @@
            []
            (L
             (EpAnn
-             (EpaSpan { T24221.hs:8:5-8 })
+             (EpaSpan { T24221.hs:7:5-8 })
              (NameAnnTrailing
               [])
              (EpaComments
@@ -269,7 +176,7 @@
                   (NormalSyntax)))))
               (L
                (EpAnn
-                (EpaSpan { T24221.hs:8:10-12 })
+                (EpaSpan { T24221.hs:7:10-12 })
                 []
                 (EpaComments
                  []))
@@ -279,7 +186,7 @@
                 (NotPromoted)
                 (L
                  (EpAnn
-                  (EpaSpan { T24221.hs:8:10-12 })
+                  (EpaSpan { T24221.hs:7:10-12 })
                   (NameAnnTrailing
                    [])
                   (EpaComments
@@ -289,24 +196,24 @@
               (Nothing))])
            (Just
             (L
-             { T24221.hs:7:3-20 }
+             { T24221.hs:6:3-20 }
              (WithHsDocIdentifiers
               (MultiLineDocString
                (NoExtField)
                (HsDocStringNext)
                (:|
                 (L
-                 { T24221.hs:7:7-20 }
+                 { T24221.hs:6:7-20 }
                  (HsDocStringChunk
                   " Docs for Foo1"))
                 []))
               [])))))
         ,(L
           (EpAnn
-           (EpaSpan { T24221.hs:10:5-12 })
+           (EpaSpan { T24221.hs:9:5-12 })
            [(AddVbarAnn
              (EpTok
-              (EpaSpan { T24221.hs:12:3 })))]
+              (EpaSpan { T24221.hs:11:3 })))]
            (EpaComments
             []))
           (ConDeclH98
@@ -320,7 +227,7 @@
            []
            (L
             (EpAnn
-             (EpaSpan { T24221.hs:10:5-8 })
+             (EpaSpan { T24221.hs:9:5-8 })
              (NameAnnTrailing
               [])
              (EpaComments
@@ -352,7 +259,7 @@
                   (NormalSyntax)))))
               (L
                (EpAnn
-                (EpaSpan { T24221.hs:10:10-12 })
+                (EpaSpan { T24221.hs:9:10-12 })
                 []
                 (EpaComments
                  []))
@@ -362,7 +269,7 @@
                 (NotPromoted)
                 (L
                  (EpAnn
-                  (EpaSpan { T24221.hs:10:10-12 })
+                  (EpaSpan { T24221.hs:9:10-12 })
                   (NameAnnTrailing
                    [])
                   (EpaComments
@@ -372,21 +279,21 @@
               (Nothing))])
            (Just
             (L
-             { T24221.hs:9:3-20 }
+             { T24221.hs:8:3-20 }
              (WithHsDocIdentifiers
               (MultiLineDocString
                (NoExtField)
                (HsDocStringNext)
                (:|
                 (L
-                 { T24221.hs:9:7-20 }
+                 { T24221.hs:8:7-20 }
                  (HsDocStringChunk
                   " Docs for Foo2"))
                 []))
               [])))))
         ,(L
           (EpAnn
-           (EpaSpan { T24221.hs:12:5-15 })
+           (EpaSpan { T24221.hs:11:5-15 })
            []
            (EpaComments
             []))
@@ -401,7 +308,7 @@
            []
            (L
             (EpAnn
-             (EpaSpan { T24221.hs:12:9-10 })
+             (EpaSpan { T24221.hs:11:9-10 })
              (NameAnnTrailing
               [])
              (EpaComments
@@ -433,7 +340,7 @@
                  (NormalSyntax)))))
              (L
               (EpAnn
-               (EpaSpan { T24221.hs:12:5-7 })
+               (EpaSpan { T24221.hs:11:5-7 })
                []
                (EpaComments
                 []))
@@ -443,7 +350,7 @@
                (NotPromoted)
                (L
                 (EpAnn
-                 (EpaSpan { T24221.hs:12:5-7 })
+                 (EpaSpan { T24221.hs:11:5-7 })
                  (NameAnnTrailing
                   [])
                  (EpaComments
@@ -471,7 +378,7 @@
                  (NormalSyntax)))))
              (L
               (EpAnn
-               (EpaSpan { T24221.hs:12:12-15 })
+               (EpaSpan { T24221.hs:11:12-15 })
                []
                (EpaComments
                 []))
@@ -481,7 +388,7 @@
                (NotPromoted)
                (L
                 (EpAnn
-                 (EpaSpan { T24221.hs:12:12-15 })
+                 (EpaSpan { T24221.hs:11:12-15 })
                  (NameAnnTrailing
                   [])
                  (EpaComments
@@ -491,14 +398,14 @@
              (Nothing)))
            (Just
             (L
-             { T24221.hs:11:3-33 }
+             { T24221.hs:10:3-33 }
              (WithHsDocIdentifiers
               (MultiLineDocString
                (NoExtField)
                (HsDocStringNext)
                (:|
                 (L
-                 { T24221.hs:11:7-33 }
+                 { T24221.hs:10:7-33 }
                  (HsDocStringChunk
                   " Docs for infix constructor"))
                 []))
@@ -506,7 +413,7 @@
        []))))
   ,(L
     (EpAnn
-     (EpaSpan { T24221.hs:(14,1)-(15,13) })
+     (EpaSpan { T24221.hs:(13,1)-(14,13) })
      []
      (EpaComments
       []))
@@ -517,7 +424,7 @@
       []
       (L
        (EpAnn
-        (EpaSpan { T24221.hs:14:6-9 })
+        (EpaSpan { T24221.hs:13:6-9 })
         (NameAnnTrailing
          [])
         (EpaComments
@@ -537,7 +444,7 @@
         (EpTok
          (EpaSpan { <no location info> }))
         (EpTok
-         (EpaSpan { T24221.hs:14:1-4 }))
+         (EpaSpan { T24221.hs:13:1-4 }))
         (EpTok (EpaSpan { <no location info> }))
         (EpUniTok
          (EpaSpan { <no location info> })
@@ -547,14 +454,14 @@
         (EpTok (EpaSpan { <no location info> }))
         (EpTok (EpaSpan { <no location info> }))
         (EpTok
-         (EpaSpan { T24221.hs:14:11 })))
+         (EpaSpan { T24221.hs:13:11 })))
        (Nothing)
        (Nothing)
        (DataTypeCons
         (False)
         [(L
           (EpAnn
-           (EpaSpan { T24221.hs:15:3-13 })
+           (EpaSpan { T24221.hs:14:3-13 })
            []
            (EpaComments
             []))
@@ -569,7 +476,7 @@
            []
            (L
             (EpAnn
-             (EpaSpan { T24221.hs:15:7-8 })
+             (EpaSpan { T24221.hs:14:7-8 })
              (NameAnnTrailing
               [])
              (EpaComments
@@ -601,7 +508,7 @@
                  (NormalSyntax)))))
              (L
               (EpAnn
-               (EpaSpan { T24221.hs:15:3-5 })
+               (EpaSpan { T24221.hs:14:3-5 })
                []
                (EpaComments
                 []))
@@ -611,7 +518,7 @@
                (NotPromoted)
                (L
                 (EpAnn
-                 (EpaSpan { T24221.hs:15:3-5 })
+                 (EpaSpan { T24221.hs:14:3-5 })
                  (NameAnnTrailing
                   [])
                  (EpaComments
@@ -639,7 +546,7 @@
                  (NormalSyntax)))))
              (L
               (EpAnn
-               (EpaSpan { T24221.hs:15:10-13 })
+               (EpaSpan { T24221.hs:14:10-13 })
                []
                (EpaComments
                 []))
@@ -649,7 +556,7 @@
                (NotPromoted)
                (L
                 (EpAnn
-                 (EpaSpan { T24221.hs:15:10-13 })
+                 (EpaSpan { T24221.hs:14:10-13 })
                  (NameAnnTrailing
                   [])
                  (EpaComments
@@ -659,14 +566,14 @@
              (Nothing)))
            (Just
             (L
-             { T24221.hs:15:15-45 }
+             { T24221.hs:14:15-45 }
              (WithHsDocIdentifiers
               (MultiLineDocString
                (NoExtField)
                (HsDocStringPrevious)
                (:|
                 (L
-                 { T24221.hs:15:19-45 }
+                 { T24221.hs:14:19-45 }
                  (HsDocStringChunk
                   " Docs for infix constructor"))
                 []))
@@ -674,7 +581,7 @@
        []))))
   ,(L
     (EpAnn
-     (EpaSpan { T24221.hs:(17,1)-(20,6) })
+     (EpaSpan { T24221.hs:(16,1)-(19,6) })
      []
      (EpaComments
       []))
@@ -685,7 +592,7 @@
       []
       (L
        (EpAnn
-        (EpaSpan { T24221.hs:17:6-9 })
+        (EpaSpan { T24221.hs:16:6-9 })
         (NameAnnTrailing
          [])
         (EpaComments
@@ -705,7 +612,7 @@
         (EpTok
          (EpaSpan { <no location info> }))
         (EpTok
-         (EpaSpan { T24221.hs:17:1-4 }))
+         (EpaSpan { T24221.hs:16:1-4 }))
         (EpTok (EpaSpan { <no location info> }))
         (EpUniTok
          (EpaSpan { <no location info> })
@@ -715,14 +622,14 @@
         (EpTok (EpaSpan { <no location info> }))
         (EpTok (EpaSpan { <no location info> }))
         (EpTok
-         (EpaSpan { T24221.hs:17:11 })))
+         (EpaSpan { T24221.hs:16:11 })))
        (Nothing)
        (Nothing)
        (DataTypeCons
         (False)
         [(L
           (EpAnn
-           (EpaSpan { T24221.hs:(18,3)-(20,6) })
+           (EpaSpan { T24221.hs:(17,3)-(19,6) })
            []
            (EpaComments
             []))
@@ -737,7 +644,7 @@
            []
            (L
             (EpAnn
-             (EpaSpan { T24221.hs:19:3-4 })
+             (EpaSpan { T24221.hs:18:3-4 })
              (NameAnnTrailing
               [])
              (EpaComments
@@ -769,7 +676,7 @@
                  (NormalSyntax)))))
              (L
               (EpAnn
-               (EpaSpan { T24221.hs:18:3-5 })
+               (EpaSpan { T24221.hs:17:3-5 })
                []
                (EpaComments
                 []))
@@ -779,7 +686,7 @@
                (NotPromoted)
                (L
                 (EpAnn
-                 (EpaSpan { T24221.hs:18:3-5 })
+                 (EpaSpan { T24221.hs:17:3-5 })
                  (NameAnnTrailing
                   [])
                  (EpaComments
@@ -788,14 +695,14 @@
                  {OccName: Int}))))
              (Just
               (L
-               { T24221.hs:18:10-26 }
+               { T24221.hs:17:10-26 }
                (WithHsDocIdentifiers
                 (MultiLineDocString
                  (NoExtField)
                  (HsDocStringPrevious)
                  (:|
                   (L
-                   { T24221.hs:18:14-26 }
+                   { T24221.hs:17:14-26 }
                    (HsDocStringChunk
                     " Docs for Int"))
                   []))
@@ -820,7 +727,7 @@
                  (NormalSyntax)))))
              (L
               (EpAnn
-               (EpaSpan { T24221.hs:20:3-6 })
+               (EpaSpan { T24221.hs:19:3-6 })
                []
                (EpaComments
                 []))
@@ -830,7 +737,7 @@
                (NotPromoted)
                (L
                 (EpAnn
-                 (EpaSpan { T24221.hs:20:3-6 })
+                 (EpaSpan { T24221.hs:19:3-6 })
                  (NameAnnTrailing
                   [])
                  (EpaComments
@@ -839,28 +746,28 @@
                  {OccName: Bool}))))
              (Just
               (L
-               { T24221.hs:20:10-27 }
+               { T24221.hs:19:10-27 }
                (WithHsDocIdentifiers
                 (MultiLineDocString
                  (NoExtField)
                  (HsDocStringPrevious)
                  (:|
                   (L
-                   { T24221.hs:20:14-27 }
+                   { T24221.hs:19:14-27 }
                    (HsDocStringChunk
                     " Docs for Bool"))
                   []))
                 [])))))
            (Just
             (L
-             { T24221.hs:19:10-40 }
+             { T24221.hs:18:10-40 }
              (WithHsDocIdentifiers
               (MultiLineDocString
                (NoExtField)
                (HsDocStringPrevious)
                (:|
                 (L
-                 { T24221.hs:19:14-40 }
+                 { T24221.hs:18:14-40 }
                  (HsDocStringChunk
                   " Docs for infix constructor"))
                 []))
@@ -868,7 +775,7 @@
        []))))
   ,(L
     (EpAnn
-     (EpaSpan { T24221.hs:(22,1)-(28,6) })
+     (EpaSpan { T24221.hs:(21,1)-(27,6) })
      []
      (EpaComments
       []))
@@ -879,7 +786,7 @@
       []
       (L
        (EpAnn
-        (EpaSpan { T24221.hs:22:6-9 })
+        (EpaSpan { T24221.hs:21:6-9 })
         (NameAnnTrailing
          [])
         (EpaComments
@@ -899,7 +806,7 @@
         (EpTok
          (EpaSpan { <no location info> }))
         (EpTok
-         (EpaSpan { T24221.hs:22:1-4 }))
+         (EpaSpan { T24221.hs:21:1-4 }))
         (EpTok (EpaSpan { <no location info> }))
         (EpUniTok
          (EpaSpan { <no location info> })
@@ -909,14 +816,14 @@
         (EpTok (EpaSpan { <no location info> }))
         (EpTok (EpaSpan { <no location info> }))
         (EpTok
-         (EpaSpan { T24221.hs:22:11 })))
+         (EpaSpan { T24221.hs:21:11 })))
        (Nothing)
        (Nothing)
        (DataTypeCons
         (False)
         [(L
           (EpAnn
-           (EpaSpan { T24221.hs:(24,3)-(28,6) })
+           (EpaSpan { T24221.hs:(23,3)-(27,6) })
            []
            (EpaComments
             []))
@@ -931,7 +838,7 @@
            []
            (L
             (EpAnn
-             (EpaSpan { T24221.hs:26:3-4 })
+             (EpaSpan { T24221.hs:25:3-4 })
              (NameAnnTrailing
               [])
              (EpaComments
@@ -963,7 +870,7 @@
                  (NormalSyntax)))))
              (L
               (EpAnn
-               (EpaSpan { T24221.hs:24:3-5 })
+               (EpaSpan { T24221.hs:23:3-5 })
                []
                (EpaComments
                 []))
@@ -973,7 +880,7 @@
                (NotPromoted)
                (L
                 (EpAnn
-                 (EpaSpan { T24221.hs:24:3-5 })
+                 (EpaSpan { T24221.hs:23:3-5 })
                  (NameAnnTrailing
                   [])
                  (EpaComments
@@ -982,14 +889,14 @@
                  {OccName: Int}))))
              (Just
               (L
-               { T24221.hs:23:3-19 }
+               { T24221.hs:22:3-19 }
                (WithHsDocIdentifiers
                 (MultiLineDocString
                  (NoExtField)
                  (HsDocStringNext)
                  (:|
                   (L
-                   { T24221.hs:23:7-19 }
+                   { T24221.hs:22:7-19 }
                    (HsDocStringChunk
                     " Docs for Int"))
                   []))
@@ -1014,7 +921,7 @@
                  (NormalSyntax)))))
              (L
               (EpAnn
-               (EpaSpan { T24221.hs:28:3-6 })
+               (EpaSpan { T24221.hs:27:3-6 })
                []
                (EpaComments
                 []))
@@ -1024,7 +931,7 @@
                (NotPromoted)
                (L
                 (EpAnn
-                 (EpaSpan { T24221.hs:28:3-6 })
+                 (EpaSpan { T24221.hs:27:3-6 })
                  (NameAnnTrailing
                   [])
                  (EpaComments
@@ -1033,28 +940,28 @@
                  {OccName: Bool}))))
              (Just
               (L
-               { T24221.hs:27:3-20 }
+               { T24221.hs:26:3-20 }
                (WithHsDocIdentifiers
                 (MultiLineDocString
                  (NoExtField)
                  (HsDocStringNext)
                  (:|
                   (L
-                   { T24221.hs:27:7-20 }
+                   { T24221.hs:26:7-20 }
                    (HsDocStringChunk
                     " Docs for Bool"))
                   []))
                 [])))))
            (Just
             (L
-             { T24221.hs:25:3-33 }
+             { T24221.hs:24:3-33 }
              (WithHsDocIdentifiers
               (MultiLineDocString
                (NoExtField)
                (HsDocStringNext)
                (:|
                 (L
-                 { T24221.hs:25:7-33 }
+                 { T24221.hs:24:7-33 }
                  (HsDocStringChunk
                   " Docs for infix constructor"))
                 []))
@@ -1062,7 +969,7 @@
        []))))
   ,(L
     (EpAnn
-     (EpaSpan { T24221.hs:(30,1)-(32,22) })
+     (EpaSpan { T24221.hs:(29,1)-(31,22) })
      []
      (EpaComments
       []))
@@ -1073,7 +980,7 @@
       []
       (L
        (EpAnn
-        (EpaSpan { T24221.hs:30:6-9 })
+        (EpaSpan { T24221.hs:29:6-9 })
         (NameAnnTrailing
          [])
         (EpaComments
@@ -1093,7 +1000,7 @@
         (EpTok
          (EpaSpan { <no location info> }))
         (EpTok
-         (EpaSpan { T24221.hs:30:1-4 }))
+         (EpaSpan { T24221.hs:29:1-4 }))
         (EpTok (EpaSpan { <no location info> }))
         (EpUniTok
          (EpaSpan { <no location info> })
@@ -1103,14 +1010,14 @@
         (EpTok (EpaSpan { <no location info> }))
         (EpTok (EpaSpan { <no location info> }))
         (EpTok
-         (EpaSpan { T24221.hs:30:11 })))
+         (EpaSpan { T24221.hs:29:11 })))
        (Nothing)
        (Nothing)
        (DataTypeCons
         (False)
         [(L
           (EpAnn
-           (EpaSpan { T24221.hs:(31,3)-(32,22) })
+           (EpaSpan { T24221.hs:(30,3)-(31,22) })
            []
            (EpaComments
             []))
@@ -1125,7 +1032,7 @@
            []
            (L
             (EpAnn
-             (EpaSpan { T24221.hs:31:3-8 })
+             (EpaSpan { T24221.hs:30:3-8 })
              (NameAnnTrailing
               [])
              (EpaComments
@@ -1137,20 +1044,96 @@
            (Nothing)
            (RecCon
             ((,)
-             (EpTok (EpaSpan { T24221.hs:31:10 }))
-             (EpTok (EpaSpan { T24221.hs:32:22 })))
+             (EpTok (EpaSpan { T24221.hs:30:10 }))
+             (EpTok (EpaSpan { T24221.hs:31:22 })))
             (L
              (EpAnn
-              (EpaSpan { T24221.hs:(31,12)-(32,20) })
+              (EpaSpan { T24221.hs:(30,12)-(31,20) })
               []
               (EpaComments
                []))
              [(L
                (EpAnn
-                (EpaSpan { T24221.hs:31:12-20 })
+                (EpaSpan { T24221.hs:30:12-20 })
                 [(AddCommaAnn
                   (EpTok
-                   (EpaSpan { T24221.hs:32:10 })))]
+                   (EpaSpan { T24221.hs:31:10 })))]
+                (EpaComments
+                 []))
+               (HsConDeclRecField
+                (NoExtField)
+                [(L
+                  (EpAnn
+                   (EpaSpan { T24221.hs:30:12-13 })
+                   []
+                   (EpaComments
+                    []))
+                  (FieldOcc
+                   (NoExtField)
+                   (L
+                    (EpAnn
+                     (EpaSpan { T24221.hs:30:12-13 })
+                     (NameAnnTrailing
+                      [])
+                     (EpaComments
+                      []))
+                    (Unqual
+                     {OccName: a6}))))]
+                (CDF
+                 ((,)
+                  ((,,)
+                   (EpaDelta { <no location info> } (SameLine 0) [])
+                   (EpTok
+                    (EpaSpan { <no location info> }))
+                   (EpaDelta { <no location info> } (SameLine 0) []))
+                  (NoSourceText))
+                 (NoSrcUnpack)
+                 (NoSrcStrict)
+                 (HsModifiedFunArr
+                  (NoExtField)
+                  []
+                  (HsStandardArr
+                   (EpColon
+                    (EpUniTok
+                     (EpaSpan { T24221.hs:30:15-16 })
+                     (NormalSyntax)))))
+                 (L
+                  (EpAnn
+                   (EpaSpan { T24221.hs:30:18-20 })
+                   []
+                   (EpaComments
+                    []))
+                  (HsTyVar
+                   (EpTok
+                    (EpaSpan { <no location info> }))
+                   (NotPromoted)
+                   (L
+                    (EpAnn
+                     (EpaSpan { T24221.hs:30:18-20 })
+                     (NameAnnTrailing
+                      [])
+                     (EpaComments
+                      []))
+                    (Unqual
+                     {OccName: Int}))))
+                 (Just
+                  (L
+                   { T24221.hs:30:24-39 }
+                   (WithHsDocIdentifiers
+                    (MultiLineDocString
+                     (NoExtField)
+                     (HsDocStringPrevious)
+                     (:|
+                      (L
+                       { T24221.hs:30:28-39 }
+                       (HsDocStringChunk
+                        " Docs for a6"))
+                      []))
+                    []))))))
+             ,(L
+               (EpAnn
+                (EpaSpan { T24221.hs:31:12-20 })
+                []
                 (EpaComments
                  []))
                (HsConDeclRecField
@@ -1171,7 +1154,7 @@
                      (EpaComments
                       []))
                     (Unqual
-                     {OccName: a6}))))]
+                     {OccName: b6}))))]
                 (CDF
                  ((,)
                   ((,,)
@@ -1220,82 +1203,6 @@
                       (L
                        { T24221.hs:31:28-39 }
                        (HsDocStringChunk
-                        " Docs for a6"))
-                      []))
-                    []))))))
-             ,(L
-               (EpAnn
-                (EpaSpan { T24221.hs:32:12-20 })
-                []
-                (EpaComments
-                 []))
-               (HsConDeclRecField
-                (NoExtField)
-                [(L
-                  (EpAnn
-                   (EpaSpan { T24221.hs:32:12-13 })
-                   []
-                   (EpaComments
-                    []))
-                  (FieldOcc
-                   (NoExtField)
-                   (L
-                    (EpAnn
-                     (EpaSpan { T24221.hs:32:12-13 })
-                     (NameAnnTrailing
-                      [])
-                     (EpaComments
-                      []))
-                    (Unqual
-                     {OccName: b6}))))]
-                (CDF
-                 ((,)
-                  ((,,)
-                   (EpaDelta { <no location info> } (SameLine 0) [])
-                   (EpTok
-                    (EpaSpan { <no location info> }))
-                   (EpaDelta { <no location info> } (SameLine 0) []))
-                  (NoSourceText))
-                 (NoSrcUnpack)
-                 (NoSrcStrict)
-                 (HsModifiedFunArr
-                  (NoExtField)
-                  []
-                  (HsStandardArr
-                   (EpColon
-                    (EpUniTok
-                     (EpaSpan { T24221.hs:32:15-16 })
-                     (NormalSyntax)))))
-                 (L
-                  (EpAnn
-                   (EpaSpan { T24221.hs:32:18-20 })
-                   []
-                   (EpaComments
-                    []))
-                  (HsTyVar
-                   (EpTok
-                    (EpaSpan { <no location info> }))
-                   (NotPromoted)
-                   (L
-                    (EpAnn
-                     (EpaSpan { T24221.hs:32:18-20 })
-                     (NameAnnTrailing
-                      [])
-                     (EpaComments
-                      []))
-                    (Unqual
-                     {OccName: Int}))))
-                 (Just
-                  (L
-                   { T24221.hs:32:24-39 }
-                   (WithHsDocIdentifiers
-                    (MultiLineDocString
-                     (NoExtField)
-                     (HsDocStringPrevious)
-                     (:|
-                      (L
-                       { T24221.hs:32:28-39 }
-                       (HsDocStringChunk
                         " Docs for b6"))
                       []))
                     []))))))]))
@@ -1303,7 +1210,7 @@
        []))))
   ,(L
     (EpAnn
-     (EpaSpan { T24221.hs:(34,1)-(37,17) })
+     (EpaSpan { T24221.hs:(33,1)-(36,17) })
      []
      (EpaComments
       []))
@@ -1314,7 +1221,7 @@
       []
       (L
        (EpAnn
-        (EpaSpan { T24221.hs:34:6-9 })
+        (EpaSpan { T24221.hs:33:6-9 })
         (NameAnnTrailing
          [])
         (EpaComments
@@ -1334,7 +1241,7 @@
         (EpTok
          (EpaSpan { <no location info> }))
         (EpTok
-         (EpaSpan { T24221.hs:34:1-4 }))
+         (EpaSpan { T24221.hs:33:1-4 }))
         (EpTok (EpaSpan { <no location info> }))
         (EpUniTok
          (EpaSpan { <no location info> })
@@ -1344,14 +1251,14 @@
         (EpTok (EpaSpan { <no location info> }))
         (EpTok (EpaSpan { <no location info> }))
         (EpTok
-         (EpaSpan { T24221.hs:34:11 })))
+         (EpaSpan { T24221.hs:33:11 })))
        (Nothing)
        (Nothing)
        (DataTypeCons
         (False)
         [(L
           (EpAnn
-           (EpaSpan { T24221.hs:(35,3)-(37,17) })
+           (EpaSpan { T24221.hs:(34,3)-(36,17) })
            []
            (EpaComments
             []))
@@ -1366,7 +1273,7 @@
            []
            (L
             (EpAnn
-             (EpaSpan { T24221.hs:35:3-8 })
+             (EpaSpan { T24221.hs:34:3-8 })
              (NameAnnTrailing
               [])
              (EpaComments
@@ -1378,20 +1285,96 @@
            (Nothing)
            (RecCon
             ((,)
-             (EpTok (EpaSpan { T24221.hs:36:5 }))
-             (EpTok (EpaSpan { T24221.hs:37:17 })))
+             (EpTok (EpaSpan { T24221.hs:35:5 }))
+             (EpTok (EpaSpan { T24221.hs:36:17 })))
             (L
              (EpAnn
-              (EpaSpan { T24221.hs:(36,7)-(37,15) })
+              (EpaSpan { T24221.hs:(35,7)-(36,15) })
               []
               (EpaComments
                []))
              [(L
                (EpAnn
-                (EpaSpan { T24221.hs:36:7-15 })
+                (EpaSpan { T24221.hs:35:7-15 })
                 [(AddCommaAnn
                   (EpTok
-                   (EpaSpan { T24221.hs:37:5 })))]
+                   (EpaSpan { T24221.hs:36:5 })))]
+                (EpaComments
+                 []))
+               (HsConDeclRecField
+                (NoExtField)
+                [(L
+                  (EpAnn
+                   (EpaSpan { T24221.hs:35:7-8 })
+                   []
+                   (EpaComments
+                    []))
+                  (FieldOcc
+                   (NoExtField)
+                   (L
+                    (EpAnn
+                     (EpaSpan { T24221.hs:35:7-8 })
+                     (NameAnnTrailing
+                      [])
+                     (EpaComments
+                      []))
+                    (Unqual
+                     {OccName: a7}))))]
+                (CDF
+                 ((,)
+                  ((,,)
+                   (EpaDelta { <no location info> } (SameLine 0) [])
+                   (EpTok
+                    (EpaSpan { <no location info> }))
+                   (EpaDelta { <no location info> } (SameLine 0) []))
+                  (NoSourceText))
+                 (NoSrcUnpack)
+                 (NoSrcStrict)
+                 (HsModifiedFunArr
+                  (NoExtField)
+                  []
+                  (HsStandardArr
+                   (EpColon
+                    (EpUniTok
+                     (EpaSpan { T24221.hs:35:10-11 })
+                     (NormalSyntax)))))
+                 (L
+                  (EpAnn
+                   (EpaSpan { T24221.hs:35:13-15 })
+                   []
+                   (EpaComments
+                    []))
+                  (HsTyVar
+                   (EpTok
+                    (EpaSpan { <no location info> }))
+                   (NotPromoted)
+                   (L
+                    (EpAnn
+                     (EpaSpan { T24221.hs:35:13-15 })
+                     (NameAnnTrailing
+                      [])
+                     (EpaComments
+                      []))
+                    (Unqual
+                     {OccName: Int}))))
+                 (Just
+                  (L
+                   { T24221.hs:35:20-35 }
+                   (WithHsDocIdentifiers
+                    (MultiLineDocString
+                     (NoExtField)
+                     (HsDocStringPrevious)
+                     (:|
+                      (L
+                       { T24221.hs:35:24-35 }
+                       (HsDocStringChunk
+                        " Docs for a7"))
+                      []))
+                    []))))))
+             ,(L
+               (EpAnn
+                (EpaSpan { T24221.hs:36:7-15 })
+                []
                 (EpaComments
                  []))
                (HsConDeclRecField
@@ -1412,7 +1395,7 @@
                      (EpaComments
                       []))
                     (Unqual
-                     {OccName: a7}))))]
+                     {OccName: b7}))))]
                 (CDF
                  ((,)
                   ((,,)
@@ -1461,95 +1444,19 @@
                       (L
                        { T24221.hs:36:24-35 }
                        (HsDocStringChunk
-                        " Docs for a7"))
-                      []))
-                    []))))))
-             ,(L
-               (EpAnn
-                (EpaSpan { T24221.hs:37:7-15 })
-                []
-                (EpaComments
-                 []))
-               (HsConDeclRecField
-                (NoExtField)
-                [(L
-                  (EpAnn
-                   (EpaSpan { T24221.hs:37:7-8 })
-                   []
-                   (EpaComments
-                    []))
-                  (FieldOcc
-                   (NoExtField)
-                   (L
-                    (EpAnn
-                     (EpaSpan { T24221.hs:37:7-8 })
-                     (NameAnnTrailing
-                      [])
-                     (EpaComments
-                      []))
-                    (Unqual
-                     {OccName: b7}))))]
-                (CDF
-                 ((,)
-                  ((,,)
-                   (EpaDelta { <no location info> } (SameLine 0) [])
-                   (EpTok
-                    (EpaSpan { <no location info> }))
-                   (EpaDelta { <no location info> } (SameLine 0) []))
-                  (NoSourceText))
-                 (NoSrcUnpack)
-                 (NoSrcStrict)
-                 (HsModifiedFunArr
-                  (NoExtField)
-                  []
-                  (HsStandardArr
-                   (EpColon
-                    (EpUniTok
-                     (EpaSpan { T24221.hs:37:10-11 })
-                     (NormalSyntax)))))
-                 (L
-                  (EpAnn
-                   (EpaSpan { T24221.hs:37:13-15 })
-                   []
-                   (EpaComments
-                    []))
-                  (HsTyVar
-                   (EpTok
-                    (EpaSpan { <no location info> }))
-                   (NotPromoted)
-                   (L
-                    (EpAnn
-                     (EpaSpan { T24221.hs:37:13-15 })
-                     (NameAnnTrailing
-                      [])
-                     (EpaComments
-                      []))
-                    (Unqual
-                     {OccName: Int}))))
-                 (Just
-                  (L
-                   { T24221.hs:37:20-35 }
-                   (WithHsDocIdentifiers
-                    (MultiLineDocString
-                     (NoExtField)
-                     (HsDocStringPrevious)
-                     (:|
-                      (L
-                       { T24221.hs:37:24-35 }
-                       (HsDocStringChunk
                         " Docs for b7"))
                       []))
                     []))))))]))
            (Just
             (L
-             { T24221.hs:35:10-29 }
+             { T24221.hs:34:10-29 }
              (WithHsDocIdentifiers
               (MultiLineDocString
                (NoExtField)
                (HsDocStringPrevious)
                (:|
                 (L
-                 { T24221.hs:35:14-29 }
+                 { T24221.hs:34:14-29 }
                  (HsDocStringChunk
                   " Docs for MkFoo7"))
                 []))
@@ -1557,7 +1464,7 @@
        []))))
   ,(L
     (EpAnn
-     (EpaSpan { T24221.hs:(39,1)-(46,3) })
+     (EpaSpan { T24221.hs:(38,1)-(45,3) })
      []
      (EpaComments
       []))
@@ -1568,7 +1475,7 @@
       []
       (L
        (EpAnn
-        (EpaSpan { T24221.hs:39:6-9 })
+        (EpaSpan { T24221.hs:38:6-9 })
         (NameAnnTrailing
          [])
         (EpaComments
@@ -1588,7 +1495,7 @@
         (EpTok
          (EpaSpan { <no location info> }))
         (EpTok
-         (EpaSpan { T24221.hs:39:1-4 }))
+         (EpaSpan { T24221.hs:38:1-4 }))
         (EpTok (EpaSpan { <no location info> }))
         (EpUniTok
          (EpaSpan { <no location info> })
@@ -1598,14 +1505,14 @@
         (EpTok (EpaSpan { <no location info> }))
         (EpTok (EpaSpan { <no location info> }))
         (EpTok
-         (EpaSpan { T24221.hs:39:11 })))
+         (EpaSpan { T24221.hs:38:11 })))
        (Nothing)
        (Nothing)
        (DataTypeCons
         (False)
         [(L
           (EpAnn
-           (EpaSpan { T24221.hs:(41,3)-(46,3) })
+           (EpaSpan { T24221.hs:(40,3)-(45,3) })
            []
            (EpaComments
             []))
@@ -1620,7 +1527,7 @@
            []
            (L
             (EpAnn
-             (EpaSpan { T24221.hs:41:3-8 })
+             (EpaSpan { T24221.hs:40:3-8 })
              (NameAnnTrailing
               [])
              (EpaComments
@@ -1632,27 +1539,27 @@
            (Nothing)
            (RecCon
             ((,)
-             (EpTok (EpaSpan { T24221.hs:41:10 }))
-             (EpTok (EpaSpan { T24221.hs:46:3 })))
+             (EpTok (EpaSpan { T24221.hs:40:10 }))
+             (EpTok (EpaSpan { T24221.hs:45:3 })))
             (L
              (EpAnn
-              (EpaSpan { T24221.hs:(43,5)-(45,13) })
+              (EpaSpan { T24221.hs:(42,5)-(44,13) })
               []
               (EpaComments
                []))
              [(L
                (EpAnn
-                (EpaSpan { T24221.hs:43:5-13 })
+                (EpaSpan { T24221.hs:42:5-13 })
                 [(AddCommaAnn
                   (EpTok
-                   (EpaSpan { T24221.hs:43:14 })))]
+                   (EpaSpan { T24221.hs:42:14 })))]
                 (EpaComments
                  []))
                (HsConDeclRecField
                 (NoExtField)
                 [(L
                   (EpAnn
-                   (EpaSpan { T24221.hs:43:5-6 })
+                   (EpaSpan { T24221.hs:42:5-6 })
                    []
                    (EpaComments
                     []))
@@ -1660,7 +1567,7 @@
                    (NoExtField)
                    (L
                     (EpAnn
-                     (EpaSpan { T24221.hs:43:5-6 })
+                     (EpaSpan { T24221.hs:42:5-6 })
                      (NameAnnTrailing
                       [])
                      (EpaComments
@@ -1683,11 +1590,11 @@
                   (HsStandardArr
                    (EpColon
                     (EpUniTok
-                     (EpaSpan { T24221.hs:43:8-9 })
+                     (EpaSpan { T24221.hs:42:8-9 })
                      (NormalSyntax)))))
                  (L
                   (EpAnn
-                   (EpaSpan { T24221.hs:43:11-13 })
+                   (EpaSpan { T24221.hs:42:11-13 })
                    []
                    (EpaComments
                     []))
@@ -1697,7 +1604,7 @@
                    (NotPromoted)
                    (L
                     (EpAnn
-                     (EpaSpan { T24221.hs:43:11-13 })
+                     (EpaSpan { T24221.hs:42:11-13 })
                      (NameAnnTrailing
                       [])
                      (EpaComments
@@ -1706,21 +1613,21 @@
                      {OccName: Int}))))
                  (Just
                   (L
-                   { T24221.hs:42:5-20 }
+                   { T24221.hs:41:5-20 }
                    (WithHsDocIdentifiers
                     (MultiLineDocString
                      (NoExtField)
                      (HsDocStringNext)
                      (:|
                       (L
-                       { T24221.hs:42:9-20 }
+                       { T24221.hs:41:9-20 }
                        (HsDocStringChunk
                         " Docs for a8"))
                       []))
                     []))))))
              ,(L
                (EpAnn
-                (EpaSpan { T24221.hs:45:5-13 })
+                (EpaSpan { T24221.hs:44:5-13 })
                 []
                 (EpaComments
                  []))
@@ -1728,7 +1635,7 @@
                 (NoExtField)
                 [(L
                   (EpAnn
-                   (EpaSpan { T24221.hs:45:5-6 })
+                   (EpaSpan { T24221.hs:44:5-6 })
                    []
                    (EpaComments
                     []))
@@ -1736,7 +1643,7 @@
                    (NoExtField)
                    (L
                     (EpAnn
-                     (EpaSpan { T24221.hs:45:5-6 })
+                     (EpaSpan { T24221.hs:44:5-6 })
                      (NameAnnTrailing
                       [])
                      (EpaComments
@@ -1759,11 +1666,11 @@
                   (HsStandardArr
                    (EpColon
                     (EpUniTok
-                     (EpaSpan { T24221.hs:45:8-9 })
+                     (EpaSpan { T24221.hs:44:8-9 })
                      (NormalSyntax)))))
                  (L
                   (EpAnn
-                   (EpaSpan { T24221.hs:45:11-13 })
+                   (EpaSpan { T24221.hs:44:11-13 })
                    []
                    (EpaComments
                     []))
@@ -1773,7 +1680,7 @@
                    (NotPromoted)
                    (L
                     (EpAnn
-                     (EpaSpan { T24221.hs:45:11-13 })
+                     (EpaSpan { T24221.hs:44:11-13 })
                      (NameAnnTrailing
                       [])
                      (EpaComments
@@ -1782,28 +1689,28 @@
                      {OccName: Int}))))
                  (Just
                   (L
-                   { T24221.hs:44:5-20 }
+                   { T24221.hs:43:5-20 }
                    (WithHsDocIdentifiers
                     (MultiLineDocString
                      (NoExtField)
                      (HsDocStringNext)
                      (:|
                       (L
-                       { T24221.hs:44:9-20 }
+                       { T24221.hs:43:9-20 }
                        (HsDocStringChunk
                         " Docs for b8"))
                       []))
                     []))))))]))
            (Just
             (L
-             { T24221.hs:40:3-22 }
+             { T24221.hs:39:3-22 }
              (WithHsDocIdentifiers
               (MultiLineDocString
                (NoExtField)
                (HsDocStringNext)
                (:|
                 (L
-                 { T24221.hs:40:7-22 }
+                 { T24221.hs:39:7-22 }
                  (HsDocStringChunk
                   " Docs for MkFoo8"))
                 []))

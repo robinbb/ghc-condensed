@@ -4,10 +4,7 @@
 module Main where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import System.IO (IO)
+import Prelude
 
 import Control.Concurrent
 import Control.Monad

@@ -1,19 +1,7 @@
 {-# LANGUAGE FunctionalDependencies #-}
 module T13393 ( ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Maybe (Maybe)
-import Data.Either (Either)
-import Data.Function ((.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad, mapM)
-import Data.Int (Int)
-import Data.Monoid (Monoid)
-import System.IO (IO)
-import Prelude (undefined)
+import Prelude
 
 import Control.Monad.Trans.RWS.Strict (RWST)
 import Data.Functor.Identity (Identity)

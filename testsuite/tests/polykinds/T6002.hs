@@ -12,15 +12,7 @@ reimplemented in Haskell for our purposes. -}
 {-# LANGUAGE StandaloneDeriving #-}
 module TypeMachinery where
 
-import Data.Bool (Bool(False, True))
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare), Ordering(EQ, GT, LT))
-import Data.Enum (Enum(fromEnum, toEnum))
-import Text.Show (Show)
-import Prelude (Integral(quotRem, toInteger),
-                Num(abs, fromInteger, negate, signum, (*), (+), (-)),
-                Real(toRational), error, fromIntegral)
+import Prelude
 
 import Data.Kind (Type)
 

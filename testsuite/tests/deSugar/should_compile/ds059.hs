@@ -4,10 +4,7 @@
 
 module ShouldCompile where
 
-import Prelude (fromInteger, error)
-
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 -- These ones gave bogus warnings in 6.2
 

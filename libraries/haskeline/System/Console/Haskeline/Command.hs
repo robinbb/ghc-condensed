@@ -29,18 +29,7 @@ module System.Console.Haskeline.Command(
                         doBefore
                         ) where
 
-import Data.List (foldl)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool ((&&))
-import Data.Char (Char)
-import Data.Function (const, flip, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>), (>>=)))
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Text.Show (Show)
+import Prelude
 
 import Data.Char(isPrint)
 import Control.Monad(ap, mplus, liftM, (>=>))

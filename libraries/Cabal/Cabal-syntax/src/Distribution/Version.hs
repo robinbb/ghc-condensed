@@ -97,11 +97,7 @@ module Distribution.Version
   , unVersionIntervals
   ) where
 
-import Data.List (null)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function ((.))
-import Data.Eq (Eq((==)))
+import Prelude
 
 import Distribution.Types.Version
 import Distribution.Types.VersionInterval

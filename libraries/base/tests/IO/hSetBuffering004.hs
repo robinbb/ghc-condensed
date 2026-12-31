@@ -1,9 +1,7 @@
 -- test for #2678
 module Main (main) where
 
-import Control.Monad ((>>))
-
-import Control.Monad (Monad((>>=)))
+import Prelude
 
 import System.IO
 

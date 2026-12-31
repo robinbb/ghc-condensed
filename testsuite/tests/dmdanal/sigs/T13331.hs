@@ -2,11 +2,7 @@
 
 module T13331 (naiveInsertInt) where
 
-import Prelude (fromInteger)
-
-import Data.Ord (Ord(compare), Ordering(EQ, GT, LT))
-import Data.Int (Int)
-import Prelude (undefined)
+import Prelude
 
 data Map k a = Bin !Int !k a (Map k a) (Map k a)
              | Tip

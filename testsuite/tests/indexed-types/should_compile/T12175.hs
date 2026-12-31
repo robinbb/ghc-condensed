@@ -3,7 +3,7 @@
 
 module T12175 where
 
-import Prelude (undefined)
+import Prelude
 
 import GHC.Exts
 

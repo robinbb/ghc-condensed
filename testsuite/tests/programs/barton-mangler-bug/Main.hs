@@ -1,7 +1,5 @@
 module Main where
-import Prelude (error, fromInteger, fromRational)
-import Data.List ((++))
-import System.IO (putStrLn)
+import Prelude
 import Physical
 import Basic
 import TypesettingTricks ()

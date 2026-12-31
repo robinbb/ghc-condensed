@@ -2,11 +2,7 @@
 
 {-# LANGUAGE CPP,ForeignFunctionInterface #-}
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-import Data.Function (($))
-import Data.Int (Int)
-import Prelude (userError)
+import Prelude
 import Control.Concurrent
 import Data.Functor
 import System.IO

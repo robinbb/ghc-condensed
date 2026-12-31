@@ -1,15 +1,15 @@
-T23223.hs:12:23: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
+T23223.hs:6:23: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
     • Found type wildcard ‘_’ standing for ‘w’
       Where: ‘w’ is a rigid type variable bound by
                the inferred type of f :: Show a => a -> w -> Bool
-               at T23223.hs:13:1-12
+               at T23223.hs:7:1-12
     • In the type signature: f :: (Show a) => a -> _ -> Bool
 
-T23223.hs:13:11: error: [GHC-39999]
+T23223.hs:7:11: error: [GHC-39999]
     • Could not deduce ‘Ord a’ arising from a use of ‘>’
       from the context: Show a
         bound by the inferred type of f :: Show a => a -> w -> Bool
-        at T23223.hs:13:1-12
+        at T23223.hs:7:1-12
       Possible fix:
         add (Ord a) to the context of
           the inferred type of f :: Show a => a -> w -> Bool

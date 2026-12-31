@@ -17,13 +17,7 @@ module System.Process.CommunicationHandle
   )
  where
 
-import Control.Monad ((>>=), (>>))
-
-import Data.Bool (Bool(False, True))
-import Data.Function (id, ($))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import System.IO (IO)
+import Prelude
 
 import GHC.IO.Handle (Handle)
 

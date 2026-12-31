@@ -2,18 +2,7 @@
 
 module Main(main) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (map, take, (++))
-import Data.Bool (Bool(False, True))
-import Data.Ord (Ordering(EQ, GT, LT))
-import Data.Bounded (Bounded(maxBound, minBound))
-import Data.Enum (Enum(fromEnum, pred, succ, toEnum))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (IO, print, putStr, putStrLn)
-import Prelude (Integer, Num((+), (-)))
+import Prelude
 
 import Control.Exception
 import Data.Char

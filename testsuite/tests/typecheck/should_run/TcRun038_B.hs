@@ -1,10 +1,7 @@
 
 module TcRun038_B where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 class Foo a where
   op :: a -> Int

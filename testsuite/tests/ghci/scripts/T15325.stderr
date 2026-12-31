@@ -5,11 +5,14 @@ T15325.hs:13:7: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefault)]
 
 T15325.hs:13:9: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefault)]
     • Ambiguous type variable ‘a0’ arising from the literal ‘0’
-      prevents the constraint ‘(GHC.Internal.Num.Num
-                                  a0)’ from being solved.
+      prevents the constraint ‘(Num a0)’ from being solved.
       Probable fix: use a type annotation to specify what ‘a0’ should be.
-      six instances involving out-of-scope types
-      (use -fprint-potential-instances to see them all)
+      Potentially matching instances:
+        instance Num Integer -- Defined in ‘GHC.Internal.Num’
+        instance Num Double -- Defined in ‘GHC.Internal.Float’
+        ...plus three others
+        ...plus one instance involving out-of-scope types
+        (use -fprint-potential-instances to see them all)
     • In the first argument of ‘f’, namely ‘0’
       In the expression: f 0
       In an equation for ‘plh’: plh = f 0

@@ -1,17 +1,11 @@
 module M where
 
-import Control.Monad ((>>), (>>=))
-
-import Data.Function (flip, ($))
-import Control.Monad (mapM_)
-import Control.Applicative (Applicative(pure))
-import Data.Int (Int)
+import Prelude
 
 import Control.Monad.ST
 import Data.Array.ST
 import Data.Array.Unboxed
 import qualified Data.List.NonEmpty as NE
-import Prelude (maybe, error)
 
 bfs :: Array Int [Int] -> ST s (STArray s Int ())
 bfs g = do

@@ -4,14 +4,7 @@
 module T29054 where
 
 
-import Control.Monad ((>>=))
-
-import Data.Bool (Bool, otherwise)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Ord (Ord((>=)))
-import Data.Int (Int)
-import Prelude (undefined)
+import Prelude
 
 ------------------------------------------------------------------------------
 import           Data.STRef

@@ -1,7 +1,7 @@
 module T15499 (ADT(..), foo)
 where
 
-import Prelude (Integer, undefined)
+import Prelude
 
 data ADT (p :: Integer) where
   ADT ::

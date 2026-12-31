@@ -186,23 +186,10 @@ Unused matches are 'empty' (defined via 'Extract')
 
 module Text.Regex.Base.Context() where
 
-import Data.Eq ((==))
-import Control.Monad (fail)
-import Prelude (fromInteger)
-import Prelude (error)
-
 import Prelude
-  ( Int
-  , Bool(True,False)
-  , (.), ($), fmap, fst, id, return
-  , length, map
-  , pred
-  )
 
-import Control.Monad.Fail (MonadFail) -- see 'regexFailed'
 import Control.Monad(liftM)
 import Data.Array(Array,(!),elems,listArray)
-import Data.Maybe(Maybe(Nothing,Just), maybe)
 import Text.Regex.Base.RegexLike(RegexLike(..),RegexContext(..)
   ,AllSubmatches(..),AllTextSubmatches(..),AllMatches(..),AllTextMatches(..)
   ,MatchResult(..),Extract(empty),MatchOffset,MatchLength,MatchArray,MatchText)

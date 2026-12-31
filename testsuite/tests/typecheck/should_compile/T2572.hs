@@ -3,8 +3,7 @@
 
 module Foo where
 
-import Data.Int (Int)
-import Prelude (undefined)
+import Prelude
 
 type GTypeFun = forall a . a -> ()
 

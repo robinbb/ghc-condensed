@@ -5,14 +5,7 @@
 --
 module Utils (applyOpToMesh, coarseMesh, fineMesh, genRand, log2) where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Bool (otherwise)
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import Prelude (Fractional((/)), Integral(div), Num((*), (+), (-)),
-                RealFrac(truncate), fromIntegral)
+import Prelude
 
 import  PicType
 import Data.Array

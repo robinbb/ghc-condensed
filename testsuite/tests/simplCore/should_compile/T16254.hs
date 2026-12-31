@@ -1,11 +1,7 @@
 -- variant of T5327, where we force the newtype to have a wrapper
 module T16254 where
 
-import Prelude (fromInteger)
-
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 
 newtype Size a b where
   Size :: forall b a. Int -> Size a b

@@ -52,10 +52,7 @@ module GHC.Stack.Annotation.Experimental (
   annotateCallStack,
   ) where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($))
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 import Data.Typeable
 import GHC.Exts

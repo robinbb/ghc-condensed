@@ -1,12 +1,8 @@
 module Lexer (Lexeme(..), lexer) where
 
-import Data.List (dropWhile, elem, span, (++))
-import Data.Bool (Bool(False, True))
-import Data.Eq (Eq((==)))
-import Data.String (String)
+import Prelude hiding (succ)
 
 import Data.Char -- 1.3
-import Prelude (error)
 
 -- lexeme
 data Lexeme = Ide String

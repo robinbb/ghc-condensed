@@ -1,5 +1,4 @@
-import Control.Monad (Monad((>>=)))
-import System.IO (IO, print)
+import Prelude
 import System.Environment (getArgs)
 
 main :: IO ()

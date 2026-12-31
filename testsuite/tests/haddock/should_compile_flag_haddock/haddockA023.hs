@@ -2,7 +2,7 @@
 
 module ShouldCompile where
 
-import Data.Eq (Eq)
+import Prelude
 
 test :: (Eq a) => [a] -- ^ doc1
                -> [a] {-^ doc2 -}

@@ -1,11 +1,6 @@
 module Bug where
 
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
-import Data.Ord (Ord((<)))
-import Prelude (Num((+)), error, fromIntegral)
+import Prelude
 
 import Foreign
 import Data.Char

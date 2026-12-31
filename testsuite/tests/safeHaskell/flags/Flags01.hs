@@ -3,8 +3,7 @@
 -- | CPP should still be allowed
 module Main where
 
-import Data.String (String)
-import System.IO (putStrLn)
+import Prelude
 
 #include "Flags01_A.cpp"
 

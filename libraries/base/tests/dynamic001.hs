@@ -1,21 +1,7 @@
 -- !!! Dynamic library regression tests
 module Main(main) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger, fromRational)
-import Prelude (error)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True))
-import Data.Char (Char)
-import Data.Ord (Ordering(GT, LT))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO, print, putStrLn)
-import Prelude (Double, Float, Integer, Num((+)), undefined)
+import Prelude
 
 import Data.Dynamic
 

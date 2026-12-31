@@ -1,13 +1,6 @@
 module Display where
 
-import Prelude (fromInteger)
-
-import Data.List (foldr, (++), (!!))
-import Data.Bool (Bool(False, True))
-import Data.Function ((.))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Prelude (Num((+)), error)
+import Prelude hiding (exp)
 
 import Core_datatype ()
 

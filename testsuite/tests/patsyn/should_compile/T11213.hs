@@ -12,11 +12,7 @@ We test all valid combinations of:
 
 module T11213 where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True))
-import Text.Show (Show)
+import Prelude
 
 data Ex         where MkEx       :: a -> Ex
 data ExProv     where MkExProv   :: (Show a) => a -> ExProv

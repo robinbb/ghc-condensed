@@ -2,7 +2,7 @@
 
 module VtaCoerce where
 
-import Data.Int (Int)
+import Prelude
 
 import Data.Coerce (coerce)
 

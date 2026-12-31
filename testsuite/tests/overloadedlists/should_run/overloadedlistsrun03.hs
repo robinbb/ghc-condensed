@@ -1,8 +1,6 @@
 {-# LANGUAGE OverloadedLists #-}
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import System.IO (print)
+import Prelude
 import GHC.Exts
 
 -- This nonsensical instance is used to test if fromListN is used properly in

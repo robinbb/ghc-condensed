@@ -3,10 +3,7 @@
 module IfaceSharingName where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.List (map)
+import Prelude
 
 import Lib ()
 import GHC.Builtin.Uniques

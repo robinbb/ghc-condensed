@@ -4,16 +4,7 @@
 
 module Data.Time.LocalTime.Internal.LocalTime where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Function (($), (.))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Ratio (Rational)
-import Text.Show (Show(show))
-import Prelude (Fractional((/)), Integer, Num((+), (-)), RealFrac(floor),
-                fromIntegral, seq)
+import Prelude
 
 import Control.DeepSeq
 import Data.Data

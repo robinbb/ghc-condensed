@@ -7,8 +7,7 @@
 -- of (==#), we also permit 0#.
 {-# LANGUAGE MagicHash, BangPatterns #-}
 module T14140 where
-import Data.Eq (Eq((==)))
-import Data.String (String)
+import Prelude
 import GHC.Exts
 
 data OS = Linux | Windows | OSX        -- tier 1 desktop OSs

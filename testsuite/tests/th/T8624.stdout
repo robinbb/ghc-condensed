@@ -1,2 +1,2 @@
--- T8624.hs:(10,2)-(11,44): Splicing declarations
+-- T8624.hs:(9,2)-(10,44): Splicing declarations
 data THDec = THDec

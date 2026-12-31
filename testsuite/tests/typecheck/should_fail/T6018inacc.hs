@@ -6,11 +6,7 @@
 -- the families before that, so the two errors below are the whole output.
 module T6018inacc where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True))
-import Data.Char (Char)
-import Data.Int (Int)
+import Prelude
 
 -- The last equation contains a concrete type. Since it is overlapped it is
 -- dropped from the injectivity check and reported.

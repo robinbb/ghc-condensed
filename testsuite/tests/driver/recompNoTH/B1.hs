@@ -1,7 +1,5 @@
 module B where
 
-import Prelude (fromInteger)
-
-import System.IO (print)
+import Prelude
 
 c = print 0

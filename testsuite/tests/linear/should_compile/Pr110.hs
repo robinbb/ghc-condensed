@@ -1,7 +1,7 @@
 {-# LANGUAGE LinearTypes #-}
 module Pr110 where
 
-import Data.Bool (Bool)
+import Prelude
 
 data Bloop = Bloop Bool
 

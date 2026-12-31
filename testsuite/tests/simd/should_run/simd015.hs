@@ -4,8 +4,7 @@
 
 -- bitwise instructions on floating point vectors
 
-import Control.Monad ((>>))
-import System.IO (IO, print, putStrLn)
+import Prelude
 import GHC.Exts
 import GHC.Prim
 

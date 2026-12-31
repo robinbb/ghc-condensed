@@ -2,7 +2,7 @@
 {-# LANGUAGE UndecidableInstances #-}
 module T14931_State (MonadState(..), Lazy.evalState) where
 
-import Control.Monad (Monad)
+import Prelude
 
 import qualified Control.Monad.Trans.State.Lazy as Lazy (StateT, get, put, evalState)
 

@@ -3,7 +3,7 @@
 {-# LANGUAGE ViewPatterns #-}
 
 module T19475 where
-import Data.Bool (Bool(True))
+import Prelude
 class C f where
   foo :: f a -> Bool
 pattern P :: C f => f a

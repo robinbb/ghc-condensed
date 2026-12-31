@@ -2,7 +2,7 @@
 
 module TT where
 
-import Data.Int (Int)
+import Prelude
 
 -- The variables a record wildcard binds are never reported as unused
 -- pattern variables (#4404); t3 is bound and unused in both matches, while

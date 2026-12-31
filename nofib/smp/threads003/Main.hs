@@ -14,12 +14,7 @@
 -- takes N values from the right and sums them.
 --
 
-import Prelude (fromInteger, maybe, error)
-import Data.List (sum)
-import Data.Function (($), (.))
-import Data.Int (Int)
-import System.IO (IO, readIO)
-import Prelude (Num((+)), ($!))
+import Prelude
 import Control.Concurrent
 import Control.Monad
 import System.Environment

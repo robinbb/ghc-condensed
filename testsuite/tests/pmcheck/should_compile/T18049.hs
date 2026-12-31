@@ -1,8 +1,7 @@
 {-# OPTIONS_GHC -fforce-recomp #-}
 module Bug where
 
-import Data.Bool (Bool(False, True))
-import Prelude (type (~))
+import Prelude
 
 import Data.Kind
 

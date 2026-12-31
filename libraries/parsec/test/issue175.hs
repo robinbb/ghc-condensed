@@ -1,14 +1,6 @@
 module Main (main) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (length)
-import Data.Either (Either(Left, Right))
-import Data.Char (Char)
-import Data.Function (($))
-import Text.Show (Show(show))
-import System.IO (IO)
+import Prelude
 
 import Text.Parsec
 import Text.Parsec.Error

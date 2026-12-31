@@ -1,7 +1,7 @@
 {-# LANGUAGE PatternSynonyms #-}
 module T11039a where
 
-import Prelude (type (~))
+import Prelude
 
 data A a = A a
 

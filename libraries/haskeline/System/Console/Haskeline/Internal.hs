@@ -1,14 +1,7 @@
 module System.Console.Haskeline.Internal
     ( debugTerminalKeys ) where
 
-import Control.Monad ((>>=), (>>))
-
-import Data.Maybe (Maybe(Just))
-import Data.Either (Either(Left, Right))
-import Data.Function (const, ($))
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (error)
+import Prelude
 
 import System.Console.Haskeline (defaultSettings, outputStrLn)
 import System.Console.Haskeline.Command

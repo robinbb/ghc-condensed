@@ -1,11 +1,7 @@
 
 module ShouldCompile where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool, (&&))
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
+import Prelude
 
 data T where
   T1 :: Int -> T

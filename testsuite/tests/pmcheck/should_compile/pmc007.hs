@@ -2,10 +2,8 @@
 
 module PMC007 where
 
-import Data.Eq ((==))
+import Prelude
 import Data.String (fromString)
-
-import Data.String (String)
 
 -- overloaded
 f "ab" = ()

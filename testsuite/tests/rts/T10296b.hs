@@ -4,9 +4,7 @@
 --   - the stable pointers are explicitly freed at the end
 
 
-import Prelude (fromInteger)
-import Data.Function (($))
-import System.IO (IO)
+import Prelude
 import Control.Concurrent
 import Control.Monad
 import Foreign.StablePtr

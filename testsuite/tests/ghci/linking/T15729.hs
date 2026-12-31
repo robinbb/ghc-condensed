@@ -1,13 +1,6 @@
 module T15729 (main) where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.List (foldr1)
-import Data.Function (($))
-import Control.Monad (mapM)
-import System.IO (IO, print)
-import Prelude (Num((-)))
+import Prelude
 
 import Foreign
 

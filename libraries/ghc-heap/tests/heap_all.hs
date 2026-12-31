@@ -2,15 +2,7 @@
 {-# OPTIONS_GHC -O0 #-}
 {-# LANGUAGE BangPatterns, MagicHash, UnboxedTuples #-}
 
-import Prelude (fromInteger, fromRational)
-import Data.List (all, map, unlines, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (id, ($))
-import Data.Eq (Eq((==)))
-import Data.Enum (Enum(toEnum))
-import Text.Show (Show(show))
-import System.IO (putStrLn)
-import Prelude (Num((+)), error)
+import Prelude
 import GHC.Exts.Heap
 
 import Control.Concurrent.MVar

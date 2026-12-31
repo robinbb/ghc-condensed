@@ -1,14 +1,7 @@
 -- !!! Show/Read deriving example given in the Haskell Report.
 module Main(main) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Text.Read (Read, read)
-import Text.Show (Show(show))
-import System.IO (print)
-import Prelude (Integer)
+import Prelude
 
 infix 4 :^:
 data Tree a

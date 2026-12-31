@@ -4,11 +4,7 @@ module Text.HTML.TagSoup.Specification
     (dat, Out(..), TypeTag(..) )
 where
 
-import Data.List (elem)
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Eq (Eq)
-import Prelude (error)
+import Prelude
 
 -- Code taken from the tagsoup library, which is BSD-3-licensed.
 

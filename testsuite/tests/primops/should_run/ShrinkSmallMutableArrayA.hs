@@ -1,14 +1,8 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnboxedTuples #-}
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
-import System.IO (print)
-import Prelude (Integer)
-import Control.Monad (mapM_, unless)
+import Prelude
+import Control.Monad (unless)
 import GHC.Exts
 import GHC.Types
 

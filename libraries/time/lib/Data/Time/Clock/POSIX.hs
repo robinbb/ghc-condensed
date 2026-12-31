@@ -27,13 +27,7 @@ module Data.Time.Clock.POSIX (
     systemToPOSIXTime,
 ) where
 
-import Prelude (fromRational)
-
-import Data.Functor (Functor(fmap))
-import Data.Ord (Ord(min))
-import System.IO (IO)
-import Prelude (Integer, Num(fromInteger, (*), (+)), fromIntegral,
-                realToFrac)
+import Prelude
 
 import Data.Fixed
 import Data.Time.Calendar.Days

@@ -1,12 +1,7 @@
 -- !!! test various I/O Requests
 --
 --
-import Control.Monad ((>>=))
-import Data.Bool (Bool(True))
-import Data.Function (($))
-import Control.Monad (Monad(return, (>>)))
-import Text.Show (shows)
-import Prelude (error, maybe)
+import Prelude
 import Control.Exception
 import System.Environment
 import System.IO

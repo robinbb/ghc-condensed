@@ -1,6 +1,6 @@
 module GhciMainIs where
 
-import System.IO (IO, putStrLn)
+import Prelude
 
 otherMain :: IO ()
 otherMain = putStrLn "other main"

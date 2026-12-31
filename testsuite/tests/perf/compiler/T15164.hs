@@ -5,16 +5,8 @@
 
 module T15164 () where
 
-import Control.Monad ((>>=))
+import Prelude hiding (exp)
 import Data.String (fromString)
-
-import Data.Maybe (Maybe)
-import Data.Char (Char)
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative((<*>)))
-import Data.String (String)
 
 data Version = VHDL1993
 data T

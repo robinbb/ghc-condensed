@@ -2,8 +2,7 @@
 module T5955a where
 
 
-import Data.Eq (Eq)
-import Data.Int (Int)
+import Prelude
 
 class (Eq (Multi a)) => MultiPrim a where
     data Multi a

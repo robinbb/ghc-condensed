@@ -3,10 +3,7 @@
 
 module Lib where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool)
-import Data.Int (Int)
+import Prelude
 
 data S a where
   S1 :: S Int

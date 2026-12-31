@@ -1,10 +1,7 @@
 {-# LANGUAGE CPP #-}
 module Main where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import System.IO (print)
+import Prelude hiding (id)
 
 import Control.Exception
 import Control.Concurrent

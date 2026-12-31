@@ -1,15 +1,7 @@
 -- !!! Reconfiguring the buffering of a handle
 module Main(main) where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(True))
-import Control.Monad (Monad(return))
-import Data.String (String)
-import Text.Show (Show(show, showsPrec), showParen)
+import Prelude
 
 import System.IO
 import System.IO.Error

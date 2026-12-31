@@ -5,17 +5,7 @@
 
 module Main where
 
-import Data.Eq ((==))
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.Functor (Functor)
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative)
-import Data.Eq (Eq)
-import Data.Int (Int)
-import System.IO (IO, putChar)
-import Prelude (Num((-)))
+import Prelude
 
 newtype Wrap m a = Wrap { unWrap :: m a }
     deriving (Functor, Applicative, Monad, Eq)

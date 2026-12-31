@@ -3,24 +3,12 @@ module Network.HTTP.MD5Aux
     MD5(..), ABCD(..),
     Zord64, Str(..), BoolList(..), WordList(..)) where
 
-import Data.List (concat, foldl, foldr, length, map, replicate,
-                  reverse, splitAt, zipWith, (++), (!!))
-import Data.Bool (Bool(False, True), not, (&&))
-import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (>), (>=)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show)
-import Prelude (Integer, Integral(mod, toInteger),
-                Num(abs, fromInteger, signum, (*), (+), (-)), error,
-                fromIntegral, (^))
+import Prelude
 
 import Data.Char (ord, chr)
 import Data.Bits (rotateL, shiftL, shiftR, (.&.), (.|.), xor, complement)
 import Data.Word (Word32, Word64)
 import qualified Data.List.NonEmpty as NE
-import Prelude (maybe)
 
 rotL :: Word32 -> Int -> Word32
 rotL x = rotateL x

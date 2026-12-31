@@ -1,8 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module SelfRecomp02 where
 
-import Control.Monad (Monad((>>)))
-import System.IO (print)
+import Prelude
 
 import Language.Haskell.TH.Syntax
 

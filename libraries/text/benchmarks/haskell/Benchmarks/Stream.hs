@@ -13,13 +13,7 @@ module Benchmarks.Stream
     , benchmark
     ) where
 
-import Control.Monad ((>>=))
-
-import Data.Char (Char)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import System.IO (FilePath, IO)
-import Prelude (seq)
+import Prelude
 
 import Control.DeepSeq (NFData (..))
 import Test.Tasty.Bench (Benchmark, bgroup, bench, nf)

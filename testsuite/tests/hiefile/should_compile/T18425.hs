@@ -3,9 +3,7 @@
 {-# LANGUAGE TypeApplications #-}
 module Bug where
 
-import Data.Function (id)
-import Data.Eq (Eq)
-import Prelude (seq, undefined)
+import Prelude
 
 newtype List a = MkList [a]
 deriving via forall a. [a] instance Eq a => Eq (List a)

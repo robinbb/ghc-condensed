@@ -1,9 +1,4 @@
-import Data.Eq ((==))
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Data.Int (Int)
-import System.IO (IO, putStrLn)
-import Prelude (Integer)
+import Prelude
 main :: IO ()
 main = do
    case 0::Int of

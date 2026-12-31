@@ -1,15 +1,13 @@
-T25926.hs:7:6: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefault)]
-    • No instance for ‘GHC.Internal.Classes.Eq a’
-        arising from the literal ‘0’
+T25926.hs:5:6: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefault)]
+    • No instance for ‘Eq a’ arising from the literal ‘0’
       Possible fix:
-        add (GHC.Internal.Classes.Eq a) to the context of
+        add (Eq a) to the context of
           the inferred type of f :: () -> a -> ()
     • In the pattern: 0
       In an equation for ‘f’: f () 0 = ()
 
-T25926.hs:8:3: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
-    • Couldn't match expected type ‘()’
-                  with actual type ‘GHC.Internal.Types.Char’
+T25926.hs:6:3: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
+    • Couldn't match expected type ‘()’ with actual type ‘Char’
     • In the pattern: 'a'
       In an equation for ‘f’: f 'a' _ = ()
 

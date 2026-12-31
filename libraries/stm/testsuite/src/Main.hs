@@ -2,10 +2,7 @@
 
 module Main where
 
-import Control.Monad ((>>))
-
-import Data.List ((++))
-import System.IO (IO, putStrLn)
+import Prelude
 
 import           Test.Framework                 (defaultMain, testGroup)
 import           Test.Framework.Providers.HUnit

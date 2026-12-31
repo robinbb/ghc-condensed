@@ -1,7 +1,4 @@
-import Prelude (fromInteger)
-import Data.Int (Int)
-import System.IO (print)
-import Prelude (Num((+)))
+import Prelude
 main = print a
   where
     a :: Int

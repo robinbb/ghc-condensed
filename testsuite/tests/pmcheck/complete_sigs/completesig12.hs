@@ -1,10 +1,7 @@
 {-# LANGUAGE PatternSynonyms #-}
 {-# OPTIONS_GHC -Wall #-}
 module Completesig11 where
-import Prelude (fromInteger)
-import Data.Bool (Bool)
-import Data.Int (Int)
-import Prelude (type (~))
+import Prelude
 data G a where
   G1' :: G Int
   G2' :: G Bool

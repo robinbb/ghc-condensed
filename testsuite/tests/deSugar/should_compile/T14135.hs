@@ -1,8 +1,7 @@
 {-# LANGUAGE PatternSynonyms #-}
 module T14135 where
 
-import Data.Int (Int)
-import Prelude (type (~))
+import Prelude
 
 data Foo a where
   Foo1 :: a -> Foo a

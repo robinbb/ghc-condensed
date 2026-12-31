@@ -1,4 +1,4 @@
-T14618.hs:12:26: error: [GHC-54180]
+T14618.hs:10:26: error: [GHC-54180]
     Unused quantified type variable ‘c’
     In the type signature for ‘f’
 

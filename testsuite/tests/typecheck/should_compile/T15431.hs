@@ -1,12 +1,9 @@
 
 module T15431 where
 
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 import Data.Coerce
-import Prelude (error)
 
 data T t where
   A :: Show (t a) => t a -> T t

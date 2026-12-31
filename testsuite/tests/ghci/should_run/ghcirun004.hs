@@ -1,12 +1,7 @@
 -- crashes in 7.2.1 and earlier, due to bogus calculations of label
 -- offsets in GHC.ByteCode.Asm for a BCO with large instructions.
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-import Data.List (map)
-import Data.Int (Int)
-import System.IO (print)
-import Prelude (Num((+)))
+import Prelude
 main = print (map foo [1,50..5000] )
 
 foo :: Int -> Int

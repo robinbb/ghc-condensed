@@ -1,21 +1,7 @@
 -- !!! Brute force soln to a puzzle. Sent to us by Stephen Eldridge
 module Main(main) where
 
-import Control.Monad (fail, (>>=))
-import Prelude (fromInteger)
-
-import Data.List (all, concat, foldr, length, reverse, (++))
-import Data.Bool (Bool, otherwise, (&&))
-import Data.Function (id, ($), (.))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(compare), Ordering(EQ, GT, LT))
-import Data.Enum (Enum(succ))
-import Data.Int (Int)
-import Text.Read (read)
-import Text.Show (ShowS, showChar, showString, shows)
-import System.IO (IO)
-import Prelude (Num((+), (-)), error, seq)
+import Prelude
 
 import Control.Monad (replicateM_)
 import System.Environment (getArgs)

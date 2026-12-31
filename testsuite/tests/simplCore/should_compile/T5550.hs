@@ -1,9 +1,8 @@
 module T5550 where
 
-import Data.Int (Int)
+import Prelude
 
 import GHC.Exts ( SpecConstrAnnotation(..) )
-import Prelude (error)
 
 data SPEC = SPEC | SPEC2
 {-# ANN type SPEC ForceSpecConstr #-}

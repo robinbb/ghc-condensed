@@ -1,14 +1,6 @@
 -- test for bug #1067
 
-import Data.Eq ((==))
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-import Data.List (replicate)
-import Data.Either (Either(Left, Right))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Int (Int)
-import Prelude (sequence_, Num((*), (-)))
+import Prelude
 import Control.Concurrent
 import Control.Exception
 

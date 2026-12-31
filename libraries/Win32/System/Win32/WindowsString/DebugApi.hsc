@@ -16,9 +16,7 @@ module System.Win32.WindowsString.DebugApi
     , module System.Win32.DebugApi
     ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 import System.Win32.DebugApi.Internal
 import System.Win32.DebugApi hiding (outputDebugString)

@@ -1,11 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module Panic where
 
-import Control.Monad ((>>=))
-
-import Data.Function (($))
-import Control.Applicative (Applicative(pure))
-import System.IO (IO)
+import Prelude
 
 import Language.Haskell.TH
 

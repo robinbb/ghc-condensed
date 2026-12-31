@@ -1,11 +1,7 @@
 
 module CTupleConstraints where
 
-import Prelude (fromInteger)
-
-import Control.Monad (Monad)
-import Control.Applicative (Applicative(pure))
-import Data.Int (Int)
+import Prelude
 
 import Data.Tuple.Experimental (CTuple2, Constraints)
 

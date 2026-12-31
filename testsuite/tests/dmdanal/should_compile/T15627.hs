@@ -3,9 +3,7 @@
 -- | Asserts that absent bindings of UnliftedRep are properly WWed
 module Unlifted where
 
-import Prelude (fromInteger)
-
-import Data.List (product)
+import Prelude
 
 import GHC.Exts
 

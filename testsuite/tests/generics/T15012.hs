@@ -1,9 +1,6 @@
 module T15012 where
 
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import System.IO (IO, print)
+import Prelude
 
 import GHC.Generics
 import T15012a

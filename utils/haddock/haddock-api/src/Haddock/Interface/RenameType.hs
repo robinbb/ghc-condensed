@@ -5,21 +5,7 @@ module Haddock.Interface.RenameType
   ( rename
   ) where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.List (map, (++))
-import Data.Bool (not)
-import Data.Function (flip, ($), (.))
-import Data.Functor (Functor, (<$>))
-import Control.Monad (Monad(return), mapM)
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Traversable (Traversable(traverse))
-import Data.Eq (Eq((/=)))
-import Data.Ord (Ord(compare))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
+import Prelude
 
 import Control.Monad.Trans.State
 import qualified Data.List as List

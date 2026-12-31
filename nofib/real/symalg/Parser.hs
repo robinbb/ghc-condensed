@@ -1,15 +1,6 @@
 module Parser (parse) where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Bool (Bool(False, True))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>=)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (read)
-import Prelude (Num((-)))
+import Prelude hiding (exp, succ)
 
 import Ast
 import Lexer

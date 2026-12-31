@@ -1,7 +1,7 @@
 -- !!! ds018 -- explicit lists and tuples (with disabled LARGE tuples!)
 --
 module ShouldCompile where
-import Prelude (error)
+import Prelude
 
 -- exprs
 

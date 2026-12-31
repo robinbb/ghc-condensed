@@ -1,7 +1,7 @@
 
 module T4240 where
 
-import Data.Int (Int)
+import Prelude
 
 import T4240B
 

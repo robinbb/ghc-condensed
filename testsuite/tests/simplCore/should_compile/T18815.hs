@@ -1,10 +1,6 @@
 module T18815 where
 
-import Prelude (fromInteger)
-
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import Prelude (Num((*)))
+import Prelude
 
 loop :: Int -> Int -> (Int, ())
 loop x y = go x

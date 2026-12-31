@@ -1,7 +1,7 @@
 {-# OPTIONS_GHC -Wterm-variable-capture #-}
 module T23434 where
 
-import Prelude (fromInteger)
+import Prelude
 
 import GHC.Types (Type)
 

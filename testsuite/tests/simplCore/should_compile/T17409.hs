@@ -1,7 +1,6 @@
 module T17409 where
 
-import Data.Bool (not)
-import Data.Function (id)
+import Prelude
 
 -- The bug was that id was inlined only after the
 -- "gentle" simplifier pass, because CSE in GHC.Base

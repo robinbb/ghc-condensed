@@ -6,7 +6,7 @@
 
 module T26331 where
 
-import Prelude (error)
+import Prelude
 
 import Data.Kind (Type)
 

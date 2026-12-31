@@ -1,7 +1,7 @@
 {-# LANGUAGE RecordWildCards #-}
 module AssocWildCards where
 
-import Data.Int (Int)
+import Prelude
 
 class FooClass a where
    data FooType a

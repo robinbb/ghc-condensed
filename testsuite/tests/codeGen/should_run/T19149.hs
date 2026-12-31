@@ -9,9 +9,7 @@
 --  3. Do a GC
 --  4. Then call the foreign export.
 
-import Data.Function (($), (.))
-import Text.Show (Show(show))
-import System.IO (IO, print)
+import Prelude
 import System.Mem
 import Foreign.C.Types
 

@@ -15,13 +15,7 @@
 
 module System.Posix.User.Common where
 
-import Prelude (fromInteger)
-
-import Control.Monad (Monad(return, (>>=)), mapM)
-import Data.Eq (Eq)
-import Text.Read (Read)
-import Text.Show (Show)
-import System.IO (IO)
+import Prelude
 
 import Data.ByteString ( ByteString )
 import System.Posix.Types

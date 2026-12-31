@@ -8,13 +8,7 @@
 -- to motivate the refined dependency analysis.
 
 module ShouldCompile where
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-import Control.Monad (Monad(return))
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
+import Prelude
 import Data.IORef
 
 class MyReader r v | r -> v where

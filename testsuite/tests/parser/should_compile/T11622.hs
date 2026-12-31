@@ -1,6 +1,6 @@
 module T11622 where
 
-import Data.Int (Int)
+import Prelude
 
 import Data.Kind (Type)
 

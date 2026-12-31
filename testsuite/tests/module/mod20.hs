@@ -1,5 +1,4 @@
 -- !!! Testing duplicate members
-import Control.Monad (Monad(return))
-import System.IO (IO)
+import Prelude
 class C1 a where m :: a
 class C2 a where m :: a

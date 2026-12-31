@@ -2,12 +2,7 @@
 
 module T15713 where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function ((.))
-import Data.Eq (Eq)
+import Prelude
 
 import Data.String
 

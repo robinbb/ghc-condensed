@@ -3,7 +3,7 @@
 
 module GenDerivOutput where
 
-import Data.Functor (Functor)
+import Prelude
 
 import GHC.Generics (Generic, Generic1)
 

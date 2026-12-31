@@ -1,10 +1,7 @@
 {-# OPTIONS_GHC -freduction-depth=1000 #-}
 {-# LANGUAGE TypeOperators,UndecidableInstances #-}
 -- Subject to Note [Sensitivity to unique increment] in T12545.hs with spread of 1.7%
-import Text.Read (Read)
-import Text.Show (Show)
-import System.IO (print)
-import Prelude (type (~))
+import Prelude
 data Nat1 = Zero | Succ Nat1
 type family Replicate1 (n :: Nat1) (x::a) :: [a]
 type instance Replicate1 n x = Replicate1' '[] n x

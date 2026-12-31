@@ -1,8 +1,7 @@
 -- !!! Empty export lists are legal (and useful.)
 module ShouldCompile () where
 
-import Prelude (Num(negate, (+), (*), abs, signum, fromInteger))
-import Prelude (error)
+import Prelude
 
 ng1 _x y = negate y
 

@@ -6,17 +6,7 @@
 
 
 module Main where
-import Data.Eq ((==))
-import Prelude (fromInteger)
-import Data.Function (const, ($))
-import Data.Functor (Functor)
-import Data.Foldable (Foldable(foldMap))
-import Data.Traversable (Traversable(traverse))
-import Data.Int (Int)
-import Text.Show (Show)
-import System.IO (print)
-import Prelude (Num((-)))
-import Control.Applicative (Applicative (..))
+import Prelude
 import Data.Monoid (Sum (..))
 
 data Tree a = Leaf a a | Node (Tree a) (Tree a)

@@ -1,9 +1,7 @@
 module ShouldCompile where
 
 -- | dlkjasldkja
-import Data.Eq ((==))
-import Prelude (fromInteger)
-import Prelude (error)
+import Prelude
 
 f 0 = 1
 -- | falkajflksjfa

@@ -1,9 +1,7 @@
 {-# Language StandaloneDeriving, GeneralizedNewtypeDeriving, UndecidableInstances #-}
 module T13297 where
 
-import Data.Functor (Functor)
-import Control.Applicative (Applicative)
-import Prelude (type (~))
+import Prelude
 
 import Data.Kind (Type)
 

@@ -1,6 +1,6 @@
 module T8227a where
 
-import Prelude (Double)
+import Prelude
 
 import Data.Kind (Type)
 

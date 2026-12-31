@@ -1,6 +1,5 @@
 module ShouldCompile where
-import Prelude (fromInteger)
-import Prelude (Num((+)))
+import Prelude
 import Foreign
 foreign import ccall "dynamic" imp :: FunPtr Int -> Int
 f1 a = imp a + 1

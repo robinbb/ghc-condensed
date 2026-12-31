@@ -1,6 +1,6 @@
 
-T16632.hs:7:17: error: [GHC-40910]
+T16632.hs:6:17: error: [GHC-40910]
     Defined but not used on the right hand side: type variable ‘b’
   |
-7 | type instance F Char b Int = ()
+6 | type instance F Char b Int = ()
   |                 ^^^^^^^^^^

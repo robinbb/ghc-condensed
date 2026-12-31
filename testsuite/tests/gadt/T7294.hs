@@ -3,8 +3,7 @@
 
 module T7294 where
 
-import Data.Bool (Bool(False, True))
-import Prelude (undefined, type (~))
+import Prelude
 
 import Data.Kind (Type)
 

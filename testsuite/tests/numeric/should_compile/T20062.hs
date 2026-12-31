@@ -1,11 +1,6 @@
 module T20062 where
 
-import Data.List ((++))
-import Data.Function (($))
-import Data.String (String)
-import Data.Monoid (Monoid(mconcat))
-import System.IO (IO, putStrLn)
-import Prelude (fromIntegral, id)
+import Prelude
 
 import GHC.Int
 import GHC.Word

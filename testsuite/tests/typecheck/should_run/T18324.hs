@@ -1,12 +1,5 @@
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Data.Bool (Bool(True))
-import Data.Function (id, ($))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
+import Prelude
 type Id = forall a. a -> a
 
 t :: IO Id

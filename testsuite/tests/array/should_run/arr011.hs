@@ -3,13 +3,7 @@
 --
 module Main(main) where
 
-import Prelude (fromInteger)
-
-import Data.List (concat, repeat, take)
-import Data.Function (($))
-import Control.Monad (Monad((>>)))
-import System.IO (print)
-import Prelude (Num((+)), odd)
+import Prelude
 
 import Data.Array
 

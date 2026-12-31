@@ -3,10 +3,7 @@
 
 module Main where
 
-import Prelude (fromInteger)
-
-import System.IO (print)
-import Prelude (Num((*), (+), (-), abs, signum), type (~), error)
+import Prelude
 
 -- See http://article.gmane.org/gmane.comp.lang.haskell.general/16796
 -- and #2985

@@ -2,19 +2,7 @@ module Test.Format.Format (
     testFormat,
 ) where
 
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.List (concat, (++))
-import Data.Maybe (Maybe(Nothing))
-import Data.Bool (Bool(False))
-import Data.Char (Char)
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Data.Eq (Eq)
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Num((*), (+)))
+import Prelude
 
 import Data.Proxy
 import Data.Time

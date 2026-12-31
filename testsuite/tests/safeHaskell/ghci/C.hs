@@ -1,10 +1,7 @@
 {-# LANGUAGE Safe #-}
 module C (a, C(), D(..)) where
 
-import Prelude (fromInteger)
-
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
+import Prelude
 
 a :: Int
 a = 1

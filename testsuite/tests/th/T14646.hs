@@ -1,8 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T14646 where
 
-import Data.Int (Int)
-import Prelude (undefined)
+import Prelude
 
 $([d| f :: (forall a. a) -> Int
       f _ = undefined |])

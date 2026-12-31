@@ -3,10 +3,7 @@
 
 module T24726 where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Prelude (undefined)
+import Prelude
 
 data Stream a = forall s. Stream (s -> ()) s
 

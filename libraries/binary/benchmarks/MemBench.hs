@@ -1,26 +1,13 @@
 {-# LANGUAGE ForeignFunctionInterface, BangPatterns #-}
 module MemBench (memBench) where
 
-import Data.Eq ((==))
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just))
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
-import Prelude (Double, Fractional((/)), Integral(div), Num((*), (+), (-)),
-                fromIntegral, undefined, ($!), (^))
+import Prelude
 
 import Foreign
 import Foreign.C
 
 import System.CPUTime
 import Numeric
-import Data.Char (Char)
 
 memBench :: Int -> IO ()
 memBench mb = do

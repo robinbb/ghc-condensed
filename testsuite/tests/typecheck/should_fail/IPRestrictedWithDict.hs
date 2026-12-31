@@ -1,7 +1,6 @@
 module IPRestrictedWithDict where
 
-import Prelude (fromInteger)
-import Data.Int (Int)
+import Prelude
 import GHC.Exts (withDict)
 import GHC.Internal.Classes.IP (IP(ip))
 

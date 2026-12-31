@@ -20,7 +20,7 @@ module Haddock.Version
 
 import Data.String (fromString)
 
-import Data.String (String)
+import Prelude
 
 import Data.Version (showVersion)
 

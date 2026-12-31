@@ -1,8 +1,6 @@
 module T10196 where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 data X = Xᵦ | Xᵤ | Xᵩ | Xᵢ | Xᵪ | Xᵣ
 

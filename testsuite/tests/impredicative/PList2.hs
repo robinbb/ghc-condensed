@@ -1,9 +1,8 @@
 {-# OPTIONS_GHC -Wno-deprecated-flags #-}
 
 module PList2 where
-import Data.List (reverse, (++))
+import Prelude
 import qualified Data.List.NonEmpty as NE
-import Prelude (maybe, error)
 -- Polymorphic lists 2: require smart-app-arg & smart-app-res: Should fail w/o smart-app-arg
 
 type Sid = forall a. a -> a

@@ -1,4 +1,4 @@
 
 {- xc,zxcz -}
-import System.IO (putStrLn)
+import Prelude
 main = putStrLn "hej"

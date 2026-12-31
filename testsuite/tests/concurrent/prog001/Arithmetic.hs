@@ -1,15 +1,6 @@
 module Arithmetic where
 
-import Data.Eq ((==))
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger, maybe)
-import Prelude (error)
-
-import Data.List (drop, take, (!!))
-import Control.Monad (Monad(return))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
+import Prelude
 
 import Control.Concurrent
 import System.IO.Unsafe

@@ -2,14 +2,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module ReifyPlusTypeInferenceBugs where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Bool (Bool(True))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Prelude (undefined)
+import Prelude
 
 import Language.Haskell.TH
 import System.IO

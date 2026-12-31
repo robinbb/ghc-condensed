@@ -4,7 +4,7 @@
 -- group is accepted; each match of the second is an error.
 module TransparentPatSyn11 where
 
-import Prelude (Char, Int, Integer, fromInteger, (+))
+import Prelude
 import Data.Sequence (Seq, data Empty, data (:<|), data (:|>))
 import qualified Data.Text as T
 import qualified Data.Text.Lazy as L

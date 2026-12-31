@@ -1,8 +1,6 @@
 module Main where
 
-import Control.Monad ((>>=))
-
-import System.IO (putStr)
+import Prelude
 
 import Control.Concurrent
 

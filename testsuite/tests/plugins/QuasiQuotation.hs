@@ -1,7 +1,6 @@
 module QuasiQuotation where
 
-import Data.Function (const, (.))
-import Control.Monad (Monad(return))
+import Prelude
 
 import Language.Haskell.TH
 import Language.Haskell.TH.Quote

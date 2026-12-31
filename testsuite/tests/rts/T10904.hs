@@ -1,6 +1,4 @@
-import Prelude (fromInteger)
-import Text.Read (read)
-import System.IO (IO)
+import Prelude
 import Control.Concurrent
 import Control.Monad
 import Foreign

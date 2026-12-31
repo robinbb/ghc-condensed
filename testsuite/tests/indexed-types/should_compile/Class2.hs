@@ -2,8 +2,7 @@
 
 module Class2 where
 
-import Data.Int (Int)
-import Text.Show (Show(showsPrec), showString)
+import Prelude
 
 data family T a
 data instance T Int = TInt Int

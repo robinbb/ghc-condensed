@@ -1,13 +1,6 @@
 module T14628 where
 
-import Prelude (fromInteger)
-
-import Data.List (concatMap, length, (++))
-import Data.Function ((.))
-import Control.Monad (Monad((>>)), mapM_)
-import Data.Int (Int)
-import Data.String (String)
-import Prelude (Num((+)))
+import Prelude
 
 import System.IO
 import Control.Monad.IO.Class

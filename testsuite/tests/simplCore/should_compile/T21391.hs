@@ -3,7 +3,7 @@
 
 module Web.Routing.SafeRouting where
 
-import Prelude (seq)
+import Prelude
 
 import Control.DeepSeq (NFData (..))
 import Data.Kind (Constraint, Type)

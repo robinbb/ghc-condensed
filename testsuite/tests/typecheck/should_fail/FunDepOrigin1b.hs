@@ -2,12 +2,7 @@
 
 module FunDepOrigin1b where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Maybe (Maybe(Nothing))
-import Data.Bool (Bool(False, True))
+import Prelude
 
 class C a b | a -> b where
   op :: a -> b -> b

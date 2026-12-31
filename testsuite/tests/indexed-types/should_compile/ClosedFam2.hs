@@ -2,9 +2,7 @@
 
 module ClosedFam2 where
 
-import Data.Maybe (Maybe)
-import Data.Bool (Bool)
-import Data.Int (Int)
+import Prelude
 
 import ClosedFam2a ()
 type family Foo a where

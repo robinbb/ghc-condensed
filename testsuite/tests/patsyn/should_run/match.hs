@@ -3,13 +3,7 @@
 {-# LANGUAGE PatternSynonyms #-}
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.List (repeat)
-import Data.Bool (Bool(False, True))
-import Data.Function ((.))
-import Control.Monad (mapM_)
-import System.IO (print)
+import Prelude
 
 pattern Single x y = [(x,y)]
 

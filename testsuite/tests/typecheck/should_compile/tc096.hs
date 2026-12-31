@@ -1,10 +1,6 @@
 module ShouldSucceed where
 
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import System.IO (print)
-import Prelude (Fractional((/)))
+import Prelude
 
 -- !!! monomorphism restriction and defaulting
 

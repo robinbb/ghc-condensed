@@ -3,7 +3,7 @@
 {-# LANGUAGE UndecidableInstances #-}
 module T14174a where
 
-import Data.Bool (Bool(False, True))
+import Prelude
 
 import Data.Kind
 

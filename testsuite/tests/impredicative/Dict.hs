@@ -9,7 +9,7 @@
 
 module Dict where
 
-import Data.Maybe (Maybe)
+import Prelude
 
 import Data.Kind (Type)
 import Data.Type.Equality ((:~:))

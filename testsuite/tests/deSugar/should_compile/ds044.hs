@@ -3,8 +3,7 @@
 -- !!! to the report, this isn't illegal.
 module ShouldCompile where
 
-import Data.Bool (Bool(False, True))
-import Data.Int (Int)
+import Prelude
 
 data F = F Int Int
        | G

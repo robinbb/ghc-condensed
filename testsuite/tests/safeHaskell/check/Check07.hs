@@ -5,7 +5,7 @@
 -- (e.g only for the imports that are safe ones)
 module Check07 ( main' ) where
 
-import Prelude (fromInteger)
+import Prelude
 
 import safe Check07_A -- no pkg trust reqs
 import Check07_B -- base pkg trust req

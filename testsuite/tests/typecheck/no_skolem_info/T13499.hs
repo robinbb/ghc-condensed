@@ -1,10 +1,6 @@
 {-# LANGUAGE StaticPointers #-}
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-import Control.Monad (Monad(return))
-import System.IO (IO)
+import Prelude
 import Data.Typeable (Typeable)
 import GHC.StaticPtr (StaticPtr)
 

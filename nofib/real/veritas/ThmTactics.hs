@@ -1,13 +1,6 @@
 module ThmTactics where
 
-import Prelude (fromInteger, maybe)
-import Prelude (error)
-
-import Data.List (drop, filter, foldl, length, map, take, (++))
-import Data.Tuple (snd)
-import Data.Bool (Bool(False, True), not, otherwise, (&&))
-import Text.Show (Show(show))
-import Prelude (Num((+), (-)))
+import Prelude hiding (exp)
 
 import Lookup ()
 

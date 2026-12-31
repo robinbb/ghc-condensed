@@ -37,20 +37,11 @@ module Text.Regex.Base.RegexLike (
   AllSubmatches(..),AllTextSubmatches(..),AllMatches(..),AllTextMatches(..)
   ) where
 
-import Prelude (fromInteger)
-
 import Prelude
-  (Int, Bool, String
-  , (.), (+)
-  , error, id, return, snd
-  , drop, fmap, length, map, take
-  , toEnum
-  )
 
 
-import Control.Monad.Fail (MonadFail)
 import Data.Array(Array,(!))
-import Data.Maybe(Maybe,isJust,maybe)
+import Data.Maybe (isJust)
 import qualified Data.ByteString as SB (take,drop,empty,ByteString)
 import qualified Data.ByteString.Lazy as LB (take,drop,empty,ByteString)
 import qualified Data.Sequence as S(take,drop,empty,Seq)

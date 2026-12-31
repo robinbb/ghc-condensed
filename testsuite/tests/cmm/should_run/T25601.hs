@@ -4,18 +4,12 @@
 {-# LANGUAGE GHCForeignImportPrim #-}
 {-# LANGUAGE UnliftedFFITypes #-}
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-import Data.Function (($))
-import Data.Int (Int)
-import System.IO (print)
-import Prelude (fromIntegral)
+import Prelude
 import Numeric
 import GHC.Prim
 import GHC.Word
 import GHC.IO
 import GHC.Ptr
-import Data.List
 import qualified Data.ByteString as BS
 
 foreign import prim "test" c_test :: Addr# -> State# RealWorld -> (# State# RealWorld, Word64# #)

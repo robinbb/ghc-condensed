@@ -2,9 +2,8 @@
 
 {-# LANGUAGE Haskell2010, NamedDefaults #-}
 
-import System.IO (putStrLn)
-import Prelude (Integer)
-import Data.Monoid (Monoid, Sum)
+import Prelude
+import Data.Monoid (Sum)
 import ExportMonoidProduct ()
 
 default Monoid (Sum Integer)

@@ -5,8 +5,7 @@
 
 module Misc where
 
-import Data.List ((++))
-import Text.Show (Show(show))
+import Prelude
 
 import Debug.Trace
 

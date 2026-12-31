@@ -1,8 +1,6 @@
 {-# LANGUAGE ForeignFunctionInterface #-}
 module B027.F where
-import Prelude (fromInteger)
-import Data.Int (Int)
-import Prelude (Num((+)))
+import Prelude
 foreign export ccall f :: Int -> Int
 f :: Int -> Int
 f n = n + 1

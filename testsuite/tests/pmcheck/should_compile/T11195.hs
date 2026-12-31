@@ -1,12 +1,7 @@
 
 module T11195 where
 
-import Data.List (all, map, zipWith, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True), not)
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Prelude (undefined)
+import Prelude
 
 import GHC.Core.TyCo.Rep
 import GHC.Core.Coercion

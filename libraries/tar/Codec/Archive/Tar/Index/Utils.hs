@@ -3,14 +3,7 @@
 
 module Codec.Archive.Tar.Index.Utils where
 
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise, (&&))
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Data.Ord (Ord((<), (<=), (>=)))
-import System.IO (IO)
-import Prelude (Integral, Num((*), (+), (-)), fromIntegral)
+import Prelude
 
 import Data.ByteString as BS
 import Control.Exception (assert)

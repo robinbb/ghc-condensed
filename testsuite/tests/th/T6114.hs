@@ -1,8 +1,6 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T6114 where
-import Control.Monad ((>>=))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq)
+import Prelude
 import Language.Haskell.TH
 
 $(do

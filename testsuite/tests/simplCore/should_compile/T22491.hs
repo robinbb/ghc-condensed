@@ -3,18 +3,7 @@
 {-# LANGUAGE TypeOperators #-}
 module T22491 (heapster_add_block_hints, Index(..), CFG(..), Block(..), HeapsterEnv(..), PermEnv(..)) where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (otherwise, (&&))
-import Data.Function (($), (.))
-import Data.Ord (Ord((<), (<=)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Num((*), (+)), seq, ($!))
+import Prelude
 
 import qualified Control.Exception as X
 import Control.Applicative

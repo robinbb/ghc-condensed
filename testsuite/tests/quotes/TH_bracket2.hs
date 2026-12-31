@@ -1,6 +1,6 @@
 module TH_bracket2 where
 
-import Text.Show (Show(show))
+import Prelude
 
 d_show = [d| data A = A
 

@@ -1,7 +1,7 @@
 
 module ValidSubsInteractions where
 
-import Data.Bool (Bool(False, True))
+import Prelude
 
 import Data.Kind
 

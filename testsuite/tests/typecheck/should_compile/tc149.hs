@@ -2,7 +2,7 @@
 
 module ShouldCompile where
 
-import Prelude (error)
+import Prelude
 
 type Generic i o = forall x. i x -> o x
 type Id x = x

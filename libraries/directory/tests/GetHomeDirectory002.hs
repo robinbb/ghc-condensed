@@ -1,12 +1,12 @@
 {-# LANGUAGE CPP #-}
 module GetHomeDirectory002 where
-import Data.String (fromString)
 
 #if !defined(mingw32_HOST_OS)
 
 import System.Posix.Env
 #endif
 import Prelude ()
+import Data.String (fromString)
 import System.Directory.Internal.Prelude
 import System.Directory.OsPath
 import TestUtils ()

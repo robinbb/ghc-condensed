@@ -34,12 +34,7 @@ module Control.Monad.State.Class (
     gets
   ) where
 
-import Control.Monad ((>>=), (>>))
-
-import Data.Function ((.))
-import Control.Monad (Monad(return))
-import Data.Monoid (Monoid)
-import Prelude (($!))
+import Prelude
 
 import Control.Monad.Trans.Cont (ContT)
 import Control.Monad.Trans.Except (ExceptT)

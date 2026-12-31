@@ -4,7 +4,7 @@
 
 module T26350 where
 
-import Prelude (type (~))
+import Prelude
 
 import Control.Arrow (first)
 

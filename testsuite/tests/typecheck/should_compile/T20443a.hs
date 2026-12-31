@@ -2,7 +2,7 @@
 
 module T20443a where
 
-import Data.Int (Int)
+import Prelude
 
 data Proxy t where
   Proxy :: forall {k} (t :: k) . Proxy t

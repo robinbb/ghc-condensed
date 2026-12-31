@@ -2,15 +2,7 @@
 {-# LANGUAGE Trustworthy #-}
 module Main where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.List ((++))
-import Data.Function (($))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (putStrLn)
+import Prelude
 
 import SafeLang17_A -- trusted lib
 import SafeLang17_B -- untrusted plugin

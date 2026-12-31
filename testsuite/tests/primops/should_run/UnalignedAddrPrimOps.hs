@@ -3,18 +3,7 @@
 {-# LANGUAGE UnboxedTuples #-}
 module Main where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger, fromRational)
-
-import Data.List (replicate, (++))
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Control.Monad (Monad(return), mapM_)
-import Data.Eq (Eq((/=), (==)))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (putStrLn)
-import Prelude (Integral(div), Num(negate, (-)), fromIntegral)
+import Prelude hiding (read)
 
 #include "MachDeps.h"
 

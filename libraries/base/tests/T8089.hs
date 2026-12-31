@@ -1,5 +1,4 @@
-import Data.Bounded (Bounded(maxBound))
-import System.IO (IO)
+import Prelude
 import Control.Concurrent
 
 main :: IO ()

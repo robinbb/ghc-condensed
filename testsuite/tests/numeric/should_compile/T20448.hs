@@ -1,8 +1,6 @@
 module Test where
 
-import Prelude (fromInteger)
-
-import Data.Bounded (Bounded(maxBound))
+import Prelude
 
 import Data.Word
 import Data.Int

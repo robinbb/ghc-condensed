@@ -4,9 +4,7 @@
 
 module T11254 where
 
-import Data.Int (Int)
-import Data.Ratio (Rational)
-import Prelude (Fractional, undefined, type (~))
+import Prelude
 
 class (Frac (Frac a) ~ Frac a, Fractional (Frac a), ID (Frac a)) => ID a where
   type Frac a

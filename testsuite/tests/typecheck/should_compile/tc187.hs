@@ -8,8 +8,7 @@
 
 module ShouldCompile where
 
-import Data.Bool (Bool)
-import Prelude (error, undefined)
+import Prelude
 
 data N0
 newtype Succ n    = Succ n

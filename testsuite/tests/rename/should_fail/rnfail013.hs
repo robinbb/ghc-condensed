@@ -2,7 +2,7 @@
 
 module Foo where
 
-import Data.Eq (Eq)
+import Prelude
 
 data T1 = MkT Int
 

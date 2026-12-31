@@ -1,14 +1,7 @@
 module System.Console.Haskeline.InputT where
 
 
-import Control.Monad ((>>=))
-
-import Data.Maybe (Maybe)
-import Data.Bool (Bool)
-import Data.Function (flip, ($), (.))
-import Data.Functor (Functor)
-import Control.Monad (Monad(return, (>>)))
-import Control.Applicative (Applicative)
+import Prelude
 
 import System.Console.Haskeline.History
 import System.Console.Haskeline.Command.History

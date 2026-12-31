@@ -10,12 +10,7 @@
 
 module Main where
 
-import Data.Maybe (Maybe(Just))
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show)
-import System.IO (IO, print)
+import Prelude
 
 data Foo f a = Foo (f (Maybe a))
 deriving instance Show (f (Maybe a)) => Show (Foo f a)

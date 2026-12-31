@@ -1,15 +1,6 @@
 -- !!! test of cyclic default methods
 --
-import Control.Monad ((>>))
-import Prelude (fromInteger, fromRational)
-import Data.List (null)
-import Data.Bool (Bool, not)
-import Data.Char (Char)
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (putStr)
-import Prelude (Fractional)
+import Prelude
 class Foo a where
     op1 :: Fractional b => a -> b -> Bool
     op2 :: Fractional b => a -> b -> Bool

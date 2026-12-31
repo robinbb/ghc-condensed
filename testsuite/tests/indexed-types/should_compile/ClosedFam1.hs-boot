@@ -1,9 +1,7 @@
 
 module ClosedFam1 where
 
-import Data.Maybe (Maybe)
-import Data.Bool (Bool)
-import Data.Int (Int)
+import Prelude
 
 type family Foo b where
   Foo Int = Bool

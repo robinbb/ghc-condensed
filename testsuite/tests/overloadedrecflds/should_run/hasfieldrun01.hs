@@ -1,13 +1,7 @@
 {-# LANGUAGE TypeApplications
   #-}
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Data.Bool (Bool(False, True))
-import Data.Char (Char)
-import Data.Eq (Eq)
-import Data.Int (Int)
-import System.IO (print)
+import Prelude
 import GHC.Records (HasField(..))
 
 type family B where B = Bool

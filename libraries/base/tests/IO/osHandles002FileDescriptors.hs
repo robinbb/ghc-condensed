@@ -1,8 +1,4 @@
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-import Data.Function (($))
-import Data.String (String)
-import System.IO (IO)
+import Prelude
 import Data.Functor (void)
 import Data.ByteString.Char8 (pack)
 import System.Posix.Types (Fd (Fd), ByteCount)

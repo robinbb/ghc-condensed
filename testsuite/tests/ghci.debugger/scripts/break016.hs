@@ -1,4 +1,4 @@
-import Data.Int (Int)
+import Prelude
 f i = i :: Int
 
 g :: Int -> ()

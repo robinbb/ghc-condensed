@@ -1,11 +1,5 @@
 
-import Control.Monad ((>>))
-import Data.Ratio (Rational)
-import Text.Show (Show)
-import System.IO (print)
-import Prelude (Fractional(fromRational, recip), Integer,
-                Num(fromInteger, negate, (-), (+), (*), abs, signum))
-import Prelude (error)
+import Prelude
 data FreeNum
   = FromInteger Integer
   | FromRational Rational

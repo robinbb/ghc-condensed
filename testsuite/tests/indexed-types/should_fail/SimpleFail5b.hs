@@ -1,11 +1,7 @@
 
 module ShouldFail where
 
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Int (Int)
-import Prelude (fromInteger)
-import Prelude (error)
+import Prelude
 
 import Data.Kind (Type)
 

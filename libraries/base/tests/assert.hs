@@ -1,7 +1,5 @@
 
-import Prelude (fromInteger)
-import Data.Bool (Bool(False))
-import System.IO (IO)
+import Prelude
 import Control.Exception
 
 -- We want to get the assertion failure, not the overflow exception.

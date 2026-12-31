@@ -1,9 +1,5 @@
 {-# LANGUAGE BangPatterns #-}
-import Prelude (fromInteger)
-import Data.Ord (Ord((<)))
-import Data.Int (Int)
-import System.IO (print)
-import Prelude (Num((+), (-)))
+import Prelude
 main = print (f 20 30)
 
 {-# NOINLINE f #-}

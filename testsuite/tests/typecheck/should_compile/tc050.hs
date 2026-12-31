@@ -1,11 +1,6 @@
 module ShouldSucceed where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.Bool (Bool(False, True))
-import Data.Int (Int)
+import Prelude
 
 class Foo a where
  o_and :: a -> a -> a

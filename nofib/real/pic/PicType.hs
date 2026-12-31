@@ -7,8 +7,7 @@
 module PicType (Count, Indx, Value, Mesh, MeshAssoc, Electric,
                 Phi, Rho, Position, Range, Velocity, ParticleHeap) where
 
-import Data.Int (Int)
-import Prelude (Double)
+import Prelude
 
 import Data.Array
 

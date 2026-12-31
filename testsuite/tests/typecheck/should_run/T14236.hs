@@ -1,9 +1,6 @@
 {-# LANGUAGE TypeApplications #-}
 {-# LANGUAGE MagicHash #-}
-import Control.Monad ((>>))
-import Data.Function (($))
-import Data.String (String)
-import System.IO (print)
+import Prelude
 import GHC.Exts
 import Type.Reflection
 

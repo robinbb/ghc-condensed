@@ -1,7 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T14875 where
 
-import Data.Bool (Bool(False, True))
+import Prelude
 
 $([d| f :: Bool -> Bool
       f x = case x of

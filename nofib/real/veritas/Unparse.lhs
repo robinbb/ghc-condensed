@@ -2,15 +2,7 @@
 
 temorary unparser - Flagged_Itrms to strings
 
-> import Data.Eq ((==))
-> import Prelude (fromInteger)
-> import Prelude (($))
-> import Prelude (error)
-> import Data.List (concat, map, reverse, (++))
-> import Data.Ord (Ord((>)))
-> import Data.String (String)
-> import Text.Show (Show(show))
-> import Prelude (Num((-)))
+> import Prelude
 > import Kernel
 
 > import Type_defs

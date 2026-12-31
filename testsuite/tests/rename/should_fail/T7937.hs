@@ -1,11 +1,6 @@
 module T7937 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>)))
+import Prelude
 
 -- Without this operator definition, a precedence parsing error is reported.
 -- Perhaps the default precedence is being assumed for the unknown operator?

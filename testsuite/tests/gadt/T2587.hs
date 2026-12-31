@@ -7,7 +7,7 @@
 
 module GadtBug(bug, Gadt(..)) where
 
-import Prelude (Double, undefined)
+import Prelude
 
 data Existential = forall a . Existential (Gadt a)
 

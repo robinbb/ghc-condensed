@@ -1,6 +1,5 @@
 
-import Prelude (fromInteger)
-import System.IO (IO)
+import Prelude
 import Control.Monad;
 import Control.Concurrent
 

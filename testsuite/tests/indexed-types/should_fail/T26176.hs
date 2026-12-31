@@ -1,10 +1,6 @@
 module T26176 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Prelude (undefined)
+import Prelude
 
 -- In a previous version of GHC this test led to
 -- a very misleading error message

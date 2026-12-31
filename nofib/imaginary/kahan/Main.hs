@@ -11,22 +11,12 @@
 -- point arithmetic.
 module Main (main) where
 
-import Control.Monad (fail, (>>=))
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Control.Monad (Monad(return, (>>)))
-import Data.Ord (Ord((<), (<=)))
-import Data.Int (Int)
-import Text.Read (read)
-import System.IO (IO)
-import Prelude (Double, Num((+), (-)), fromIntegral, seq)
+import Prelude
 
 import Control.Monad.ST
 import Data.Array.Base
 import Data.Array.ST
 import Data.Bits
-import Data.Word
 import System.Environment
 
 vdim :: Int

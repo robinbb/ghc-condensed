@@ -15,22 +15,7 @@ module System.Semaphore.Internal.Posix
   , get_time_seed
   ) where
 
-import Prelude (fromInteger)
-
-import Control.Monad ((>>=), (>>))
-
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function (flip, ($))
-import Data.Functor ((<$>))
-import Control.Monad (Monad(return), MonadFail(fail))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (FilePath, IO)
-import Prelude (fromIntegral)
+import Prelude
 
 -- base
 import Control.Concurrent

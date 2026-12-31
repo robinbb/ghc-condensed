@@ -1,9 +1,7 @@
 module Main where
 -- Liberated incoherent-instance behaviour (#8141)
 
-import Control.Monad (Monad(return))
-import Data.Int (Int)
-import Prelude (undefined)
+import Prelude
 class C a b where foo :: (a,b)
 
 instance {-# INCOHERENT #-} C Int b where foo = undefined

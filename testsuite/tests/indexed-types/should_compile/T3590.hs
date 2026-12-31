@@ -3,9 +3,7 @@
 
 module T3590 where
 
-import Data.Maybe (Maybe)
-import Data.Function ((.))
-import Control.Monad (Monad((>>=)))
+import Prelude
 
 import Data.Kind (Type)
 

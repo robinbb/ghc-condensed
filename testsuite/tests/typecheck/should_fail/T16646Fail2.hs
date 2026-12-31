@@ -4,11 +4,7 @@
 {-# LANGUAGE TypeApplications #-}
 module T16646Fail where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Function (const)
+import Prelude
 
 import Data.Kind
 import Data.Proxy

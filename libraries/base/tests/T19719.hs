@@ -1,14 +1,6 @@
 module Main (main) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Function (($))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show, showsPrec))
-import System.IO (IO, print, putStrLn)
+import Prelude
 
 import Data.Complex (Complex(..))
 import Data.Functor.Classes (readPrec1, showsPrec1)

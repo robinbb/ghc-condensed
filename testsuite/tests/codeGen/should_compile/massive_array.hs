@@ -13,9 +13,7 @@
 
 module MassiveArray where
 
-import Prelude (fromInteger)
-
-import Data.Function (($))
+import Prelude
 
 import Data.Array
 

@@ -1,7 +1,7 @@
 {-# LANGUAGE Safe #-}
 module SafeLang11_A ( A ) where
 
-import Text.Show (Show(show))
+import Prelude
 
 data A = A1 | A2
 

@@ -3,15 +3,7 @@
 
 module Main where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (otherwise)
-import Data.Ord (Ord((<=)))
-import Data.Int (Int)
-import System.IO (print)
-import Prelude (Double, Num((+), (-)), seq)
+import Prelude
 
 foo :: Int -> Maybe (Double,Double) -> Double
 foo _ Nothing      = 0

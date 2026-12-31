@@ -2,13 +2,7 @@
 
 module T19847 where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool(False))
-import Data.Int (Int)
-import Prelude (type (~))
+import Prelude
 
 import Data.Kind
 import Type.Reflection

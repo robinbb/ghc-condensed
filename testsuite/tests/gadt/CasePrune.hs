@@ -5,13 +5,7 @@
 
 module Main( main ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Int (Int)
-import System.IO (print)
-import Prelude (seq)
+import Prelude
 
 data T a where MkT :: T Int
 

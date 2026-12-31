@@ -3,9 +3,7 @@
 
 module Temp (foo, bar, quux) where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 top :: Int
 top = 1

@@ -3,13 +3,7 @@
 
 module T4345 where
 
-import Control.Monad ((>>=))
-
-import Data.Maybe (Maybe(Nothing))
-import Data.Bool (Bool(False, True))
-import Control.Monad (Monad(return))
-import System.IO (IO)
-import Prelude (error, undefined)
+import Prelude
 
 isNull :: IO Bool
 isNull = error "urk"

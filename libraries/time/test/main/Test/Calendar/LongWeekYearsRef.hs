@@ -1,7 +1,6 @@
 module Test.Calendar.LongWeekYearsRef where
 
-import Data.List (unlines)
-import Data.String (String)
+import Prelude
 
 longWeekYearsRef :: String
 longWeekYearsRef =

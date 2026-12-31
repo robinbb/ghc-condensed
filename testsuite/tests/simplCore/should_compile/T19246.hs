@@ -1,6 +1,6 @@
 module T19246 where
 
-import Data.Int (Int)
+import Prelude
 
 import T19246a
 

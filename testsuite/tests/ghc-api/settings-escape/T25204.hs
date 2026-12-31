@@ -1,12 +1,6 @@
 module Main where
 
-import Data.List ((++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(True))
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Data.Eq (Eq((/=)))
-import System.IO (IO, putStrLn, writeFile)
+import Prelude
 
 import GHC
 import GHC.Settings

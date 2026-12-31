@@ -2,25 +2,7 @@
 #include "HsUnixConfig.h"
 
 module Main (main) where
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-import Data.List (cycle, filter, length, lines, map, null, splitAt, take,
-                  (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True), not, otherwise, (&&))
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>), (>>=)), MonadFail(fail), (=<<))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(max, (<=), (>=)))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show(show))
-import System.IO (IO, print, putStr, putStrLn)
-import Prelude (Num((*), (-)), error, fromIntegral)
+import Prelude
 #if !defined(HAVE_STRUCT_DIRENT_D_TYPE)
 main :: IO ()
 main = do

@@ -2,8 +2,7 @@
 
 module T14554 where
 
-import Prelude (undefined)
-import Prelude (error)
+import Prelude
 
 import Data.Kind
 

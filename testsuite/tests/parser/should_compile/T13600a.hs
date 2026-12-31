@@ -1,8 +1,6 @@
 module T13600a where
 
-import Prelude (fromInteger)
-
-import Data.List ((!!))
+import Prelude
 
 f ! x' = f !! x'
 

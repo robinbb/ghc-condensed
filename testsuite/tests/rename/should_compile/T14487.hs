@@ -1,6 +1,6 @@
 module T14487 where
 
-import Prelude (fromInteger)
+import Prelude
 
 import T14487A hiding (duplicateName)
 

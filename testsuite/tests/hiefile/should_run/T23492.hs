@@ -2,18 +2,8 @@
 
 module Main where
 
-import Control.Monad ((>>), (>>=))
+import Prelude
 import GHC.Records (getField)
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Maybe (maybe)
-import Data.Bool (Bool)
-import Data.Function (id, ($))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (putStr, putStrLn)
-import Prelude (error)
 
 import TestUtils
 import Data.Foldable
@@ -38,11 +28,11 @@ g x = x.a
 --    345
 
 p1, p2, p3, p4, p5 :: (Int,Int)
-p1 = (24,20)
-p2 = (30,7)
-p3 = (36,7)
-p4 = (36,8)
-p5 = (36,9)
+p1 = (14,20)
+p2 = (20,7)
+p3 = (26,7)
+p4 = (26,8)
+p5 = (26,9)
 
 selectPoint' :: HieFile -> (Int,Int) -> HieAST Int
 selectPoint' hf loc =

@@ -2,9 +2,7 @@
 
 module Mod_fasm where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 a :: Int
 a = 4

@@ -2,9 +2,7 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnboxedTuples #-}
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import System.IO (IO, putStrLn)
+import Prelude
 import GHC.Exts
 import GHC.Word (Word8(..), Word16(..), Word32(..))
 

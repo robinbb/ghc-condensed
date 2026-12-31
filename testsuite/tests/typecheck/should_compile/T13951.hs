@@ -1,7 +1,7 @@
 {-# LANGUAGE Trustworthy #-}
 module Control.Monad.Skeleton.Internal where
 
-import Prelude (type (~))
+import Prelude
 
 data Cat k a b where
   Empty :: Cat k a a

@@ -4,11 +4,7 @@
 -- on an MVar during shutdown - in GHC 6.12.1 the program takes 25s in
 -- the EXIT phase deleting threads.
 
-import Prelude (fromInteger)
-import Data.Bool (Bool(True))
-import Data.Function (const, ($))
-import System.IO (IO)
-import Prelude (Integral(div))
+import Prelude
 import Control.Concurrent
 import Control.Concurrent.CML
 import Control.Monad

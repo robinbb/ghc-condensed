@@ -1,5 +1,5 @@
 {-# LANGUAGE CPP #-}
-import Prelude (IO, String, putStrLn)
+import Prelude
 
 #if SHOULD_PASS
 message :: String

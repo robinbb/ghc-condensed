@@ -1,6 +1,6 @@
 module T18308 where
 
-import Data.Int (Int)
+import Prelude
 
 import Data.Kind (Type)
 import Data.Proxy (Proxy)

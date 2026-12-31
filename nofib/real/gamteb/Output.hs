@@ -5,14 +5,7 @@
 --
 module Output (outGamteb) where
 
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.List ((++))
-import Data.Char (Char)
-import Data.Int (Int)
-import Text.Show (Show(show))
-import Prelude (Num((+)))
+import Prelude
 
 import  GamtebType
 import  Consts

@@ -1,10 +1,6 @@
 {-# LANGUAGE MagicHash #-}
 
-import Prelude (fromInteger)
-import Data.Bool (Bool)
-import Data.Eq (Eq((/=)))
-import Data.Bounded (Bounded(maxBound))
-import System.IO (IO, print)
+import Prelude
 import GHC.Int
 import GHC.Prim
 

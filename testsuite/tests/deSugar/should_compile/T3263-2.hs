@@ -4,11 +4,7 @@
 
 module T3263 where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Control.Monad (Monad(return, (>>)))
-import Data.Int (Int)
+import Prelude
 
 -- No error
 t1 :: Monad m => m Int

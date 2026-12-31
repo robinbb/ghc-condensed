@@ -2,13 +2,7 @@
 
 -- Spectral Norm benchmark
 
-import Prelude (fromInteger, fromRational)
-import Prelude (error)
-import Data.List (drop, iterate, repeat, sum)
-import Data.Function (($))
-import System.IO (print)
-import Prelude (Floating(sqrt), Fractional((/)), Num((*), (+)),
-                fromIntegral)
+import Prelude
 import Data.Array
 
 main = do

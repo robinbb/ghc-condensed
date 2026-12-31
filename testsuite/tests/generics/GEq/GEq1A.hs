@@ -3,9 +3,7 @@
 
 module GEq1A where
 
-import Data.Maybe (Maybe)
-import Data.Bool ((&&))
-import Data.Eq (Eq((==)))
+import Prelude
 
 import GHC.Exts
 import GHC.Generics

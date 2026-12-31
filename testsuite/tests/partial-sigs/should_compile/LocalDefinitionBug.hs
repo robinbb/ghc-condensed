@@ -1,8 +1,7 @@
 {-# LANGUAGE PartialTypeSignatures #-}
 module LocalDefinitionBug where
 
-import Data.Bool (Bool(False, True))
-import Data.String (String)
+import Prelude
 
 monoLoc :: forall a. a -> ((a, String), (a, _))
 monoLoc x = (g True , g False)

@@ -13,15 +13,7 @@
 
 module Main( main , attrFromInt) where
 
-import Prelude (fromInteger)
-
-import Data.List (replicate)
-import Data.Function (($))
-import Control.Monad (Monad(return), mapM_)
-import System.IO (IO)
-import Prelude (Num((+)), (^))
-
-import GHC.Exts
+import Prelude
 
 data Attr = Attr !Int  --- the bang is essential
 

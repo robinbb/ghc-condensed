@@ -3,7 +3,7 @@
 
 module UnitTests.Distribution.Client.TreeDiffInstances () where
 
-import System.IO (FilePath)
+import Prelude
 
 import Distribution.Solver.Types.ConstraintSource
 import Distribution.Solver.Types.OptionalStanza

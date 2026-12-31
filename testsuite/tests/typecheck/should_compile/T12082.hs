@@ -1,7 +1,7 @@
 
 module T12082 where
 
-import Prelude (undefined)
+import Prelude
 
 import Data.Typeable (Typeable)
 import Control.Monad.ST (RealWorld)

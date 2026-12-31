@@ -1,10 +1,7 @@
 {-# LANGUAGE TypeOperators #-}
 module Bug (f) where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Data.String (String)
+import Prelude
 
 import Data.Kind
 import Data.Proxy

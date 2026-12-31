@@ -8,7 +8,7 @@
 
 module ShouldCompile where
 
-import Data.Int (Int)
+import Prelude
 
 type Thing m = m ()
 

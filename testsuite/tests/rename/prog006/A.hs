@@ -1,6 +1,6 @@
 module A (f, y) where
 
-import Prelude (fromInteger)
+import Prelude
 
 import B.C (T(..))
 

@@ -2,15 +2,7 @@ module Test.Calendar.LongWeekYears (
     longWeekYears,
 ) where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.List (map, unlines, unwords, (++))
-import Data.Bool (Bool(False, True))
-import Data.Function (($))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Integer)
+import Prelude
 
 import Data.Time.Calendar
 import Data.Time.Calendar.WeekDate

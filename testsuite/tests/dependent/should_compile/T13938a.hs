@@ -5,7 +5,7 @@
 {-# LANGUAGE TypeOperators #-}
 module T13938a where
 
-import Control.Monad (Monad(return))
+import Prelude
 
 import Data.Kind (Type)
 

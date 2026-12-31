@@ -1,7 +1,6 @@
 module T5555_Lib(s) where
 
-import Data.String (String)
-import Prelude (undefined)
+import Prelude
 
 import Language.Haskell.TH
 import Language.Haskell.TH.Quote

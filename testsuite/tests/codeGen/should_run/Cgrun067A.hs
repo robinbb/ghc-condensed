@@ -1,13 +1,6 @@
 module Cgrun067A (miscompiledFn) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Control.Monad (Monad(return))
-import Data.Ord (Ord((<=)))
-import Data.String (String)
-import System.IO (IO)
-import Prelude (Num((-)), seq)
+import Prelude
 
 import Foreign.C
 import Foreign

@@ -1,13 +1,6 @@
 module Main where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (foldl, replicate)
-import Data.Maybe (Maybe(Nothing))
-import Data.Function (($))
-import Control.Monad (Monad(return, (>>=)))
-import Data.String (String)
+import Prelude
 
 import Control.Concurrent
 import System.IO

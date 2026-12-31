@@ -1,6 +1,4 @@
-import Control.Monad ((>>))
-import Data.Function (($))
-import System.IO (IO, print)
+import Prelude
 import Data.Char
 
 main :: IO ()

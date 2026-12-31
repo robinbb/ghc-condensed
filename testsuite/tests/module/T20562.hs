@@ -1,7 +1,7 @@
 {-# LANGUAGE PatternSynonyms #-}
 module Main (main) where
 
-import System.IO (IO, print)
+import Prelude
 
 import GHC.Tuple (Solo (MkSolo), getSolo)
 

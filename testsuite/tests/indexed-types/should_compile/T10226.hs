@@ -4,12 +4,7 @@
 
 module T10226 where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show)
-import Prelude (undefined, type (~))
+import Prelude
 
 type family F    a
 type family FInv a

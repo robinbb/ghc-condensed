@@ -1,7 +1,6 @@
 module A where
 
-import Prelude (error)
-import Data.Function ((.))
+import Prelude
 
 import Language.Haskell.TH
 import Language.Haskell.TH.Quote

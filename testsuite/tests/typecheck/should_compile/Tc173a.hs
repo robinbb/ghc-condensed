@@ -3,8 +3,7 @@
 
 module Tc173a where
 
-import Data.Maybe (Maybe)
-import Data.String (String)
+import Prelude
 
 class FormValue value where
    isFormValue :: value -> ()

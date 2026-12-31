@@ -3,12 +3,7 @@
 {-# OPTIONS_GHC -fdefer-typed-holes #-}
 module T12589 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Bounded (Bounded(minBound))
-import Prelude (undefined)
+import Prelude
 
 import Data.Proxy
 

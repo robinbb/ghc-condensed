@@ -3,14 +3,7 @@
 
 module Main where
 
-import Data.Eq ((==))
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(False, True))
-import Data.Ord (Ord((>), (>=)), Ordering(EQ, GT, LT))
-import System.IO (print)
-import Prelude (Integral)
+import Prelude
 
 data T = forall a. Integral a => T a
 

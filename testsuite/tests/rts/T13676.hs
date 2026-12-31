@@ -3,20 +3,13 @@
 
 module T13676_Driver (GhcPath(GhcPath), test_t13676) where
 
-import Prelude (fromInteger)
-
-import Data.List (lines, (++))
-import Data.Function (($))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import System.IO (IO, readFile)
+import Prelude
 
 import Control.Monad
 import Data.Maybe
 
 import System.Exit
 import System.Process
-import System.FilePath
 
 -- This expression contains quotation marks and spaces which must be escaped.
 expr :: String

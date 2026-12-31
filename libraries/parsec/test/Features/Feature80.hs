@@ -1,17 +1,6 @@
 module Features.Feature80 ( main ) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.Either (Either(Left, Right))
-import Data.Char (Char)
-import Data.Function (($))
-import Data.Functor (Functor(fmap))
-import Control.Applicative (Applicative(pure))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Monoid (Monoid(mconcat, mempty))
-import Prelude (error)
+import Prelude
 
 import           Control.Monad.Identity
 import           Data.List.NonEmpty

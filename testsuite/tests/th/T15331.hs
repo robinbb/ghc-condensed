@@ -2,7 +2,7 @@
 {-# LANGUAGE TypeApplications #-}
 module T15331 where
 
-import Data.Int (Int)
+import Prelude
 
 import Data.Proxy
 

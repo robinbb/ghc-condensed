@@ -2,7 +2,7 @@
 
 module T25515 where
 
-import Data.Int (Int)
+import Prelude
 
 data C = MkC { unc :: Int }
 

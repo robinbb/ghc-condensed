@@ -3,7 +3,7 @@
 
 module Foo where
 
-import Data.Eq (Eq)
+import Prelude
 
 import GHC.Exts
 

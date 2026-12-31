@@ -1,7 +1,7 @@
 
 module T18412 where
 
-import Data.Bool (Bool(False, True))
+import Prelude
 
 hr :: (forall a. a -> a) -> ()
 hr _ = ()

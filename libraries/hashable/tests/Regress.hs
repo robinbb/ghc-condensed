@@ -4,19 +4,8 @@
 
 module Regress (regressions) where
 
-import Control.Monad ((>>))
+import Prelude
 import Data.String (fromString)
-import Prelude (fromInteger)
-
-import Data.List (iterate, map, take, (++))
-import Data.Bool (Bool(False), otherwise)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Eq (Eq((/=), (==)))
-import Data.Int (Int)
-import Data.String (String)
-import System.IO (IO)
-import Prelude (Num(negate, (+)), odd)
 
 import Test.Tasty (TestTree, testGroup)
 import Control.Monad (when)

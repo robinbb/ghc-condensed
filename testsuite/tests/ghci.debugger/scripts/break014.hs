@@ -1,4 +1,4 @@
-import Data.Bool (Bool(False, True))
+import Prelude
 g _ = let a = False
           b = True
           c = (a,b)

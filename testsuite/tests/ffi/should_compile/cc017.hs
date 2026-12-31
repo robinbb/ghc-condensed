@@ -1,8 +1,6 @@
 {-# LANGUAGE TemplateHaskell #-}
 
-import Control.Monad ((>>))
-import Control.Applicative (Applicative(pure))
-import System.IO (IO)
+import Prelude
 import Language.Haskell.TH.Syntax
 
 -- Check -optc and -optcxx options passing.

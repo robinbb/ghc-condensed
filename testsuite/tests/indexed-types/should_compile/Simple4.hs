@@ -1,7 +1,7 @@
 
 module ShouldCompile where
 
-import Data.Int (Int)
+import Prelude
 
 import Data.Kind (Type)
 

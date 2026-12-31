@@ -1,7 +1,6 @@
 -- !!! readFile test
 
-import Control.Monad ((>>))
-import Control.Monad (Monad((>>=)))
+import Prelude
 import System.IO
 import System.IO.Error
 

@@ -12,10 +12,7 @@ module Distribution.PackageDescription.Utils
   , userBug
   ) where
 
-import Data.List ((++))
-import Data.Function (($))
-import Data.String (String)
-import Prelude (error)
+import Prelude
 
 -- ----------------------------------------------------------------------------
 -- Exception and logging utils

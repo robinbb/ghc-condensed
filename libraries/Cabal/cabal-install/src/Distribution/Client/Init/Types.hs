@@ -65,7 +65,7 @@ module Distribution.Client.Init.Types
 
 import Distribution.Client.Compat.Prelude as P hiding (getLine, putStr, putStrLn)
 import qualified Distribution.Client.Compat.Prelude as P
-import Prelude (read)
+import Prelude hiding (putStrLn)
 
 import Control.Monad.Catch
 import Control.Monad.IO.Class

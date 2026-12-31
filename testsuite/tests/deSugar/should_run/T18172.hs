@@ -1,6 +1,6 @@
 module T18172 where
 
-import Text.Show (Show)
+import Prelude
 
 import Data.Word
 import GHC.Exts

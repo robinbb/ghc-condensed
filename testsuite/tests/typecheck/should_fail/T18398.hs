@@ -3,9 +3,7 @@
 
 module FloatFDs2 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 class C a b | a -> b where
   meth :: a -> b -> ()

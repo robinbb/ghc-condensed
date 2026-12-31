@@ -3,11 +3,8 @@
 
 module Main where
 
-import Prelude (fromInteger, maybe, error)
+import Prelude
 
-import Data.List (repeat, take)
-import Data.Bool (Bool(True))
-import System.IO (putStr)
 import qualified Data.List.NonEmpty as NE
 
 main = f (putStr "a")

@@ -2,16 +2,7 @@
 {-# OPTIONS_GHC -Wall #-}
 module Main where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger, error)
-
-import Data.List (map)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(True))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.String (String)
-import System.IO (IO)
+import Prelude
 
 import System.Environment
 import GHC

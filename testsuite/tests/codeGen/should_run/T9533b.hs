@@ -1,10 +1,5 @@
 -- Test case of known literal with wraparound
-import Data.Eq ((==))
-import Prelude (fromInteger)
-import Data.List ((++))
-import Data.Function (($))
-import Data.Int (Int)
-import System.IO (putStrLn)
+import Prelude
 test = case 1 :: Int of
          0x10000000000000001 -> "A"
          _  -> "B"

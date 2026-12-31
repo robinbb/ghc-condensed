@@ -1,7 +1,7 @@
 {-# LANGUAGE TypeApplications #-}
 module T13680 where
 
-import Data.Int (Int)
+import Prelude
 
 foo :: [Int]
 foo = [] @Int

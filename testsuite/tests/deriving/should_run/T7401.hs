@@ -1,13 +1,7 @@
 {-# LANGUAGE EmptyDataDeriving #-}
 module Main where
 
-import Control.Monad ((>>))
-
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(compare))
-import Text.Read (Read)
-import Text.Show (Show)
-import System.IO (IO, print)
+import Prelude
 
 import Data.Function
 

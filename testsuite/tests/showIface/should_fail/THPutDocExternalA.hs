@@ -1,8 +1,6 @@
 module THPutDocExternalA where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 f :: Int
 f = 42

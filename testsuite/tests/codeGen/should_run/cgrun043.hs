@@ -4,14 +4,7 @@
 
 module Main where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Control.Monad (Monad(return, (>>=)))
-import Data.Int (Int)
-import Data.String (String)
-import System.IO (IO)
+import Prelude
 
 getData :: String -> IO ()
 getData filename = case leng filename of {0 -> return (); _ -> error "getData: unexpected value" }

@@ -1,7 +1,7 @@
 
 module ShouldCompile where
 
-import Prelude (undefined)
+import Prelude
 
 {-$ aslkdjasasd asdkjasdlaj {-weqw -}-}
 main = undefined

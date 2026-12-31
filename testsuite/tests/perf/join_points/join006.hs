@@ -1,11 +1,6 @@
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Data.Int (Int)
-import System.IO (print)
-import Prelude (Num((+)))
+import Prelude
 
 {-# NOINLINE foo #-}
 foo :: Int -> Int

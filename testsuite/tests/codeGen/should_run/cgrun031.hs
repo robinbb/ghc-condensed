@@ -4,11 +4,7 @@
 --
 module Main ( main , one, two) where
 
-import Prelude (fromInteger)
-
-import Data.List (reverse, sum)
-import Text.Show (shows)
-import System.IO (putStr)
+import Prelude
 
 --import PrelBase
 import GHC.Base

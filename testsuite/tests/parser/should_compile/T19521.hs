@@ -4,7 +4,7 @@ module T19521 where
 
 import GHC.Records (getField)
 
-import Data.Int (Int)
+import Prelude
 
 data Foo =
   Foo {

@@ -1,13 +1,7 @@
 
 module T7908 where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-import Prelude (error)
-
-import Data.Function (($))
-import Data.Int (Int)
-import Prelude (Num((+), (-)))
+import Prelude
 
 import Data.Kind (Type)
 

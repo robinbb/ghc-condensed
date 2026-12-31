@@ -1,8 +1,6 @@
 module T22840A where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool)
-import Data.String (String)
+import Prelude
 
 data T = MkT !(Maybe Bool)
 

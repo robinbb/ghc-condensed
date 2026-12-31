@@ -2,11 +2,7 @@
 
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import System.IO (IO, putStrLn)
-import Prelude (Num((+)))
+import Prelude
 
 import Control.Concurrent
 import Control.Monad

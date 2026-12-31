@@ -1,7 +1,6 @@
 module Spec where
 
-import Data.List (reverse, (++))
-import Data.Int (Int)
+import Prelude
 
 class C a where { foo,bar :: [a] -> [a] }
 

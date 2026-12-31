@@ -2,13 +2,7 @@
 {-# LANGUAGE UnboxedTuples, UnboxedSums #-}
 
 module Main where
-import Control.Monad (return, (>>), (>>=))
-import Prelude (fromInteger, fromRational)
-import Data.List (reverse)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($))
-import Text.Show (Show)
-import System.IO (IO, print)
+import Prelude
 import GHC.OverloadedLabels (IsLabel (..))
 import GHC.Exts
 

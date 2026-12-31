@@ -1,8 +1,6 @@
 module T22513a where 
 
-import Prelude (fromInteger)
-
-import Data.Function (id)
+import Prelude
 
 a = 10
 

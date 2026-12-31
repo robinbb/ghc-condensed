@@ -2,7 +2,7 @@
 
 module ShouldCompile() where
 
-import Text.Show (Show(show))
+import Prelude
 
 instance Show (a->b) where
   show _ = "<<function>>"

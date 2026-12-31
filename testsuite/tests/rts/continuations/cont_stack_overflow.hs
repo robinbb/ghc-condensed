@@ -2,19 +2,7 @@
 -- chunk size (2k), which ensures this test exercises multi-chunk continuation
 -- captures and restores.
 
-import Control.Monad (fail, (>>=))
-import Prelude (fromInteger)
-import Data.List ((++))
-import Data.Bool (otherwise)
-import Data.Function (($))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<=)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (IO)
-import Prelude (Num((+), (-)), error, ($!))
+import Prelude
 import Control.Monad (unless)
 import ContIO
 

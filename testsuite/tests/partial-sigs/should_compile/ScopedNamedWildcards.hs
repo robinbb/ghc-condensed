@@ -2,8 +2,7 @@
 
 module ScopedNamedWildcards where
 
-import Data.Bool (Bool(False, True), not)
-import Data.Function (const, ($))
+import Prelude
 
 test3 :: _
 test3 x = const (let _x :: _b

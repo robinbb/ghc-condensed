@@ -1,4 +1,4 @@
-import System.IO (print)
+import Prelude
 import ClassDefaultInHsBootA3
 import ClassDefaultInHsBootA2 ()
 

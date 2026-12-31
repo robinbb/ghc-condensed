@@ -2,8 +2,7 @@
 {-# OPTIONS_GHC -Wpartial-fields #-}
 module T16411 where
 
-import Data.Bool (Bool)
-import Data.Int (Int)
+import Prelude
 
 import Data.Type.Equality
 

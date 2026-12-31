@@ -7,9 +7,7 @@
 
 module Main where
 
-import Control.Monad (Monad(return))
-import System.IO (IO)
-import Prelude (undefined)
+import Prelude
 
 foo :: IO a
 foo = undefined

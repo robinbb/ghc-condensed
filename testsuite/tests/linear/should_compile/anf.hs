@@ -4,10 +4,7 @@
 
 module Main ( main ) where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-import System.IO (print)
+import Prelude
 
 main = print (g (f t))
 

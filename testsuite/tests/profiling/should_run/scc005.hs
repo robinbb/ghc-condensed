@@ -1,8 +1,4 @@
-import Prelude (fromInteger)
-import Control.Monad (Monad(return))
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (Num((+)), ($!))
+import Prelude
 f :: Int -> Int -> Int
 {-# NOINLINE f #-}
 f x _ = x

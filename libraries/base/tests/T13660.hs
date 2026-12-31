@@ -2,7 +2,7 @@
 -- the file path contains a NUL octet.
 module Main where
 
-import System.IO (IO, print, writeFile)
+import Prelude
 
 import System.IO.Error
 

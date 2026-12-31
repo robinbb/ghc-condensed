@@ -6,15 +6,7 @@
 --
 module Cabal24 where
 
-import Data.Maybe (Maybe)
-import Data.Either (Either)
-import Data.Bool (Bool)
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.String (String)
-import Text.Read (Read)
-import Text.Show (Show)
-import System.IO (FilePath)
+import Prelude
 
 import Data.Version (Version)
 import GHC.Generics (Generic)

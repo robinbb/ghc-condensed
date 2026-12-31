@@ -2,8 +2,7 @@
 
 module T23738_sigforall where
 
-import Data.Either (Either(Left))
-import Prelude (type (~))
+import Prelude
 
 checkEq :: forall a b -> (a ~ b) => ()
 checkEq (type _) (type _) = ()

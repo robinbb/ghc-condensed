@@ -7,9 +7,7 @@
 
 module Main where
 
-import Data.List ((++))
-import Data.String (String)
-import System.IO (print)
+import Prelude
 
 newtype FA c = FA (forall x . c x)
 newtype L x = L [x]

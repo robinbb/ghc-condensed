@@ -6,9 +6,7 @@
 -- | Test that `foreign import prim` imports handle `State#` in results correctly.
 module Main where
 
-import Data.Function (($))
-import Control.Monad (Monad((>>=)))
-import System.IO (print)
+import Prelude
 
 import GHC.IO
 import GHC.Int

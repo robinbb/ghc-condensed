@@ -1,8 +1,4 @@
-import Prelude (fromInteger)
-import Data.List (sum)
-import Control.Monad (Monad(return))
-import Data.Int (Int)
-import Prelude (Num((+)), seq)
+import Prelude
 data Tree a = Leaf | Node a !(Tree a) !(Tree a)
 
 {-

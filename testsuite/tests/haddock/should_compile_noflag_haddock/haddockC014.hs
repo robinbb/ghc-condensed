@@ -2,6 +2,6 @@
 module HeaderTest where
 
 -- | bla bla
-import Prelude (fromInteger)
+import Prelude
 
 x = 0

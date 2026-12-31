@@ -7,20 +7,7 @@
 
 module T24768 (detectLeaks) where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.List (concat, (++))
-import Data.Function (($))
-import Data.Functor (Functor, (<$>))
-import Control.Monad (Monad(return), mapM)
-import Control.Applicative (Applicative)
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (IO, writeFile)
-import Prelude (Double)
+import Prelude
 
 import Control.Monad (zipWithM_)
 import Control.Monad.Reader (ReaderT(..))

@@ -1,8 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T16183 where
 
-import Data.Maybe (Maybe)
-import Data.Int (Int)
+import Prelude
 
 import Data.Kind
 

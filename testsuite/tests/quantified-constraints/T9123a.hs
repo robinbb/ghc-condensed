@@ -5,8 +5,7 @@
 
 module T9123a where
 
-import Data.Int (Int)
-import Prelude (error)
+import Prelude
 
 import Data.Coerce
 

@@ -1,6 +1,6 @@
 module T7165 where
 
-import Prelude (fromInteger)
+import Prelude
 
 import T7165a
 

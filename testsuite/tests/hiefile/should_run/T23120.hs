@@ -2,16 +2,7 @@
 
 module Main where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Bool (Bool)
-import Data.Function (($), (.))
-import Control.Monad (mapM_)
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import System.IO (print)
-import Prelude (error)
+import Prelude
 
 import TestUtils
 import qualified Data.Map.Strict as Map
@@ -24,7 +15,7 @@ f x = (x ==)
       -- ^ point
 
 point :: (Int,Int)
-point = (23,10)
+point = (14,10)
 
 main = do
   (_, hf) <- readTestHie "T23120.hie"

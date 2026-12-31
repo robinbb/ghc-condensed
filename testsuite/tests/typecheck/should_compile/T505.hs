@@ -1,8 +1,6 @@
 module Bug where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-import Prelude (error)
+import Prelude
 
 foo 1 = 2
 foo _ = error "foo: unexpected argument"

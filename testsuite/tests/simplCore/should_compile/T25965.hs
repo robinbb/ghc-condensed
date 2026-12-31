@@ -2,8 +2,7 @@
 
 module Foo where
 
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Eq (Eq((==)))
+import Prelude
 
 type family F a
 

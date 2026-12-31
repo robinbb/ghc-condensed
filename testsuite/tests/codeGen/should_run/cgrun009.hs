@@ -1,8 +1,4 @@
-import Prelude (fromInteger)
-import Data.List (length, takeWhile)
-import Data.Ord (Ord((<)))
-import Data.Int (Int)
-import System.IO (print)
+import Prelude
 main = print (length take_list)
  where
     take_list :: [Int]

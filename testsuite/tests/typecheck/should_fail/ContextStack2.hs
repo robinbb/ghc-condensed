@@ -2,8 +2,7 @@
 
 module ContextStack2 where
 
-import Data.Int (Int)
-import Prelude (undefined, type (~))
+import Prelude
 
 import Data.Kind (Type)
 

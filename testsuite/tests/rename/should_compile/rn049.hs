@@ -9,8 +9,6 @@
 
 module ShouldCompile where
 
-import Prelude (fromInteger)
-
-import Prelude (Num((*), (+)))
+import Prelude
 
 main | x <- 1*2+3*4 = x

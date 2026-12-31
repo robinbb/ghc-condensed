@@ -1,11 +1,6 @@
 module T4114aSub (assertKeep, assertNoKeep) where
 
-import Data.List ((++))
-import Data.Bool (Bool)
-import Data.Function (($))
-import Control.Monad (Monad((>>=)))
-import System.IO (FilePath, IO)
-import Prelude (error)
+import Prelude
 
 import Control.Monad    (unless, when)
 import System.Directory (doesFileExist)

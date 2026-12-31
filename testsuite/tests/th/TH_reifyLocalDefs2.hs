@@ -4,13 +4,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE FunctionalDependencies #-}
 module TH_reifyLocalDefs2 where
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger)
-import Data.Bool (Bool(True))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Int (Int)
-import Text.Show (Show(show))
+import Prelude
 import Language.Haskell.TH as TH
 import Language.Haskell.TH.Syntax as TH
 import System.IO

@@ -1,8 +1,7 @@
 {-# LANGUAGE MultiWayIf #-}
 module Main where
 
-import Data.Bool (otherwise)
-import Control.Applicative (Applicative(pure))
+import Prelude
 
 main = pure ()
 

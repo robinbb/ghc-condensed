@@ -1,13 +1,6 @@
 {-# LANGUAGE ForeignFunctionInterface #-}
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Char (Char)
-import Data.Function (($))
-import Control.Monad (Monad(return, (>>=)), (=<<))
-import Data.String (String)
-import System.IO (IO, print)
+import Prelude
 import Foreign.C
 import Foreign
 

@@ -5,18 +5,7 @@
 
 module Main(main) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=))
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.Bool (otherwise)
-import Data.Ord (Ord((<=)))
-import Data.Int (Int)
-import Text.Read (read)
-import Text.Show (Show(show))
-import System.IO (putStrLn)
-import Prelude (Num((+), (-)))
+import Prelude
 
 import System.Environment (getArgs)
 import Control.Parallel

@@ -3,12 +3,10 @@
 module T14578 where
 
 
-import Data.Functor (Functor)
+import Prelude
 
 import Data.Kind (Type)
-import Control.Applicative
 import Data.Functor.Compose
-import Data.Semigroup
 
 newtype App (f :: Type -> Type) a = MkApp (f a)
   deriving (Functor, Applicative)

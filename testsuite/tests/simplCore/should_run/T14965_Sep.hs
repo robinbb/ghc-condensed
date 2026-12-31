@@ -1,9 +1,6 @@
 module T14965_Sep where
 
-import Data.List (elem, (++))
-import Data.Bool (Bool)
-import Data.Function (($))
-import Data.String (String)
+import Prelude
 
 data Sep = Sep
   { bugVanishesWithoutThis :: [()]

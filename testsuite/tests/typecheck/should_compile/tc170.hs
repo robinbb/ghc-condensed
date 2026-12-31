@@ -8,7 +8,7 @@
 
 module ShouldCompile where
 
-import Prelude (error)
+import Prelude
 
 import Tc170_Aux
 

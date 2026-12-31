@@ -2,14 +2,7 @@
 {-# LANGUAGE AllowAmbiguousTypes #-}
 module Main where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Data.Int (Int)
-import Text.Show (Show)
-import System.IO (print)
-import Prelude (Num((-)))
+import Prelude
 
 data B = T | F deriving Show
 

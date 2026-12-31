@@ -20,20 +20,7 @@ module Distribution.Simple.SetupHooks.Errors
   , setupHooksExceptionMessage
   ) where
 
-import Prelude (fromInteger)
-
-import Data.List (length, lines, map, unlines, unwords, (++))
-import Data.Bool (otherwise)
-import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((>=)))
-import Data.Int (Int)
-import Data.Word (Word)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show(show))
-import Prelude (fromIntegral)
+import Prelude
 
 import Distribution.PackageDescription
 import Distribution.Simple.SetupHooks.Rule

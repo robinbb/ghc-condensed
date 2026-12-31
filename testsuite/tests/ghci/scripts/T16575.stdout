@@ -1,29 +1,29 @@
 Collecting type info for 1 module(s) ... 
-T16575.hs:(8,15)-(8,18): GHC.Internal.Show.Show Ghost.X
-T16575.hs:(8,15)-(8,18): ([Ghost.X] -> GHC.Internal.Show.ShowS) -=> GHC.Internal.Show.Show Ghost.X
-T16575.hs:(8,15)-(8,18): (Ghost.X -> GHC.Internal.Base.String) -=> ([Ghost.X] -> GHC.Internal.Show.ShowS) -=> GHC.Internal.Show.Show Ghost.X
-T16575.hs:(8,15)-(8,18): (GHC.Internal.Types.Int -> Ghost.X -> GHC.Internal.Show.ShowS) -=> (Ghost.X -> GHC.Internal.Base.String) -=> ([Ghost.X] -> GHC.Internal.Show.ShowS) -=> GHC.Internal.Show.Show Ghost.X
-T16575.hs:(8,15)-(8,18): GHC.Internal.Types.Int -> Ghost.X -> GHC.Internal.Show.ShowS
-T16575.hs:(8,15)-(8,18): Ghost.X -> GHC.Internal.Base.String
-T16575.hs:(8,15)-(8,18): [Ghost.X] -> GHC.Internal.Show.ShowS
-T16575.hs:(8,15)-(8,18): GHC.Internal.Types.Int -> Ghost.X -> GHC.Internal.Show.ShowS
-T16575.hs:(8,15)-(8,18): Ghost.X -> GHC.Internal.Base.String
-T16575.hs:(8,15)-(8,18): [Ghost.X] -> GHC.Internal.Show.ShowS
-T16575.hs:(10,10)-(10,13): GHC.Internal.Classes.Eq Ghost.X
-T16575.hs:(10,10)-(10,13): (Ghost.X -> Ghost.X -> GHC.Internal.Types.Bool) -=> GHC.Internal.Classes.Eq Ghost.X
-T16575.hs:(10,10)-(10,13): (Ghost.X -> Ghost.X -> GHC.Internal.Types.Bool) -=> (Ghost.X -> Ghost.X -> GHC.Internal.Types.Bool) -=> GHC.Internal.Classes.Eq Ghost.X
-T16575.hs:(10,10)-(10,13): Ghost.X -> Ghost.X -> GHC.Internal.Types.Bool
-T16575.hs:(10,10)-(10,13): Ghost.X -> Ghost.X -> GHC.Internal.Types.Bool
-T16575.hs:(10,10)-(10,13): Ghost.X -> Ghost.X -> GHC.Internal.Types.Bool
+T16575.hs:(6,15)-(6,18): GHC.Internal.Show.Show Ghost.X
+T16575.hs:(6,15)-(6,18): ([Ghost.X] -> GHC.Internal.Show.ShowS) -=> GHC.Internal.Show.Show Ghost.X
+T16575.hs:(6,15)-(6,18): (Ghost.X -> GHC.Internal.Base.String) -=> ([Ghost.X] -> GHC.Internal.Show.ShowS) -=> GHC.Internal.Show.Show Ghost.X
+T16575.hs:(6,15)-(6,18): (GHC.Internal.Types.Int -> Ghost.X -> GHC.Internal.Show.ShowS) -=> (Ghost.X -> GHC.Internal.Base.String) -=> ([Ghost.X] -> GHC.Internal.Show.ShowS) -=> GHC.Internal.Show.Show Ghost.X
+T16575.hs:(6,15)-(6,18): GHC.Internal.Types.Int -> Ghost.X -> GHC.Internal.Show.ShowS
+T16575.hs:(6,15)-(6,18): Ghost.X -> GHC.Internal.Base.String
+T16575.hs:(6,15)-(6,18): [Ghost.X] -> GHC.Internal.Show.ShowS
+T16575.hs:(6,15)-(6,18): GHC.Internal.Types.Int -> Ghost.X -> GHC.Internal.Show.ShowS
+T16575.hs:(6,15)-(6,18): Ghost.X -> GHC.Internal.Base.String
+T16575.hs:(6,15)-(6,18): [Ghost.X] -> GHC.Internal.Show.ShowS
+T16575.hs:(8,10)-(8,13): GHC.Internal.Classes.Eq Ghost.X
+T16575.hs:(8,10)-(8,13): (Ghost.X -> Ghost.X -> GHC.Internal.Types.Bool) -=> GHC.Internal.Classes.Eq Ghost.X
+T16575.hs:(8,10)-(8,13): (Ghost.X -> Ghost.X -> GHC.Internal.Types.Bool) -=> (Ghost.X -> Ghost.X -> GHC.Internal.Types.Bool) -=> GHC.Internal.Classes.Eq Ghost.X
+T16575.hs:(8,10)-(8,13): Ghost.X -> Ghost.X -> GHC.Internal.Types.Bool
+T16575.hs:(8,10)-(8,13): Ghost.X -> Ghost.X -> GHC.Internal.Types.Bool
+T16575.hs:(8,10)-(8,13): Ghost.X -> Ghost.X -> GHC.Internal.Types.Bool
+T16575.hs:(9,5)-(9,5): Ghost.X
+T16575.hs:(9,7)-(9,8): Ghost.X -> Ghost.X -> GHC.Internal.Types.Bool
+T16575.hs:(9,10)-(9,10): Ghost.X
+T16575.hs:(9,14)-(9,17): GHC.Internal.Types.Bool
+T16575.hs:(10,5)-(10,5): Ghost.X
+T16575.hs:(10,10)-(10,10): Ghost.X
+T16575.hs:(10,14)-(10,17): GHC.Internal.Types.Bool
 T16575.hs:(11,5)-(11,5): Ghost.X
-T16575.hs:(11,7)-(11,8): Ghost.X -> Ghost.X -> GHC.Internal.Types.Bool
 T16575.hs:(11,10)-(11,10): Ghost.X
-T16575.hs:(11,14)-(11,17): GHC.Internal.Types.Bool
-T16575.hs:(12,5)-(12,5): Ghost.X
-T16575.hs:(12,10)-(12,10): Ghost.X
-T16575.hs:(12,14)-(12,17): GHC.Internal.Types.Bool
-T16575.hs:(13,5)-(13,5): Ghost.X
-T16575.hs:(13,10)-(13,10): Ghost.X
-T16575.hs:(13,14)-(13,18): GHC.Internal.Types.Bool
+T16575.hs:(11,14)-(11,18): GHC.Internal.Types.Bool
  :: Show X
  :: Eq X

@@ -1,10 +1,9 @@
 {-# LANGUAGE MagicHash, UnboxedTuples #-}
 module Main(main,complement) where
 
-import System.IO (print)
+import Prelude
 
 import GHC.Base
-import GHC.Num
 
 complement (I# _) = I# (word2Int# (int2Word# (4294967295#) `xor#` int2Word# (-1#)))
 

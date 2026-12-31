@@ -1,7 +1,6 @@
 module T13780b where
 
-import Data.Bool (Bool(False, True))
-import Prelude (type (~))
+import Prelude
 
 data family Sing (a :: k)
 

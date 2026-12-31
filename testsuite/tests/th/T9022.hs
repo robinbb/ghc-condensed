@@ -1,11 +1,6 @@
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.List (map, (++))
-import Data.Function (($))
-import Text.Show (Show(show))
-import System.IO (putStrLn)
+import Prelude
 
 import Language.Haskell.TH
 

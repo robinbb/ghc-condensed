@@ -1,8 +1,6 @@
 module T13555 where
 
-import Data.Maybe (Maybe)
-import Data.Int (Int)
-import Prelude (undefined)
+import Prelude
 
 import Data.Functor.Identity (Identity(..))
 

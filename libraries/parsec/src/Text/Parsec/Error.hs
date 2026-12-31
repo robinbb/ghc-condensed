@@ -24,18 +24,9 @@ module Text.Parsec.Error
     , mergeError
     ) where
 
-import Prelude (fromInteger)
+import Prelude
 
-import Data.List (concat, filter, map, null, span, (++))
 import qualified Data.List.NonEmpty as NE
-import Data.Bool (Bool, not, otherwise, (&&))
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(compare), Ordering(EQ, GT, LT))
-import Data.Enum (Enum(fromEnum, toEnum))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (error)
 
 import Control.Exception ( Exception )
 import Data.List ( nub, sort )

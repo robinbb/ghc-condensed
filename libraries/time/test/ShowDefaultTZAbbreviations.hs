@@ -1,9 +1,6 @@
 module Main where
 
-import Data.List ((++))
-import Control.Monad (mapM_)
-import Data.String (String)
-import System.IO (IO, putStrLn)
+import Prelude
 
 import Data.Time
 

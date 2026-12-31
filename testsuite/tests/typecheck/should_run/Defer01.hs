@@ -4,16 +4,7 @@
 
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True), not)
-import Data.Char (Char)
-import Control.Monad (Monad((>>)))
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Data.String (String)
-import System.IO (IO, print, putChar, putStr)
-import Prelude (seq, type (~))
+import Prelude
 
 t5624 :: IO ()
 t5624 = putStr "Hello World" >> putStr ','

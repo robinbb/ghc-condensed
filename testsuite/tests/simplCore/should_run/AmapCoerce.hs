@@ -1,9 +1,6 @@
 {-# LANGUAGE MagicHash #-}
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Data.Functor (Functor(fmap))
-import System.IO (IO, putStrLn)
+import Prelude
 import GHC.Exts
 import Unsafe.Coerce
 import Data.Array

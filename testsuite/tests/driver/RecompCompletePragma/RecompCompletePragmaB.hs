@@ -1,6 +1,6 @@
 module RecompCompletePragmaB where
 
-import Prelude (fromInteger)
+import Prelude
 
 import RecompCompletePragmaA
 

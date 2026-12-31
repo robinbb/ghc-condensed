@@ -1,15 +1,7 @@
 module RealM (RealT, evalReal, int2Real, addReal, subReal, mulReal,
               divReal, sqrtReal, sqrReal) where
 
-import Prelude (error)
-
-import Data.Bool ((&&))
-import Data.Function ((.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (<=), (>), (>=)))
-import Prelude (Floating(sqrt), Integer, Integral(quot),
-                Num(abs, fromInteger, (*), (+), (-)), RealFrac(round), even,
-                odd, (^))
+import Prelude
 
 data Tree a = TreeC a (Tree a) (Tree a)
 

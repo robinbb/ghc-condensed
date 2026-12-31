@@ -23,8 +23,7 @@ ghc-7.10.3 can wait to select the instance for F
 
 module T13371 where
 
-import Data.Function (id)
-import Prelude (undefined)
+import Prelude
 
 import Data.Proxy
 

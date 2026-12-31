@@ -1,17 +1,10 @@
 
 module Main ( main, useAbstractMonad ) where
 
-import Prelude (fromInteger)
-
-import Data.Function (const, ($), (.))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
-import Prelude (Num((+)), seq)
+import Prelude
 
 import Control.Monad
 import Control.Monad.ST
-import Control.Applicative
 
 newtype ReaderT r m a = ReaderT {
         -- | The underlying computation, as a function of the environment.

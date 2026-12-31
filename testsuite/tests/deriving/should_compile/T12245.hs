@@ -2,9 +2,7 @@
 
 module T12245 where
 
-import Data.Maybe (Maybe)
-import Data.Bool (Bool)
-import Data.Int (Int)
+import Prelude
 
 import Data.Data ( Data )
 

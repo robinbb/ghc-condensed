@@ -6,15 +6,7 @@
 -- the future we might want to redo it or mark it fragile.
 module Main (main, A(..), B(..), C(..), D(..)) where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool(False, True))
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Data.Ord (Ord((<)))
-import System.IO (IO, print)
-import Prelude (Num((+)))
+import Prelude
 import Data.Time.Clock
 
 import Data.Int

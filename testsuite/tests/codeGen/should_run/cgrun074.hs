@@ -2,9 +2,7 @@
 -- scheduler, where the mutator requests more than a block's worth of
 -- memory.
 
-import Prelude (fromInteger)
-import Data.List (concat, map, sum)
-import System.IO (print)
+import Prelude
 longlistof x = [
   x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,
   x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,

@@ -2,9 +2,7 @@
 
 module T12088a where
 
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Prelude (Float)
+import Prelude
 
 import Data.Kind
 import GHC.TypeLits

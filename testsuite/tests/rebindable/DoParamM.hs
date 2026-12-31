@@ -12,14 +12,8 @@
 
 module DoParamM where
 
-import Data.Eq ((==))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude hiding (return, (>>=), (>>))
 
-import Prelude (const, String, ($), (.), Maybe(..),
-                Int, fromInteger, succ, pred, fromEnum, toEnum,
-                (+), Char, (==), Bool(..),
-                IO, getLine, putStrLn, read, show)
-import Prelude (error)
 import qualified Prelude
 import qualified Control.Monad.State as State
 import qualified Control.Monad.Identity as IdM

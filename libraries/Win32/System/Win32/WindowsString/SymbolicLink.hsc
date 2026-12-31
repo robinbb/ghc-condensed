@@ -35,9 +35,7 @@ module System.Win32.WindowsString.SymbolicLink
   , createSymbolicLinkDirectory
   ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 import System.Win32.SymbolicLink.Internal
 import Data.Bits ((.|.))

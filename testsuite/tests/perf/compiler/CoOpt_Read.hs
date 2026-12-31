@@ -1,17 +1,14 @@
 
 module CoOpt_Read where
 
-import Control.Monad (fail)
+import Prelude hiding (Read, readList, readsPrec)
 
 import Text.ParserCombinators.ReadP
-  ( ReadS
-  , readP_to_S
+  ( readP_to_S
   )
 import qualified Text.Read.Lex as L
 import Text.ParserCombinators.ReadPrec
 import GHC.Unicode
-import GHC.Num
-import GHC.Base
 
 class Read a where
   {-# MINIMAL readsPrec | readPrec #-}

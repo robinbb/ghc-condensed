@@ -2,8 +2,7 @@
 {-# LANGUAGE UnboxedTuples #-}
 -- simple test for vector min/max instructions
 
-import Control.Monad ((>>))
-import System.IO (IO, print)
+import Prelude
 import GHC.Exts
 import GHC.Prim
 

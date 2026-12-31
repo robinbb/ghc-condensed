@@ -1,16 +1,7 @@
 {-# LANGUAGE DeriveGeneric, StandaloneDeriving, BangPatterns, CPP #-}
 module GenericsBenchCache (readPackageDescriptionCache) where
 
-import Control.Monad ((>>=), (>>))
-
-import Data.List (length, take, (++))
-import Control.Monad (Monad(return))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Read (read)
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn)
-import Prelude (seq)
+import Prelude
 
 import qualified Data.ByteString.Lazy                          as L
 import qualified Data.ByteString.Lazy.Char8                    as LC8

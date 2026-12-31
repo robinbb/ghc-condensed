@@ -1,7 +1,7 @@
 {-# LANGUAGE OverloadedStrings #-}
 module T12688 where
 
-import Prelude (String,Show(..))
+import Prelude
 
 newtype Text = Text String
 

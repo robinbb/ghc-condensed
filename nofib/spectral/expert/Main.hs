@@ -13,21 +13,11 @@ or whether the search should be continued for alternative solutions.
 ------------------------------------------------------------------------------}
 
 module Main where
-import Control.Monad (fail, (>>=))
-import Prelude (fromInteger, maybe, error)
-import Data.List (elem, foldr1, length, lines, map, take, words,
-                  zip, (++))
-import Data.Bool (Bool(False), (||))
-import Data.Function (($), (.))
-import Data.Eq (Eq((/=), (==)))
-import Text.Read (read)
-import Text.Show (Show(show))
-import Prelude (Num((+)))
+import Prelude
 import Table
 import Knowledge
 import Match
 import Search
-import System.IO
 import System.Environment
 import Control.Monad (forM_)
 import qualified Data.List.NonEmpty as NE

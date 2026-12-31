@@ -2,7 +2,7 @@
 
 module Foo where
 
-import Data.Eq (Eq)
+import Prelude
 
 foo :: () -> ()
 foo x = x { foo = 1 }

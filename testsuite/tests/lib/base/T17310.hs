@@ -1,8 +1,7 @@
 
 module Lib where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True))
+import Prelude
 
 import Data.Type.Equality
 import GHC.TypeLits

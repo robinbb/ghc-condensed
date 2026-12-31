@@ -2,10 +2,9 @@
 
 module LinearLet where
 
-import Data.Maybe (Maybe(Just, Nothing))
+import Prelude
 
 import GHC.Types
-import Prelude (error)
 
 f :: a -> a
 f x = let %1 y = x in y

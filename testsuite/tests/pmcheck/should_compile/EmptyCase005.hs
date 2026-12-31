@@ -4,9 +4,7 @@
 -- Check some DataFamilies, warning appearance and other stuff
 module EmptyCase005 where
 
-import Data.Bool (Bool)
-import Data.Char (Char)
-import Data.Int (Int)
+import Prelude
 
 data Void
 

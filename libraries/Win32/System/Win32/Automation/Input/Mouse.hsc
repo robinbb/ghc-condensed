@@ -11,9 +11,7 @@
    Mouse input events
 -}
 module System.Win32.Automation.Input.Mouse where
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 import Foreign.Ptr               ( Ptr )
 import Foreign.Storable          ( Storable(..) )
 import System.Win32.Types        ( LONG, ULONG_PTR )

@@ -1,9 +1,7 @@
 {-# LANGUAGE Unsafe #-}
 module UnsafeInfered09_B where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 f :: Int
 f = 1

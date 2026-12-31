@@ -3,13 +3,7 @@
 
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.List (reverse, (++))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (print)
-import Prelude (Integer)
+import Prelude
 
 data Foo b where
   MkFoo :: forall b a. a -> (b -> a -> String) -> Foo b

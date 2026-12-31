@@ -2,10 +2,7 @@
 
 module Main where
 
-import Control.Monad ((>>))
-
-import Data.Bool (Bool(False, True))
-import System.IO (IO, print)
+import Prelude
 
 -- These rules are clearly nonsensical, so that we can observe the result of
 -- their firing.

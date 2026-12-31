@@ -15,13 +15,7 @@
 
 module GamtebMain (gamteb) where
 
-import Prelude (fromInteger, fromRational)
-
-import Data.List ((++))
-import Data.Char (Char)
-import Data.Ord (Ord((<=)))
-import Data.Int (Int)
-import Prelude (Integral(div), Num((*), (-)))
+import Prelude
 
 import GamtebType
 import Utils

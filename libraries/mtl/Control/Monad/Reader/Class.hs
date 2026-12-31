@@ -48,11 +48,7 @@ module Control.Monad.Reader.Class (
     asks,
     ) where
 
-import Control.Monad ((>>=))
-
-import Data.Function (const, id, ($), (.))
-import Control.Monad (Monad(return))
-import Data.Monoid (Monoid)
+import Prelude
 
 import qualified Control.Monad.Trans.Cont as Cont
 import Control.Monad.Trans.Cont (ContT)

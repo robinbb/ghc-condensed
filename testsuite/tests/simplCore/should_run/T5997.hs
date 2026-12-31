@@ -2,14 +2,7 @@
 
 module Main where
 
-import Prelude (fromInteger, fromRational)
-
-import Data.Bool (otherwise, (&&))
-import Data.Function (($))
-import Data.Ord (Ord((<), (<=), (>)))
-import Data.Int (Int)
-import System.IO (IO, print)
-import Prelude (Double, Num(abs, (*), (+)))
+import Prelude
 
 -- Stack overflow if the tail recursion does not work out properly
 

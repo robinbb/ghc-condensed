@@ -2,8 +2,7 @@
 
 module Lib (Ty(..)) where
 
-import Data.Maybe (Maybe)
-import Data.Int (Int)
+import Prelude
 
 -- We need to ensure that this *isn't* unpacked.
 data Ty = Ty {-# NOUNPACK #-} !(Maybe Int)

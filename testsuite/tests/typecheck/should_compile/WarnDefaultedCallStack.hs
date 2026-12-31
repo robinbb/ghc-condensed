@@ -1,12 +1,6 @@
 module WarnDefaultedCallStack where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.Function (($))
-import Data.Int (Int)
-import System.IO (IO, print)
-import Prelude (Num((+), (-)), error)
+import Prelude
 
 import GHC.Stack
 

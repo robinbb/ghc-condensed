@@ -3,11 +3,7 @@
 
 module T10627 where
 
-import Data.Function ((.))
-import Data.Int (Int)
-import Prelude (error, fromIntegral)
-
-import Data.Word
+import Prelude
 
 class C a where
     splitFraction    :: a -> (b,a)

@@ -1,9 +1,6 @@
 module F11 where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Prelude (Num((+), (-)))
+import Prelude
 
 fib 0 = 1
 fib 1 = 1

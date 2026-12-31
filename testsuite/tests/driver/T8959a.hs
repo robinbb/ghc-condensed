@@ -1,11 +1,7 @@
 {-# LANGUAGE UnicodeSyntax #-}
 module T8959a where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Int (Int)
+import Prelude
 
 foo :: Int -> Int
 foo = ()

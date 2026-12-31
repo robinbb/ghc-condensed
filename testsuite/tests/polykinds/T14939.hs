@@ -2,7 +2,7 @@
 
 module T14939 where
 
-import Prelude (undefined)
+import Prelude
 
 import Data.Kind
 

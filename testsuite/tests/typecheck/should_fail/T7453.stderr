@@ -1,14 +1,14 @@
-T7453.hs:16:15: error: [GHC-25897]
+T7453.hs:12:15: error: [GHC-25897]
     • Couldn't match type ‘t’ with ‘p’
       Expected: Id t
         Actual: Id p
       ‘t’ is a rigid type variable bound by
         the type signature for:
           z :: forall t. Id t
-        at T7453.hs:15:11-19
+        at T7453.hs:11:11-19
       ‘p’ is a rigid type variable bound by
         the inferred type of cast1 :: p -> a
-        at T7453.hs:(14,1)-(17,30)
+        at T7453.hs:(10,1)-(13,30)
     • In the expression: aux
       In an equation for ‘z’:
           z = aux
@@ -23,22 +23,22 @@ T7453.hs:16:15: error: [GHC-25897]
                   where
                       aux = Id v
     • Relevant bindings include
-        aux :: Id p (bound at T7453.hs:17:21)
-        z :: Id t (bound at T7453.hs:16:11)
-        v :: p (bound at T7453.hs:14:7)
-        cast1 :: p -> a (bound at T7453.hs:14:1)
+        aux :: Id p (bound at T7453.hs:13:21)
+        z :: Id t (bound at T7453.hs:12:11)
+        v :: p (bound at T7453.hs:10:7)
+        cast1 :: p -> a (bound at T7453.hs:10:1)
 
-T7453.hs:22:15: error: [GHC-25897]
+T7453.hs:18:15: error: [GHC-25897]
     • Couldn't match type ‘t1’ with ‘p’
       Expected: () -> t1
         Actual: () -> p
       ‘t1’ is a rigid type variable bound by
         the type signature for:
           z :: forall t1. () -> t1
-        at T7453.hs:21:11-22
+        at T7453.hs:17:11-22
       ‘p’ is a rigid type variable bound by
         the inferred type of cast2 :: p -> t
-        at T7453.hs:(20,1)-(23,33)
+        at T7453.hs:(16,1)-(19,33)
     • In the expression: aux
       In an equation for ‘z’:
           z = aux
@@ -53,20 +53,20 @@ T7453.hs:22:15: error: [GHC-25897]
                   where
                       aux = const v
     • Relevant bindings include
-        aux :: () -> p (bound at T7453.hs:23:21)
-        z :: () -> t1 (bound at T7453.hs:22:11)
-        v :: p (bound at T7453.hs:20:7)
-        cast2 :: p -> t (bound at T7453.hs:20:1)
+        aux :: () -> p (bound at T7453.hs:19:21)
+        z :: () -> t1 (bound at T7453.hs:18:11)
+        v :: p (bound at T7453.hs:16:7)
+        cast2 :: p -> t (bound at T7453.hs:16:1)
 
-T7453.hs:28:15: error: [GHC-25897]
+T7453.hs:24:15: error: [GHC-25897]
     • Couldn't match expected type ‘t1’ with actual type ‘p’
       ‘t1’ is a rigid type variable bound by
         the type signature for:
           z :: forall t1. t1
-        at T7453.hs:27:11-16
+        at T7453.hs:23:11-16
       ‘p’ is a rigid type variable bound by
         the inferred type of cast3 :: p -> t
-        at T7453.hs:(26,1)-(29,34)
+        at T7453.hs:(22,1)-(25,34)
     • In the expression: v
       In an equation for ‘z’:
           z = v
@@ -81,8 +81,8 @@ T7453.hs:28:15: error: [GHC-25897]
                   where
                       _aux = const v
     • Relevant bindings include
-        _aux :: b0 -> p (bound at T7453.hs:29:21)
-        z :: t1 (bound at T7453.hs:28:11)
-        v :: p (bound at T7453.hs:26:7)
-        cast3 :: p -> t (bound at T7453.hs:26:1)
+        _aux :: b0 -> p (bound at T7453.hs:25:21)
+        z :: t1 (bound at T7453.hs:24:11)
+        v :: p (bound at T7453.hs:22:7)
+        cast3 :: p -> t (bound at T7453.hs:22:1)
 

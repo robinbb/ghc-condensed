@@ -1,5 +1,5 @@
 {-# OPTIONS -cpp #-}
-import Control.Monad (Monad(return, (>>)))
+import Prelude
 import System.Cmd
 
 -- echo can't be run outside of the shell in MSYS, hence:

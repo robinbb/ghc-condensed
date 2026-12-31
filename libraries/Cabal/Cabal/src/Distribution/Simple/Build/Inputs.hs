@@ -21,9 +21,7 @@ module Distribution.Simple.Build.Inputs
   )
 where
 
-import Data.Bool (Bool(False, True), otherwise)
-import Data.Function ((.))
-import Control.Monad (Monad(return), (>>=))
+import Prelude
 
 import Distribution.Simple.Compiler
 import Distribution.Simple.Setup hiding

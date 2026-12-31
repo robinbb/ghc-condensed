@@ -31,9 +31,7 @@ module System.Process.JavaScript
     , getCurrentProcessId
     ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational)
+import Prelude
 
 import Control.Concurrent.MVar
 import Control.Exception (throwIO)

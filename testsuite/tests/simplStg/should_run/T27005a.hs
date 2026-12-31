@@ -2,11 +2,7 @@
 -- Test for EnforceEpt mixing up tag signatures between functions and their return values
 module Main (main) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Control.Monad (Monad((>>)))
-import System.IO (IO, putStrLn)
+import Prelude
 
 import GHC.Exts
 import GHC.Exts.Heap (GenClosure(..), getClosureData)

@@ -1,7 +1,6 @@
 module T9582 where
 
-import Data.Int (Int)
-import Data.String (String)
+import Prelude
 
 class C a where
   type T a

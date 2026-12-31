@@ -97,23 +97,7 @@ module Text.Regex.Posix.Wrap(
 
 #include "myfree.h"
 
-import Data.Eq ((==))
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
 import Prelude
-  ( Bool(True, False), otherwise
-  , Either(Left, Right)
-  , Eq, (/=), (>=)
-  , IO, return, mapM
-  , Int, Num, (+), (*), (-), fromIntegral, pred, succ, toEnum
-  , Maybe(Nothing, Just)
-  , Show(show)
-  , String
-  , ($), (.), seq, undefined
-  , (++), iterate, length, map, take
-  )
-import Control.Monad.Fail (MonadFail)
 
 import Control.Monad(liftM)
 import Data.Array(Array,listArray)

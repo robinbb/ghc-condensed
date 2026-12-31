@@ -1,6 +1,6 @@
 module Bug where
 
-import Data.Either (Either)
+import Prelude
 
 import Data.Kind
 

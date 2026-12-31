@@ -1,6 +1,6 @@
 module InternalToAbstract where
 
-import Control.Monad (Monad)
+import Prelude
 
 import Base
 import {-# SOURCE #-} Datatypes (getConstructorData)

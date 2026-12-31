@@ -1,6 +1,6 @@
 module RnAux017 where
 
-import Data.Int (Int)
+import Prelude
 
 data Wibble 
 data Wobble

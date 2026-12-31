@@ -4,19 +4,7 @@
 
 module GHC25266 where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.Bool (otherwise)
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad)
-import Control.Applicative (Applicative(pure, (<*>)))
-import Data.Ord (Ord((<)))
-import Data.Int (Int)
-import System.IO (IO)
-import Prelude (Integer, Num((-)), undefined, type (~))
-import Prelude (error)
+import Prelude
 
 import Control.Monad.IO.Class (MonadIO (liftIO))
 import Control.Monad.Trans.Class (MonadTrans (lift))

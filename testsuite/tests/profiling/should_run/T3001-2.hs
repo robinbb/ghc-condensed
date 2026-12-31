@@ -7,18 +7,7 @@
 
 module Main (main) where
 
-import Prelude (fromInteger)
-
-import Data.List (length, replicate)
-import Data.Bool (otherwise, (&&))
-import Data.Function (const, flip, id, ($), (.))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord(max, (<), (<=)))
-import Data.String (String)
-import Data.Monoid (Monoid(mappend, mempty))
-import Prelude (Num((*), (+), (-)), error, fromIntegral, undefined, ($!))
-
-import Data.Semigroup
+import Prelude
 
 import qualified Data.ByteString      as S
 import qualified Data.ByteString.Internal      as S
@@ -31,11 +20,8 @@ import GHC.Word
 
 import Control.Monad
 import Foreign
-import System.IO
 
 import Data.Char    (chr,ord)
-
-import Control.Applicative
 
 inlinePerformIO :: IO a -> a
 inlinePerformIO (IO m) = case m realWorld# of

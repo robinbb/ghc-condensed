@@ -5,7 +5,7 @@ module T14434 where
 
 import Data.String (fromString)
 
-import Data.String (String)
+import Prelude
 
 class ToString a where
   toString :: a -> String

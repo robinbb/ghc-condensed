@@ -45,9 +45,7 @@ module System.Win32.FileMapping
     ) where
 
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 import System.Win32.FileMapping.Internal
 import System.Win32.Types   ( HANDLE, BOOL, SIZE_T, withTString

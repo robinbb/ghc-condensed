@@ -1,5 +1,4 @@
-import Prelude (negate)
-import Prelude (fromIntegral)
+import Prelude
 import System.Posix.Signals
 import System.Exit
 

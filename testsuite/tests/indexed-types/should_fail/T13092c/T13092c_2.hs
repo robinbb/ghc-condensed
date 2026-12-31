@@ -1,7 +1,7 @@
 
 module T13092c_2 (F) where
 
-import Data.Bool (Bool)
+import Prelude
 
 import T13092c_1
 

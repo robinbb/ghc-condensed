@@ -2,12 +2,7 @@
 
 module TH_TyInstWhere2 where
 
-import Control.Monad ((>>), (>>=))
-
-import Data.Bool (Bool(False, True))
-import Data.Char (Char)
-import Control.Monad (Monad(return))
-import Data.Int (Int)
+import Prelude
 
 import Language.Haskell.TH hiding (Type)
 import Data.Kind

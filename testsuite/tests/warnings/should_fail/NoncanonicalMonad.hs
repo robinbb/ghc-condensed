@@ -1,9 +1,6 @@
 module NoncanonicalMonad where
 
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>), (>>=)))
-import Control.Applicative (Applicative(liftA2, pure, (*>)))
-import Prelude (undefined)
+import Prelude
 
 -- pure and (*>) through return and (>>), and a return and (>>) other
 -- than pure and (*>): all errors.

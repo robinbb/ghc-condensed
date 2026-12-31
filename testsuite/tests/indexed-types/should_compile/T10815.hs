@@ -1,9 +1,7 @@
 
 module T10815 where
 
-import Data.Bool (Bool)
-import Data.Int (Int)
-import Prelude (type (~))
+import Prelude
 
 import Data.Proxy
 

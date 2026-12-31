@@ -1,20 +1,6 @@
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.List (filter, lines, lookup, map, words, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($), (.))
-import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure))
-import Data.Ord (Ord((>)))
-import Data.Int (Int)
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Read (read)
-import Text.Show (Show(show))
-import System.IO (IO, putStrLn, readFile)
-import Prelude (Integral(div), Num((*)), error)
+import Prelude
 
 import GHC
 import GHC.Driver.Monad

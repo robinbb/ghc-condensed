@@ -1,7 +1,7 @@
 {-# LANGUAGE MagicHash #-}
 -- tests that expFloat# works (had linking problems on Windows)
 
-import System.IO (print)
+import Prelude
 import GHC.Exts
 
 main = do

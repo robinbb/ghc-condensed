@@ -1,9 +1,6 @@
 module Main (main) where
 
-import Control.Monad ((>>=))
-
-import Data.Function (($))
-import System.IO (IO)
+import Prelude
 
 import Test.Tasty
 

@@ -1,12 +1,6 @@
 module T25252B where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.List (cycle)
-import Data.Eq (Eq((/=)))
-import Data.Int (Int)
-import System.IO (IO, print)
+import Prelude
 
 import Data.Word
 import Foreign.StablePtr

@@ -1,18 +1,7 @@
 {-# LANGUAGE Haskell2010 #-}
 module Main (main) where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger)
-
-import Data.List (map)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(True))
-import Data.Function (const, ($), (.))
-import Control.Monad (Monad(return), mapM_)
-import Data.Int (Int)
-import Data.String (String)
-import System.IO (FilePath, IO, print, putStrLn)
-import Prelude (error)
+import Prelude
 
 import Data.List ((\\))
 import Control.Monad (void)

@@ -1,6 +1,6 @@
 module Mod173_Aux( module Mod173_Aux ) where
 
-import Data.Int (Int)
+import Prelude
 
 import qualified Data.List as Mod173_Aux( nub )
         -- This should not be exported

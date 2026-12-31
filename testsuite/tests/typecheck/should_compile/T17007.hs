@@ -1,6 +1,6 @@
 module T17007 where
 
-import Data.Int (Int)
+import Prelude
 
 type ItemColID a b = Int  -- Discards a,b
 

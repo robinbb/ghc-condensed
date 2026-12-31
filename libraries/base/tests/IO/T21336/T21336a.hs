@@ -1,4 +1,4 @@
-import Control.Monad ((>>), (>>=))
+import Prelude
 import System.IO
 import System.Mem
 import FinalizerExceptionHandler

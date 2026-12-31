@@ -2,14 +2,7 @@
 
 module TH_reifyInstances where
 
-import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True))
-import Data.Char (Char)
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.Int (Int)
+import Prelude
 
 import System.IO
 import Language.Haskell.TH

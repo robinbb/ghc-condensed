@@ -2,15 +2,7 @@
 
 module Main where
 
-import Prelude (fromInteger)
-
-import Data.List ((++))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (putStrLn)
-
-import GHC.Exts
-import GHC.Types
+import Prelude
 
 type Either1 a b c = (# a | (# b, c #) #)
 

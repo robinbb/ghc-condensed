@@ -1,7 +1,7 @@
 
 module RnFail047_A (x, y) where
 
-import Data.Int (Int)
+import Prelude
 
 x::Int
 y::Int

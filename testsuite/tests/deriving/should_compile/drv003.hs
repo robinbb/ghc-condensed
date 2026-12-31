@@ -4,10 +4,7 @@
 --
 module ShouldSucceed where
 
-import Data.Eq (Eq((==)))
-import Data.Int (Int)
-import Prelude (Double)
-import Prelude (error)
+import Prelude
 
 data T a b
   = C1 (Foo a) (Bar b) 

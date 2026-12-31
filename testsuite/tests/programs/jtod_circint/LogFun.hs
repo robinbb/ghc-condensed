@@ -1,8 +1,6 @@
 module LogFun where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
+import Prelude
 
 type TT1 = (Int,Int)
 type TT2 = (Int,Int,Int,Int)

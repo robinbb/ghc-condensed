@@ -1,9 +1,7 @@
 {-# LANGUAGE StandaloneDeriving #-}
 module T8740 where
 
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Int (Int)
+import Prelude
 
 data Abstract
 data Reified

@@ -5,7 +5,7 @@
 -- and a constructor, and are believed.
 module TransparentPatSyn10 where
 
-import Prelude (Bool(..), Int, Maybe(..), Ordering(..), compare, fromInteger, (<))
+import Prelude
 
 isSmall :: Int -> Bool
 isSmall n = n < 10

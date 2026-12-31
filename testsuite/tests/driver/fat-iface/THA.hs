@@ -1,14 +1,6 @@
 {-# LANGUAGE TemplateHaskell #-}
 module THA where
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Data.Bool (Bool(True))
-import Data.Char (Char)
-import Data.Function (($))
-import Data.Eq (Eq((/=), (==)))
-import Data.Int (Int)
-import Text.Show (Show(show))
-import Prelude (error)
+import Prelude
 import Language.Haskell.TH
 import Control.Monad (when)
 

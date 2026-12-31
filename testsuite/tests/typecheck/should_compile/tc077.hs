@@ -2,9 +2,7 @@
 --
 module ShouldSucceed where
 
-import Data.Bool (Bool)
-import Text.Show (Show)
-import Prelude (Num)
+import Prelude
 
 data NUM = ONE | TWO
 class (Num a) => ORD a

@@ -2,12 +2,7 @@
 
 module T322 where
 
-import Data.Eq ((==))
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function ((.))
-import Data.Int (Int)
-import Prelude (Num(abs, fromInteger, negate, signum, (*), (+), (-)))
+import Prelude
 
 instance (Num a) => Num (Maybe a) where
   (Just a) + (Just b) = Just (a + b)

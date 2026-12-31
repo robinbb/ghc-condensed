@@ -4,7 +4,7 @@ module T26686 where
 
 import GHC.Records (getField)
 
-import Data.Int (Int)
+import Prelude
 
 data A
 data B

@@ -1,8 +1,7 @@
 
 module T3208a where
   
-import Data.Function (($), (.))
-import Prelude (type (~))
+import Prelude
 
 class SUBST s where
     type STerm s

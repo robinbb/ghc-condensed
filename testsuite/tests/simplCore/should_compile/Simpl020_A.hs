@@ -1,8 +1,7 @@
 {-# LANGUAGE UndecidableInstances #-}
 module Simpl020_A where
 
-import Prelude (error)
-import Data.Int (Int)
+import Prelude
 
 class GUIValue a
 

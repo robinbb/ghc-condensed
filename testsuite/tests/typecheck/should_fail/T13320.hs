@@ -3,13 +3,7 @@
 
 module T13320 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Functor (Functor, (<$>))
-import Data.Int (Int)
-import Prelude (Num((-)))
+import Prelude
 
 import Data.Kind (Type)
 import GHC.Exts        (Constraint)

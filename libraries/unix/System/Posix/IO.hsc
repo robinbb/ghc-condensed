@@ -63,17 +63,7 @@ module System.Posix.IO (
 
   ) where
 
-import Data.Eq ((==))
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(True))
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Data.String (String)
-import System.IO (FilePath, IO)
-import Prelude (fromIntegral, ioError)
+import Prelude
 
 import Foreign ( allocaBytes, castPtr )
 import Foreign.C ( peekCStringLen, withCStringLen )

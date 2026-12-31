@@ -1,8 +1,7 @@
 
 module M where
 
-import Data.Bool (Bool(True))
-import Prelude (undefined)
+import Prelude
 
 f = if True then do undefined else undefined
 
