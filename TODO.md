@@ -126,21 +126,18 @@ Extensions, deleted the same way (`DELETED-EXTENSIONS.md`), listed
      since they need a shared or a C++ library: ghcilink005,
      load_short_name, plugins-external, T1407 and T20010-ghci.
 
-- `+RTS --debug-numa=N -n<size>` stops a `-debug` program with a failed
-  assertion (`assignNurseryToCapability` in rts/sm/Storage.c), with both
-  compilers and from upstream (found 2026-12-30). A capability whose node
-  has no nursery chunk left takes another node's, as the comment in
-  `getNewNursery` means it to, but the assertion allows only its own. Both
-  came with 9e5ea67e26 of 2016, so neither corrects the other. From reading
-  alone, a second assertion, in `resetNurseries`, should fail too, with `-H`
-  or one generation: `allocate` adds a block of the capability's node to the
-  borrowed chunk, and a chunk that grows keeps it. So the code may be wrong,
-  not the assertion. Provoke both with a `-debug` program before changing
-  either. `numa001` and `T3429` use `--debug-numa`, but without `-n`, which
-  `-A16m` and above turn on.
-
 ## Done
 
+- `--numa` with nursery chunks (`-n`, or `-A16m` and above) no longer stops a
+  `-debug` program with a failed assertion (2027-01-01; Note [Borrowed nursery
+  chunks] in rts/sm/Storage.c, test NumaBorrow). A capability that has used up
+  its node's chunks borrows another node's, which the assertion in
+  `assignNurseryToCapability` did not allow; it is now made where each
+  capability gets its first chunk after a collection. A second assertion, in
+  `resetNurseries`, was right: `allocate` added a block of the capability's
+  node to a borrowed chunk, which kept it under `-H` or `-G1`. It takes the
+  block from the chunk's node now. Both were upstream's. A program without
+  `-debug` only had some slower memory accesses.
 - GHCi of a static `ghc` no longer crashes when another thread runs while it
   resets the globals of loaded code (2027-01-01; Note [Reverting CAFs while
   other threads run] in rts/sm/GCAux.c, test RevertCAFs). `revertCAFs`

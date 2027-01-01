@@ -784,7 +784,8 @@ assignNurseryToCapability (Capability *cap, uint32_t n)
     cap->r.rCurrentNursery = nurseries[n].blocks;
     newNurseryBlock(nurseries[n].blocks);
     cap->r.rCurrentAlloc   = NULL;
-    ASSERT(cap->r.rCurrentNursery->node == cap->node);
+    // The chunk may be another node's: Note [Borrowed nursery chunks].
+    ASSERT(cap->r.rCurrentNursery->node == capNoToNumaNode(n));
 }
 
 /*
@@ -799,6 +800,8 @@ assignNurseriesToCapabilities (uint32_t from, uint32_t to)
     for (i = from; i < to; i++) {
         node = getCapability(i)->node;
         assignNurseryToCapability(getCapability(i), next_nursery[node]);
+        // Only getNewNursery hands out another node's chunk.
+        ASSERT(getCapability(i)->r.rCurrentNursery->node == node);
         next_nursery[node] += n_numa_nodes;
     }
 }
@@ -937,6 +940,24 @@ resizeNurseries (W_ blocks)
     resizeNurseriesEach(blocks / n_nurseries);
 }
 
+/* Note [Borrowed nursery chunks]
+ * ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ * With NUMA (--numa) and nursery chunks (-n, or -A16m and above), chunk n
+ * belongs to node capNoToNumaNode(n), and all its blocks are on that node.
+ * After a GC each capability gets a chunk of its own node
+ * (assignNurseriesToCapabilities). When it has used up the chunks of its
+ * node, getNewNursery gives it an unused one of another node, since remote
+ * memory costs less than a GC.
+ *
+ * So cap->node need not be the node of the chunk in cap->r.rNursery, and
+ * code that adds a block to a chunk must take it from the chunk's node.
+ * allocateMightFail does so when a chunk is used up and there is no heap
+ * check between two allocations, as in raiseAsync. It used to take a block
+ * of cap->node. Usually the next GC frees such a block, since
+ * resizeNurseriesFixed cuts the chunk to its old size, but with -H or one
+ * generation the chunk may grow instead and would keep a block of the wrong
+ * node. Test NumaBorrow.
+ */
 bool
 getNewNursery (Capability *cap)
 {
@@ -1147,9 +1168,11 @@ allocateMightFail (Capability *cap, W_ n)
 
         if (bd == NULL) {
             // The nursery is empty: allocate a fresh block (we can't
-            // fail here).
+            // fail here). It comes from the chunk's node, which need not
+            // be cap->node: Note [Borrowed nursery chunks].
             ACQUIRE_SM_LOCK;
-            bd = allocBlockOnNode(cap->node);
+            bd = allocBlockOnNode(
+                capNoToNumaNode(cap->r.rNursery - nurseries));
             cap->r.rNursery->n_blocks++;
             RELEASE_SM_LOCK;
             initBdescr(bd, g0, g0);
