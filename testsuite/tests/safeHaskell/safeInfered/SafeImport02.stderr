@@ -1,0 +1,6 @@
+SafeImport02.hs:3:17: warning: [-Wunsafe]
+    ‘SafeImport02’ has been inferred as unsafe!
+    Reason:
+        <no location info>::
+            -XGeneralizedNewtypeDeriving is not allowed in Safe Haskell
+

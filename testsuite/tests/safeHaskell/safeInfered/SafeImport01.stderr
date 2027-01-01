@@ -1,0 +1,11 @@
+SafeImport01_B.hs:8:1: error: [GHC-44360]
+    SafeImport01_A: Can't be safely imported! The module itself isn't safe.
+
+SafeImport01_C.hs:8:1: error: [GHC-44360]
+    SafeImport01_A: Can't be safely imported! The module itself isn't safe.
+
+SafeImport01_D.hs:8:1: error: [GHC-44360]
+    SafeImport01_A: Can't be safely imported! The module itself isn't safe.
+
+SafeImport01_E.hs:8:1: error: [GHC-44360]
+    SafeImport01_A: Can't be safely imported! The module itself isn't safe.

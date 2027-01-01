@@ -59,6 +59,10 @@ test('BootSafety01', [], multimod_compile_fail, ['BootSafety01', '-v0'])
 test('BootSafety02', [], multimod_compile_fail, ['BootSafety02', '-v0'])
 test('BootSafety03', [], makefile_test, [])
 
+# A marked module's safe imports are checked though inference has failed
+test('SafeImport01', [], multimod_compile_fail, ['SafeImport01', '-v0 -fkeep-going'])
+test('SafeImport02', [], multimod_compile, ['SafeImport02', '-v0'])
+
 # Check -Wunsafe works
 test('UnsafeWarn01', normal, compile, [''])
 test('UnsafeWarn02', normal, compile, [''])

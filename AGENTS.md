@@ -1940,6 +1940,15 @@ its hs-boot file changes. Of 242 tracked boot files, 12 had a mark and two
 of those the wrong one; four modules lost an inferred level, and one module
 in two copies (megaparsec's Class) stopped compiling.
 
+`import safe M` in a module marked Trustworthy or Unsafe is checked whatever
+extensions are on (2027-01-01; Note [Safe imports when inference has failed]
+in GHC.Driver.Main.Passes). GHC skipped every import check of a marked
+module once safe inference had failed, which GeneralizedNewtypeDeriving,
+DerivingVia or TemplateHaskell makes it do by being on, so under GHC2021 and
+GHC2024 the keyword checked nothing. Nothing in the tree or the corpus was
+affected: outside the Safe Haskell tests, missingh alone compiles an
+`import safe`, in Safe modules.
+
 ## Negation
 
 LexicalNegation is hard-coded on, and NegativeLiterals went with it

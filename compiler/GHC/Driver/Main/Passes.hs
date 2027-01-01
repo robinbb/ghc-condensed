@@ -464,19 +464,24 @@ tcRnModule' sum' tc_rn_opts mod' = do
     let allSafeOK = safeInferred dflags && tcSafeOK
         -- See Note [Safe Haskell and hs-boot files]
         is_boot   = ms_hsc_src sum' == HsBootFile
+        -- Has inference failed before the imports are looked at?
+        inferFailed = safeInferOn dflags && not allSafeOK
 
     checkBootSafety dflags tcg_res
 
     -- end of the safe haskell line, how to respond to user?
     if not (safeHaskellOn dflags)
-         || (is_boot && not (safeHaskellModeEnabled dflags))
-         || (safeInferOn dflags && not allSafeOK)
+         || (not (safeHaskellModeEnabled dflags) && (is_boot || inferFailed))
       -- if safe Haskell off or safe infer failed, mark unsafe
       then markUnsafeInfer tcg_res whyUnsafe
 
       -- module (could be) safe, throw warning if needed
       else do
-          tcg_res' <- hscCheckSafeImports tcg_res
+          -- A marked module's safe imports are checked even so.
+          -- See Note [Safe imports when inference has failed]
+          tcg_res1 <- if inferFailed then markUnsafeInfer tcg_res whyUnsafe
+                                     else return tcg_res
+          tcg_res' <- hscCheckSafeImports (safeInferOn dflags && not inferFailed) tcg_res1
           safe <- liftIO $ readIORef (tcg_safe_infer tcg_res')
           when (safe && not is_boot) $ case safeHaskell dflags of
             Sf_Safe -> return ()
@@ -1146,6 +1151,22 @@ hscMaybeWriteIface logger dflags is_simple iface old_iface mod_location = do
 -- we check any imports that are required to be safe, then we check all other
 -- imports to see if we can infer them to be safe.
 
+-- Note [Safe imports when inference has failed]
+-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+-- In a module marked Trustworthy or Unsafe, `import safe M` asks the compiler
+-- to check that M is trusted. The request has nothing to do with inference,
+-- which goes on beside it in such a module. Inference can fail before any
+-- import is looked at: GeneralizedNewtypeDeriving, DerivingVia or
+-- TemplateHaskell is on, or the typechecker met an overlapping instance. GHC
+-- then skipped the whole of hscCheckSafeImports, and accepted an Unsafe M.
+-- GHC2021 and GHC2024 turn GeneralizedNewtypeDeriving on, so under either the
+-- keyword checked nothing.
+--
+-- So hscCheckSafeImports runs for every marked module, and is told whether
+-- inference is still open. If not, it leaves out the part that serves only
+-- inference, which would report -Wunsafe again. Tests: SafeImport01 and
+-- SafeImport02.
+
 -- Note [Trustworthy modules inferred safe]
 -- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 -- Trustworthy means that the author vouches for a module the compiler cannot
@@ -1188,10 +1209,13 @@ hscMaybeWriteIface logger dflags is_simple iface old_iface mod_location = do
 -- If not we either issue a compilation error if the module is explicitly
 -- using Safe Haskell, or mark the module as unsafe if we're in safe
 -- inference mode.
-hscCheckSafeImports :: TcGblEnv -> Hsc TcGblEnv
-hscCheckSafeImports tcg_env = do
+hscCheckSafeImports
+  :: Bool -- ^ Can the module still be inferred safe?
+          -- See Note [Safe imports when inference has failed]
+  -> TcGblEnv -> Hsc TcGblEnv
+hscCheckSafeImports inferring tcg_env = do
     dflags   <- getDynFlags
-    tcg_env' <- checkSafeImports tcg_env
+    tcg_env' <- checkSafeImports inferring tcg_env
     checkRULES dflags tcg_env'
 
   where
@@ -1204,7 +1228,7 @@ hscCheckSafeImports tcg_env = do
               return tcg_env' { tcg_rules = [] }
           False
                 -- SafeInferred: user defined RULES, so not safe
-              | safeInferOn dflags && not (null $ tcg_rules tcg_env')
+              | inferring && not (null $ tcg_rules tcg_env')
               -> markUnsafeInfer tcg_env' $ warns diag_opts (tcg_rules tcg_env')
 
                 -- Trustworthy OR SafeInferred: with no RULES
@@ -1230,8 +1254,8 @@ hscCheckSafeImports tcg_env = do
 -- module are collected and unioned.  Specifically see the Note [Tracking Trust
 -- Transitively] in "GHC.Rename.Names" and the Note [Trust Own Package] in
 -- "GHC.Rename.Names".
-checkSafeImports :: TcGblEnv -> Hsc TcGblEnv
-checkSafeImports tcg_env
+checkSafeImports :: Bool -> TcGblEnv -> Hsc TcGblEnv
+checkSafeImports inferring tcg_env
     = do
         dflags <- getDynFlags
         sec <- getSourceErrorContext
@@ -1250,7 +1274,7 @@ checkSafeImports tcg_env
 
         -- Check non-safe imports are correct if inferring safety
         -- See the Note [Safe Haskell Inference]
-        (infErrs, infPkgs) <- case (safeInferOn dflags) of
+        (infErrs, infPkgs) <- case inferring of
           False -> return (emptyMessages, S.empty)
           True -> do infPkgs <- S.fromList <$> mapMaybeM checkSafe regImps
                      infErrs <- getDiagnostics

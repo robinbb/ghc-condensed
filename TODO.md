@@ -118,6 +118,10 @@ Extensions, deleted the same way (`DELETED-EXTENSIONS.md`), listed
 
 ## Done
 
+- `import safe` of an Unsafe module is an error in every marked module
+  (2027-01-01). In a Trustworthy or Unsafe module it was accepted wherever
+  GeneralizedNewtypeDeriving, DerivingVia or TemplateHaskell was on, so
+  always under GHC2021 and GHC2024. GHC 9.14.1 has the same fault.
 - The Safe Haskell mark of an hs-boot file must be that of its module
   (GHC-51673), and nothing is inferred for an hs-boot file without one, so
   a Safe module cannot import it (2027-01-01). GHC let a Safe module import
