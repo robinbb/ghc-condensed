@@ -494,15 +494,17 @@ nothing, unless the program did.
 
 -- | Compile the actions on the interpreter's Handles once, so we can use them
 -- repeatedly: turn buffering off, give it its default, flush.
-initInterpBuffering :: Ghc (ForeignHValue, ForeignHValue, ForeignHValue)
-initInterpBuffering = do
+initInterpBuffering :: Bool -- ^ Is this @ghc -e@?
+                    -> Ghc (ForeignHValue, ForeignHValue, ForeignHValue)
+initInterpBuffering is_ghc_e = do
   let mkHelperExpr :: OccName -> Ghc ForeignHValue
       mkHelperExpr occ =
         GHC.compileParsedExprRemote
         $ GHC.nlHsVar $ RdrName.mkOrig gHC_INTERNAL_GHCI_HELPERS occ
   nobuf <- mkHelperExpr $ mkVarOccFS (fsLit "disableBuffering")
   deflt <- mkHelperExpr $ mkVarOccFS (fsLit "defaultBuffering")
-  flush <- mkHelperExpr $ mkVarOccFS (fsLit "flushAll")
+  -- See Note [A script whose reader has gone] in GHC.Internal.GHCi.Helpers
+  flush <- mkHelperExpr $ mkVarOccFS (if is_ghc_e then fsLit "flushScript" else fsLit "flushAll")
   return (nobuf, deflt, flush)
 
 -- | Invoke "hFlush stdout; hFlush stderr" in the interpreter
@@ -531,15 +533,19 @@ turnOffBuffering_ fhv = do
   interp <- hscInterp <$> getSession
   liftIO $ evalIO interp fhv
 
-mkEvalWrapper :: GhcMonad m => String -> [String] ->  m ForeignHValue
-mkEvalWrapper progname' args' =
+mkEvalWrapper :: GhcMonad m
+              => Bool -- ^ Is this @ghc -e@?
+              -> String -> [String] -> m ForeignHValue
+mkEvalWrapper is_ghc_e progname' args' =
   runInternal $ GHC.compileParsedExprRemote
   $ evalWrapper' `GHC.mkHsApp` nlHsString progname'
                  `GHC.mkHsApp` nlList (map nlHsString args')
   where
     nlHsString = nlHsLit . mkHsString
     evalWrapper' =
-      GHC.nlHsVar $ RdrName.mkOrig gHC_INTERNAL_GHCI_HELPERS (mkVarOccFS (fsLit "evalWrapper"))
+      -- See Note [A script whose reader has gone] in GHC.Internal.GHCi.Helpers
+      GHC.nlHsVar $ RdrName.mkOrig gHC_INTERNAL_GHCI_HELPERS $ mkVarOccFS $
+        if is_ghc_e then fsLit "scriptWrapper" else fsLit "evalWrapper"
 
 -- | Run a 'GhcMonad' action to compile an expression for internal usage.
 runInternal :: GhcMonad m => m a -> m a

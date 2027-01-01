@@ -506,7 +506,7 @@ interactiveUI config baseDFlags srcs maybe_exprs = do
    _ <- liftIO $ newStablePtr stderr
 
     -- Initialise buffering for the *interpreted* I/O system
-   (nobuffering, dfltbuffering, flush) <- runInternal initInterpBuffering
+   (nobuffering, dfltbuffering, flush) <- runInternal $ initInterpBuffering (isJust maybe_exprs)
 
    installInteractiveHomeUnits baseDFlags
 
@@ -533,7 +533,7 @@ interactiveUI config baseDFlags srcs maybe_exprs = do
 #endif
 
    default_editor <- liftIO $ findEditor
-   eval_wrapper <- mkEvalWrapper default_progname default_args
+   eval_wrapper <- mkEvalWrapper (isJust maybe_exprs) default_progname default_args
    let prelude_import =
          case simpleImportDecl preludeModuleName of
            -- Prelude is implicitly imported in the interactive context.
@@ -1066,8 +1066,10 @@ runGHCi paths maybe_exprs = do
             resetBuffering -- See Note [Buffering under ghc -e]
             enqueueCommands exprs
             let hdle e = do st <- getGHCiState
-                            -- flush the interpreter's stdout/stderr on exit (#3890)
-                            flushInterpBuffers
+                            -- flush the interpreter's stdout/stderr on exit (#3890).
+                            -- If that fails, e still decides how we end: it is
+                            -- why the script stopped, perhaps this very failure.
+                            _ <- ghciTry flushInterpBuffers
                             -- Jump through some hoops to get the
                             -- current progname in the exception text:
                             -- <progname>: <exception>
@@ -3462,12 +3464,12 @@ setLocalConfigBehaviour :: GhciMonad m => String -> m ()
 
 setArgs args = do
   st <- getGHCiState
-  wrapper <- mkEvalWrapper (progname st) args
+  wrapper <- mkEvalWrapper (ghc_e st) (progname st) args
   setGHCiState st { GhciMonad.args = args, evalWrapper = wrapper }
 
 setProg prog = do
   st <- getGHCiState
-  wrapper <- mkEvalWrapper prog (GhciMonad.args st)
+  wrapper <- mkEvalWrapper (ghc_e st) prog (GhciMonad.args st)
   setGHCiState st { progname = prog, evalWrapper = wrapper }
 
 setEditor cmd = modifyGHCiState (\st -> st { editor = cmd })

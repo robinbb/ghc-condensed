@@ -1,0 +1,7 @@
+-e, in a write: 0
+--run, in a write: 0
+runghc, in a write: 0
+-e, in the flush: 0
+-e, its own exit code: 3
+-e, a full disk: 1
+resource exhausted

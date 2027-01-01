@@ -51,3 +51,25 @@ T15617a:
 
 T15617b:
 	'$(TEST_HC)' $(TEST_HC_OPTS) -ignore-dot-ghci -fobject-code -O2 -e "a = show 5"
+
+# The reader of a script's output has gone. The script must end as a compiled
+# program does: with exit code 0 and no message, or with the exit code that it
+# asks for. GHC reported a bug of its own ("the 'impossible' happened") and
+# exited with 1. The first three fail in a write, the next two in the flush at
+# the end. The last one shows that any other failure to write, here on a full
+# disk, is still reported.
+GHC_E = '$(TEST_HC)' $(TEST_HC_OPTS) -ignore-dot-ghci
+.PHONY: GhcEBrokenPipe
+GhcEBrokenPipe:
+	{ $(GHC_E) -e main GhcEBrokenPipe.hs 2>GhcEBrokenPipe.err; echo $$? > GhcEBrokenPipe.status; } | :
+	echo "-e, in a write: `cat GhcEBrokenPipe.status GhcEBrokenPipe.err`"
+	{ $(GHC_E) --run GhcEBrokenPipe.hs 2>GhcEBrokenPipe.err; echo $$? > GhcEBrokenPipe.status; } | :
+	echo "--run, in a write: `cat GhcEBrokenPipe.status GhcEBrokenPipe.err`"
+	{ '$(RUNGHC)' GhcEBrokenPipe.hs 2>GhcEBrokenPipe.err; echo $$? > GhcEBrokenPipe.status; } | :
+	echo "runghc, in a write: `cat GhcEBrokenPipe.status GhcEBrokenPipe.err`"
+	{ $(GHC_E) -e 'print 1' 2>GhcEBrokenPipe.err; echo $$? > GhcEBrokenPipe.status; } | :
+	echo "-e, in the flush: `cat GhcEBrokenPipe.status GhcEBrokenPipe.err`"
+	{ $(GHC_E) -e 'print 1 >> System.Exit.exitWith (System.Exit.ExitFailure 3)' 2>GhcEBrokenPipe.err; echo $$? > GhcEBrokenPipe.status; } | :
+	echo "-e, its own exit code: `cat GhcEBrokenPipe.status GhcEBrokenPipe.err`"
+	$(GHC_E) -e 'print 1' >/dev/full 2>GhcEBrokenPipe.err; echo "-e, a full disk: $$?"
+	grep -o 'resource exhausted\|impossible' GhcEBrokenPipe.err

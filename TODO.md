@@ -6,14 +6,6 @@ Tests that fail now and did not fail on the fork's first test run (taken as
 the fork point's state), or whose cause is open. Addressed one at a time,
 first.
 
-- `ghc -e` and `ghc --run` report a GHC bug ("the 'impossible' happened")
-  and end with exit code 1 when the reader of the script's output has gone,
-  as in `ghc -e 'mapM_ print [1 .. 100000]' | head -1` (found 2027-01-01).
-  A compiled program ends with 0 and says nothing, and so does `-e` of GHC
-  9.14.1; its `--run` ends with 1 and an uncaught exception, without the
-  panic. Probably from fbb8e6716a, which gave both modes a buffered stdout:
-  the write then fails in GHCi's flush, outside the script's own handler.
-  Not studied yet; `runghc` is not tried.
 - GHCi of a statically linked `ghc` can crash when another thread runs
   while it resets the globals of loaded code (found 2027-01-01; to be
   repaired after the `ghc -e` fault). It stopped cabal-testsuite once in
@@ -159,6 +151,15 @@ Extensions, deleted the same way (`DELETED-EXTENSIONS.md`), listed
 
 ## Done
 
+- A script whose reader has gone ends like a compiled program under
+  `ghc -e`, `ghc --run` and `runghc` (2027-01-01; Note [A script whose reader
+  has gone] in GHC.Internal.GHCi.Helpers, test GhcEBrokenPipe): with exit
+  code 0 and no message, as in `runghc Prog.hs | head`. They reported a GHC
+  bug and ended with 1 wherever the script's stdout was buffered: always with
+  a static `ghc`, and since fbb8e6716a with a dynamic one too. GHCi
+  gets an exception of the script as text only, so the interpreter's side
+  recognises this one. A failed flush on a full disk is reported, with exit
+  code 1, where a compiled program says nothing and ends with 0.
 - `ghc ... 2>&1 | head -1` no longer hangs (2027-01-01; Note [A build thread
   that dies] in GHC.Driver.MakeAction, test GhcBrokenPipe). A failed write
   killed the thread that ran the build's steps, or under `-j` the one that
