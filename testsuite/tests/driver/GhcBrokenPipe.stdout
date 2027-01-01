@@ -1,0 +1,7 @@
+sequential, a module after the warning: 1
+sequential, a link after the error: 1
+parallel, the last module: 1
+progress, stdout and stderr: 1
+progress, stdout only: 1
+progress, parallel, stdout only: 1
+--help: 0

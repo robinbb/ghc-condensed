@@ -55,6 +55,7 @@ import qualified GHC.Conc as CC
 import Control.Concurrent.MVar
 import Control.Monad
 import qualified Control.Monad.Catch as MC
+import Data.IORef
 
 #if defined(wasm32_HOST_ARCH) || defined(javascript_HOST_ARCH)
 import GHC.Conc ( getNumProcessors )
@@ -127,7 +128,9 @@ runSeqPipelines plugin_hsc_env diag_wrapper mHscMessager all_pipelines =
                     , env_messager = mHscMessager
                     , diag_wrapper = diag_wrapper
                     }
-  in runAllPipelines (NumProcessorsLimit 1) env all_pipelines
+  in do
+    failure <- newBuildFailure all_pipelines
+    runAllPipelines (NumProcessorsLimit 1) env failure all_pipelines
 
 #if !(defined(wasm32_HOST_ARCH) || defined(javascript_HOST_ARCH))
 runNjobsAbstractSem :: Int -> (AbstractSem -> IO a) -> IO a
@@ -184,8 +187,10 @@ runParPipelines worker_limit plugin_hsc_env diag_wrapper mHscMessager all_pipeli
   -- The queue of LogQueues which actions are able to write to. When an action starts it
   -- will add it's LogQueue into this queue.
   log_queue_queue_var <- newTVarIO newLogQueueQueue
+  -- See Note [A build thread that dies]
+  failure <- newBuildFailure all_pipelines
   -- Thread which coordinates the printing of logs
-  wait_log_thread <- logThread (hsc_logger plugin_hsc_env) stopped_var log_queue_queue_var
+  wait_log_thread <- logThread (hsc_logger plugin_hsc_env) (abandonBuild failure) stopped_var log_queue_queue_var
 
 
   -- Make the logger thread-safe, in case there is some output which isn't sent via the LogQueue.
@@ -200,7 +205,7 @@ runParPipelines worker_limit plugin_hsc_env diag_wrapper mHscMessager all_pipeli
                       , diag_wrapper = diag_wrapper
                       }
     -- Reset the number of capabilities once the upsweep ends.
-    runAllPipelines worker_limit env all_pipelines
+    runAllPipelines worker_limit env failure all_pipelines
     atomically $ writeTVar stopped_var True
     wait_log_thread
 
@@ -240,20 +245,82 @@ withLocalTmpFSMake env k =
     -> k (env { hsc_env = (hsc_env env) { hsc_tmpfs = lcl_tmpfs }})
 
 
+{- Note [A build thread that dies]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+The main thread of a build waits for the result variable of every MakeAction,
+and then, in a parallel build, for the log thread. The work is done by other
+threads: one that runs all the actions in order (a sequential build), or one for
+each action and the log thread, which alone prints (a parallel build).
+
+An action turns an error in a module into a Nothing, so none of these threads
+normally dies. But one does if its output cannot be written, as when the reader
+of a pipe has gone (`ghc .. 2>&1 | head -1`), or of a stack overflow. Then
+
+* a sequential build has nobody left to run the later actions, and
+* a parallel build has nobody left to say that the log is printed,
+
+so the main thread would wait for ever. The rts does not notice: the signal
+handlers of GHC.Utils.Panic.withSignalHandlers keep the main thread alive, so
+it never gets a BlockedIndefinitelyOnMVar.
+
+So a thread that dies calls abandonBuild, which records its exception and fills
+the result variable of every action that has none. That wakes the main thread,
+which stops the other threads and throws the exception again, for the same
+handlers that a failure of its own would meet. The order matters: the exception
+is recorded first, so that whoever finds the variables filled finds it too.
+
+The actions are kept in a mutable list, from which the main thread drops each
+one that is done. To keep them all would keep every result of the build alive
+to its end: the peak memory of a reload in GHCi rose by 46 percent
+(MultiLayerModulesDefsGhciReload).
+
+Test: driver/GhcBrokenPipe
+-}
+
+-- | What a thread of the build died of, if one did, and the actions for which
+-- the main thread still waits. See Note [A build thread that dies]
+data BuildFailure = BuildFailure !(MVar MC.SomeException) !(IORef [MakeAction])
+
+newBuildFailure :: [MakeAction] -> IO BuildFailure
+newBuildFailure acts = BuildFailure <$> newEmptyMVar <*> newIORef acts
+
+-- | Record the exception and release everybody who waits for an action.
+abandonBuild :: BuildFailure -> MC.SomeException -> IO ()
+abandonBuild (BuildFailure var acts_ref) exc = do
+  _ <- tryPutMVar var exc
+  acts <- readIORef acts_ref
+  forM_ acts $ \(MakeAction _ res_var) -> tryPutMVar res_var Nothing
+
+-- | Wait for every action, then throw the recorded exception, if there is one.
+waitForBuild :: BuildFailure -> IO ()
+waitForBuild failure@(BuildFailure var acts_ref) =
+  readIORef acts_ref >>= \case
+    [] -> tryReadMVar var >>= mapM_ MC.throwM
+    act : acts -> do
+      waitMakeAction act
+      writeIORef acts_ref acts
+      waitForBuild failure
+
 -- | Run the given actions and then wait for them all to finish.
-runAllPipelines :: WorkerLimit -> MakeEnv -> [MakeAction] -> IO ()
-runAllPipelines worker_limit env acts = do
+runAllPipelines :: WorkerLimit -> MakeEnv -> BuildFailure -> [MakeAction] -> IO ()
+runAllPipelines worker_limit env failure acts = do
   let single_worker = isWorkerLimitSequential worker_limit
+
+      -- See Note [A build thread that dies]
+      fork_thread :: ((forall a. IO a -> IO a) -> IO ()) -> IO ThreadId
+      fork_thread act = forkIOWithUnmask $ \unmask ->
+        act unmask `MC.catch` abandonBuild failure
+
       spawn_actions :: IO [ThreadId]
       spawn_actions = if single_worker
-        then (:[]) <$> (forkIOWithUnmask $ \unmask -> void $ runLoop (\io -> io unmask) env acts)
-        else runLoop forkIOWithUnmask env acts
+        then (:[]) <$> (fork_thread $ \unmask -> void $ runLoop (\io -> io unmask) env acts)
+        else runLoop fork_thread env acts
 
       kill_actions :: [ThreadId] -> IO ()
       kill_actions tids = mapM_ killThread tids
 
   MC.bracket spawn_actions kill_actions $ \_ -> do
-    mapM_ waitMakeAction acts
+    waitForBuild failure
 
 -- | Execute each action in order, limiting the amount of parallelism by the given
 -- semaphore.
@@ -264,9 +331,10 @@ runLoop fork_thread env (MakeAction act res_var :acts) = do
   -- withLocalTmpFs has to occur outside of fork to remain deterministic
   new_thread <- withLocalTmpFSMake env $ \lcl_env ->
     fork_thread $ \unmask -> (do
-            mres <- (unmask $ run_pipeline lcl_env act)
-                      `MC.onException` (putMVar res_var Nothing) -- Defensive: If there's an unhandled exception then still signal the failure.
-            putMVar res_var mres)
+            mres <- unmask $ run_pipeline lcl_env act
+            -- An unhandled exception ends the build: Note [A build thread that dies].
+            -- The variable is full already if another thread has ended it.
+            void $ tryPutMVar res_var mres)
   threads <- runLoop fork_thread env acts
   return (new_thread : threads)
   where

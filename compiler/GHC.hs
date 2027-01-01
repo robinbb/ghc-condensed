@@ -489,7 +489,12 @@ defaultErrorHandler :: (ExceptionMonad m)
 defaultErrorHandler fm (FlushOut flushOut) inner =
   -- top-level exception handler: any unrecognised exception is a compiler bug.
   MC.handle (\exception -> liftIO $ do
-           flushOut
+           case fromException exception of
+                -- The exit code is decided: if stdout cannot be flushed, as
+                -- when it is a pipe whose reader has gone, that must not
+                -- replace it. The top handler would exit with 0.
+                Just (_ :: ExitCode) -> void $ tryIO flushOut
+                Nothing              -> flushOut
            case fromException exception of
                 -- an IO exception probably isn't our fault, so don't panic
                 Just (ioe :: IOException) ->

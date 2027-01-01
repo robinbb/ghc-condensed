@@ -22,6 +22,7 @@ import GHC.Driver.DynFlags (ExecutableLinkMode(..))
 import GHC.Driver.Env
 import GHC.Driver.Errors
 import GHC.Driver.Errors.Types
+import GHC.Driver.Monad      ( reflectGhc, reifyGhc )
 import GHC.Driver.Phases
 import GHC.Driver.Session
 import GHC.Driver.Ppr
@@ -55,6 +56,7 @@ import GHC.Types.Unique.Supply
 import GHC.Types.PkgQual
 
 import GHC.Utils.Error
+import GHC.Utils.Exception   ( catchIO, tryIO )
 import GHC.Utils.Panic
 import GHC.Utils.Outputable as Outputable
 import GHC.Utils.Monad       ( liftIO )
@@ -261,9 +263,10 @@ main' postLoadMode units dflags0 args flagWarnings = do
     liftIO $ checkOptions postLoadMode dflags6 srcs objs units
 
     ---------------- Do the business -----------
-    handleSourceError (\e -> do
-         GHC.printException e
-         liftIO $ exitWith (ExitFailure 1)) $ do
+    (if buildsSomething postLoadMode then failOnIOError else id) $
+     handleSourceError (\e -> do
+          GHC.printException e
+          liftIO $ exitWith (ExitFailure 1)) $ do
       case postLoadMode of
          ShowInterface f        -> liftIO $ showIface logger
                                                       (hsc_dflags hsc_env)
@@ -283,6 +286,26 @@ main' postLoadMode units dflags0 args flagWarnings = do
          DoBackpack             -> doBackpack (map fst srcs)
 
     liftIO $ dumpFinalStats logger
+
+-- | Is the output of this mode only a report on its real work?
+buildsSomething :: PostLoadMode -> Bool
+buildsSomething mode = case mode of
+  DoMake       -> True
+  DoMkDependHS -> True
+  StopBefore _ -> True
+  DoBackpack   -> True
+  _            -> False
+
+-- | End with exit code 1 after an IOException. The top handler of a Haskell
+-- program exits with 0 when stdout is a pipe whose reader has gone, which suits
+-- @ghc --help | head@. But a build that stopped there has not done its work, and
+-- a script must be able to tell.
+failOnIOError :: Ghc a -> Ghc a
+failOnIOError act = reifyGhc $ \session ->
+  reflectGhc act session `catchIO` \ioe -> do
+    _ <- tryIO $ hFlush stdout
+    _ <- tryIO $ hPutStrLn stderr (show ioe)
+    exitWith (ExitFailure 1)
 
 doRun :: [String] -> [(FilePath, Maybe Phase)] -> [Located String] -> Ghc ()
 doRun units srcs args = do

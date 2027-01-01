@@ -22,6 +22,7 @@ import GHC.Utils.Logger
 import qualified Data.IntMap as IM
 import Control.Concurrent.STM
 import Control.Monad
+import qualified Control.Monad.Catch as MC
 
 -- LogQueue Abstraction
 
@@ -99,15 +100,23 @@ dequeueLogQueueQueue (LogQueueQueue n lqq) = case IM.minViewWithKey lqq of
                                                 Just ((k, v), lqq') | k == n -> Just (v, LogQueueQueue (n + 1) lqq')
                                                 _ -> Nothing
 
-logThread :: Logger -> TVar Bool -- Signal that no more new logs will be added, clear the queue and exit
+-- | Start the thread that prints the logs. The result waits until it has printed
+-- them all, and throws the exception if the thread died of one: the output may be
+-- a pipe whose reader has gone. See Note [A build thread that dies] in
+-- GHC.Driver.MakeAction.
+logThread :: Logger -> (MC.SomeException -> IO ()) -- Called at once if the thread dies
+                    -> TVar Bool -- Signal that no more new logs will be added, clear the queue and exit
                     -> TVar LogQueueQueue -- Queue for logs
                     -> IO (IO ())
-logThread logger stopped lqq_var = do
+logThread logger on_failure stopped lqq_var = do
   finished_var <- newEmptyMVar
-  _ <- forkIO $ print_logs *> putMVar finished_var ()
-  return (takeMVar finished_var)
+  _ <- forkIO $ do
+    res <- MC.try print_logs
+    either on_failure return res
+    putMVar finished_var res
+  return (takeMVar finished_var >>= either MC.throwM return)
   where
-    finish = mapM (printLogs logger)
+    finish = mapM_ (printLogs logger)
 
     print_logs = join $ atomically $ do
       lqq <- readTVar lqq_var

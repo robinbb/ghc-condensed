@@ -822,3 +822,25 @@ T25382:
 T26018:
 	touch foo.c
 	"$(TEST_HC)" $(TEST_HC_OPTS) -c foo.c -clear-package-db
+
+# The reader of the compiler's output has gone, so its first message cannot be
+# written. It must stop with exit code 1. It waited for ever (timeout's 124) for
+# a step that no thread was left to run, or for the thread that prints. Without
+# -v0 the first message is a progress line on stdout: there the exit code was 0.
+# The last line is ghc --help, which still ends with 0.
+.PHONY: GhcBrokenPipe
+GhcBrokenPipe:
+	{ timeout -k 5 20 "$(TEST_HC)" $(TEST_HC_OPTS) -v0 -fforce-recomp -Wall -fno-code GhcBrokenPipe.hs 2>&1; echo $$? > GhcBrokenPipe.status; } | :
+	echo "sequential, a module after the warning: `cat GhcBrokenPipe.status`"
+	{ timeout -k 5 20 "$(TEST_HC)" $(TEST_HC_OPTS) -v0 -fforce-recomp GhcBrokenPipeB.hs -o GhcBrokenPipeB 2>&1; echo $$? > GhcBrokenPipe.status; } | :
+	echo "sequential, a link after the error: `cat GhcBrokenPipe.status`"
+	{ timeout -k 5 20 "$(TEST_HC)" $(TEST_HC_OPTS) -v0 -fforce-recomp -j2 -fno-code GhcBrokenPipeB.hs 2>&1; echo $$? > GhcBrokenPipe.status; } | :
+	echo "parallel, the last module: `cat GhcBrokenPipe.status`"
+	{ timeout -k 5 20 "$(TEST_HC)" $(TEST_HC_OPTS) -v1 -fforce-recomp -fno-code GhcBrokenPipe.hs 2>&1; echo $$? > GhcBrokenPipe.status; } | :
+	echo "progress, stdout and stderr: `cat GhcBrokenPipe.status`"
+	{ timeout -k 5 20 "$(TEST_HC)" $(TEST_HC_OPTS) -v1 -fforce-recomp -fno-code GhcBrokenPipe.hs 2>GhcBrokenPipe.err; echo $$? > GhcBrokenPipe.status; } | :
+	echo "progress, stdout only: `cat GhcBrokenPipe.status`"
+	{ timeout -k 5 20 "$(TEST_HC)" $(TEST_HC_OPTS) -j2 -v1 -fforce-recomp -fno-code GhcBrokenPipe.hs 2>GhcBrokenPipe.err; echo $$? > GhcBrokenPipe.status; } | :
+	echo "progress, parallel, stdout only: `cat GhcBrokenPipe.status`"
+	{ timeout -k 5 20 "$(TEST_HC)" --help; echo $$? > GhcBrokenPipe.status; } | :
+	echo "--help: `cat GhcBrokenPipe.status`"

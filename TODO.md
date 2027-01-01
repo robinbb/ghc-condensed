@@ -6,13 +6,25 @@ Tests that fail now and did not fail on the fork's first test run (taken as
 the fork point's state), or whose cause is open. Addressed one at a time,
 first.
 
-- `ghc ... 2>&1 | head -1` can hang when `ghc` still has errors to print
-  (seen again 2026-12-31): every thread sleeps, so it is probably a
-  deadlock, not a loop. GHC 9.14.1 does the same. A module with a few scope
-  errors showed it five times in five, each run a background job of the
-  shell; a few runs in the foreground ended, but a script in the foreground
-  has hung too. An ordinary Haskell program whose reader goes away ends as
-  it should. Next: find what the main thread waits for.
+- `ghc -e` and `ghc --run` report a GHC bug ("the 'impossible' happened")
+  and end with exit code 1 when the reader of the script's output has gone,
+  as in `ghc -e 'mapM_ print [1 .. 100000]' | head -1` (found 2027-01-01).
+  A compiled program ends with 0 and says nothing, and so does `-e` of GHC
+  9.14.1; its `--run` ends with 1 and an uncaught exception, without the
+  panic. Probably from fbb8e6716a, which gave both modes a buffered stdout:
+  the write then fails in GHCi's flush, outside the script's own handler.
+  Not studied yet; `runghc` is not tried.
+- GHCi of a statically linked `ghc` can crash when another thread runs
+  while it resets the globals of loaded code (found 2027-01-01; to be
+  repaired after the `ghc -e` fault). It stopped cabal-testsuite once in
+  six runs. `revertCAFs` (rts/sm/GCAux.c) walks `revertible_caf_list` and
+  then empties it without the storage manager's lock, through a safe
+  foreign call, so a global that `newRetainedCAF` adds meanwhile is lost,
+  and its value is freed while still in use. GHCi calls it at every
+  `:load`, and with `:set +r` after every statement: with that, and a
+  thread that installs signal handlers in a loop, all of twelve sessions
+  crashed within 16 s. The code is upstream's. A dynamically linked `ghc`,
+  the glibc build's, never puts a global on that list, and survived.
 
 ## Removals
 
@@ -47,6 +59,29 @@ Extensions, deleted the same way (`DELETED-EXTENSIONS.md`), listed
   extension.
 
 ## Build
+
+- A debug build, run now and then, never required before a push (asked for
+  2027-01-01; after the `ghc -e` repair). Our usual runs check neither the
+  compiler's own assertions nor, in `ghc` itself, those of the rts. The
+  command, not tried yet:
+
+  ```
+  hadrian/build -j --build-root=_build-debug \
+      --flavour=default+late_ccs+fully_static+debug_ghc+assertions+lint
+  ```
+
+  `debug_ghc` links `ghc` with the debug rts, `assertions` compiles it with
+  `-DDEBUG`, and `lint` passes `-dlint` to every Haskell module that our
+  compiler builds. In stages:
+
+  1. The build, which lints the libraries and the compiler.
+  2. The testsuite without the performance tests. It passes `-dcore-lint`,
+     `-dstg-lint` and `-dcmm-lint` to most tests in every run already.
+  3. The corpus. The flavour does not reach it:
+     `check.rb --all --no-tests --ghc-options=-dlint --build-root=_build-debug`.
+
+  An assertion that fails shows that two things disagree, not which of them
+  is wrong: study both before changing either.
 
 - Build for JavaScript (target `javascript-unknown-ghcjs`; GHCJS was the
   separate project whose work GHC 9.6 took in). Nothing has compiled the
@@ -112,12 +147,26 @@ Extensions, deleted the same way (`DELETED-EXTENSIONS.md`), listed
 - `+RTS --debug-numa=N -n<size>` stops a `-debug` program with a failed
   assertion (`assignNurseryToCapability` in rts/sm/Storage.c), with both
   compilers and from upstream (found 2026-12-30). A capability whose node
-  has no nursery chunk left takes another node's, as `getNewNursery` means
-  it to, but the assertion allows only its own. A program without `-debug`
-  has no such check. No test uses either NUMA flag.
+  has no nursery chunk left takes another node's, as the comment in
+  `getNewNursery` means it to, but the assertion allows only its own. Both
+  came with 9e5ea67e26 of 2016, so neither corrects the other. From reading
+  alone, a second assertion, in `resetNurseries`, should fail too, with `-H`
+  or one generation: `allocate` adds a block of the capability's node to the
+  borrowed chunk, and a chunk that grows keeps it. So the code may be wrong,
+  not the assertion. Provoke both with a `-debug` program before changing
+  either. `numa001` and `T3429` use `--debug-numa`, but without `-n`, which
+  `-A16m` and above turn on.
 
 ## Done
 
+- `ghc ... 2>&1 | head -1` no longer hangs (2027-01-01; Note [A build thread
+  that dies] in GHC.Driver.MakeAction, test GhcBrokenPipe). A failed write
+  killed the thread that ran the build's steps, or under `-j` the one that
+  prints, and the main thread waited for ever for what that thread had still
+  to do. It hung when a step was left, a second module or a link, or always
+  under `-j`. A build that stops because it cannot write its output now ends
+  with exit code 1: the flush that came last failed too, and made it 0.
+  `ghc --help | head` still ends with 0. GHC 9.14.1 has both faults.
 - `import safe` of an Unsafe module is an error in every marked module
   (2027-01-01). In a Trustworthy or Unsafe module it was accepted wherever
   GeneralizedNewtypeDeriving, DerivingVia or TemplateHaskell was on, so
