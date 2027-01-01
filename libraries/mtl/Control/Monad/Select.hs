@@ -5,7 +5,6 @@
 {-# LANGUAGE UndecidableInstances #-}
 -- Later GHCs infer DerivingVia as not Safe
 -- We just downgrade to Trustworthy and go fish
-{-# OPTIONS_GHC -Wno-trustworthy-safe #-}
 
 -- | Module: Control.Monad.Select
 -- Copyright: (C) Koz Ross 2022

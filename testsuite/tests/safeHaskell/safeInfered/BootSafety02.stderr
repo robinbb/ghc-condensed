@@ -1,0 +1,4 @@
+BootSafety02_A.hs:6:1: error: [GHC-44360]
+    BootSafety02: Can't be safely imported!
+    Its hs-boot file isn't marked as Safe or Trustworthy.
+

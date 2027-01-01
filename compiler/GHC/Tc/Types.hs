@@ -151,6 +151,7 @@ import GHC.Types.Name.Reader
 import GHC.Types.Name
 import GHC.Types.Name.Env
 import GHC.Types.Name.Set
+import GHC.Types.SafeHaskell ( SafeHaskellMode )
 import GHC.Types.Avail
 import GHC.Types.Var
 import GHC.Types.TypeEnv
@@ -729,8 +730,12 @@ instance ContainsModule TcGblEnv where
 
 data SelfBootInfo
   = NoSelfBoot    -- No corresponding hi-boot file
-  | SelfBoot
-       { sb_mds :: ModDetails }  -- There was a hi-boot file
+  | SelfBoot                     -- There was a hi-boot file
+       { sb_mds    :: ModDetails
+       , sb_safety :: SafeHaskellMode
+           -- ^ What it says of this module's safety
+           -- See Note [Safe Haskell and hs-boot files] in GHC.Driver.Main.Passes
+       }
 
 bootExports :: SelfBootInfo -> NameSet
 bootExports boot =

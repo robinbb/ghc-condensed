@@ -46,11 +46,18 @@ test('Mixed01', normal, compile_fail, [''])
 test('Mixed02', normal, compile_fail, [''])
 test('Mixed03', normal, compile_fail, [''])
 
-# Trustworthy Safe modules
+# A module marked Trustworthy that is inferred safe is an error, unless it
+# has RULES. Nothing is inferred for an hs-boot file (TrustworthySafe04)
 test('TrustworthySafe01', normal, compile, [''])
-test('TrustworthySafe02', normal, compile, [''])
-test('TrustworthySafe03', normal, compile, [''])
-test('TrustworthySafe04', normal, compile, [''])
+test('TrustworthySafe02', normal, compile_fail, ['-w'])
+test('TrustworthySafe03', normal, compile, ['-O -ddump-rule-firings'])
+test('TrustworthySafe04', [], multimod_compile, ['TrustworthySafe04', '-v0'])
+
+# The mark of an hs-boot file must be its module's, and a Safe module cannot
+# import an hs-boot file without one
+test('BootSafety01', [], multimod_compile_fail, ['BootSafety01', '-v0'])
+test('BootSafety02', [], multimod_compile_fail, ['BootSafety02', '-v0'])
+test('BootSafety03', [], makefile_test, [])
 
 # Check -Wunsafe works
 test('UnsafeWarn01', normal, compile, [''])

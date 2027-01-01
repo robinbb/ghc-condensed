@@ -56,6 +56,7 @@ import GHC.Types.UnresolvedImport
 import GHC.Types.Name
 import GHC.Types.Name.Env
 import GHC.Types.Name.Set
+import GHC.Types.SafeHaskell ( declaredSafeMode, getSafeMode )
 import GHC.Types.SrcLoc
 import GHC.Types.Unique.Set
 import GHC.Types.Fixity.Env
@@ -403,6 +404,7 @@ checkVersions hsc_env mod_summary iface self_recomp
                              `recompThen` checkHpcHash hsc_env' self_recomp
                              `recompThen` checkMergedSignatures hsc_env' mod_summary self_recomp
                              `recompThen` checkHsig logger home_unit mod_summary iface
+                             `recompThen` checkBootSafeMode hsc_env' iface
                              `recompThen` pure (checkHie dflags mod_summary)
        ; case recomp of (NeedsRecompile reason) -> return $ OutOfDateItem reason Nothing ; _ -> do {
        ; recomp' <- checkDependencies hsc_env' mod_summary iface
@@ -513,6 +515,29 @@ checkHsig logger home_unit mod_summary iface = do
     case inner_mod == mi_semantic_module iface of
         True -> up_to_date logger (text "implementing module unchanged")
         False -> return $ needsRecompileBecause ModuleInstChanged
+
+-- | If this module's hs-boot file has a Safe Haskell mark other than the
+-- module's, compile the module again, which reports it.
+-- See Note [Safe Haskell and hs-boot files] in GHC.Driver.Main.Passes.
+checkBootSafeMode :: HscEnv -> ModIface -> IO RecompileRequired
+checkBootSafeMode hsc_env iface
+  | mi_boot iface == IsBoot = return UpToDate
+  | otherwise = do
+      boot_iface <- if isOneShot (ghcMode (hsc_dflags hsc_env))
+        then findAndReadIface hsc_env (text "Need the hi-boot interface for its Safe Haskell mark")
+               (fst (getModuleInstantiation this_mod)) this_mod IsBoot >>= \case
+                 Succeeded (boot, _) -> return (Just boot)
+                 Failed _            -> return Nothing
+        else fmap hm_iface <$> lookupHugByModule this_mod (hsc_HUG hsc_env)
+      return $ case boot_iface of
+        Just boot | mi_boot boot == IsBoot
+                  , let boot_mode = getSafeMode (mi_trust boot)
+                  , declaredSafeMode boot_mode
+                  , boot_mode /= getSafeMode (mi_trust iface)
+          -> needsRecompileBecause $ CustomReason "Safe Haskell mark of the hs-boot file differs"
+        _ -> UpToDate
+  where
+    this_mod = mi_module iface
 
 -- | Check if @.hie@ file is out of date or missing.
 checkHie :: DynFlags -> ModSummary -> RecompileRequired

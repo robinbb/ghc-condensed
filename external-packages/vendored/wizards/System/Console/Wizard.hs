@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeOperators, Trustworthy #-}
+{-# LANGUAGE TypeOperators, Safe #-}
 -- Necessary for MonadIO instance.
 {-# LANGUAGE UndecidableInstances #-}
 module System.Console.Wizard 

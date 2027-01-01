@@ -1,7 +1,11 @@
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE MagicHash #-}
+#if defined(mingw32_HOST_OS)
 {-# LANGUAGE Trustworthy #-}
+#else
+{-# LANGUAGE Safe #-}
+#endif
 
 module GHC.Internal.IO.Encoding.CodePage(
 #if defined(mingw32_HOST_OS)

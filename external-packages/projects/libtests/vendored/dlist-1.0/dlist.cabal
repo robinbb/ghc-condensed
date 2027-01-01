@@ -62,6 +62,5 @@ library
   ghc-options:        -Wmissing-home-modules
   ghc-options:        -Wpartial-fields
   ghc-options:        -Wmissing-safe-haskell-mode
-                      -Wtrustworthy-safe
   if flag(Werror)
     ghc-options:        -Werror

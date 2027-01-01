@@ -62,7 +62,6 @@ library
   build-depends:
       base        >= 4.9 && < 5,
       base-compat == 0.14.1
-  ghc-options: -Wno-trustworthy-safe
 
   hs-source-dirs:
       src

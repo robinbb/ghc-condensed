@@ -462,9 +462,14 @@ tcRnModule' sum' tc_rn_opts mod' = do
     tcSafeOK <- liftIO $ readIORef (tcg_safe_infer tcg_res)
     whyUnsafe <- liftIO $ readIORef (tcg_safe_infer_reasons tcg_res)
     let allSafeOK = safeInferred dflags && tcSafeOK
+        -- See Note [Safe Haskell and hs-boot files]
+        is_boot   = ms_hsc_src sum' == HsBootFile
+
+    checkBootSafety dflags tcg_res
 
     -- end of the safe haskell line, how to respond to user?
     if not (safeHaskellOn dflags)
+         || (is_boot && not (safeHaskellModeEnabled dflags))
          || (safeInferOn dflags && not allSafeOK)
       -- if safe Haskell off or safe infer failed, mark unsafe
       then markUnsafeInfer tcg_res whyUnsafe
@@ -473,20 +478,37 @@ tcRnModule' sum' tc_rn_opts mod' = do
       else do
           tcg_res' <- hscCheckSafeImports tcg_res
           safe <- liftIO $ readIORef (tcg_safe_infer tcg_res')
-          when safe $
-            case wopt Opt_WarnSafe dflags of
-              True
-                | safeHaskell dflags == Sf_Safe -> return ()
-                | otherwise -> (logDiagnostics $ singleMessage $
-                       mkPlainMsgEnvelope diag_opts (warnSafeOnLoc dflags) $
-                       GhcDriverMessage $ DriverInferredSafeModule (tcg_mod tcg_res'))
-              False | safeHaskell dflags == Sf_Trustworthy &&
-                      wopt Opt_WarnTrustworthySafe dflags ->
-                      (logDiagnostics $ singleMessage $
-                       mkPlainMsgEnvelope diag_opts (trustworthyOnLoc dflags) $
-                       GhcDriverMessage $ DriverMarkedTrustworthyButInferredSafe (tcg_mod tcg_res'))
-              False -> return ()
+          when (safe && not is_boot) $ case safeHaskell dflags of
+            Sf_Safe -> return ()
+            -- See Note [Trustworthy modules inferred safe]
+            Sf_Trustworthy -> do
+              sec <- getSourceErrorContext
+              throwErrorsWithWarnings sec $ singleMessage $
+                mkPlainErrorMsgEnvelope (trustworthyOnLoc dflags) $
+                GhcDriverMessage $ DriverMarkedTrustworthyButInferredSafe (tcg_mod tcg_res')
+            _ -> when (wopt Opt_WarnSafe dflags) $
+              logDiagnostics $ singleMessage $
+                mkPlainMsgEnvelope diag_opts (warnSafeOnLoc dflags) $
+                GhcDriverMessage $ DriverInferredSafeModule (tcg_mod tcg_res')
           return tcg_res'
+
+  where
+    -- A marked hs-boot file must have the mark of its module.
+    -- See Note [Safe Haskell and hs-boot files]
+    checkBootSafety dflags tcg_env
+      | SelfBoot { sb_safety = boot_mode } <- tcg_self_boot tcg_env
+      , declaredSafeMode boot_mode
+      , boot_mode /= safeHaskell dflags
+      = do sec <- getSourceErrorContext
+           throwErrorsWithWarnings sec $ singleMessage $
+             mkPlainErrorMsgEnvelope header_loc $
+             GhcDriverMessage $
+             DriverBootSafetyMismatch (tcg_mod tcg_env) boot_mode (safeHaskell dflags)
+      | otherwise
+      = return ()
+
+    header_loc = maybe (getLoc (hpm_module mod')) getLocA
+                       (hsmodName (unLoc (hpm_module mod')))
 
 -- | Convert a typechecked module to Core
 hscDesugar :: HscEnv -> ModSummary -> TcGblEnv -> IO ModGuts
@@ -1113,16 +1135,54 @@ hscMaybeWriteIface logger dflags is_simple iface old_iface mod_location = do
 --
 -- It used to be that we only did safe inference on modules that had no Safe
 -- Haskell flags, but now we perform safe inference on all modules as we want
--- to allow users to set the `-Wsafe`, `-Wunsafe` and
--- `-Wtrustworthy-safe` flags on Trustworthy and Unsafe modules so that a
--- user can ensure their assumptions are correct and see reasons for why a
--- module is safe or unsafe.
+-- to allow users to set the `-Wsafe` and `-Wunsafe` flags on Trustworthy
+-- and Unsafe modules so that a user can ensure their assumptions are correct
+-- and see reasons for why a module is safe or unsafe, and to reject a
+-- Trustworthy module that is safe: see Note [Trustworthy modules inferred
+-- safe].
 --
 -- This is tricky as we must be careful when we should throw an error compared
 -- to just warnings. For checking safe imports we manage it as two steps. First
 -- we check any imports that are required to be safe, then we check all other
 -- imports to see if we can infer them to be safe.
 
+-- Note [Trustworthy modules inferred safe]
+-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+-- Trustworthy means that the author vouches for a module the compiler cannot
+-- show to be safe. A module marked Trustworthy that safe inference finds safe
+-- has the wrong mark, and is an error: Safe says more, and the compiler then
+-- checks it.
+--
+-- A module with user-written RULES is exempt. Safe would drop the rules, so
+-- Trustworthy is the right mark. It needs no case here, since 'checkRULES' (in
+-- hscCheckSafeImports) marks such a module unsafe for inference. Test:
+-- TrustworthySafe03.
+--
+-- Nothing is inferred for an hs-boot file, so it is never reported: see
+-- Note [Safe Haskell and hs-boot files].
+--
+-- A module that declares no mode is not reported; -Wmissing-safe-haskell-mode
+-- finds those.
+
+-- Note [Safe Haskell and hs-boot files]
+-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+-- A module that imports M with {-# SOURCE #-} is compiled before M, so its safe
+-- import check sees only what M.hs-boot says. That file holds declarations,
+-- which are nearly always safe in themselves and say nothing of the code
+-- behind them. GHC inferred it to be safe all the same, so a Safe module could
+-- import an Unsafe one through its hs-boot file. Two rules prevent that:
+--
+--   * Nothing is inferred for an hs-boot file. Without a mark it is recorded as
+--     not safe, as a module is for which inference failed, and a Safe module
+--     cannot import it. Test: BootSafety02.
+--   * The mark of an hs-boot file is a promise about M, kept when M itself is
+--     compiled: 'checkBootSafety' rejects M unless it has the same mark. M's
+--     own mark is then checked as usual. An hs-boot file without a mark
+--     promises nothing and goes with any M. Test: BootSafety01.
+--
+--     The recompilation check knows nothing else of M's own hs-boot file, so
+--     'checkBootSafeMode' in GHC.Iface.Recomp compiles M again when the mark of
+--     that file alone has changed. Test: BootSafety03.
 
 -- | Check that the safe imports of the module being compiled are valid.
 -- If not we either issue a compilation error if the module is explicitly
@@ -1304,7 +1364,7 @@ hscCheckSafe' m l = do
                     errs = case (safeM, safeP) of
                         (True, True ) -> emptyMessages
                         (True, False) -> pkgTrustErr
-                        (False, _   ) -> modTrustErr
+                        (False, _   ) -> modTrustErr (mi_boot iface')
                 in do
                     logDiagnostics warns
                     logDiagnostics errs
@@ -1318,9 +1378,9 @@ hscCheckSafe' m l = do
                     pkgTrustErr = singleMessage
                       $ mkErrorMsgEnvelope l' (pkgQual state)
                       $ GhcDriverMessage $ DriverCannotImportFromUntrustedPackage state m'
-                    modTrustErr = singleMessage
+                    modTrustErr boot = singleMessage
                       $ mkErrorMsgEnvelope l' (pkgQual state)
-                      $ GhcDriverMessage $ DriverCannotImportUnsafeModule m'
+                      $ GhcDriverMessage $ DriverCannotImportUnsafeModule m' boot
 
     -- Check the package a module resides in is trusted. Safe compiled
     -- modules are trusted without requiring that their package is trusted. For
@@ -1417,8 +1477,13 @@ markUnsafeInfer tcg_env whyUnsafe = do
                                     -- from the export list of "GHC.Utils.Error".
                                     (vcat $ internalPprMessages (getMessages whyUnsafe)) $+$
 
-                                    (vcat $ badInsts $ tcg_insts tcg_env)
+                                    (vcat $ badInsts $ tcg_insts tcg_env) $+$
+                                    badBoot df
                          ]
+    badBoot df
+        | tcg_src tcg_env == HsBootFile, not (safeHaskellModeEnabled df)
+        = text "Nothing is inferred for an hs-boot file without a Safe Haskell mark"
+        | otherwise = empty
     badFlags df   = concatMap (badFlag df) unsafeFlagsForInfer
     badFlag df (ext,loc,on,_)
         | on df     = [mkLocMessage MCOutput (loc df) $

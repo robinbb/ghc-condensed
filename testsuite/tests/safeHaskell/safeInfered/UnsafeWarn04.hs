@@ -1,6 +1,5 @@
 {-# LANGUAGE Haskell2010 #-}
 {-# LANGUAGE Trustworthy #-}
-{-# OPTIONS_GHC -Wtrustworthy-safe #-}
 {-# OPTIONS_GHC -Wunsafe #-}
 
 -- | Trivial Unsafe Module

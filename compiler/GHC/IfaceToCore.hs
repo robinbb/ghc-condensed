@@ -91,6 +91,7 @@ import GHC.Data.Maybe
 import GHC.Data.FastString
 
 import GHC.Types.Annotations
+import GHC.Types.SafeHaskell ( getSafeMode )
 import GHC.Types.SourceFile
 import GHC.Types.SourceText
 import GHC.Types.Basic hiding ( SuccessFlag(..) )
@@ -610,7 +611,8 @@ tcHiBootIface hsc_src mod'
                   ; liftIO $
                     HUG.lookupHugByModule mod' hug >>= pure . \case
                       Just info | mi_boot (hm_iface info) == IsBoot
-                                -> SelfBoot { sb_mds = hm_details info }
+                                -> SelfBoot { sb_mds    = hm_details info
+                                            , sb_safety = getSafeMode (mi_trust (hm_iface info)) }
                       _ -> NoSelfBoot }
           else do
 
@@ -626,7 +628,8 @@ tcHiBootIface hsc_src mod'
         ; case read_result of {
             Succeeded (iface, _path) ->
               do { tc_iface <- initIfaceTcRn $ typecheckIface iface
-                 ; return $ SelfBoot { sb_mds = tc_iface } } ;
+                 ; return $ SelfBoot { sb_mds    = tc_iface
+                                     , sb_safety = getSafeMode (mi_trust iface) } } ;
             Failed err               ->
 
         -- There was no hi-boot file. But if there is circularity in

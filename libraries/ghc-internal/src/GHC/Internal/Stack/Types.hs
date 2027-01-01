@@ -1,5 +1,5 @@
 {-# LANGUAGE ConstraintKinds   #-}
-{-# LANGUAGE Trustworthy       #-}
+{-# LANGUAGE Safe              #-}
 
 {-# OPTIONS_HADDOCK not-home #-}
 -- we hide this module from haddock to enforce GHC.Internal.Stack as the main

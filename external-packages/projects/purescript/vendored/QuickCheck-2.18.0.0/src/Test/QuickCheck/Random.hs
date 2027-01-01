@@ -1,7 +1,7 @@
 {-# OPTIONS_HADDOCK hide #-}
 -- | A wrapper around the system random number generator. Internal QuickCheck module.
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE Trustworthy #-}
+{-# LANGUAGE Safe #-}
 module Test.QuickCheck.Random where
 
 import Prelude

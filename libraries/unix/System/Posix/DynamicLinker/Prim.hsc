@@ -1,6 +1,5 @@
 {-# LANGUAGE CApiFFI #-}
 {-# LANGUAGE Trustworthy #-}
-{-# OPTIONS_GHC -Wno-trustworthy-safe #-}
 
 -----------------------------------------------------------------------------
 -- |

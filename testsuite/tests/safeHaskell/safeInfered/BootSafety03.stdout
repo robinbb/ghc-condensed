@@ -1,0 +1,6 @@
+[1 of 3] Compiling BootSafety03[boot] ( BootSafety03.hs-boot, BootSafety03.o-boot )
+[2 of 3] Compiling BootSafety03_A   ( BootSafety03_A.hs, BootSafety03_A.o )
+[3 of 3] Compiling BootSafety03     ( BootSafety03.hs, BootSafety03.o )
+[1 of 3] Compiling BootSafety03[boot] ( BootSafety03.hs-boot, BootSafety03.o-boot ) [Source file changed]
+[2 of 3] Compiling BootSafety03_A   ( BootSafety03_A.hs, BootSafety03_A.o ) [BootSafety03 changed]
+[3 of 3] Compiling BootSafety03     ( BootSafety03.hs, BootSafety03.o ) [Safe Haskell mark of the hs-boot file differs]

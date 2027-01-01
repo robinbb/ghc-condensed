@@ -1899,6 +1899,47 @@ components that import it, one kept for `reexported-modules` gets
 build is the measurement: the error stops a component, so a tier run finds
 one site per component and round.
 
+A module marked Trustworthy that safe inference finds safe is an error with
+no flag (2026-12-31, `DELETED-WARNINGS.md`): GHC-19244, thrown in
+`tcRnModule'` of GHC.Driver.Main.Passes after the typechecker, under `-w`
+too. The fix is `Safe`, which cannot break an importer, since the module was
+trusted already, and needs no second round, since its imports were found
+trusted by the same inference. A module with RULES is exempt, since `Safe`
+drops them (`checkRULES` marks it unsafe for inference, so it needs no case
+of its own), and nothing is inferred for an hs-boot file (below). A module
+that declares no level is not reported, and one with DerivingVia,
+TemplateHaskell or GeneralizedNewtypeDeriving, the last of which GHC2021 and
+GHC2024 turn on, is never inferred safe. Measured with the still-flagged
+compiler by a one-shot typecheck of the 314 tree modules that say
+Trustworthy (`tools/oneshot-tree.rb` with `--arg -fforce-recomp`, without
+which it skips an up-to-date module, and
+`--arg -this-unit-id --arg ghc-internal`; 9 sites, all in ghc-internal and
+hidden by Hadrian's `-Wno-`), `typecheck.rb` over the corpus components that
+hold such a module (30 sites; the tier runs found three packages more:
+time-compat, whose cabal file marks every module through
+`default-extensions`, which no grep for the pragma sees and whose error
+names no line, extensible-exceptions, whose cabal file has braces, which the
+tool does not read, and rere, which `check.rb` hides behind the rows it
+blocks) and `build-warnings/sweep.rb` (7; the testsuite run found three
+more, in the package that safeHaskell/check/pkg01 builds with a Makefile).
+Win32's 50 or so such modules cannot be compiled here and are unmeasured. A
+test that needs a Trustworthy module earns the mark with
+`import System.IO.Unsafe ()`.
+
+The mark of an hs-boot file is a promise about its module, and is checked
+(2027-01-01; Note [Safe Haskell and hs-boot files] in
+GHC.Driver.Main.Passes). A marked one whose module has another mark, or
+none, is an error with no flag (GHC-51673), reported when the module is
+compiled. Nothing is inferred for one without a mark, so a Safe module
+cannot import it (GHC-44360, whose message names the hs-boot file), and an
+unmarked module that does is not inferred safe. GHC inferred it safe from
+its declarations, so a Safe module could import an Unsafe one through it.
+The recompilation check compares the two marks as well (`checkBootSafeMode`
+in GHC.Iface.Recomp), since nothing else compiles a module again when only
+its hs-boot file changes. Of 242 tracked boot files, 12 had a mark and two
+of those the wrong one; four modules lost an inferred level, and one module
+in two copies (megaparsec's Class) stopped compiling.
+
 ## Negation
 
 LexicalNegation is hard-coded on, and NegativeLiterals went with it

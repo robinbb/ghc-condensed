@@ -20,6 +20,7 @@ import GHC.Unit.Module
 import GHC.Unit.Module.Graph
 import GHC.Unit.State
 import GHC.Types.Hint
+import GHC.Types.SafeHaskell ( declaredSafeMode )
 import GHC.Types.SrcLoc
 import Data.Version
 
@@ -204,12 +205,23 @@ instance Diagnostic DriverMessage where
              ]
     DriverMarkedTrustworthyButInferredSafe m
       -> mkSimpleDecorated $
-           quotes (ppr $ moduleName m) <+> text "is marked as Trustworthy but has been inferred as safe!"
-    DriverCannotImportUnsafeModule m
+           vcat [ quotes (ppr $ moduleName m) <+> text "is marked as Trustworthy but has been inferred as safe!"
+                , text "Mark it as Safe instead." ]
+    DriverBootSafetyMismatch m boot_mode mode
+      -> mkSimpleDecorated $
+           vcat [ quotes (ppr $ moduleName m)
+                    <+> (if declaredSafeMode mode
+                         then text "is marked as" <+> ppr mode
+                         else text "has no Safe Haskell mark")
+                    <> text ", but its hs-boot file is marked as" <+> ppr boot_mode <> dot
+                , text "Give both files the same mark." ]
+    DriverCannotImportUnsafeModule m boot
       -> mkSimpleDecorated $
            sep [ ppr (moduleName m)
                    <> text ": Can't be safely imported!"
-               , text "The module itself isn't safe." ]
+               , case boot of
+                   NotBoot -> text "The module itself isn't safe."
+                   IsBoot  -> text "Its hs-boot file isn't marked as Safe or Trustworthy." ]
     DriverMissingSafeHaskellMode modName
       -> mkSimpleDecorated $
            ppr modName <+> text "is missing Safe Haskell mode"
@@ -344,7 +356,9 @@ instance Diagnostic DriverMessage where
     DriverInferredSafeModule{}
       -> WarningWithFlag Opt_WarnSafe
     DriverMarkedTrustworthyButInferredSafe{}
-      ->WarningWithFlag Opt_WarnTrustworthySafe
+      -> ErrorWithoutFlag
+    DriverBootSafetyMismatch{}
+      -> ErrorWithoutFlag
     DriverInferredSafeImport{}
       -> WarningWithFlag Opt_WarnInferredSafeImports
     DriverCannotImportUnsafeModule{}
@@ -427,6 +441,8 @@ instance Diagnostic DriverMessage where
     DriverPackageNotTrusted{}
       -> noHints
     DriverMarkedTrustworthyButInferredSafe{}
+      -> noHints
+    DriverBootSafetyMismatch{}
       -> noHints
     DriverCannotImportFromUntrustedPackage{}
       -> noHints

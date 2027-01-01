@@ -1,7 +1,4 @@
 [1 of 4] Compiling SafeLang17_A     ( SafeLang17_A.hs, SafeLang17_A.o )
-
-SafeLang17_A.hs:2:14: warning: [GHC-19244] [-Wtrustworthy-safe (in -Wdefault)]
-    ‘SafeLang17_A’ is marked as Trustworthy but has been inferred as safe!
 [2 of 4] Compiling SafeLang17_B     ( SafeLang17_B.hs, SafeLang17_B.o )
 [3 of 4] Compiling Main             ( SafeLang17.hs, SafeLang17.o )
 SafeLang17.hs:11:13: error: [GHC-43085]
@@ -9,7 +6,7 @@ SafeLang17.hs:11:13: error: [GHC-43085]
       Matching instances:
         instance [safe] Pos a -- Defined at SafeLang17_B.hs:12:10
         instance [safe] Pos [Int] -- Defined at SafeLang17_B.hs:15:10
-        instance Pos [a] -- Defined at SafeLang17_A.hs:15:10
+        instance Pos [a] -- Defined at SafeLang17_A.hs:16:10
     • In the expression: res [(1 :: Int)]
       In an equation for ‘r’: r = res [(1 :: Int)]
       In a stmt of a 'do' block: let r = res [(1 :: Int)]

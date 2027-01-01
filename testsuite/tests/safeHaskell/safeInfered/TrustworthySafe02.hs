@@ -1,13 +1,11 @@
 {-# LANGUAGE Haskell2010 #-}
 {-# LANGUAGE Trustworthy #-}
-{-# OPTIONS_GHC -Wtrustworthy-safe #-}
 
--- | This module is marked trustworthy but should be inferable as -XSafe.
--- Warning enabled.
+-- | This module is marked trustworthy but is inferred safe, which is an
+-- error that -w does not hide.
 module TrustworthySafe02 where
 
 import Prelude
 
 g :: Int
 g = 1
-

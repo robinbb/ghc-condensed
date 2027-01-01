@@ -3779,7 +3779,7 @@ module GHC.PrimopWrappers where
   yield# :: GHC.Internal.Prim.State# GHC.Internal.Prim.RealWorld -> GHC.Internal.Prim.State# GHC.Internal.Prim.RealWorld
 
 module GHC.Tuple where
-  -- Safety: Trustworthy
+  -- Safety: Safe
   pattern Solo :: forall a. a -> Solo a
   type Solo :: Type -> Type
   data Solo a = MkSolo a

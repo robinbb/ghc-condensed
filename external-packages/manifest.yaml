@@ -32,6 +32,9 @@ packages:
     (>>) deleted, its body moved into pure or (*>) where that was defined
     through it, or Applicative derived beside a derived Monad; the cabal,
     purescript copies carry the same edit.
+    Later hunk: a module marked Trustworthy that this compiler infers Safe
+    is an error, so 1 module is marked Safe; -Wtrustworthy-safe is gone, so
+    1 file drops the flag; the cabal, purescript copies carry the same edit.
 
 - name: aeson
   version: 2.3.2.0
@@ -229,6 +232,10 @@ packages:
     14 modules marked Trustworthy that it infers Safe are marked Safe (Safe
     also makes the instances safe-overlap ones, which the tier runs check);
     the cabal, libtests, purescript copies carry the same edit.
+    Later hunk: a module marked Trustworthy that this compiler infers Safe
+    is an error, so 1 module is marked Safe; -Wtrustworthy-safe is gone, so
+    1 file drops the flag; the cabal, libtests, purescript copies carry the
+    same edit.
 
 - name: base-orphans
   version: 0.9.4
@@ -609,6 +616,9 @@ packages:
     1 module loses the Typeable of its deriving clauses and standalone
     declarations (and the import it alone used); the cabal, libtests,
     purescript copies carry the same edit.
+    Later hunk: -Wtrustworthy-safe is an error with no flag in this
+    compiler, so 1 file drops the flag; the cabal, libtests, purescript
+    copies carry the same edit.
 
 - name: deepseq-tests
   version: 1.5.2.0
@@ -707,6 +717,9 @@ packages:
     negation in this compiler, and a negative literal calls no negate, so 1
     module spells its negations and subtractions so; the cabal, libtests,
     purescript copies carry the same edit.
+    Later hunk: -Wtrustworthy-safe is an error with no flag in this
+    compiler, so 1 file drops the flag; the cabal, libtests, purescript
+    copies carry the same edit.
 - name: enclosed-exceptions
   version: 1.0.3
   tier: 1
@@ -1968,6 +1981,9 @@ packages:
     (>>) deleted, its body moved into pure or (*>) where that was defined
     through it, or Applicative derived beside a derived Monad; the
     purescript copy carries the same edit.
+    Later hunk: a module marked Trustworthy that this compiler infers Safe
+    is an error, so 4 modules are marked Safe; -Wtrustworthy-safe is gone,
+    so 1 file drops the flag; the purescript copy carries the same edit.
 
 - name: lens
   version: 5.3.6
@@ -2030,6 +2046,9 @@ packages:
     Later hunk: a minus sign before an operand and after a space is a
     negation in this compiler, and a negative literal calls no negate, so 1
     module drops an unused import of negate.
+    Later hunk: a module marked Trustworthy that this compiler infers Safe
+    is an error, so 1 module is marked Safe; -Wtrustworthy-safe is gone, so
+    2 files drop the flag; the purescript copy carries the same edit.
 
 - name: lifted-async
   version: 0.11.0
@@ -2167,6 +2186,10 @@ packages:
     Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
     lacks (an unused package is an error with no flag); the cabal copy
     carries the same edit.
+    Later hunk: the hs-boot file of Text.Megaparsec.Internal is marked Safe,
+    as its module is, since a Safe module (Text.Megaparsec.Class) cannot
+    import an hs-boot file without a mark; the cabal copy carries the same
+    edit.
   tests: false
 - name: monad-control
   version: 1.0.3.1
@@ -2527,6 +2550,9 @@ packages:
     2 modules marked Trustworthy that it infers Safe are marked Safe (Safe
     also makes the instances safe-overlap ones, which the tier runs check);
     the cabal, purescript copies carry the same edit.
+    Later hunk: -Wtrustworthy-safe is an error with no flag in this
+    compiler, so 1 file drops the flag; the cabal, purescript copies carry
+    the same edit.
 
 - name: QuickCheck
   version: 2.19.0.0
@@ -2587,6 +2613,9 @@ packages:
     module spells its negations and subtractions so; 1 module drops an
     unused import of negate; the cabal, libtests, purescript copies carry
     the same edit.
+    Later hunk: a module marked Trustworthy that this compiler infers Safe
+    is an error, so 3 modules are marked Safe; the cabal, libtests,
+    purescript copies carry the same edit.
   reason: test suite test-quickcheck-instances needs hint
 - name: quickcheck-classes-base
   version: 0.6.2.0
@@ -2806,6 +2835,9 @@ packages:
     Semigroup instance's (<>) being the same operation;
     -Wno-noncanonical-monoid-instances is gone with the flag, so 1 file
     drops it; the cabal, libtests, purescript copies carry the same edit.
+    Later hunk: -Wtrustworthy-safe is an error with no flag in this
+    compiler, so 1 file drops the flag; the cabal, libtests, purescript
+    copies carry the same edit.
 
 - name: semigroupoids
   version: 6.0.2
@@ -2827,6 +2859,9 @@ packages:
     8 modules marked Trustworthy that it infers Safe are marked Safe (Safe
     also makes the instances safe-overlap ones, which the tier runs check);
     the cabal, libtests, purescript copies carry the same edit.
+    Later hunk: -Wtrustworthy-safe is an error with no flag in this
+    compiler, so 1 file drops the flag; the cabal, libtests, purescript
+    copies carry the same edit.
 
 - name: sendfile
   version: 0.7.11.6
@@ -3649,6 +3684,9 @@ packages:
     2 modules lose the Typeable of their deriving clauses and standalone
     declarations (and the import it alone used); the cabal, libtests,
     purescript copies carry the same edit.
+    Later hunk: -Wtrustworthy-safe is an error with no flag in this
+    compiler, so 1 file drops the flag; the cabal, libtests, purescript
+    copies carry the same edit.
 
 - name: threads
   version: 0.5.1.8
@@ -3692,6 +3730,9 @@ packages:
     5 modules lose the Typeable of their deriving clauses and standalone
     declarations (and the import it alone used); the cabal, libtests,
     purescript copies carry the same edit.
+    Later hunk: a module marked Trustworthy that this compiler infers Safe
+    is an error, so the cabal file's default-extensions say Safe; the cabal,
+    libtests, purescript copies carry the same edit.
 - name: time-tests
   version: '1.15'
   tier: 1
@@ -4343,6 +4384,9 @@ packages:
     Later hunk: the `pattern` namespace specifier of an import or export
     list is a parse error in this compiler, so 3 such items in 1 module say
     `data` instead; the libtests copy carries the same edit.
+    Later hunk: -Wtrustworthy-safe is an error with no flag in this
+    compiler, so 1 file drops the flag; the libtests copy carries the same
+    edit.
 
 - name: base-unicode-symbols
   version: 0.2.4.2
@@ -4763,6 +4807,9 @@ packages:
     Later hunk: the private fin-0.3.2 copy (a dependency of rere, which
     Cabal-described uses) loses its COMPLETE pragma for SZ and SS', which no
     match in the corpus uses.
+    Later hunk: a module marked Trustworthy that this compiler infers Safe
+    is an error, so 3 modules of the private rere-0.2.0.2 copy are marked
+    Safe.
 - name: cabal-testsuite
   version: '3'
   tier: 2
@@ -6027,6 +6074,8 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     1 module loses the Typeable of its deriving clauses and standalone
     declarations (and the import it alone used).
+    Later hunk: a module marked Trustworthy that this compiler infers Safe
+    is an error, so 1 module is marked Safe.
 - name: fast-logger
   version: 3.2.9
   tier: 2
@@ -7436,6 +7485,8 @@ packages:
     Later hunk: a minus sign before an operand and after a space is a
     negation in this compiler, and a negative literal calls no negate, so 2
     modules spell their negations and subtractions so.
+    Later hunk: -Wtrustworthy-safe is an error with no flag in this
+    compiler, so 1 file drops the flag.
 
 - name: lpeg
   version: 1.1.0.1
@@ -9820,6 +9871,8 @@ packages:
     declarations (and the import it alone used).
     Later hunk: a binding that shadows another is an error in this compiler,
     so 1 module renames its inner bindings.
+    Later hunk: a module marked Trustworthy that this compiler infers Safe
+    is an error, so 1 module is marked Safe.
 - name: wl-pprint-annotated
   version: 0.1.0.2
   tier: 2
@@ -10966,6 +11019,8 @@ packages:
     parameters; the private basement-0.0.16, safe-0.3.21, lens-5.3.6 and
     th-abstraction-0.7.2.0 copies carry their packages' edits (see basement,
     safe, lens, th-abstraction).
+    Later hunk: -Wtrustworthy-safe is an error with no flag in this
+    compiler, so 1 file drops the flag.
 
 - name: record-hasfield
   version: 1.0.1

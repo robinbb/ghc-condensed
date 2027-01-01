@@ -47,4 +47,3 @@ library
 
   ghc-options:
     -Wall
-    -Wno-trustworthy-safe

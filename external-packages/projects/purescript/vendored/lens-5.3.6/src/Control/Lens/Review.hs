@@ -1,7 +1,7 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE Trustworthy #-}
+{-# LANGUAGE Safe #-}
 
-{-# OPTIONS_GHC -Wno-redundant-constraints -Wno-trustworthy-safe #-}
+{-# OPTIONS_GHC -Wno-redundant-constraints #-}
 -------------------------------------------------------------------------------
 -- |
 -- Module      :  Control.Lens.Review

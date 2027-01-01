@@ -1,10 +1,6 @@
 {-# LANGUAGE CPP               #-}
 {-# LANGUAGE OverloadedStrings #-}
-#ifndef RERE_NO_CFG
-{-# LANGUAGE Trustworthy       #-}
-#else
 {-# LANGUAGE Safe              #-}
-#endif
 -- | Various examples of using @rere@,
 -- as used [in the blog post](#).
 module RERE.Examples where

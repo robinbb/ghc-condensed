@@ -1,10 +1,6 @@
 {-# LANGUAGE CPP                 #-}
 {-# LANGUAGE OverloadedStrings   #-}
-#ifndef RERE_NO_CFG
-{-# LANGUAGE Trustworthy       #-}
-#else
 {-# LANGUAGE Safe                #-}
-#endif
 -- | Pretty-print structures as LaTeX code.
 --
 -- Note: doesn't work with MathJax.

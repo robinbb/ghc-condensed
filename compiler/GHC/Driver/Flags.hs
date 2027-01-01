@@ -856,7 +856,6 @@ data WarningFlag =
    | Opt_WarnDodgyForeignImports
    | Opt_WarnUnsafe
    | Opt_WarnSafe
-   | Opt_WarnTrustworthySafe
    | Opt_WarnMissedSpecs
    | Opt_WarnAllMissedSpecs
    | Opt_WarnUnsupportedCallingConventions
@@ -924,7 +923,6 @@ warnFlagNames wflag = case wflag of
   Opt_WarnMissedSpecs                             -> "missed-specialisations" :| ["missed-specializations"]
   Opt_WarnAllMissedSpecs                          -> "all-missed-specialisations" :| ["all-missed-specializations"]
   Opt_WarnSafe                                    -> "safe" :| []
-  Opt_WarnTrustworthySafe                         -> "trustworthy-safe" :| []
   Opt_WarnInferredSafeImports                     -> "inferred-safe-imports" :| []
   Opt_WarnMissingSafeHaskellMode                  -> "missing-safe-haskell-mode" :| []
   Opt_WarnTypeDefaults                            -> "type-defaults" :| []
@@ -1073,8 +1071,7 @@ standardWarnings -- see Note [Documenting warning flags]
         Opt_WarnImplicitRhsQuantification, -- was in -Wcompat since 9.8, enabled by default since 9.14, to turn into a hard error in 10.2 (#25911)
         Opt_WarnViewPatternSignatures,
         Opt_WarnUnrecognisedModifiers,
-        Opt_WarnSemaphoreOpenFailure,
-        Opt_WarnTrustworthySafe
+        Opt_WarnSemaphoreOpenFailure
       ]
 
 -- | Things you get with @-W@.

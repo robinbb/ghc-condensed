@@ -1,0 +1,4 @@
+BootSafety03.hs:5:8: error: [GHC-51673]
+    ‘BootSafety03’ is marked as Trustworthy, but its hs-boot file is marked as Safe.
+    Give both files the same mark.
+

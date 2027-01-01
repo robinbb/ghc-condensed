@@ -5,6 +5,7 @@
 module SafeLang10_A where
 
 import Prelude
+import System.IO.Unsafe () -- so that Trustworthy is the right mark
 
 class Pos a where
     res :: a -> Bool

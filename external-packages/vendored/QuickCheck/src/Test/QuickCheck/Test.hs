@@ -1,7 +1,7 @@
 {-# OPTIONS_HADDOCK hide #-}
 -- | The main test loop.
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE Trustworthy #-}
+{-# LANGUAGE Safe #-}
 module Test.QuickCheck.Test where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

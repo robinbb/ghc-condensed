@@ -379,6 +379,7 @@ type family GhcDiagnosticCode c = n | n -> c where
   GhcDiagnosticCode "DriverCannotLoadInterfaceFile"                 = 37141
   GhcDiagnosticCode "DriverInferredSafeModule"                      = 58656
   GhcDiagnosticCode "DriverMarkedTrustworthyButInferredSafe"        = 19244
+  GhcDiagnosticCode "DriverBootSafetyMismatch"                      = 51673
   GhcDiagnosticCode "DriverInferredSafeImport"                      = 82658
   GhcDiagnosticCode "DriverCannotImportUnsafeModule"                = 44360
   GhcDiagnosticCode "DriverMissingSafeHaskellMode"                  = 29747

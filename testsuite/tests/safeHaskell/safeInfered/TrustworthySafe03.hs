@@ -1,14 +1,18 @@
 {-# LANGUAGE Haskell2010 #-}
 {-# LANGUAGE Trustworthy #-}
-{-# OPTIONS_GHC -Wall #-}
-{-# OPTIONS_GHC -Wtrustworthy-safe #-} -- temp broken by 452d6aa95
 
--- | This module is marked trustworthy but should be inferable as -XSafe.
--- Warning enabled through `-W`.
-module TrustworthySafe03 where
+-- | TrustworthySafe02 with a rewrite rule. Safe would drop the rule, so the
+-- module is not inferred safe and Trustworthy is accepted. The rule fires,
+-- which the stderr shows.
+module TrustworthySafe03 (h) where
 
 import Prelude
 
-g :: Int
-g = 1
+g :: Int -> Int
+g x = x
+{-# NOINLINE g #-}
 
+{-# RULES "g/g" forall x. g (g x) = x #-}
+
+h :: Int -> Int
+h x = g (g x)

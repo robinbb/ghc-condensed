@@ -637,6 +637,12 @@ GHC uses a simple method to determine this for a module M: If M would
 compile without error under the :extension:`Safe` flag, then M is marked as
 safe. Otherwise, it is marked as unsafe.
 
+GHC infers nothing for an ``hs-boot`` file (see :ref:`mutual-recursion`), since
+its declarations say nothing of the code behind them. A :extension:`Safe`
+module can import one with ``{-# SOURCE #-}`` only if the file is marked
+:extension:`Safe` or :extension:`Trustworthy`. The mark must be that of the
+module itself, or the module does not compile.
+
 When should you use Safe Haskell inference and when should you use an
 explicit :extension:`Safe` flag? The later case should be used when you have a
 hard requirement that the module be safe. This is most useful for the
@@ -700,6 +706,9 @@ In summary, Safe Haskell consists of the following three language flags:
     <safe-overlapping-instances>`. It also allows the use of the safe import
     keyword.
 
+    A module marked :extension:`Trustworthy` that GHC can infer to be safe is
+    an error (see :ref:`rejected-code`).
+
     - *Module Trusted*  — Yes.
     - *Module Trusted*  (:ghc-flag:`-fpackage-trust` enabled) — Yes but only if the package
       the module resides in is also trusted.
@@ -747,7 +756,7 @@ And one general flag:
     requiring the package that ``M`` resides in be considered trusted, for ``M``
     to be considered trusted.
 
-And five warning flags:
+And four warning flags:
 
 .. ghc-flag:: -Wunsafe
     :shortdesc: warn if the module being compiled is regarded to be unsafe.
@@ -770,20 +779,6 @@ And five warning flags:
     Should be used to check the safety type of modules when using safe
     inference. If the module is explicitly marked as safe then no warning will
     be issued.
-
-.. ghc-flag:: -Wtrustworthy-safe
-    :shortdesc: warn if the module being compiled is marked as
-        :extension:`Trustworthy` but it could instead be marked as
-        :extension:`Safe`, a more informative bound.
-    :type: dynamic
-    :reverse: -Wno-safe
-    :category: warnings
-
-    Issue a warning if the module being compiled is marked as
-    -XTrustworthy but it could instead be marked as
-    -XSafe , a more informative bound. Can be used to detect once a Safe Haskell
-    bound can be improved as dependencies are updated. On by default in
-    this compiler; upstream GHC has it in :ghc-flag:`-Wall`.
 
 .. ghc-flag:: -Winferred-safe-imports
     :shortdesc: warn when an explicitly Safe Haskell module imports a Safe-Inferred one

@@ -1,6 +1,6 @@
 # Deleted warning flags
 
-**63 warning flags deleted.**
+**64 warning flags deleted.**
 
 Beside the language extensions
 ([DELETED-EXTENSIONS.md](DELETED-EXTENSIONS.md)) this fork deletes warning
@@ -1082,6 +1082,28 @@ flag it gives:
   signature's filler) is imported empty; plugins, re-exported modules,
   environment files and on-the-fly instantiations are never reported.
 
+`-Wtrustworthy-safe`
+
+- Deleted: 2026-12-31 (on by default since 2026-12-13, when 181 corpus
+  modules of 17 packages were marked Safe).
+- Now: Error, no flag. A module marked `Trustworthy` that safe inference
+  finds safe stops the compile; `Safe` is the right mark. A module with
+  RULES, which `Safe` drops, is exempt. A module that declares no level is
+  not reported, nor an hs-boot file, for which nothing is inferred.
+- Codes: GHC-19244, `DriverMarkedTrustworthyButInferredSafe`, an error that
+  names the fix.
+- Groups: `-Wall`.
+- Files: compiler 12, libraries 13, docs 4, testsuite 42, build-warnings 1,
+  hadrian 1, tools 1, AGENTS.md, TODO.md; corpus 83 (34 modules, 2
+  hs-boot files and time-compat's cabal file in 4 copies marked, 41 cabal
+  files and lens's pragma in 2 copies drop the flag, `lib/strip.rb`,
+  `manifest.yaml`).
+- Lines: +542 −152, net +390 (the hs-boot rules, in the same commit:
+  their checks, their tests and the records).
+- Notes: GeneralizedNewtypeDeriving, on in GHC2021 and GHC2024, is unsafe
+  for inference, so only a Haskell2010 or Haskell98 module can fail. A module
+  safe on one platform only takes its mark under CPP (IO.Encoding.CodePage).
+
 ## Changed defaults
 
 A flag kept, with its default changed; the fields are as above, with
@@ -1107,23 +1129,6 @@ A flag kept, with its default changed; the fields are as above, with
 - Notes: Three shapes defeat any limit: a guard chain or view-pattern
   table, a string literal pattern (expanded per character), a where-bound
   match inheriting its equation's uncovered set; five modules carry pragmas.
-
-`-Wtrustworthy-safe`
-
-- Changed: 2026-12-13.
-- Now: On by default (`-Wdefault`; upstream has it in `-Wall`): a module
-  marked `Trustworthy` that safe inference finds `Safe` warns under plain
-  flags; `-Wno-trustworthy-safe` turns it off.
-- Codes: GHC-19244, `DriverMarkedTrustworthyButInferredSafe`, kept; its
-  bracket says `(in -Wdefault)`.
-- Groups: `-Wdefault` (was `-Wall`).
-- Files: compiler 1, docs 2, testsuite 5; corpus 182 (181 modules of 17
-  packages and their project copies marked Safe, `manifest.yaml`).
-- Lines: +15 −6, net +9.
-- Notes: Only a Haskell2010 or Haskell98 module can warn (GHC2021's
-  GeneralizedNewtypeDeriving and DerivingVia are unsafe for inference). The
-  corpus modules that warned are marked Safe, but for eight with RULES,
-  which Safe drops.
 
 `-Wterm-variable-capture`
 

@@ -1,24 +1,5 @@
 # To Do
 
-## First
-
-- Make `-Wtrustworthy-safe` an error with no flag (asked for 2026-12-31): a
-  module marked Trustworthy that safe inference finds Safe stops the
-  compile (GHC-19244), so that every such module declares its correct
-  level. The warning is on by default here since 2026-12-13, when 181 corpus
-  modules were marked Safe (`DELETED-WARNINGS.md`).
-
-  - A module with RULES is exempt (decided 2026-12-31), since Safe drops
-    them. The compiler does this already: `hscCheckSafeImports` marks such
-    a module unsafe for inference. Add a test of it.
-  - A module that declares no level stays out (decided the same day). That
-    is `-Wmissing-safe-haskell-mode`, off by default.
-  - Hadrian passes `-Wno-trustworthy-safe` to base, ghc-internal and Win32,
-    and parsec and three modules turn it off, so the build log does not
-    show their sites: count them with the flag forced.
-  - A module with GeneralizedNewtypeDeriving or DerivingVia, which GHC2021
-    and GHC2024 turn on, is never inferred safe, so it cannot fail.
-
 ## Failing tests (2026-12-16)
 
 Tests that fail now and did not fail on the fork's first test run (taken as
@@ -137,6 +118,16 @@ Extensions, deleted the same way (`DELETED-EXTENSIONS.md`), listed
 
 ## Done
 
+- The Safe Haskell mark of an hs-boot file must be that of its module
+  (GHC-51673), and nothing is inferred for an hs-boot file without one, so
+  a Safe module cannot import it (2027-01-01). GHC let a Safe module import
+  an Unsafe one through its hs-boot file. Four boot files changed their
+  mark: two of ghc-internal, and megaparsec's in both copies.
+- A module marked Trustworthy that safe inference finds safe is an error
+  with no flag, and `-Wtrustworthy-safe` is gone (2026-12-31). 41 modules
+  are marked Safe, 7 of ghc-internal and 34 of the corpus with its copies,
+  and time-compat whole. A module with RULES is exempt. Win32's Trustworthy
+  modules are not measured, since nothing here compiles them.
 - Modules import the Prelude whole (2026-12-31), `import Prelude` in place
   of listed imports of names that it exports too: 8,250 files of the tree,
   about 30,700 lines shorter, and 6,352 of the corpus, about 49,600 lines

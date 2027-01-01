@@ -76,6 +76,5 @@ library
 
   -- See https://ghc.haskell.org/trac/ghc/wiki/Migration/8.0#base-4.9.0.0
   ghc-options: -Wcompat
-  ghc-options: -Wno-trustworthy-safe
 
 

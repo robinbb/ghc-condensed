@@ -836,6 +836,32 @@ Write one pragma per signature: ::
 The same holds for ``SPECIALISE INLINE`` and for a pragma that specialises
 an expression (``{-# SPECIALISE foo 3 :: Int -> Int #-}``).
 
+.. _trustworthy-safe:
+
+.. index::
+   single: Trustworthy, on a module inferred safe
+   single: Safe Haskell; Trustworthy module inferred safe, error
+
+A module marked :extension:`Trustworthy` that Safe Haskell infers to be safe
+is an error. :extension:`Trustworthy` says that the author vouches for code
+that GHC cannot show to be safe; for a module that GHC can, the right mark is
+:extension:`Safe`, which GHC then checks. A module with rewrite rules, which
+:extension:`Safe` would drop, is exempt. A module with
+:extension:`DerivingVia`, :extension:`TemplateHaskell` or
+:extension:`GeneralisedNewtypeDeriving`, which :extension:`GHC2021` and
+:extension:`GHC2024` turn on, is never inferred safe, so it is never reported.
+
+.. index::
+   single: hs-boot file; with another Safe Haskell mark than its module, error
+   single: Safe Haskell; mark of an hs-boot file, error
+
+An ``hs-boot`` file marked :extension:`Safe`, :extension:`Trustworthy` or
+:extension:`Unsafe` whose module has another mark, or none, is an error: a
+module that imports the ``hs-boot`` file relies on its mark before GHC has
+seen the module itself. Give both files the same mark. An ``hs-boot`` file
+without a mark goes with any module, but GHC infers nothing for it, so a
+:extension:`Safe` module cannot import it (see :ref:`safe-inference`).
+
 Lexical syntax and comments
 ===========================
 

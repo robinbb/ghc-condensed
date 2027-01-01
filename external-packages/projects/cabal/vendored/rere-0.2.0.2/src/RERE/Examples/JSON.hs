@@ -1,6 +1,6 @@
 {-# LANGUAGE CPP                 #-}
 {-# LANGUAGE OverloadedStrings   #-}
-{-# LANGUAGE Trustworthy         #-}
+{-# LANGUAGE Safe                #-}
 -- | JSON grammar example.
 module RERE.Examples.JSON where
 

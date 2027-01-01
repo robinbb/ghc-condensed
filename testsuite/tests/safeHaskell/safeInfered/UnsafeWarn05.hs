@@ -1,6 +1,5 @@
 {-# LANGUAGE Haskell2010 #-}
 {-# LANGUAGE Unsafe #-}
-{-# OPTIONS_GHC -Wtrustworthy-safe #-}
 {-# OPTIONS_GHC -Wsafe #-}
 {-# OPTIONS_GHC -Wunsafe #-}
 {-# OPTIONS_GHC -fenable-rewrite-rules #-}

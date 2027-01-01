@@ -834,7 +834,8 @@ There are several points to note here:
    When a hs-boot file ``A.hs-boot`` is compiled, it is checked for
    scope and type errors. When its parent module ``A.hs`` is compiled,
    the two are compared, and an error is reported if the two are
-   inconsistent.
+   inconsistent. A :ref:`Safe Haskell <safe-haskell>` mark in
+   ``A.hs-boot`` must be the same as that of ``A.hs``.
 
 -  Just as compiling ``A.hs`` produces an interface file ``A.hi``, and
    an object file ``A.o``, so compiling ``A.hs-boot`` produces an

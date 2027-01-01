@@ -234,7 +234,7 @@ hscCheckSafe' m l = do
                     errs = case (safeM, safeP) of
                         (True, True ) -> emptyMessages
                         (True, False) -> pkgTrustErr
-                        (False, _   ) -> modTrustErr
+                        (False, _   ) -> modTrustErr (mi_boot iface')
                 in do
                     logDiagnostics warns
                     logDiagnostics errs
@@ -248,9 +248,9 @@ hscCheckSafe' m l = do
                     pkgTrustErr = singleMessage
                       $ mkErrorMsgEnvelope l' (pkgQual state)
                       $ GhcDriverMessage $ DriverCannotImportFromUntrustedPackage state m'
-                    modTrustErr = singleMessage
+                    modTrustErr boot = singleMessage
                       $ mkErrorMsgEnvelope l' (pkgQual state)
-                      $ GhcDriverMessage $ DriverCannotImportUnsafeModule m'
+                      $ GhcDriverMessage $ DriverCannotImportUnsafeModule m' boot
 
     -- Check the package a module resides in is trusted. Safe compiled
     -- modules are trusted without requiring that their package is trusted. For

@@ -1,3 +1,1 @@
-
-TrustworthySafe03.hs:2:14: warning: [GHC-19244] [-Wtrustworthy-safe (in -Wdefault)]
-    ‘TrustworthySafe03’ is marked as Trustworthy but has been inferred as safe!
+Rule fired: g/g (TrustworthySafe03)

@@ -5,6 +5,7 @@ module GHC.Types.SafeHaskell
    , SafeHaskellMode(..)
    , IfaceTrustInfo
    , getSafeMode
+   , declaredSafeMode
    , setSafeMode
    , noIfaceTrustInfo
    )
@@ -51,6 +52,10 @@ instance Show SafeHaskellMode where
 
 instance Outputable SafeHaskellMode where
     ppr = text . show
+
+-- | Was this mode declared, by a pragma or a flag, rather than inferred?
+declaredSafeMode :: SafeHaskellMode -> Bool
+declaredSafeMode mode = mode `elem` [Sf_Unsafe, Sf_Trustworthy, Sf_Safe]
 
 -- | Safe Haskell information for 'ModIface'
 -- Simply a wrapper around SafeHaskellMode to separate iface and flags

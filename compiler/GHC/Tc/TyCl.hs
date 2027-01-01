@@ -4816,8 +4816,8 @@ checkTyConConsistentWithBoot tc =
            real_thing    = ATyCon tc
            boot_info     = tcg_self_boot gbl_env
            boot_type_env = case boot_info of
-             NoSelfBoot            -> emptyTypeEnv
-             SelfBoot boot_details -> md_types boot_details
+             NoSelfBoot                         -> emptyTypeEnv
+             SelfBoot { sb_mds = boot_details } -> md_types boot_details
            m_boot_info   = lookupTypeEnv boot_type_env name
      ; case m_boot_info of
          Nothing         -> return ()

@@ -20,6 +20,7 @@ import Data.Bifunctor
 import GHC.Driver.DynFlags (DynFlags, PackageArg, gopt, ReexportedModule)
 import GHC.Driver.Flags (GeneralFlag (Opt_BuildingCabalPackage))
 import GHC.Types.Error
+import GHC.Types.SafeHaskell ( SafeHaskellMode )
 import GHC.Unit.Module
 import GHC.Unit.Module.Graph
 import GHC.Unit.State
@@ -255,15 +256,26 @@ data DriverMessage where
   -}
   DriverInferredSafeModule :: !Module -> DriverMessage
 
-  {-| DriverMarkedTrustworthyButInferredSafe is a warning (controlled by the Opt_WarnTrustworthySafe flag)
-      that occurs when a module is marked trustworthy in SafeHaskell but it has been inferred safe.
+  {-| DriverMarkedTrustworthyButInferredSafe is an error that occurs when a module is
+      marked trustworthy in SafeHaskell but it has been inferred safe.
+      See Note [Trustworthy modules inferred safe] in GHC.Driver.Main.Passes.
 
     Test cases:
       tests/safeHaskell/safeInfered/TrustworthySafe02
-      tests/safeHaskell/safeInfered/TrustworthySafe03
 
   -}
   DriverMarkedTrustworthyButInferredSafe :: !Module -> DriverMessage
+
+  {-| DriverBootSafetyMismatch is an error that occurs when an hs-boot file has a
+      Safe Haskell mark and its module has another or none: first the mark of the
+      hs-boot file, then the module's.
+      See Note [Safe Haskell and hs-boot files] in GHC.Driver.Main.Passes.
+
+    Test cases:
+      tests/safeHaskell/safeInfered/BootSafety01
+
+  -}
+  DriverBootSafetyMismatch :: !Module -> !SafeHaskellMode -> !SafeHaskellMode -> DriverMessage
 
   {-| DriverInferredSafeImport is a warning (controlled by the Opt_WarnInferredSafeImports flag)
       that occurs when a safe-inferred module is imported from a safe module.
@@ -274,12 +286,15 @@ data DriverMessage where
   DriverInferredSafeImport :: !Module -> DriverMessage
 
   {-| DriverCannotImportUnsafeModule is an error that occurs when an usafe module
-      is being imported from a safe one.
+      is being imported from a safe one, or an hs-boot file without a mark that
+      says it is safe.
 
-    Test cases: None.
+    Test cases:
+      tests/safeHaskell/safeInfered/UnsafeInfered01
+      tests/safeHaskell/safeInfered/BootSafety02
 
   -}
-  DriverCannotImportUnsafeModule :: !Module -> DriverMessage
+  DriverCannotImportUnsafeModule :: !Module -> !IsBootInterface -> DriverMessage
 
   {-| DriverMissingSafeHaskellMode is a warning (controlled by the Opt_WarnMissingSafeHaskellMode flag)
       that occurs when a module is using SafeHaskell features but SafeHaskell mode is not enabled.

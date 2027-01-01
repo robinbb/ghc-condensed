@@ -1,4 +1,4 @@
-{-# LANGUAGE Trustworthy #-}
+{-# LANGUAGE Safe #-}
 
 module GHC.Internal.Data.List.NonEmpty
   ( NonEmpty(..)

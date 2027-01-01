@@ -54,7 +54,6 @@ as ``-Wno-...`` for every individual warning in the group.
         * :ghc-flag:`-Wbadly-levelled-types`
         * :ghc-flag:`-Winconsistent-flags`
         * :ghc-flag:`-Wimplicit-rhs-quantification`
-        * :ghc-flag:`-Wtrustworthy-safe`
 
 .. ghc-flag:: -W
     :shortdesc: enable normal warnings

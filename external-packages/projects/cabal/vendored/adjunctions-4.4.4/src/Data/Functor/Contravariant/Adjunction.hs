@@ -1,5 +1,5 @@
 {-# LANGUAGE FunctionalDependencies, UndecidableInstances #-}
-{-# LANGUAGE Trustworthy #-}
+{-# LANGUAGE Safe #-}
 -----------------------------------------------------------------------------
 -- |
 -- Copyright   :  (C) 2011-2013 Edward Kmett
