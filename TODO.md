@@ -6,17 +6,7 @@ Tests that fail now and did not fail on the fork's first test run (taken as
 the fork point's state), or whose cause is open. Addressed one at a time,
 first.
 
-- GHCi of a statically linked `ghc` can crash when another thread runs
-  while it resets the globals of loaded code (found 2027-01-01; to be
-  repaired after the `ghc -e` fault). It stopped cabal-testsuite once in
-  six runs. `revertCAFs` (rts/sm/GCAux.c) walks `revertible_caf_list` and
-  then empties it without the storage manager's lock, through a safe
-  foreign call, so a global that `newRetainedCAF` adds meanwhile is lost,
-  and its value is freed while still in use. GHCi calls it at every
-  `:load`, and with `:set +r` after every statement: with that, and a
-  thread that installs signal handlers in a loop, all of twelve sessions
-  crashed within 16 s. The code is upstream's. A dynamically linked `ghc`,
-  the glibc build's, never puts a global on that list, and survived.
+None open.
 
 ## Removals
 
@@ -151,6 +141,13 @@ Extensions, deleted the same way (`DELETED-EXTENSIONS.md`), listed
 
 ## Done
 
+- GHCi of a static `ghc` no longer crashes when another thread runs while it
+  resets the globals of loaded code (2027-01-01; Note [Reverting CAFs while
+  other threads run] in rts/sm/GCAux.c, test RevertCAFs). `revertCAFs`
+  walked the list of these globals without the storage manager's lock, and
+  then emptied it, so a global added meanwhile was lost and its value freed.
+  It stopped cabal-testsuite once in six runs. The code was upstream's. The
+  glibc build's `ghc` is dynamic and never puts a global on that list.
 - A script whose reader has gone ends like a compiled program under
   `ghc -e`, `ghc --run` and `runghc` (2027-01-01; Note [A script whose reader
   has gone] in GHC.Internal.GHCi.Helpers, test GhcEBrokenPipe): with exit

@@ -121,16 +121,42 @@ isAlive(StgClosure *p)
    Reverting CAFs
    -------------------------------------------------------------------------- */
 
+/* Note [Reverting CAFs while other threads run]
+ * ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ * GHCi calls revertCAFs through a safe foreign call, so the caller has given up
+ * its capability, and other Haskell threads may enter CAFs, or start a garbage
+ * collection, while we walk the list. Two things keep that safe:
+ *
+ * - We hold sm_mutex for the whole walk. newRetainedCAF takes it to add a CAF to
+ *   the list. Without it, a CAF that was added during the walk was dropped when
+ *   we then emptied the list: markCAFs no longer saw it, the value that it
+ *   points to was freed, and the next use of the CAF crashed. The collector
+ *   holds sm_mutex too, so it never sees the list half done.
+ *
+ * - We restore the info pointer last, with release semantics. From that moment
+ *   another thread may enter the CAF again, and lockCAF will write saved_info
+ *   and newRetainedCAF static_link: our clearing of these fields must not come
+ *   after that.
+ *
+ * A CAF that is locked but not yet on the list keeps its value, until the next
+ * revertCAFs.
+ *
+ * Only GHCi with a static GHC, or with a static external interpreter, puts CAFs
+ * on this list: see Note [GHCi CAFs] in Storage.c.
+ */
 void
 revertCAFs( void )
 {
+    ACQUIRE_SM_LOCK;
+
     StgIndStatic *c = revertible_caf_list;
+    revertible_caf_list = (StgIndStatic*)END_OF_CAF_LIST;
 
     while (c != (StgIndStatic *) END_OF_CAF_LIST) {
         c = (StgIndStatic *)UNTAG_STATIC_LIST_PTR(c);
         StgIndStatic *next = (StgIndStatic *) c->static_link;
+        const StgInfoTable *orig_info = c->saved_info;
 
-        SET_INFO((StgClosure *)c, c->saved_info);
         c->saved_info = NULL;
         // We must reset static_link lest the major GC finds that
         // static_flag==3 and will consequently ignore references
@@ -138,9 +164,12 @@ revertCAFs( void )
         // in reachable object code being unloaded prematurely.
         // See #16842.
         c->static_link = NULL;
+        // See Note [Reverting CAFs while other threads run]
+        SET_INFO_RELEASE((StgClosure *)c, orig_info);
         c = next;
     }
-    revertible_caf_list = (StgIndStatic*)END_OF_CAF_LIST;
+
+    RELEASE_SM_LOCK;
 }
 
 void

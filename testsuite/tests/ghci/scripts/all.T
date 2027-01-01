@@ -398,3 +398,4 @@ test('GhciPackageRename',
 test('T26233', normal, ghci_script, ['T26233.script'])
 test('T27641', normal, ghci_script, ['T27641.script'])
 test('T27834', [extra_hc_opts("-fpackage-trust -trust base -trust ghc-internal -package ghc-internal")], ghci_script, ['T27834.script'])
+test('RevertCAFs', [unless(opsys('linux'), skip), extra_run_opts('-fobject-code')], ghci_script, ['RevertCAFs.script'])
