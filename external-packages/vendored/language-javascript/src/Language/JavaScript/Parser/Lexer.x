@@ -14,22 +14,12 @@ module Language.JavaScript.Parser.Lexer
     , setInTemplate
     ) where
 
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-
-import Data.List (any, map, reverse, take, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False), otherwise, (&&), (||))
-import Data.Char (Char)
-import Data.Function (const, ($))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (<=), (>=)))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Enum(fromEnum), Integral(mod), Num((+), (-)), error, fromIntegral, seq)
+import Prelude (Bool(False), Char, Either(Left, Right), Eq((==)),
+                Functor(fmap), Int, Maybe(Just, Nothing),
+                Monad(return, (>>=)), Ord((<), (<=), (>=)), Show(show),
+                String, any, const, error, fromEnum, fromInteger,
+                fromIntegral, map, mod, otherwise, reverse, seq, take, (>>),
+                (++), (&&), (||), ($), (+), (-))
 
 import Language.JavaScript.Parser.LexerUtils
 import Language.JavaScript.Parser.ParserMonad

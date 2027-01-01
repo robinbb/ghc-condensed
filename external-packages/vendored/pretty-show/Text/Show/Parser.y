@@ -3,12 +3,8 @@
 {-# LANGUAGE Trustworthy #-}
 module Text.Show.Parser (parseValue) where
 
-import Prelude (fromInteger)
-
-import Data.List (concatMap, reverse, (++))
-import Data.Maybe (Maybe(Nothing))
-import Control.Monad (Monad(return, (>>=)))
-import Data.String (String)
+import Prelude (Maybe(Nothing), String, concatMap, fromInteger, return,
+                reverse, (++), (>>=))
 
 import Text.Show.Value
 import Language.Haskell.Lexer

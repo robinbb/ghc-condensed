@@ -42,7 +42,10 @@
 > import Control.Monad ( liftM, when )
 > import Data.Maybe
 > #if MIN_VERSION_base(4,11,0)
-> import Prelude hiding ((<>))
+> import Prelude (Bool(False, True), Either(Left, Right), Int, String,
+>                 const, error, fail, fmap, fromInteger, fst, length, map,
+>                 mapM, not, null, return, reverse, snd, ($), (==), (>>),
+>                 (>>=), (.), (++), (||), (<$>))
 > #endif
 import Debug.Trace (trace)
 

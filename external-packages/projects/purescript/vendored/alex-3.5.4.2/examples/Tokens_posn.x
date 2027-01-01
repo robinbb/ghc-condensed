@@ -2,7 +2,10 @@
 module Tokens_posn (Token(..), AlexPosn(..), alexScanTokens, token_posn) where
 import GHC.IsList (fromList, fromListN, toList)
 import qualified Data.List.NonEmpty as NE
-import Prelude  -- prelude-imports: no dump; list the names by hand
+import Prelude (Char, Eq, Int, Maybe(Just, Nothing), Ord((>=), (<=), (<)),
+                Show(show), String, error, fromEnum, fromInteger,
+                fromIntegral, map, maybe, mod, otherwise, read, seq, take,
+                ($), (-), (+), (.), (&&), (++), (||))
 }
 
 %wrapper "posn"

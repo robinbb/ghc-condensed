@@ -2,7 +2,10 @@
 {-# LANGUAGE FunctionalDependencies #-}
 -- For ancient GHC 7.0.4
 {-# LANGUAGE UndecidableInstances #-}
-import Prelude  -- prelude-imports: no dump; list the names by hand
+import Prelude (Either(Left, Right), Eq((==)), Functor(fmap), IO, Int,
+                Maybe(Just, Nothing), Monad(return, (>>), (>>=)),
+                Num(fromInteger), Ord, Show(show), String, error, id,
+                otherwise, print, putStrLn, ($), (.), (++))
 import Control.Monad (liftM, ap)
 import Control.Applicative as A
 }

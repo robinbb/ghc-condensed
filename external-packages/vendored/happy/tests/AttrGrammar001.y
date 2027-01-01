@@ -1,5 +1,6 @@
 {
-import Prelude  -- prelude-imports: no dump; list the names by hand
+import Prelude (Char, Int, Maybe(Just, Nothing), error, fail, fromInteger,
+                putStrLn, (==), (>>), (>>=), (+), (-), (++))
 import Control.Monad (unless)
 }
 

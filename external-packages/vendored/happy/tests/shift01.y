@@ -3,7 +3,7 @@
 {
 module Main where
 
-import Prelude  -- prelude-imports: no dump; list the names by hand
+import Prelude (error, fmap, fromInteger, return, (==), (>>=), (++))
 
 }
 

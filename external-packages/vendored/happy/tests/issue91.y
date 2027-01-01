@@ -1,6 +1,6 @@
 -- See <https://github.com/haskell/happy/issues/91> for more information
 {
-import Prelude  -- prelude-imports: no dump; list the names by hand
+import Prelude (String, error, fromInteger, fst, print)
 }
 
 %name parse prod

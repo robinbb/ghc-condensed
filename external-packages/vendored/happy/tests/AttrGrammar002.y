@@ -1,6 +1,7 @@
 
 {
-import Prelude  -- prelude-imports: no dump; list the names by hand
+import Prelude (Char, Int, Integer, Maybe(Just, Nothing), fail, fromInteger,
+                negate, putStrLn, ($), (==), (>>), (>>=), (+), (++), (^))
 }
 
 %tokentype { Char }

@@ -10,18 +10,9 @@
 {-# OPTIONS_GHC -w #-}
 
 module Parser ( parse, P ) where
-import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Prelude (error)
-import Data.List (foldr, map, replicate, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (snd)
-import Data.Function ((.))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Num((-)))
+import Prelude (Int, Maybe(Just, Nothing), String, error, foldr,
+                fromInteger, map, replicate, return, show, snd, (>>), (++),
+                (.), (>>=), (-))
 import AbsSyn
 import Scan
 import CharSet

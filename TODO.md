@@ -2,9 +2,22 @@
 
 ## First
 
-- "Inferred safe" (asked for 2026-12-31; the user will give the details).
-  Where it arose: `Control.Concurrent.Chan.Strict` in base went from Safety
-  None to Safe-Inferred when it stopped importing `GHC.Base`.
+- Make `-Wtrustworthy-safe` an error with no flag (asked for 2026-12-31): a
+  module marked Trustworthy that safe inference finds Safe stops the
+  compile (GHC-19244), so that every such module declares its correct
+  level. The warning is on by default here since 2026-12-13, when 181 corpus
+  modules were marked Safe (`DELETED-WARNINGS.md`).
+
+  - A module with RULES is exempt (decided 2026-12-31), since Safe drops
+    them. The compiler does this already: `hscCheckSafeImports` marks such
+    a module unsafe for inference. Add a test of it.
+  - A module that declares no level stays out (decided the same day). That
+    is `-Wmissing-safe-haskell-mode`, off by default.
+  - Hadrian passes `-Wno-trustworthy-safe` to base, ghc-internal and Win32,
+    and parsec and three modules turn it off, so the build log does not
+    show their sites: count them with the flag forced.
+  - A module with GeneralizedNewtypeDeriving or DerivingVia, which GHC2021
+    and GHC2024 turn on, is never inferred safe, so it cannot fail.
 
 ## Failing tests (2026-12-16)
 
@@ -128,11 +141,11 @@ Extensions, deleted the same way (`DELETED-EXTENSIONS.md`), listed
   of listed imports of names that it exports too: 8,250 files of the tree,
   about 30,700 lines shorter, and 6,352 of the corpus, about 49,600 lines
   shorter. A clash is hidden on the import. "The whole Prelude" in
-  `prelude-imports/README.md` has the method. Left with their lists: the
-  tree's 13 alex and happy grammars and the corpus's, 1,203 corpus modules
-  whose authors had turned the Prelude off, modules with a prelude of their
-  own, and tests about imports. The Windows-only modules are converted, but
-  nothing here compiles them.
+  `prelude-imports/README.md` has the method. An alex or happy grammar lists
+  the exact names that its generated module uses instead (194 files). Left
+  with their lists: 1,203 corpus modules whose authors had turned the
+  Prelude off, modules with a prelude of their own, and tests about imports.
+  The Windows-only modules are converted, but nothing here compiles them.
 - A library that reaches `base` only through another package compiles
   (2026-12-31): the lookup of `GHC.Essentials` takes the hidden `base` that
   a visible package or a home unit depends on ((Essentials3) in Note

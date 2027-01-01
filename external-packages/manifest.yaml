@@ -1103,6 +1103,9 @@ packages:
     Later hunk: the GLR parser generator is gone, with its options --glr,
     --decode and --filter and the grammars of examples/glr (see happy-lib);
     the cabal, libtests and purescript copies carry the same edit.
+    Later hunk: each test and example grammar lists the names of the Prelude
+    that its parser uses; the cabal, libtests and purescript copies carry
+    the same edit.
 - name: happy-lib
   version: '2.2'
   tier: 1
@@ -1210,6 +1213,10 @@ packages:
     nothing in the corpus uses it; the tabular library's choice of which
     reductions count as used, whose other value only GLR took, goes with it.
     The cabal, libtests and purescript copies carry the same edit.
+    Later hunk: a grammar may list the names of the Prelude that its parser
+    uses, so the template's happyTrace, which only a -d parser has, is
+    written without a do block, whose (>>) the grammar would have to import;
+    the cabal and libtests copies carry the same edit.
 
 - name: haskeline-tests
   version: 0.8.4.1
@@ -4139,6 +4146,13 @@ packages:
     negation in this compiler, and a negative literal calls no negate, so 1
     module drops an unused import of negate; the purescript copy carries the
     same edit.
+    Later hunk: each test and example grammar lists the names of the Prelude
+    that its lexer uses, and an unused item is an error in this compiler, so
+    a plain, a -g and a --debug lexer must need the same names: the
+    template's names that only one of them has are written with a qualified
+    import of the Prelude (Alex_Prelude, in src/Main.hs), GHC.Exts no longer
+    provides Int, and a comparison replaces the literal pattern -1; the
+    purescript copy carries the same edit.
 
 - name: ap-normalize
   version: 0.1.0.1

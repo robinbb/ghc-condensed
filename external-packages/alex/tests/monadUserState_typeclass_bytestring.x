@@ -5,7 +5,11 @@
 module Main (main) where
 import Data.String (fromString)
 import System.Exit
-import Prelude hiding (lex)
+import Prelude (Bool(False, True), Char, Either(Left, Right), Eq((/=)),
+                Functor(fmap), IO, Int, Maybe(Just, Nothing),
+                Monad(return, (>>), (>>=)), Ord((>=), (<=), (<)), Read,
+                Show(show), String, const, error, fromEnum, fromInteger,
+                mod, otherwise, read, seq, ($), (-), (+), (&&), (++), (||))
 
 import qualified Data.ByteString.Lazy.Char8 as Lazy
 

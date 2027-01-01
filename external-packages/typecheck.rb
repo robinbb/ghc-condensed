@@ -26,7 +26,9 @@
 # (`-Wdodgy-exports`), or any other option to pass. The
 # compiler is the dist's (the built stage 1), or the one TYPECHECK_GHC
 # names (the stage0 compiler of a build in progress, to scan the corpus for
-# a new error before the build completes). Run from the repository
+# a new error before the build completes). TYPECHECK_GENERATED names a
+# directory searched before all others, for the modules regenerated from an
+# edited grammar, which the dist still has as they were. Run from the repository
 # root; the output is kept under _build-work/typecheck/.
 require 'json'
 require 'open3'
@@ -242,7 +244,7 @@ argv = ['--make', '-fno-code', '-fforce-recomp', '-fkeep-going', '-hide-all-pack
         *(File.directory?(cabal_install_db) ? ['-package-db', cabal_install_db] : []), '-package-db', db, *deps,
         # a bare -i drops GHC's default `.`, as cabal does: the wrappers of
         # libtests hold the library's own sources beside the tests
-        '-i', "-i#{mirror}", *srcdirs.map { |d| "-i#{File.join(src, d)}" }, "-i#{build}", "-i#{autogen}",
+        '-i', *(ENV['TYPECHECK_GENERATED'] ? ["-i#{File.expand_path(ENV['TYPECHECK_GENERATED'])}"] : []), "-i#{mirror}", *srcdirs.map { |d| "-i#{File.join(src, d)}" }, "-i#{build}", "-i#{autogen}",
         *(File.file?(macros) ? ['-optP-include', "-optP#{macros}"] : []), "-I#{autogen}", "-I#{build}", *incs,
         *exts, *cpp, '-w', *flags, '-outputdir', odir, *present, *(main_file ? [main_file] : [])]
 # the build tools of the component (a preprocessor such as hspec-discover)

@@ -6,7 +6,10 @@ module Main (main) where
 import Data.String (fromString)
 import GHC.IsList (fromList, fromListN, toList)
 import System.Exit
-import Prelude hiding (lex)
+import Prelude (Bool(False, True), Char, Eq((/=)), IO, Int,
+                Maybe(Just, Nothing), Read, String, error, fromEnum,
+                fromInteger, otherwise, read, seq, (+), (-), (>=), (<=),
+                (<), (&&), (++), (||))
 
 import Data.ByteString.Char8 as Strict
 

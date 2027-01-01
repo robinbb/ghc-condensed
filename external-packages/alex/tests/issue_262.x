@@ -6,7 +6,10 @@
 -- inspects the context.
 
 
-import Prelude  -- prelude-imports: no dump; list the names by hand
+import Prelude (Bool, Char, Either(Left), IO, Int, Maybe(Just, Nothing),
+                Monad((>>=)), String, error, fromEnum, fromInteger,
+                fromIntegral, id, map, otherwise, pure, seq, show, ($),
+                (==), (+), (>=), (<=), (<), (&&), (++), (||))
 import Control.Exception
 import Data.List (isInfixOf)
 }

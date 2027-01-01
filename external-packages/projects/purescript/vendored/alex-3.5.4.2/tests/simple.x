@@ -2,9 +2,8 @@
 -- Tests the basic operation.
 module Main where
 
-import Data.Eq ((==))
+import Prelude (fromInteger, fromRational, negate, (==))
 import GHC.IsList (fromList, fromListN, toList)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.Char (toUpper)
 import Control.Monad

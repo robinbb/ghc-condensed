@@ -2,7 +2,12 @@
 
 module Main (main) where
 import System.Exit
-import Prelude hiding (lex)
+import Prelude (Bool(False, True), Char, Either(Left, Right), Eq((/=)),
+                Functor(fmap), IO, Int, Maybe(Just, Nothing),
+                Monad(return, (>>), (>>=)), Ord((>=), (<=), (<)), Read,
+                Show(show), String, const, error, fromEnum, fromInteger,
+                fromIntegral, map, mod, otherwise, read, seq, take, ($),
+                (-), (+), (&&), (++), (||))
 
 }
 

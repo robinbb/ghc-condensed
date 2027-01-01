@@ -459,7 +459,9 @@ the warning it showed.
 
 Every module imports the Prelude whole since 2026-12-31
 (`prelude-imports/README.md`, "The whole Prelude"): new code does not list a
-name that the Prelude exports, and hides one that clashes. A type variable
+name that the Prelude exports, and hides one that clashes. Only an alex or
+happy grammar lists them, exactly those its generated module uses
+(`prelude-imports/grammars.rb`). A type variable
 named like a Prelude function (`id`, `mod`) then gives GHC-54201, a warning
 in `-Wall`, cured by hiding the name. A typecheck of the corpus does not see
 a `Setup.hs`, an `.hsc` file or a module under a macro that `typecheck.rb`

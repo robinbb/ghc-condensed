@@ -1,7 +1,8 @@
 {
 module Main where
 
-import Prelude  -- prelude-imports: no dump; list the names by hand
+import Prelude (Bool(True), Double, IO, Int, Num(fromInteger), String, id,
+                ioError, print, return, userError, (>>=))
 
 }
 

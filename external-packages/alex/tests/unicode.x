@@ -3,7 +3,11 @@
 module Main where
 
 
-import Prelude  -- prelude-imports: no dump; list the names by hand
+import Prelude (Char, Either(Left, Right), Eq((/=), (==)), Int,
+                Maybe(Just, Nothing), Ord((>=), (<=), (<)), Show(show),
+                String, const, error, fromEnum, fromInteger, fromIntegral,
+                map, mod, otherwise, seq, take, uncurry, ($), (-), (+), (.),
+                (&&), (++), (||))
 
 import Control.Monad
 import System.Exit

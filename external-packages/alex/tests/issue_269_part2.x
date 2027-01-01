@@ -13,7 +13,10 @@
 -- This version of the test fails with the minimizer as implemented
 -- pre 4f0b51b8c370d0dd0f9c65af98282789f1cb035f.
 
-import Prelude  -- prelude-imports: no dump; list the names by hand
+import Prelude (Char, Either(Left, Right), IO, Int, Maybe(Just, Nothing),
+                Monad((>>)), String, const, error, fromEnum, fromInteger,
+                fromIntegral, map, otherwise, seq, take, ($), (/=), (+),
+                (>=), (<=), (<), (&&), (||))
 import Control.Monad (when)
 import System.Exit
 

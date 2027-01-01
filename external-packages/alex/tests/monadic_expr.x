@@ -1,6 +1,12 @@
 {
 module Main (main) where
-import Prelude  -- prelude-imports: no dump; list the names by hand
+import Prelude (Char, Either(Left, Right), Eq((/=), (==)), Functor(fmap),
+                IO, Int, Integral(mod), Maybe(Just, Nothing),
+                Monad(return, (>>), (>>=)), MonadFail(fail),
+                Ord((>=), (<=), (<)), Read, Show(show), String, const,
+                error, fromEnum, fromInteger, fromIntegral, map, otherwise,
+                putStrLn, seq, ($), (-), (+), (<>), (.), (&&), (++), (||),
+                (<$>))
 import {- "containers" -} Data.Set (Set)
 import {- "containers" -} qualified Data.Set as Set
 import {- "text" -} Data.Text (Text)

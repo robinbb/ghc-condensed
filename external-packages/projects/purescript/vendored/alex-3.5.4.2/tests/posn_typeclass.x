@@ -3,7 +3,11 @@
 module Main (main) where
 import GHC.IsList (fromList, fromListN, toList)
 import System.Exit
-import Prelude hiding (lex)
+import Prelude (Bool(False, True), Char, Eq((/=)), IO, Int,
+                Maybe(Just, Nothing), Ord((>=), (<=), (<)), Read,
+                Show(show), String, error, fromEnum, fromInteger,
+                fromIntegral, map, mod, otherwise, read, seq, take, ($),
+                (-), (+), (&&), (++), (||))
 
 }
 

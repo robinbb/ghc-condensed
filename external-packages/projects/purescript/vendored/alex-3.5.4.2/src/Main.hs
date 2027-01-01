@@ -402,6 +402,11 @@ always_imports =
   [ "#include \"ghcconfig.h\""
   , "import qualified Data.Array"
   , "import qualified Data.Char"
+    -- for the names that only one kind of lexer needs (plain, -g or
+    -- --debug): a grammar may list the names of the Prelude that its lexer
+    -- uses, an unused one is an error in this compiler, and one list serves
+    -- the three kinds
+  , "import qualified Prelude as Alex_Prelude"
   ]
 
 import_glaexts :: [String]
@@ -417,7 +422,6 @@ import_glaexts =
     imports = intercalate ","
       [ "Addr#"
       , "Int#"
-      , "Int(I#)"
       , "(*#)"
       , "(+#)"
       , "(-#)"

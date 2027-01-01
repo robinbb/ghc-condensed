@@ -1,6 +1,7 @@
 {
 module Main where
-import Prelude  -- prelude-imports: no dump; list the names by hand
+import Prelude (Either, IO, error, fail, fmap, fromInteger, print, putStrLn,
+                return, (>>=), (>>))
 import Control.Exception as Exception
 }
 

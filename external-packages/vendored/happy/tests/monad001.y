@@ -3,7 +3,9 @@
 {
 module Main where
 
-import Prelude  -- prelude-imports: no dump; list the names by hand
+import Prelude (Double, String, error, fromInteger, ioError, negate, read,
+                return, show, span, userError, (==), (/), (>>=), (+), (-),
+                (*), (||))
 
 import System.IO
 import Data.Char

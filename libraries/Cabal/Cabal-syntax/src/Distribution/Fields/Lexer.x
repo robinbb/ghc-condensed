@@ -18,7 +18,7 @@ module Distribution.Fields.Lexer
   ,bol_section, in_section, in_field_layout, in_field_braces
   ,mkLexState) where
 
-import qualified Prelude
+import qualified Prelude (IO)
 import Distribution.Compat.Prelude
 
 import Distribution.Fields.LexerMonad

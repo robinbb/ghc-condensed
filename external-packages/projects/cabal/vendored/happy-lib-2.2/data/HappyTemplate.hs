@@ -32,8 +32,8 @@ data Happy_IntList = HappyCons Happy_Int Happy_IntList
 
 #if defined(HAPPY_DEBUG)
 #  define DEBUG_TRACE(s)    (happyTrace (s)) Happy_Prelude.$
-happyTrace string expr = Happy_System_IO_Unsafe.unsafePerformIO Happy_Prelude.$ do
-    Happy_System_IO.hPutStr Happy_System_IO.stderr string
+happyTrace string expr = Happy_System_IO_Unsafe.unsafePerformIO Happy_Prelude.$
+    Happy_System_IO.hPutStr Happy_System_IO.stderr string Happy_Prelude.>>
     Happy_Prelude.return expr
 #else
 #  define DEBUG_TRACE(s)    {- nothing -}

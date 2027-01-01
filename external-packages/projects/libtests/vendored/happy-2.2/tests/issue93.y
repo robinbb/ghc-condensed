@@ -1,7 +1,8 @@
 -- See <https://github.com/haskell/happy/issues/93> for more information
 -- This is an example of a grammar that has more than 2^15 entries in `happyTable` (39817).
 {
-import Prelude  -- prelude-imports: no dump; list the names by hand
+import Prelude (Either(Left, Right), Int, Show(show), String, fromInteger,
+                otherwise, pure, span, (==), (++))
 import System.Exit
 import Data.Char
 }

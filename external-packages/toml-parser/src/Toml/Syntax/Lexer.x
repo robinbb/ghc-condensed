@@ -19,16 +19,9 @@ This module uses actions and lexical hooks defined in
 -}
 module Toml.Syntax.Lexer (Context(..), scanToken, lexValue, Token(..)) where
 
-import Prelude (fromInteger)
-
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool, (&&), (||))
-import Data.Function ((.))
-import Data.Functor (Functor(fmap, (<$)), (<$>))
-import Data.Ord (Ord((<), (>=)))
-import Data.String (String)
-import Prelude (Enum(fromEnum), error, seq)
+import Prelude (Either(Left, Right), Int, Maybe(Just, Nothing),
+                String, error, fmap, fromEnum, fromInteger, seq, (&&), (||),
+                (.), (<$), (<$>), (<), (>=))
 
 import Data.Text (Text)
 import Data.Text qualified as Text

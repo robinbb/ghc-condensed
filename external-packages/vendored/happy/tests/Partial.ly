@@ -4,7 +4,8 @@ First thing to declare is the name of your parser,
 and the type of the tokens the parser reads.
 
 > {
-> import Prelude  -- prelude-imports: no dump; list the names by hand
+> import Prelude (Int, Show, String, error, fmap, fromInteger, print, read,
+>                 return, span, (==), (>>=), (.))
 > import Data.Char
 > }
 

@@ -1,6 +1,9 @@
 {
 module Main (main) where
-import Prelude  -- prelude-imports: no dump; list the names by hand
+import Prelude (Char, Eq((/=)), Int, Maybe(Just, Nothing),
+                Ord((>=), (<=), (<)), Show, String, error, fromEnum,
+                fromInteger, fromIntegral, map, maybe, mod, otherwise, read,
+                seq, take, undefined, (-), (+), (.), (&&), (||))
 import qualified Data.List.NonEmpty as NE
 import System.Exit
 }

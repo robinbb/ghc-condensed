@@ -1,12 +1,9 @@
 {
 {-# LANGUAGE OverloadedStrings #-}
 module Main (main) where
-import Data.Eq ((==))
-import Control.Monad (fail, (>>))
+import Prelude (fail, fromInteger, fromRational, negate, (==), (>>), (>>=))
 import Data.String (fromString)
 import GHC.IsList (fromList, fromListN, toList)
-import Prelude (fromInteger, fromRational, negate)
-import Control.Monad (Monad((>>=)))
 import System.Exit
 import Data.ByteString.Char8 (unpack)
 }

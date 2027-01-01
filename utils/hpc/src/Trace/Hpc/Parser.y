@@ -1,19 +1,9 @@
 {
 module Trace.Hpc.Parser where
 
-import Prelude (fromInteger)
-
-import Data.List (take)
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False))
-import Data.Function (id, ($), (.))
-import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>=)))
-import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO, readFile)
-import Prelude (error)
+import Prelude (Bool(False), IO, Int, Maybe(Just, Nothing), Show(show),
+                String, error, fmap, fromInteger, id, readFile, return,
+                take, ($), (.), (>>=))
 
 import Trace.Hpc.Lexer
 }

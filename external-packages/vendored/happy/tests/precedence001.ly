@@ -3,7 +3,8 @@ This module demonstrates a Happy bug (in version <= 1.10).
 > {
 > module Main where
 >
-> import Prelude  -- prelude-imports: no dump; list the names by hand
+> import Prelude (Either, IO, Int, Num(fromInteger), Show(show), concatMap,
+>                 error, fail, fmap, print, return, (>>), (>>=))
 > import Control.Exception as Exception
 > }
 > 

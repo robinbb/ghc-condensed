@@ -10,12 +10,8 @@
 
 module Main where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>))
+import Prelude (fail, fromInteger, fromRational, negate, (==), (>>), (>>=))
 import GHC.IsList (fromList, fromListN, toList)
-import Prelude (fromInteger, fromRational, negate)
-
-import Control.Monad (Monad((>>=)))
 
 import Control.Monad (unless)
 import qualified Data.ByteString as B

@@ -3,7 +3,9 @@
 module Main (main) where
 import Data.String (fromString)
 import qualified Data.List.NonEmpty as NE
-import Prelude  -- prelude-imports: no dump; list the names by hand
+import Prelude (Char, Eq((/=)), Int, Maybe(Just, Nothing), Ord((>=), (<)),
+                Show(show), String, error, fromEnum, fromInteger, maybe,
+                mod, read, seq, ($), (+), (-), (.), (&&), (++), (||))
 import System.Exit
 import Data.ByteString.Lazy.Char8 (unpack)
 }

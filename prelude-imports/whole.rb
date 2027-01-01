@@ -368,6 +368,8 @@ def sources(paths)
          .reject { |f| File.symlink?(File.join(ROOT, f)) || skip.any? { |g| File.fnmatch?(g, f) } }
 end
 
+return unless $PROGRAM_NAME == __FILE__
+
 cmd = ARGV.shift
 dry = false
 json = nil

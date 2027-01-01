@@ -242,6 +242,23 @@ imports the Prelude whole already: such packages mostly have a prelude of
 their own. A clash in an included file (vector's `unbox-tuple-instances`)
 is hidden in the module that includes it.
 
+An alex or happy grammar is the exception: its one `import Prelude (..)`
+lists exactly the names that the generated module uses, those of the
+generator's template included.
+
+    ruby prelude-imports/grammars.rb merge FILE[=GENERATED]...
+    ruby prelude-imports/grammars.rb exact FILE GENERATED...
+    ruby prelude-imports/grammars.rb trim FILE LOG...
+
+`merge` joins the lists of the Prelude's names into one, `exact` makes the
+list from the `-ddump-minimal-imports` files of the generated modules, and
+`trim` drops what the compiler then calls redundant. One list serves every
+way the grammar is generated (alex plain, `-g` and `--debug`), so the
+corpus alex and happy qualify the names that only one way needs. Hadrian's
+alex is the bootstrap one, for which `genprimopcode`'s lists are exact.
+`external-packages/typecheck.rb` takes the regenerated modules of a package
+from the directory that `TYPECHECK_GENERATED` names.
+
 The typechecks need no build: `tools/oneshot-tree.rb` for the packages
 Hadrian builds (with `--stage stage0` and the bootstrap compiler for those
 that stage 0 compiles, since its Prelude still has `head`, `tail`, `init`

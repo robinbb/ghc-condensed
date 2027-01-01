@@ -1,19 +1,11 @@
 {
 module Lexer (lex_tok) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (Bool, Either(Left, Right), Maybe(Just, Nothing), error,
+                fromIntegral, read, seq, take, (>>=), (++), (&&), (||), ($),
+                (.), (<), (>=))
 
-import Data.List (init, tail, take, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool, (&&), (||))
-import Data.Function (($), (.))
-import Control.Monad (Monad((>>=)))
-import Data.Ord (Ord((<), (>=)))
-import Text.Read (read)
-import Prelude (error, fromIntegral, seq)
+import Data.List (init, tail)
 
 import ParserM (ParserM (..), mkT, mkTv, Token(..), start_code,
                 set_start_code,

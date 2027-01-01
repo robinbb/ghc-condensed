@@ -11,7 +11,9 @@
 module Main where
 
 
-import Prelude  -- prelude-imports: no dump; list the names by hand
+import Prelude (Bool(False, True), Char, IO, Int, Maybe(Just, Nothing),
+                error, fromEnum, fromInteger, print, putStrLn, seq,
+                undefined, ($), (==), (>>), (-), (&&))
 
 import Control.Monad (unless)
 import qualified Data.ByteString as B

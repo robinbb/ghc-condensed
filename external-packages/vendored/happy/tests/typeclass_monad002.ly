@@ -5,7 +5,8 @@ Test for monadic Happy Parsers, Simon Marlow 1996.
 > {-# OPTIONS_GHC -fglasgow-exts #-}
 > -- -fglasgow-exts required because P is a type synonym, and Happy uses it
 > -- unsaturated.
-> import Prelude  -- prelude-imports: no dump; list the names by hand
+> import Prelude (Int, Monad(return, (>>=)), String, error, fromInteger,
+>                 print, read, show, span, (==), (+), (++))
 > import Data.Char
 > }
 

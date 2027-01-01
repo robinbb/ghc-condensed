@@ -2,22 +2,12 @@
 {-# LANGUAGE FunctionalDependencies #-}
 -- For ancient GHC 7.0.4
 {-# LANGUAGE UndecidableInstances #-}
-import Control.Monad (fail)
-import Prelude (fromInteger, fromRational, negate)
-import Data.List (break, concat, elem, length, map, null, take,
-                  takeWhile, unlines, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst)
-import Data.Bool (Bool, not, otherwise, (&&))
-import Data.Function (($))
-import Control.Monad (Monad(return, (>>), (>>=)))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((>)))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO, putStr, putStrLn, readFile, writeFile)
-import Prelude (Num((-)), error)
+import Prelude (Bool, Either(Left, Right), Eq((/=), (==)), IO,
+                Maybe(Just, Nothing), Monad(return, (>>), (>>=)), Num((-)),
+                Ord((>)), Show(show), String, break, concat, elem, error,
+                fail, fromInteger, fromRational, fst, length, map, negate,
+                not, null, otherwise, putStr, putStrLn, readFile, take,
+                takeWhile, unlines, writeFile, (++), (&&), ($))
 import Control.Monad (liftM, ap)
 import Control.Applicative as A
 }

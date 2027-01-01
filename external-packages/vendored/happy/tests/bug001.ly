@@ -1,5 +1,5 @@
 > {
-> import Prelude  -- prelude-imports: no dump; list the names by hand
+> import Prelude (Int, error, fmap, fromInteger, print, return, (>>=))
 > }
 
 > %name parse

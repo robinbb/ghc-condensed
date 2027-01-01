@@ -9,12 +9,12 @@
 
 #ifdef ALEX_GHC
 #  define ILIT(n) n#
-#  define IBOX(n) (I# (n))
+#  define IBOX(n) (GHC.Exts.I# (n))
 #  define FAST_INT Int#
 -- Do not remove this comment. Required to fix CPP parsing when using GCC and a clang-compiled alex.
 #    define CMP_GEQ(n,m) (((n) >=# (m)) :: Int#)
 #    define CMP_EQ(n,m) (((n) ==# (m)) :: Int#)
-#    define CMP_MKBOOL(x) ((GHC.Exts.tagToEnum# (x)) :: Bool)
+#    define CMP_MKBOOL(x) (GHC.Exts.tagToEnum# (x))
 #  define GTE(n,m) CMP_MKBOOL(CMP_GEQ(n,m))
 #  define EQ(n,m) CMP_MKBOOL(CMP_EQ(n,m))
 #  define PLUS(n,m) (n +# m)
@@ -26,12 +26,12 @@
 #  define ILIT(n) (n)
 #  define IBOX(n) (n)
 #  define FAST_INT Int
-#  define GTE(n,m) (n >= m)
-#  define EQ(n,m) (n == m)
-#  define PLUS(n,m) (n + m)
-#  define MINUS(n,m) (n - m)
-#  define TIMES(n,m) (n * m)
-#  define NEGATE(n) (negate (n))
+#  define GTE(n,m) (n Alex_Prelude.>= m)
+#  define EQ(n,m) (n Alex_Prelude.== m)
+#  define PLUS(n,m) (n Alex_Prelude.+ m)
+#  define MINUS(n,m) (n Alex_Prelude.- m)
+#  define TIMES(n,m) (n Alex_Prelude.* m)
+#  define NEGATE(n) (Alex_Prelude.negate (n))
 #  define IF_GHC(x)
 #endif
 
@@ -101,24 +101,24 @@ alexScanUser user__ input__ IBOX(sc)
     case alexGetByte input__ of
       Nothing ->
 #ifdef ALEX_DEBUG
-                                   Debug.Trace.trace ("End of input.") $
+                                   Debug.Trace.trace ("End of input.") Alex_Prelude.$
 #endif
                                    AlexEOF
       Just _ ->
 #ifdef ALEX_DEBUG
-                                   Debug.Trace.trace ("Error.") $
+                                   Debug.Trace.trace ("Error.") Alex_Prelude.$
 #endif
                                    AlexError input__'
 
   (AlexLastSkip input__'' len, _) ->
 #ifdef ALEX_DEBUG
-    Debug.Trace.trace ("Skipping.") $
+    Debug.Trace.trace ("Skipping.") Alex_Prelude.$
 #endif
     AlexSkip input__'' len
 
   (AlexLastAcc k input__''' len, _) ->
 #ifdef ALEX_DEBUG
-    Debug.Trace.trace ("Accept.") $
+    Debug.Trace.trace ("Accept.") Alex_Prelude.$
 #endif
     AlexToken input__''' len ((Data.Array.!) alex_actions k)
 
@@ -136,7 +136,7 @@ alex_scan_tkn user__ orig_input len input__ s last_acc =
      Nothing -> (new_acc, input__)
      Just (c, new_input) ->
 #ifdef ALEX_DEBUG
-      Debug.Trace.trace ("State: " ++ show IBOX(s) ++ ", char: " ++ show c ++ " " ++ (show . Data.Char.chr . fromEnum) c) $
+      Debug.Trace.trace (Alex_Prelude.concat ["State: ", Alex_Prelude.show IBOX(s), ", char: ", Alex_Prelude.show c, " ", Alex_Prelude.show (Data.Char.chr (fromEnum c))]) Alex_Prelude.$
 #endif
       case fromEnum c of { IBOX(ord_c) ->
         let
@@ -149,11 +149,10 @@ alex_scan_tkn user__ orig_input len input__ s last_acc =
                           then alexIndexInt16OffAddr alex_table offset
                           else alexIndexInt16OffAddr alex_deflt s
         in
-        case new_s of
-            ILIT(-1) -> (new_acc, input__)
+        if EQ(new_s,ILIT(-1)) then (new_acc, input__)
                 -- on an error, we want to keep the input *before* the
                 -- character that failed, not after.
-            _ -> alex_scan_tkn user__ orig_input
+        else alex_scan_tkn user__ orig_input
 #ifdef ALEX_LATIN1
                    PLUS(len,ILIT(1))
                    -- issue 119: in the latin1 encoding, *each* byte is one character

@@ -18,7 +18,12 @@ module Language.PureScript.CST.Parser
 
 import Data.String (fromString)
 
-import Prelude hiding (lex)
+import Prelude (Bool(False, True), Char, Double, Either(Left, Right),
+                Functor(fmap), Int, Integer, Maybe(Just, Nothing), String,
+                concatMap, const, either, error, fromInteger, id, map, mod,
+                negate, null, otherwise, pure, return, reverse, seq, snd,
+                uncurry, zip, ($), (==), (>>=), (>>), (+), (*), (-), (*>),
+                (<>), (.), (<$>), (!!))
 
 import Control.Monad (when)
 import Data.Bifunctor (second)

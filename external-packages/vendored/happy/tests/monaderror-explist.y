@@ -3,7 +3,9 @@
 -- For ancient GHC 7.0.4
 module Main where
 
-import Prelude  -- prelude-imports: no dump; list the names by hand
+import Prelude (Either(Left), Eq((/=), (==)), IO, Maybe(Just, Nothing),
+                Monad(return, (>>), (>>=)), Show, String, error,
+                fromInteger, otherwise, print, putStrLn, ($), (+), (++))
 
 import Data.Char
 import Control.Monad (when)

@@ -2,7 +2,9 @@
 {
 module Lexer (lex_tok) where
 
-import Prelude  -- prelude-imports: no dump; list the names by hand
+import Prelude (Either, Int, Maybe(Just, Nothing), String, error, fail,
+                fromEnum, fromInteger, return, seq, take, ($), (>>=), (>>),
+                (>=), (<), (&&), (++), (||))
 
 import Control.Monad.State (StateT, get)
 import ParserM (ParserM (..), mkT, Token(..), St, start_code,

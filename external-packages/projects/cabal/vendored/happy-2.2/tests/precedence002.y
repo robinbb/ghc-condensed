@@ -2,7 +2,8 @@
 
 {
 module Main where
-import Prelude  -- prelude-imports: no dump; list the names by hand
+import Prelude (Int, Num(fromInteger), Show(show), concatMap, error, fmap,
+                return, (>>=))
 import System.IO
 import Control.Exception as Exception
 }

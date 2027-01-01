@@ -4,7 +4,11 @@
 
 module Main where
 import System.Exit
-import Prelude hiding (lex)
+import Prelude (Applicative(pure, (<*>)), Bool(False, True), Eq((/=), (==)),
+                IO, Int, Maybe(Just, Nothing), Read, Show(show), String,
+                div, error, fromEnum, fromInteger, fromIntegral, map,
+                otherwise, read, seq, take, ($), (*), (+), (<=), (<), (>=),
+                (.), (&&), (++), (||))
 import qualified Data.Bits
 import Control.Monad
 import Data.Word

@@ -3,7 +3,11 @@
 module Main (main) where
 import Data.String (fromString)
 import qualified Data.List.NonEmpty as NE
-import Prelude  -- prelude-imports: no dump; list the names by hand
+import Prelude (Char, Either(Left, Right), Eq((/=), (==)), Functor(fmap),
+                Int, Maybe(Just, Nothing), Monad(return, (>>), (>>=)), Ord,
+                Show(show), String, const, error, fromEnum, fromInteger,
+                fromIntegral, maybe, mod, print, read, seq, ($), (+), (-),
+                (.), (&&), (++))
 import System.Exit
 import qualified Data.ByteString.Lazy.Char8 as B
 }

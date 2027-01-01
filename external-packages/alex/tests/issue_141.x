@@ -9,7 +9,10 @@
 module Main (main) where
 
 
-import Prelude  -- prelude-imports: no dump; list the names by hand
+import Prelude (Char, Eq((==)), IO, Int, Maybe(Just, Nothing), Monad((>>)),
+                Ord((>=), (<=), (<)), Show(show), String, error, fromEnum,
+                fromInteger, fromIntegral, map, mod, otherwise, print, seq,
+                take, ($), (-), (+), (&&), (++), (||))
 
 import System.Exit
 }

@@ -6,7 +6,11 @@ module Main where
 import Control.Monad
 import System.Exit
 import System.IO
-import Prelude hiding (null)
+import Prelude (Char, Either(Left, Right), Eq((/=), (==)), Int,
+                Maybe(Just, Nothing), Ord((>=), (<=), (<)), Show(show),
+                String, const, drop, error, fromEnum, fromInteger,
+                fromIntegral, map, mod, otherwise, reverse, seq, take,
+                uncurry, ($), (-), (+), (.), (&&), (++), (||))
 }
 
 %wrapper "monad"
