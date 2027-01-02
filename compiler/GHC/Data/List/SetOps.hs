@@ -204,16 +204,16 @@ isIn msg x ys
   where
     elem100 :: Eq a => Int -> a -> [a] -> Bool
     elem100 _ _ [] = False
-    elem100 i x (y:ys)
-      | i > 100 = warnPprTrace True ("Over-long elem in " ++ msg) empty (x `elem` (y:ys))
-      | otherwise = x == y || elem100 (i + 1) x ys
+    elem100 i z (y:rest)
+      | i > 100 = warnPprTrace True ("Over-long elem in " ++ msg) empty (z `elem` (y:rest))
+      | otherwise = z == y || elem100 (i + 1) z rest
 
 isn'tIn msg x ys
   = notElem100 0 x ys
   where
     notElem100 :: Eq a => Int -> a -> [a] -> Bool
     notElem100 _ _ [] =  True
-    notElem100 i x (y:ys)
-      | i > 100 = warnPprTrace True ("Over-long notElem in " ++ msg) empty (x `notElem` (y:ys))
-      | otherwise = x /= y && notElem100 (i + 1) x ys
+    notElem100 i z (y:rest)
+      | i > 100 = warnPprTrace True ("Over-long notElem in " ++ msg) empty (z `notElem` (y:rest))
+      | otherwise = z /= y && notElem100 (i + 1) z rest
 # endif /* DEBUG */

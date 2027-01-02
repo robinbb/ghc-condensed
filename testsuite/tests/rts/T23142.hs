@@ -1,7 +1,7 @@
 {-# LANGUAGE UnboxedTuples, MagicHash #-}
 module T23142 where
 
-import Prelude  -- prelude-imports: no dump; list the names by hand
+import Prelude
 
 import GHC.IO
 import GHC.Exts
@@ -15,6 +15,6 @@ main = IO (\s -> case newArray# 10# (2 :: Int) s of
                     (# s', a #) -> case unsafeFreezeSmallArray# a s' of
                        (# s'', _ #) -> (# s'', () #))
         >>
-       IO (atomically# (\s -> catchSTM# (\s -> (# s, () #)) (\_ s -> (# s, () #)) s))
+       IO (atomically# (\s -> catchSTM# (\s' -> (# s', () #)) (\_ s' -> (# s', () #)) s))
         >>
-       IO (atomically# (\s -> catchRetry# (\s -> (# s, () #)) (\s -> (# s, () #)) s))
+       IO (atomically# (\s -> catchRetry# (\s' -> (# s', () #)) (\s' -> (# s', () #)) s))

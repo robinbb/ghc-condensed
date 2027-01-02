@@ -40,30 +40,25 @@ Extensions, deleted the same way (`DELETED-EXTENSIONS.md`), listed
   tcfail206, unboxedsums5 and readFail034, which goes. 1,842 files name the
   extension.
 
+## Optimiser
+
+- Revisit the number of rounds of the simplifier (asked for 2027-01-01).
+  Each pass of the simplifier repeats until nothing changes, four rounds at
+  most (`-fmax-simplifier-iterations`, `maxSimplIterations = 4` in
+  `GHC.Driver.DynFlags`), and then stops without a word; only a compiler
+  built with assertions reports "Simplifier bailing out", with the number of
+  changes of each round. Seen with the debug compiler at `-O1` in 6 of the
+  32 modules of nofib's anna: Parser2 was still making 384 changes in the
+  fourth round, StrictAn6 and two others one each. lens, the microlens
+  packages and bytestring set 10 themselves, and the test T24582 sets 20.
+  In the corpus, 2,459 of 10,369 modules reach the limit, in 4,475 passes.
+  The fourth round still makes one or two changes in a third of them, more
+  than 100 in 221 and 3,546 in ShellCheck.Parser. No module that sets 10
+  reaches it. To measure first, with the limit at 4, at 10 and higher: how
+  many modules of the tree reach it, whether more rounds end or go on for
+  ever, and what they do to compile time, code size and nofib's allocation.
+
 ## Build
-
-- A debug build, run now and then, never required before a push (asked for
-  2027-01-01; after the `ghc -e` repair). Our usual runs check neither the
-  compiler's own assertions nor, in `ghc` itself, those of the rts. The
-  command, not tried yet:
-
-  ```
-  hadrian/build -j --build-root=_build-debug \
-      --flavour=default+late_ccs+fully_static+debug_ghc+assertions+lint
-  ```
-
-  `debug_ghc` links `ghc` with the debug rts, `assertions` compiles it with
-  `-DDEBUG`, and `lint` passes `-dlint` to every Haskell module that our
-  compiler builds. In stages:
-
-  1. The build, which lints the libraries and the compiler.
-  2. The testsuite without the performance tests. It passes `-dcore-lint`,
-     `-dstg-lint` and `-dcmm-lint` to most tests in every run already.
-  3. The corpus. The flavour does not reach it:
-     `check.rb --all --no-tests --ghc-options=-dlint --build-root=_build-debug`.
-
-  An assertion that fails shows that two things disagree, not which of them
-  is wrong: study both before changing either.
 
 - Build for JavaScript (target `javascript-unknown-ghcjs`; GHCJS was the
   separate project whose work GHC 9.6 took in). Nothing has compiled the
@@ -128,6 +123,35 @@ Extensions, deleted the same way (`DELETED-EXTENSIONS.md`), listed
 
 ## Done
 
+- A total match on a pattern synonym defined through nested synonyms of the
+  same module is accepted (2027-01-01; Note [Transparent pattern synonyms]
+  in GHC.Core.PatSyn, test TransparentPatSyn12). With synonyms nested three
+  deep, or two nested ones side by side, as in `pattern P x y <- (A x, B y)`,
+  the checker lost the definition and called the match non-exhaustive. The
+  fault was the fork's, and an assertion of the debug compiler found it.
+- A debug build, to run now and then, never required before a push (first
+  run 2027-01-01). The usual runs check neither the compiler's own
+  assertions nor, in `ghc` itself, those of the rts. `debug_ghc` links `ghc`
+  with the debug rts, `assertions` compiles it with `-DDEBUG`, and `lint`
+  passes `-dlint` to the modules that our compiler builds, except the
+  corpus's:
+
+  ```
+  hadrian/build -j --build-root=_build-debug \
+      --flavour=default+late_ccs+fully_static+debug_ghc+assertions+lint
+  hadrian/build test -j --build-root=_build-debug --skip-perf \
+      --flavour=default+late_ccs+fully_static+debug_ghc+assertions+lint
+  ruby external-packages/check.rb --all --no-tests --ghc-options=-dlint \
+      --build-root=_build-debug
+  ```
+
+  They took 1,267 s, 536 s and 2,125 s, and 8 GB. The build found a
+  debug-only function that shadowed its own names (GHC.Data.List.SetOps);
+  the testsuite the synonyms above and two tests that only a debug compiler
+  runs (T10489, T23142); the corpus nothing. There were lint warnings, of
+  INLINE loop breakers and of rubbish literals, but no lint error. An
+  assertion that fails shows that two things disagree, not which of them is
+  wrong: study both before changing either.
 - `--numa` with nursery chunks (`-n`, or `-A16m` and above) no longer stops a
   `-debug` program with a failed assertion (2027-01-01; Note [Borrowed nursery
   chunks] in rts/sm/Storage.c, test NumaBorrow). A capability that has used up
