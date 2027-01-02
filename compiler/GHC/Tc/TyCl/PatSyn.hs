@@ -735,7 +735,10 @@ tc_patsyn_finish lname dir is_infix lpat' prag_fn
 
        -- The definition, for the pattern-match checker
        -- See Note [Transparent pattern synonyms] in GHC.Core.PatSyn
-       ; let shape = patSynShapeOf (unLoc lname) args lpat'
+       -- Zonked, since a later synonym of this module defined through this
+       -- one substitutes our univ_tvs'' in it ('inline' in patSynShapeOf)
+       ; shape <- liftZonkM $ traverse zonkPatSynShape $
+                  patSynShapeOf (unLoc lname) args lpat'
        ; traceTc "tc_patsyn_finish shape" (ppr shape)
 
        -- Make the PatSyn itself
@@ -808,6 +811,24 @@ pattern synonyms are treated the same as top-level function bindings.
 *                                                                      *
 ************************************************************************
 -}
+
+-- | Zonk the types of a shape, which 'patSynShapeOf' takes from the
+-- typechecked pattern as they stand: a universal type variable of the synonym
+-- can still be a metavariable there, filled in with that variable, which a
+-- substitution for the variable does not see.
+-- See Note [Transparent pattern synonyms] in GHC.Core.PatSyn
+zonkPatSynShape :: PatSynShape -> ZonkM PatSynShape
+zonkPatSynShape = \case
+  PSCon dc tys bs ps -> PSCon dc <$> zonkTcTypes tys
+                                 <*> traverse zonkTyCoVarKind bs
+                                 <*> traverse zonkPatSynShape ps
+  PSBang p           -> PSBang <$> zonkPatSynShape p
+  PSAs n p           -> PSAs n <$> zonkPatSynShape p
+  PSView v ty p      -> PSView v <$> zonkTcType ty <*> zonkPatSynShape p
+  PSLitInt ty n i    -> (\ty' -> PSLitInt ty' n i) <$> zonkTcType ty
+  PSArg n            -> return (PSArg n)
+  PSWild             -> return PSWild
+  PSLitChar c        -> return (PSLitChar c)
 
 -- | The shape of a pattern synonym's definition, given the expressions for
 -- its arguments, or Nothing if the definition is opaque.

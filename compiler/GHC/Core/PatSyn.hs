@@ -328,12 +328,22 @@ functions that may fail and the checker cannot show that they cover their
 type: Note [Decided COMPLETE pragmas] in GHC.HsToCore.Pmc.
 
 The shape is computed from the typechecked definition in
-GHC.Tc.TyCl.PatSyn, zonked with the rest of the synonym in
-'GHC.Tc.Zonk.Type.zonkPatSyn', which 'GHC.Tc.Module.tcRnSrcDecls' puts in
-the type environment in place of the unzonked synonym (whose shape still
-mentions metavariables that no substitution of the universal type
-variables reaches; the desugarer looks an occurrence's synonym up there),
-and stored in the interface file
+GHC.Tc.TyCl.PatSyn, whose types can still mention metavariables filled in
+with the universal type variables, which no substitution of those variables
+reaches. So it is zonked twice:
+
+  * in 'GHC.Tc.TyCl.PatSyn.tc_patsyn_finish', before another synonym of the
+    module whose definition uses this one copies the shape, with the
+    universal type variables instantiated. Without that, the copy kept a
+    variable of this synonym, 'zonkPatSyn' then dropped the other's shape,
+    and a total match on the other was an error (test TransparentPatSyn12);
+
+  * with the rest of the synonym in 'GHC.Tc.Zonk.Type.zonkPatSyn', which
+    'GHC.Tc.Module.tcRnSrcDecls' puts in the type environment in place of
+    the synonym that may still mention unfilled metavariables; the
+    desugarer looks an occurrence's synonym up there.
+
+It is stored in the interface file
 ('IfacePatSyn'), a 'PSViewPos' key as a free name of the declaration; a
 'PSViewFun' key is a string, so that the function need not be in the
 interface.
